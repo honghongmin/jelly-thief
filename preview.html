@@ -163,7 +163,7 @@ function makeChar(ch,gear){
  // 머리
  const head=new T.Group();head.position.y=1.03;body.add(head);A.hd=head;
  head.add(M(SP,skin,0,0,0,.33,ch==='octo'?.38:.31,.31));
- if(ch==='fox'){head.add(M(SP,lam('#fff8f0'),0,-.1,.2,.18,.13,.13));head.add(M(SP,lam('#1d1d1d'),0,-.06,.33,.04,.035,.035));for(const s of[-1,1]){head.add(M(CONE,skin,s*.18,.3,0,.1,.24,.08,0,0,-s*.35));head.add(M(CONE,lam('#6a3214'),s*.18,.29,.03,.05,.15,.03,0,0,-s*.35))}eyes(head,.03,.28);
+ if(ch==='fox'){head.add(M(SP,lam('#fff8f0'),0,-.1,.2,.18,.13,.13));head.add(M(SP,lam('#1d1d1d'),0,-.06,.33,.04,.035,.035));for(const s of[-1,1]){head.add(M(CONE,skin,s*.24,.3,0,.11,.27,.08,0,0,-s*.5));head.add(M(CONE,lam('#6a3214'),s*.24,.29,.03,.055,.17,.03,0,0,-s*.5))}eyes(head,.03,.28);
   body.add(M(SP,skin,0,.42,-.3,.14,.14,.3,-.7));body.add(M(SP,lam('#fff8f0'),0,.62,-.52,.1,.1,.11))}
  if(ch==='turtle'){eyes(head,.04,.29,.12);head.add(M(SP,lam('#ff8fa3'),0,-.11,.28,.06,.02,.03))}
  if(ch==='rabbit'){for(const s of[-1,1]){head.add(M(cap(.06,.3),skin,s*.1,.45,0,1,1,.7,0,0,-s*.12));head.add(M(cap(.03,.24),lam('#ffb3c6'),s*.1,.45,.035,1,1,.5,0,0,-s*.12))}eyes(head,.03,.28);head.add(M(SP,lam('#ff7f9b'),0,-.06,.31,.035,.028,.03));head.add(M(new T.BoxGeometry(.05,.05,.01),lam('#ffffff'),0,-.13,.29));body.add(M(SP,lam('#ffffff'),0,.4,-.22,.1))}
@@ -187,16 +187,16 @@ function makeChar(ch,gear){
 let group=null;
 function build(){
  anims.length=0;if(group)scene.remove(group);group=new T.Group();scene.add(group);
- if(st.mode===1){const c=makeChar(st.ch,st.gear);group.add(c);cam.position.set(0,1.05,3.3);cam.lookAt(0,.68,0);
+ if(st.mode===1){const c=makeChar(st.ch,st.gear);group.add(c);cam.position.set(0,1.1,3.7);cam.lookAt(0,.72,0);
   const C=CH[st.ch];$('info').innerHTML='';const b=document.createElement('b');b.textContent=C.n;const r=document.createElement('div');r.textContent=C.role;$('info').append(b,r)}
- else{IDS.forEach((id,i)=>{const g={};for(const P of PARTS)g[P.k]=st.gear[P.k];const c=makeChar(id,g);c.position.set((i-2.5)*.95,0,i%2?-.35:0);group.add(c)});cam.position.set(0,1.8,6.6);cam.lookAt(0,.6,0);$('info').textContent=''}
- group.rotation.y=st.rot;
+ else{IDS.forEach((id,i)=>{const g={};for(const P of PARTS)g[P.k]=st.gear[P.k];const c=makeChar(id,g);c.position.set((i-2.5)*.95,0,i%2?-.35:0);group.add(c)});cam.position.set(0,1.9,7.6);cam.lookAt(0,.62,0);$('info').textContent=''}
+ group.rotation.y=0;
 }
 function resize(){const r=cv.getBoundingClientRect();ren.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(cv);
 const clock=new T.Clock();
-(function loop(){const t=clock.getElapsedTime();for(const f of anims)f(t);if(!st.drag&&group)group.rotation.y+=st.mode===1?.004:.002;ren.render(scene,cam);requestAnimationFrame(loop)})();
-cv.addEventListener('pointerdown',e=>{st.drag={x:e.clientX,r:group.rotation.y};cv.setPointerCapture(e.pointerId)});
+(function loop(){const t=clock.getElapsedTime();for(const f of anims)f(t);if(!st.drag&&group){if(st.mode===1)group.rotation.y+=.004;else for(const c of group.children)c.rotation.y+=.006}ren.render(scene,cam);requestAnimationFrame(loop)})();
+cv.addEventListener('pointerdown',e=>{if(st.mode!==1)return;st.drag={x:e.clientX,r:group.rotation.y};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(st.drag)group.rotation.y=st.drag.r+(e.clientX-st.drag.x)*.012});
 cv.addEventListener('pointerup',()=>{st.drag=null});cv.addEventListener('pointercancel',()=>{st.drag=null});
 // UI
