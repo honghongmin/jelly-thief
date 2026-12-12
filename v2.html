@@ -924,7 +924,7 @@ function iconOf(type,g){
   o.traverse(x=>{if(x.isSprite)x.visible=false});
   const part=ITYPES[type].p;if(part==='w')o.rotation.z=-.7;if(part==='h')o.rotation.x=.35;if(part==='s'||part==='g')o.rotation.y=-.6;
   MDL.iscene.add(o);const box=new T.Box3().setFromObject(o),c=box.getCenter(new T.Vector3()),sz=box.getSize(new T.Vector3()).length();
-  MDL.icam.position.set(c.x,c.y+sz*.15,c.z+sz*2.1);MDL.icam.lookAt(c);
+  MDL.icam.position.set(c.x,c.y+sz*.15,c.z+sz*1.45);MDL.icam.lookAt(c);
   MDL.iren.render(MDL.iscene,MDL.icam);const url=MDL.iren.domElement.toDataURL();MDL.iscene.remove(o);
   return MDL.icons[key]=url;
  }catch(e){return ''}
@@ -1321,7 +1321,7 @@ function render(){
  if(!me){R3.ren.render(R3.scene,R3.cam);ctx.fillStyle='#fff';ctx.font='22px Jua,sans-serif';ctx.textAlign='center';ctx.fillText('방장 화면에 연결 중…',VW/2,VH/2);return}
  const t=G.t,D=R3.D,now=performance.now()/1000;
  R3.tx+=(wx(me.x)-R3.tx)*.14;R3.tz+=(wz(me.y)-R3.tz)*.14;
- const pt=VH>VW*1.1,H=pt?20:14,Dz=pt?13.5:10.5;
+ const pt=VH>VW*1.1,H=pt?15:11.5,Dz=pt?12:9.5;
  R3.cam.position.set(R3.tx,H,R3.tz+Dz);R3.cam.lookAt(R3.tx,0,R3.tz-.5);
  R3.sun.position.set(R3.tx+7,17,R3.tz+9);R3.sun.target.position.set(R3.tx,0,R3.tz);
  if(R3.vaults.length!==G.vaults.length){for(const v of R3.vaults)R3.scene.remove(v);R3.vaults=G.vaults.map(r3Vault)}
@@ -1352,7 +1352,7 @@ function render(){
  for(const[k,o]of R3.mm)if(!seenM.has(k)){R3.scene.remove(o.root);R3.mm.delete(k)}
  // 플레이어
  const seenP=new Set();
- for(const p of G.players){let o=R3.pm.get(p);const key=p.ch+'#'+p.look;if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=makeChar(p.ch,p.look);o.key=key;o.root.scale.setScalar(.95);
+ for(const p of G.players){let o=R3.pm.get(p);const key=p.ch+'#'+p.look;if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=makeChar(p.ch,p.look);o.key=key;o.root.scale.setScalar(1.1);
    o.ring=flat(mk(new R3.T.RingGeometry(.5,.64,36),bas('#ffe066',{transparent:true,opacity:.9,depthWrite:false}),0,.025,0));o.root.add(o.ring);
    o.shield=mk(MDL.SP,bas('#6fb7ff',{transparent:true,opacity:.25,depthWrite:false}),0,.7,0,.85);o.shield.visible=false;o.root.add(o.shield);
    o.stun=new R3.T.Group();o.stun.position.y=1.55;for(let k=0;k<3;k++)o.stun.add(mk(MDL.SP,bas('#ffe066'),Math.cos(k*2.1)*.35,0,Math.sin(k*2.1)*.35,.07));o.stun.visible=false;o.root.add(o.stun);
@@ -1839,6 +1839,7 @@ $('tutskip').addEventListener('click',closeTut);
 
 /* ===== 시작 ===== */
 mdlInit();initR3();
+if(location.search.includes('dbg'))window.__t={get G(){return G},addXp};
 accBoot();
 
 }
