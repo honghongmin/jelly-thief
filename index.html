@@ -63,7 +63,7 @@ input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--gold)
     <div class="row"><input id="nick" maxlength="8" placeholder="닉네임" autocomplete="off"><button class="go" id="mkroom">방 만들기</button></div>
     <div class="row"><input id="code" maxlength="4" placeholder="코드" autocomplete="off" autocapitalize="characters"><button class="go gold" id="join">참가</button></div>
     <p class="note" id="mmsg"></p>
-    <button class="link" id="fbset">멀티 설정 (파이어베이스)</button>
+    <button class="link" id="fbset" hidden>멀티 설정 (파이어베이스)</button>
   </div>
   <p class="how">왼쪽 아무 곳이나 끌어서 이동 · 공격 버튼을 누르고 있으면 계속 공격<br>금고 위에서 보관 버튼 · 레벨업하면 위에 뜨는 카드를 탭<br>PC: WASD 이동, 스페이스 공격, K 능력, L 궁극, E 보관, 1·2 아이템, Z·X·C 카드</p>
   <p class="how">체력은 맵에 랜덤으로 생기는 하트 힐팩으로 회복해요.<br>친구랑 할 때는 방장 폰이 게임을 계산하니까, 방장은 화면을 켜 둔 채로 해 주세요.</p>
@@ -930,7 +930,8 @@ const Net={db:null,
  get(p){return this.r(p).once('value').then(s=>s.val())},
  on(p,fn){const ref=this.r(p),h=s=>fn(s.val());ref.on('value',h,netErr);return()=>ref.off('value',h)}};
 function netErr(e){console.warn(e);const t='서버 오류: '+(e&&e.message||e)+' (파이어베이스 규칙을 확인하세요)';mmsg(t);if(running)banner('서버 오류','파이어베이스 규칙을 확인하세요')}
-function getFb(){try{const o=JSON.parse(LS.get('jelly_fb')||'null');return o&&o.apiKey&&o.databaseURL?o:null}catch(e){return null}}
+const FB0={apiKey:"AIzaSyAc5jGj-q_uJxJgrnA4R2tLhFNxK_Xyy68",authDomain:"jelly-thief.firebaseapp.com",databaseURL:"https://jelly-thief-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"jelly-thief",appId:"1:183247009150:web:5e22ef6fccd3e483a1ef2f"};
+function getFb(){try{const o=JSON.parse(LS.get('jelly_fb')||'null');if(o&&o.apiKey&&o.databaseURL)return o}catch(e){}return FB0}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('파이어베이스를 불러오지 못했어요'));document.head.append(s)})}
 let netP=null;
 function netReady(){
@@ -941,7 +942,7 @@ function netReady(){
  return netP.catch(e=>{netP=null;throw e});
 }
 function parseCfg(t){const o={};t.replace(/([A-Za-z]+)["']?\s*:\s*["'`]([^"'`]+)["'`]/g,(m,k,v)=>{o[k]=v.trim()});return o}
-function shareLink(code){const c=getFb();let u=location.origin+location.pathname;if(c)u+='#c='+encodeURIComponent(btoa(JSON.stringify(c)));if(code)u+=(c?'&':'#')+'r='+code;return u}
+function shareLink(code){const c=getFb(),own=c.databaseURL!==FB0.databaseURL;let u=location.origin+location.pathname;if(own)u+='#c='+encodeURIComponent(btoa(JSON.stringify(c)));if(code)u+=(own?'&':'#')+'r='+code;return u}
 function copyTxt(t,b){const o=b.textContent,done=()=>{b.textContent='복사됨!';setTimeout(()=>b.textContent=o,1500)};
  const fb=()=>{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();try{document.execCommand('copy');done()}catch(e){}x.remove()};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb()}
