@@ -30,7 +30,9 @@ function rollItem(tab){const r=Math.random();let a=0,g=0;for(let i=0;i<5;i++){a+
 function mainVal(it){return r1(MAINB[it.g]*(1+it.lv*.1))}
 function itemRaw(it){const o={},add=(k,v)=>o[k]=r1((o[k]||0)+v);const P=PART[ITYPES[it.t].p];add(P.main,mainVal(it));for(const k in ITYPES[it.t].sig)add(k,ITYPES[it.t].sig[k]);for(const[k,v]of it.o)add(k,v);if(it.sp)o[it.sp]=1;return o}
 function rawStats(items){const o={};for(const it of items){if(!it)continue;const r=itemRaw(it);for(const k in r)o[k]=r1((o[k]||0)+r[k])}return o}
-function modeStats(raw,em){const o={};for(const k in raw){let v=raw[k];if(em!=='unl'){if(PCT.includes(k))v=v>0?Math.min(5,v*.3):v*.3;else if(!['knock','inv2','bank5','lvheal'].includes(k))v=v*.5}o[k]=r1(v)}return o}
+function modeStats(raw,em){const o={};for(const k in raw){let v=raw[k];if(em!=='unl'){if(PCT.includes(k))v=v>10?Math.min(20,10+(v-10)/2):v;else if(!['knock','inv2','bank5','lvheal'].includes(k))v=v*.7}o[k]=r1(v)}return o}
+function emEff(){return cfg.mode==='coop'?'unl':cfg.em}
+function gearScore(items){let s=0;for(const it of items){if(it)s+=[10,20,35,55,80][it.g]*(1+it.lv*.12)}return Math.round(s)}
 function fmtStat(k,v){const n=STN[k]||[k,''];if(['knock','inv2','bank5','lvheal'].includes(k))return n[0];const sign=v<0?'':'+';return `${n[0]} ${sign}${r1(v)}${n[1]}`}
 function itemName(it){return `${ITYPES[it.t].n}${it.lv?' +'+it.lv:''}`}
 function sellPrice(it){return [50,120,300,800,2000][it.g]+it.lv*it.lv*20}
@@ -113,10 +115,10 @@ function renderBag(){
  const eq=eqItems();
  for(const P of PARTS){const box=$('es_'+P.k);box.textContent='';const it=eq[P.k];
   if(it){const c=itemCell(it);c.addEventListener('click',()=>openDet(it.id));box.append(c)}else{const e=document.createElement('div');e.className='cell empty';e.textContent=P.n;box.append(e)}}
- const tot=modeStats(myRaw(),cfg.em),sl=$('estats');sl.textContent='';
+ const tot=modeStats(myRaw(),emEff()),sl=$('estats');sl.textContent='';
  Object.keys(tot).filter(k=>tot[k]).forEach(k=>{const s=document.createElement('span');s.textContent=fmtStat(k,tot[k]);sl.append(s)});
  if(!sl.childNodes.length)sl.textContent='장비 효과 없음';
- const em=document.createElement('small');em.textContent=cfg.em==='unl'?'(무제한 모드 기준)':'(기본 모드 기준 · 능력치당 최대 +5%)';sl.append(em);
+ const em=document.createElement('small');em.textContent=`장비 점수 ${gearScore(Object.values(eqItems()))} · `+(cfg.mode==='coop'?'(협동: 장비 효과 100%)':cfg.em==='unl'?'(대결 무제한 기준)':'(대결 기본: +10%까지 그대로, 넘는 건 절반, 최대 +20%)');sl.append(em);
  let list=invList();if(bagFilter!=='all')list=list.filter(it=>ITYPES[it.t].p===bagFilter);
  const eqIds=new Set(Object.values(ACC.eq));
  list.sort((a,b)=>bagSort==='g'?(b.g-a.g||b.lv-a.lv):bagSort==='lv'?(b.lv-a.lv||b.g-a.g):0);
@@ -177,7 +179,7 @@ function renderEnh(){
  if(it.lv>=15){$('enhinfo').textContent='최대 강화(+15)예요';$('enhrates').textContent='';$('enhgo').disabled=true;return}
  const[s,f,d]=ENH[it.lv+1],cost=enhCost(it);
  $('enhinfo').textContent=`+${it.lv} → +${it.lv+1} · 주 옵션 ${r1(mainVal(it))} → ${r1(MAINB[it.g]*(1+(it.lv+1)*.1))}${[5,10,15].includes(it.lv+1)?' · 추가 옵션 하나 강화!':''}`;
- const rr=$('enhrates');rr.textContent='';[['성공',s,'ok'],['실패',f,'no'],['파괴',d,'bad']].forEach(([a,b,c])=>{const sp=document.createElement('span');sp.className=c;const big=document.createElement('b');big.textContent=b+'%';sp.append(big,document.createTextNode(a));rr.append(sp)});
+ const rr=$('enhrates');rr.textContent='';[['성공',s,'ok'],['실패',f,'no'],[it.lv+1>=13?'파괴':'1단계 하락',d,'bad']].forEach(([a,b,c])=>{const sp=document.createElement('span');sp.className=c;const big=document.createElement('b');big.textContent=b+'%';sp.append(big,document.createTextNode(a));rr.append(sp)});
  $('eprot').disabled=!(ACC.prot>0)||d===0;if($('eprot').disabled)$('eprot').checked=false;
  $('enhgo').textContent=cost?`강화하기 · ${gnum(cost)}골드`:'강화하기 · 무료!';$('enhgo').disabled=ACC.gold<cost||enhBusy;
 }
@@ -189,13 +191,13 @@ $('enhgo').addEventListener('click',()=>{
  let k=0;const iv=setInterval(()=>{sfx('hit');if(++k>=3){clearInterval(iv);
   const r=Math.random()*100;let out;
   if(r<s){it.lv++;if([5,10,15].includes(it.lv)&&it.o.length){const o=pick(it.o);o[1]=r1(o[1]*1.3)}out='ok'}
-  else if(r<s+f)out='no';else out=useP?'saved':'bad';
+  else if(r<s+f)out='no';else if(useP)out='saved';else if(it.lv+1>=13)out='bad';else{it.lv=Math.max(0,it.lv-1);out='drop'}
   if(out==='bad'){const eqk=Object.keys(ACC.eq).find(k=>ACC.eq[k]===it.id);if(eqk)delete ACC.eq[eqk];delete ACC.inv[it.id]}
   accSave();enhBusy=false;renderEnh();
-  res.className=out==='ok'?'rok':out==='bad'?'rbad':'rno';
-  res.textContent=out==='ok'?`성공! +${it.lv}`:out==='no'?'실패… 단계는 그대로예요':out==='saved'?'파괴될 뻔! 방지권이 지켜 줬어요':'파괴… 장비가 사라졌어요';
+  res.className=out==='ok'?'rok':out==='bad'||out==='drop'?'rbad':'rno';
+  res.textContent=out==='ok'?`성공! +${it.lv}`:out==='no'?'실패… 단계는 그대로예요':out==='saved'?'방지권이 지켜 줬어요!':out==='drop'?`실패… 1단계 내려갔어요 (+${it.lv})`:'파괴… 장비가 사라졌어요';
   sfx(out==='ok'?'lvl':out==='bad'?'die':'lose');
-  if(gs()===2){ACC.gs=3;accSave();setTimeout(()=>coach('강화 성공! +4부터는 실패, +7부터는 파괴될 수도 있어요. 상점의 파괴 방지권으로 장비를 지킬 수 있어요.','튜토리얼 끝!',()=>{coachOff();menuRefresh();showScreen('menu')}),900)}
+  if(gs()===2){ACC.gs=3;accSave();setTimeout(()=>coach('강화 성공! +4부터는 실패, +7부터는 단계가 내려가고, +13부터는 파괴될 수도 있어요. 상점의 방지권으로 장비를 지킬 수 있어요.','튜토리얼 끝!',()=>{coachOff();menuRefresh();showScreen('menu')}),900)}
   if(out==='bad'){$('enhgo').disabled=true;$('enhcard').textContent=''}}},280);
 });
 $('enhback').addEventListener('click',()=>openBag());
@@ -228,6 +230,7 @@ function grantRewards(rows){
  const box=$('reward');box.hidden=true;box.textContent='';
  if(!G||G.rewarded||!G.me||!ACC)return;G.rewarded=true;
  const mp=G.me.pid,i=rows.findIndex(r=>r[6]===mp);if(i<0)return;
+ const me=G.me,stt={play:1,loot:(me.loot||0)+(me.steals||0),mk:me.mk||0,kills:me.kills||0,bank:G.coop?0:me.bank,win:!G.coop&&i===0?1:0,boss:G.coop&&G.win?1:0};trackGame(stt);
  if(G.coop){const{gold,it}=coopRewards(rows);accSave(true);codeRemind();sfx(G.win?'win':'lose');
   const g=document.createElement('div');g.className='rwg';g.textContent=`골드 +${gnum(gold)}`;box.append(g);
   if(it){const b=document.createElement('button');b.className='chestb';b.textContent='보상 상자 열기';

@@ -17,6 +17,7 @@ async def main():
     await pg.evaluate("const b=__t.G.mons.find(m=>m.k==='b');b.hp=b.max*.45");await pg.wait_for_timeout(500)
     print('split minis',await pg.evaluate("__t.G.mons.filter(m=>m.mini).length"))
     await pg.evaluate("const b=__t.G.mons.find(m=>m.k==='b');b.hp=5;__t.G.me.x=b.x+30;__t.G.me.y=b.y");await pg.keyboard.down(' ');await pg.wait_for_timeout(3500);await pg.keyboard.up(' ')
+    print('dbg',await pg.evaluate("JSON.stringify({b:__t.G.mons.filter(m=>m.k==='b').map(b=>[b.hp,b.dead,b.gone]),over:__t.G.over,run:__t.running,me:[__t.G.me.dead,Math.round(__t.G.me.hp),__t.G.me.stunT,__t.G.lives],win:__t.G.win,end:document.getElementById('end').hidden})"))
     await pg.wait_for_timeout(2500)
     print('end',await pg.is_visible('#end'),await pg.text_content('#endt'),await pg.text_content('#end table'),await pg.text_content('#reward'))
     await pg.click('.chestb',force=True);await pg.wait_for_timeout(300);print('chest',await pg.text_content('#reward'))

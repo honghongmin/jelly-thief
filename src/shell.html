@@ -59,7 +59,10 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #mbig small{font-size:13px;opacity:.85}
 #bsolo{background:var(--gold);color:#4a2a00;box-shadow:0 6px 0 #b3741a}
 #bmulti{background:var(--berry);box-shadow:0 6px 0 #a8305a}
-#mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bdg{position:absolute;top:4px;right:6px;background:var(--berry);border-radius:999px;font-size:12px;min-width:20px;padding:0 5px}
+.msr{display:flex;align-items:center;gap:10px;background:var(--grape2);border-radius:16px;padding:10px 12px}
+#frweek table{width:100%;border-collapse:collapse;font-size:14px}#frweek td,#frweek th{padding:5px;text-align:center;font-weight:400}#frweek th{color:#d9c9ff;font-size:12px}#frweek tr.me td{color:var(--gold)}
 #mgrid button{position:relative}
 #mfrb{position:absolute;top:4px;right:6px;background:var(--berry);border-radius:999px;font-size:12px;min-width:20px;padding:0 5px}
 #mgrid button{background:var(--grape2);border-radius:16px;padding:10px 4px;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:70px}
@@ -206,6 +209,9 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 .bbar{height:14px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden;border:2px solid #fff;margin-top:2px}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#5fd36e,#b6ff7a);width:100%;transition:width .15s}
 #bossbar small{font-size:12px}
 @media(max-width:560px){#bossbar{top:calc(max(8px,env(safe-area-inset-top)) + 150px)}}
+#emob{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 44px);width:44px;height:44px;border-radius:50%;background:rgba(45,27,78,.8);font-size:24px}
+#emop{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 94px);display:flex;gap:6px;background:rgba(45,27,78,.85);padding:6px;border-radius:16px}
+#emop button{font-size:28px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.1)}
 #bankbar{position:absolute;left:50%;top:60%;transform:translateX(-50%);width:140px;height:12px;background:rgba(0,0,0,.4);border-radius:8px;overflow:hidden}
 #bankbar i{display:block;height:100%;background:var(--gold)}
 /* 결과 */
@@ -221,6 +227,9 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 .rwc{background:var(--paper);color:var(--ink);border:5px solid #ccc;border-radius:18px;padding:12px 22px;display:flex;flex-direction:column;align-items:center;gap:4px;animation:pop .5s}
 .rwc .cell{width:80px}
 .rwc b{font-weight:400;font-size:22px}.rwc small{font-size:14px;color:#5b4a3c}
+#titles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ttl{background:var(--grape2);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ttl b{font-weight:400;color:var(--gold);font-size:18px}.ttl span{font-size:15px}.ttl small{font-size:12px;color:#d9c9ff}
 #again{background:var(--gold);color:#4a2a00;font-size:22px;border-radius:18px;padding:12px 40px;box-shadow:0 6px 0 #b3741a;width:auto;align-self:center}
 /* 친구 */
 #frcode{font-size:30px;letter-spacing:4px;color:#fff;text-align:center}
@@ -276,14 +285,14 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <p id="chinfo"></p>
   <div id="mbig"><button id="bsolo">혼자 하기<small>봇이랑 연습</small></button><button id="bmulti">친구랑 하기<small>방 목록 · 방 만들기</small></button></div>
   <div id="mgrid">
-    <button id="mbag"><i>🎒</i>가방</button><button id="mshop"><i>🛒</i>상점</button><button id="mfr"><i>👫</i>친구<span id="mfrb" hidden>0</span></button><button id="mrec"><i>🏆</i>기록</button><button id="mtut"><i>❓</i>방법</button>
+    <button id="mbag"><i>🎒</i>가방</button><button id="mshop"><i>🛒</i>상점</button><button id="mms"><i>📋</i>미션<span id="mmsb" class="bdg" hidden>0</span></button><button id="mfr"><i>👫</i>친구<span id="mfrb" hidden>0</span></button><button id="mrec"><i>🏆</i>기록</button><button id="mtut"><i>❓</i>방법</button>
   </div>
   <div class="card2 opts">
     <div><h3>모드</h3><div class="row" id="modesel"></div></div>
     <div id="diffw"><h3>난이도</h3><div class="row" id="diffsel"></div></div>
     <div><h3>혼자 하기 인원 (나 + 봇)</h3><div class="row" id="cnt"></div></div>
     <div id="durw"><h3>경기 시간</h3><div class="row" id="dur"></div></div>
-    <div><h3>장비 모드</h3><div class="row" id="emsolo"></div></div>
+    <div id="emw"><h3>장비 모드 (대결)</h3><div class="row" id="emsolo"></div></div>
     <div class="row"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
   </div>
   <p class="small">PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드</p>
@@ -339,7 +348,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="ldiffw"><p>난이도</p><div class="row cen" id="ldiff"></div></div>
     <p>전체 인원 (빈자리는 봇)</p><div class="row cen" id="lcnt"></div>
     <div id="ldurw"><p>경기 시간</p><div class="row cen" id="ldur"></div></div>
-    <p>장비 모드</p><div class="row cen" id="lem"></div>
+    <div id="lemw"><p>장비 모드 (대결)</p><div class="row cen" id="lem"></div></div>
     <button id="lstart">시작!</button>
   </div>
   <p id="lwait">방장이 시작하기를 기다리는 중…</p>
@@ -367,11 +376,11 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="enhcard"></div>
     <p id="enhinfo"></p>
     <div id="enhrates"></div>
-    <label class="chk"><input type="checkbox" id="eprot"> 파괴 방지권 사용 (보유 <span id="eprotn">0</span>장)</label>
+    <label class="chk"><input type="checkbox" id="eprot"> 방지권 사용 (보유 <span id="eprotn">0</span>장)</label>
     <div id="enhres"></div>
     <button class="go gold" id="enhgo">강화하기</button>
   </div>
-  <p class="small">+1~3 실패 없음 · +4~6 실패 20% · +7~9 파괴 5% · +10~12 파괴 10% · +13~15 파괴 15%<br>강화할 때마다 주 옵션 +10% · +5·+10·+15 달성 시 추가 옵션 하나가 강해져요</p>
+  <p class="small">+1~3 실패 없음 · +4~6 실패 20% · +7~9 하락 5% · +10~12 하락 10% · +13~15 파괴 15%<br>강화할 때마다 주 옵션 +10% · +5·+10·+15 달성 시 추가 옵션 하나가 강해져요</p>
 </div>
 
 <div id="shop" class="scr" hidden>
@@ -401,8 +410,15 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   </div>
   <p id="frgoth" hidden style="color:#fff">받은 친구 신청</p>
   <div id="frgot" class="frl"></div>
+  <p style="color:#fff">이번 주 친구 랭킹</p>
+  <div id="frweek" class="card2"></div>
   <p id="frcount" style="color:#fff">친구</p>
   <div id="frlist" class="frl"></div>
+</div>
+<div id="missions" class="scr" hidden>
+  <div class="top"><button class="sm back" id="msback">← 메뉴</button><h2>오늘의 미션</h2><span style="width:64px"></span></div>
+  <p>매일 새로운 미션 3개 · 판이 끝나면 진행도가 올라가요</p>
+  <div id="mslist" class="frl"></div>
 </div>
 <div id="rec" class="scr" hidden>
   <div class="top"><button class="sm back" id="recback">← 메뉴</button><h2>기록</h2><span style="width:64px"></span></div>
@@ -432,11 +448,14 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <button class="rb off" id="bBank"><span>🏦 보관</span><span id="bankl" style="font-size:11px"></span></button>
   </div>
   <button id="quit">나가기</button>
+  <button id="emob" aria-label="이모티콘">😀</button>
+  <div id="emop" hidden><button>😂</button><button>😡</button><button>👍</button><button>🫵</button></div>
 </div>
 
 <div id="end" class="scr" hidden>
   <h2 id="endt">결과</h2>
   <table><thead><tr id="endh"><th>순위</th><th>이름</th><th>점수</th><th>처치</th><th>훔침</th><th>Lv</th></tr></thead><tbody id="endb"></tbody></table>
+  <div id="titles" hidden></div>
   <div id="reward" hidden></div>
   <button id="again">다시 하기</button>
 </div>

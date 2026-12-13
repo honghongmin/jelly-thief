@@ -18,7 +18,7 @@ function coopUpdate(dt){
  // 부활
  for(const p of G.players){if(!p.dead)continue;
   let near=false;for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M&&(!q.bot||q.rescue===p))near=true;
-  if(near){p.revT=(p.revT||0)+dt;if(p.revT>=3){p.revT=0;coopRevive(p,false)}}else p.revT=Math.max(0,(p.revT||0)-dt)}
+  if(near){p.revT=(p.revT||0)+dt;if(p.revT>=3){p.revT=0;coopRevive(p,false);for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M)q.revs=(q.revs||0)+1}}else p.revT=Math.max(0,(p.revT||0)-dt)}
  if(G.players.every(p=>p.dead)&&G.lives<=0){coopEnd(false);return}
 }
 function shakeAll(a){for(const p of G.players)shake(p,a)}

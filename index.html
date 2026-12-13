@@ -59,7 +59,10 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #mbig small{font-size:13px;opacity:.85}
 #bsolo{background:var(--gold);color:#4a2a00;box-shadow:0 6px 0 #b3741a}
 #bmulti{background:var(--berry);box-shadow:0 6px 0 #a8305a}
-#mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bdg{position:absolute;top:4px;right:6px;background:var(--berry);border-radius:999px;font-size:12px;min-width:20px;padding:0 5px}
+.msr{display:flex;align-items:center;gap:10px;background:var(--grape2);border-radius:16px;padding:10px 12px}
+#frweek table{width:100%;border-collapse:collapse;font-size:14px}#frweek td,#frweek th{padding:5px;text-align:center;font-weight:400}#frweek th{color:#d9c9ff;font-size:12px}#frweek tr.me td{color:var(--gold)}
 #mgrid button{position:relative}
 #mfrb{position:absolute;top:4px;right:6px;background:var(--berry);border-radius:999px;font-size:12px;min-width:20px;padding:0 5px}
 #mgrid button{background:var(--grape2);border-radius:16px;padding:10px 4px;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:70px}
@@ -206,6 +209,9 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 .bbar{height:14px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden;border:2px solid #fff;margin-top:2px}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#5fd36e,#b6ff7a);width:100%;transition:width .15s}
 #bossbar small{font-size:12px}
 @media(max-width:560px){#bossbar{top:calc(max(8px,env(safe-area-inset-top)) + 150px)}}
+#emob{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 44px);width:44px;height:44px;border-radius:50%;background:rgba(45,27,78,.8);font-size:24px}
+#emop{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 94px);display:flex;gap:6px;background:rgba(45,27,78,.85);padding:6px;border-radius:16px}
+#emop button{font-size:28px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.1)}
 #bankbar{position:absolute;left:50%;top:60%;transform:translateX(-50%);width:140px;height:12px;background:rgba(0,0,0,.4);border-radius:8px;overflow:hidden}
 #bankbar i{display:block;height:100%;background:var(--gold)}
 /* 결과 */
@@ -221,6 +227,9 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 .rwc{background:var(--paper);color:var(--ink);border:5px solid #ccc;border-radius:18px;padding:12px 22px;display:flex;flex-direction:column;align-items:center;gap:4px;animation:pop .5s}
 .rwc .cell{width:80px}
 .rwc b{font-weight:400;font-size:22px}.rwc small{font-size:14px;color:#5b4a3c}
+#titles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ttl{background:var(--grape2);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ttl b{font-weight:400;color:var(--gold);font-size:18px}.ttl span{font-size:15px}.ttl small{font-size:12px;color:#d9c9ff}
 #again{background:var(--gold);color:#4a2a00;font-size:22px;border-radius:18px;padding:12px 40px;box-shadow:0 6px 0 #b3741a;width:auto;align-self:center}
 /* 친구 */
 #frcode{font-size:30px;letter-spacing:4px;color:#fff;text-align:center}
@@ -276,14 +285,14 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <p id="chinfo"></p>
   <div id="mbig"><button id="bsolo">혼자 하기<small>봇이랑 연습</small></button><button id="bmulti">친구랑 하기<small>방 목록 · 방 만들기</small></button></div>
   <div id="mgrid">
-    <button id="mbag"><i>🎒</i>가방</button><button id="mshop"><i>🛒</i>상점</button><button id="mfr"><i>👫</i>친구<span id="mfrb" hidden>0</span></button><button id="mrec"><i>🏆</i>기록</button><button id="mtut"><i>❓</i>방법</button>
+    <button id="mbag"><i>🎒</i>가방</button><button id="mshop"><i>🛒</i>상점</button><button id="mms"><i>📋</i>미션<span id="mmsb" class="bdg" hidden>0</span></button><button id="mfr"><i>👫</i>친구<span id="mfrb" hidden>0</span></button><button id="mrec"><i>🏆</i>기록</button><button id="mtut"><i>❓</i>방법</button>
   </div>
   <div class="card2 opts">
     <div><h3>모드</h3><div class="row" id="modesel"></div></div>
     <div id="diffw"><h3>난이도</h3><div class="row" id="diffsel"></div></div>
     <div><h3>혼자 하기 인원 (나 + 봇)</h3><div class="row" id="cnt"></div></div>
     <div id="durw"><h3>경기 시간</h3><div class="row" id="dur"></div></div>
-    <div><h3>장비 모드</h3><div class="row" id="emsolo"></div></div>
+    <div id="emw"><h3>장비 모드 (대결)</h3><div class="row" id="emsolo"></div></div>
     <div class="row"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
   </div>
   <p class="small">PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드</p>
@@ -339,7 +348,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="ldiffw"><p>난이도</p><div class="row cen" id="ldiff"></div></div>
     <p>전체 인원 (빈자리는 봇)</p><div class="row cen" id="lcnt"></div>
     <div id="ldurw"><p>경기 시간</p><div class="row cen" id="ldur"></div></div>
-    <p>장비 모드</p><div class="row cen" id="lem"></div>
+    <div id="lemw"><p>장비 모드 (대결)</p><div class="row cen" id="lem"></div></div>
     <button id="lstart">시작!</button>
   </div>
   <p id="lwait">방장이 시작하기를 기다리는 중…</p>
@@ -367,11 +376,11 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="enhcard"></div>
     <p id="enhinfo"></p>
     <div id="enhrates"></div>
-    <label class="chk"><input type="checkbox" id="eprot"> 파괴 방지권 사용 (보유 <span id="eprotn">0</span>장)</label>
+    <label class="chk"><input type="checkbox" id="eprot"> 방지권 사용 (보유 <span id="eprotn">0</span>장)</label>
     <div id="enhres"></div>
     <button class="go gold" id="enhgo">강화하기</button>
   </div>
-  <p class="small">+1~3 실패 없음 · +4~6 실패 20% · +7~9 파괴 5% · +10~12 파괴 10% · +13~15 파괴 15%<br>강화할 때마다 주 옵션 +10% · +5·+10·+15 달성 시 추가 옵션 하나가 강해져요</p>
+  <p class="small">+1~3 실패 없음 · +4~6 실패 20% · +7~9 하락 5% · +10~12 하락 10% · +13~15 파괴 15%<br>강화할 때마다 주 옵션 +10% · +5·+10·+15 달성 시 추가 옵션 하나가 강해져요</p>
 </div>
 
 <div id="shop" class="scr" hidden>
@@ -401,8 +410,15 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   </div>
   <p id="frgoth" hidden style="color:#fff">받은 친구 신청</p>
   <div id="frgot" class="frl"></div>
+  <p style="color:#fff">이번 주 친구 랭킹</p>
+  <div id="frweek" class="card2"></div>
   <p id="frcount" style="color:#fff">친구</p>
   <div id="frlist" class="frl"></div>
+</div>
+<div id="missions" class="scr" hidden>
+  <div class="top"><button class="sm back" id="msback">← 메뉴</button><h2>오늘의 미션</h2><span style="width:64px"></span></div>
+  <p>매일 새로운 미션 3개 · 판이 끝나면 진행도가 올라가요</p>
+  <div id="mslist" class="frl"></div>
 </div>
 <div id="rec" class="scr" hidden>
   <div class="top"><button class="sm back" id="recback">← 메뉴</button><h2>기록</h2><span style="width:64px"></span></div>
@@ -432,11 +448,14 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <button class="rb off" id="bBank"><span>🏦 보관</span><span id="bankl" style="font-size:11px"></span></button>
   </div>
   <button id="quit">나가기</button>
+  <button id="emob" aria-label="이모티콘">😀</button>
+  <div id="emop" hidden><button>😂</button><button>😡</button><button>👍</button><button>🫵</button></div>
 </div>
 
 <div id="end" class="scr" hidden>
   <h2 id="endt">결과</h2>
   <table><thead><tr id="endh"><th>순위</th><th>이름</th><th>점수</th><th>처치</th><th>훔침</th><th>Lv</th></tr></thead><tbody id="endb"></tbody></table>
+  <div id="titles" hidden></div>
   <div id="reward" hidden></div>
   <button id="again">다시 하기</button>
 </div>
@@ -454,12 +473,13 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 const LANG=(()=>{try{return localStorage.getItem((typeof NS!=='undefined'?NS:'')+'jelly_lang')||''}catch(e){return ''}})();
 const EN={
 '초':'s','장':'','개':'','나':'Me','봇':'Bot','명':'','토끼':'Rabbit','경기':'Games','거절':'Decline','금고':'Vault','파괴':'Destroy','촉수':'Tentacle','강화':'Upgrade','수락':'Accept','훔침':'Stolen','찾기':'Search','희귀':'Rare','여우':'Fox','가방':'Bag','삭제':'Remove','신발':'Shoes','연막':'Smoke','갑옷':'Armor','확인':'OK','조끼':'Vest','질주':'Dash','왕관':'Crown','승률':'Win %','장비':'Gear','먹물':'Ink','헬멧':'Helmet','복사':'Copy','황금':'Gold','전체':'All','보관':'Bank','장화':'Rain Boots','친구':'Friends','레어':'Rare','방법':'Help','1위':'1st','모자':'Hat','다음':'Next','탱커':'Tank','신청':'Add','이름':'Name','기동':'Speed','약탈':'Thief','견제':'Control','흡혈':'Lifesteal','연타':'Rapid Hits','처치':'KOs','교란':'Trickster','전설':'Legendary','실패':'Fail','판매':'Sell','무기':'Weapon','능력':'Skill','망토':'Cape','장갑':'Gloves','닫기':'Close','성공':'Success','에픽':'Epic','요새':'Fortress','순위':'Rank','골드':'Gold','영웅':'Epic','점수':'Score','철갑':'Iron Shell','문어':'Octopus','분노':'Rage','일반':'Common','기록':'Records','잔상':'Afterimage','힐팩':'Heal','폭식':'Gluttony','장착':'Equip','공격':'Attack','결과':'Results','빈칸':'Empty','번개':'Lightning','돼지':'Pig','궁극':'Ultimate','상점':'Shop','오리':'Duck','참가':'Join','효과음':'Sound FX','뚝딱…':'Clink…','박치기':'Headbutt','후드티':'Hoodie','유니크':'Unique','레전드':'Legend','방지권':'Shields','닉네임':'Nickname','대혼란':'Chaos','공격력':'Attack','기절!':'Stunned!','대도둑':'Master Thief','최근순':'Newest','폭식왕':'Glutton King','운동화':'Sneakers','강화순':'By level','무제한':'Unlimited','가속!':'Boost!','파이터':'Fighter','시작!':'Start!','나가기':'Leave','거북이':'Turtle','배경음':'Music','막음!':'Blocked!','긴 목':'Long Neck','경험치':'XP','뿅망치':'Squeaky Hammer','털모자':'Beanie','신청함':'Sent','로비로':'Back to lobby','등급순':'By grade','넓은 코':'Big Snout','판매하기':'Sell','새로고침':'Refresh','복사됨!':'Copied!','내 정보':'My Info','프라이팬':'Frying Pan','방 코드':'Room code','← 메뉴':'← Menu','시작하기':'Start','고무장갑':'Rubber Gloves','건너뛰기':'Skip','권투장갑':'Boxing Gloves','구명조끼':'Life Vest','잽싼 손':'Quick Hands','강화하기':'Upgrade','게임 중':'In game','가시장갑':'Spiked Gloves','← 가방':'← Bag','이동속도':'Move speed','총 처치':'Total KOs','야구모자':'Baseball Cap','바꿔치기':'Swap','생선 검':'Fish Sword','소용돌이':'Whirlpool','긴 촉수':'Long Tentacle','불러오기':'Load','움직이기':'Moving','경기 끝':'Game over','날쌘 발':'Swift Feet','접속 중':'Online','오프라인':'Offline','총 훔침':'Total stolen','캐릭터별':'By character','반사 갑옷':'Thorn Shell','장비 모드':'Gear mode','서버 오류':'Server error','코드 보기':'Show code','혼자 하기':'Solo','2~8글자':'2–8 characters','고급 뽑기':'Premium Draw','가짜 젤리':'Fake Jelly','내 캐릭터':'My character','젤리 흡수':'Jelly Siphon','빠른 보관':'Fast Banking','보관 속도':'Banking speed','젤리 망치':'Jelly Hammer','보물 감각':'Treasure Sense','쓰러졌다!':'Knocked out!','방 만들기':'Create room','장착 해제':'Unequip','최고 점수':'Best score','판금 갑옷':'Plate Armor','피해 반사':'Damage reflect','금고 점수':'Vault score',' · 방장':' · Host','가방 열기':'Open bag','폭탄 사탕':'Candy Bomb','날개 신발':'Winged Shoes','연결 중…':'Connecting…','최대 체력':'Max HP','약탈 본능':'Looter','공격 속도':'Attack speed','판매 취소':'Cancel','황금 신발':'Golden Shoes','다시 하기':'Play again','레벨 업!':'Level up!','튼튼한 몸':'Sturdy Body','벙어리장갑':'Mittens','일반 뽑기':'Standard Draw','방패 돌진':'Shield Charge','경기 시간':'Match length','도둑의 손':'Thief’s Hand','젤리 자석':'Jelly Magnet','친구 추가':'Add friend','정보 없음':'No info','1번 뽑기':'Draw ×1','효과음 켜짐':'Sound FX on','마법사 모자':'Wizard Hat','사탕 지팡이':'Candy Cane','몬스터 피해':'Monster damage','힐팩 회복량':'Heal pack bonus','혼란의 깃털':'Confusing Feather','공격 사거리':'Attack range','젤리 보호막':'Jelly Shield','젤리 대소동':'Jelly Rumble','코드로 참가':'Join by code','배경음 켜짐':'Music on','내 코드예요':'That’s your own code','친구랑 하기':'Play with friends','금고에 보관':'Bank at the vault','토끼 발차기':'Rabbit Kick','봇이랑 연습':'Practice vs bots','효과음 꺼짐':'Sound FX off','가짜 젤리!':'Fake jelly!','롤러스케이트':'Roller Skates','2분 30초':'2:30','파괴 방지권':'Break Shield','코드 숨기기':'Hide code','철벽 주머니':'Iron Pouch','젤리 폭우!':'Jelly rain!','4분 30초':'4:30','배경음 꺼짐':'Music off','승리의 질주':'Victory Sprint','내 계정 코드':'My account code','레벨업과 카드':'Levels and cards','이미 친구예요':'Already friends','처치하면 이속':'Speed on KO','때리면 밀쳐냄':'Knockback on hit','단단한 주머니':'Tough Pouch','몬스터 사냥꾼':'Monster Hunter','닉네임 바꾸기':'Change nickname','10+1 뽑기':'Draw 10+1','그림자 발걸음':'Shadow Step','불러오는 중…':'Loading…','튜토리얼 끝!':'Tutorial done!','마지막 30초!':'Last 30 seconds!','젤리를 모아라!':'Grab the jelly!','이동속도 +8%':'Move speed +8%','경기 보상 골드':'Match gold','부활 시간 감소':'Faster respawn','일반 전부 선택':'Select all Common','들고 있는 젤리':'Carrying','젤리 줍는 범위':'Pickup range','받은 친구 신청':'Friend requests','초대 링크 복사':'Copy invite link','방 코드 4자리':'4-letter room code','안내 그만 보기':'Stop tips','젤리 굽는 중…':'Baking jelly…','보상 상자 열기':'Open reward chest','방이 없어졌어요':'The room is gone','장비 효과 없음':'No gear bonuses','받는 피해 감소':'Damage taken down','기절·둔화 저항':'Stun/slow resist','황금 젤리 등장!':'Golden jelly!','연결에 실패했어요':'Connection failed','스킬 쿨타임 감소':'Skill cooldown down','보관 점수 +5%':'Banked score +5%','황금 상자 등장!':'Golden chest!','이 코드로 바꾸기':'Switch to this code','궁극 스킬 해금!':'Ultimate unlocked!','젤리 모으고 털기':'Collect and steal','맞으면 잠깐 이속':'Speed burst when hit','마법 폭풍 경고!':'Magic storm!','궁극 쿨타임 감소':'Ultimate cooldown down','1위! 최고의 도둑':'1st! Top thief','친구 신청이 왔어요':'Wants to be friends','때릴 때 체력 회복':'Heal on hit','때릴 때 기절 확률':'Stun chance on hit','봇 없이 사람끼리!':'No bots — people only!','맵 중앙에 5점짜리':'Worth 5 each, at the center','다른 계정 불러오기':'Load another account','처치 시 체력 회복':'Heal on KO','강화하기 · 무료!':'Upgrade · Free!','주변 젤리 자동 흡입':'Sucks in nearby jelly','기본 (최대 +5%)':'Standard (max +5%)','3,000골드에 사기':'Buy for 3,000 gold','(무제한 모드 기준)':'(Unlimited mode)','닉네임을 정해 주세요':'Pick a nickname','방장이 방을 닫았어요':'The host closed the room','때리면 젤리 더 흘림':'Hits drop more jelly','황금 젤리 방향 표시':'Points to golden jelly','부활 직후 무적 2배':'2× spawn protection','빨간 원에서 피하세요':'Get out of the red circle','참가할 방을 누르세요':'Tap a room to join','방장 화면에 연결 중…':'Connecting to host…','뽑은 장비를 껴 봐요.':'Try on your new gear.','방 목록 불러오는 중…':'Loading rooms…','공격 사거리 +0.5m':'Attack range +0.5m','질주 쿨 1초 (5초)':'Dash cooldown 1s (5s)','최대 강화(+15)예요':'Max level (+15)','방 목록 · 방 만들기':'Room list · Create','정면 피해 20% 감소':'20% less damage from the front','무료 뽑기 받으러 가기':'Get free draws','주머니 가득! 금고로!':'Pouch full! To the vault!','15초 동안 젤리 2배':'2× jelly for 15s','겹치기 (최대 3단계)':'Stacks (up to 3)','2~8글자로 정해 주세요':'Use 2–8 characters','파괴… 장비가 사라졌어요':'Destroyed… the item is gone','새 닉네임 (2~8글자)':'New nickname (2–8 chars)','방장 연결 기다리는 중…':'Waiting for host…','4m 젤리 흡입 (6초)':'Vacuum jelly in 4m (6s)','실패… 단계는 그대로예요':'Failed… level unchanged','근처 모두의 자리를 섞음':'Shuffles everyone nearby','잠시 후 다시 해 주세요':'Please try again soon','레벨업하면 체력 전부 회복':'Full heal on level up','전체 인원 (빈자리는 봇)':'Players (bots fill empty slots)','때리면 젤리를 바로 훔쳐요':'Steals jelly on hit','기절·둔화 30% 덜 받음':'30% less stun and slow','지금 쓰고 있는 계정이에요':'That’s the account you’re using','훔치는 젤리 2배 (5초)':'Steals 2× jelly (5s)','질주: 앞으로 슝 (5초)':'Dash: zoom forward (5s)','맞을 때 흘리는 젤리 감소':'Drops less jelly when hit','🎁 무료 뽑기 10회 받기':'🎁 10 free draws','금고에 넣어야 점수가 돼요':'Only banked jelly scores','친구 닉네임 또는 친구 코드':'Friend’s nickname or code','주변 적을 모두 끌어와 기절':'Pulls in and stuns nearby foes','박치기: 돌진하며 20 피해':'Headbutt: charge for 20 damage','방 코드 4자리를 입력하세요':'Enter the 4-letter room code','가방 자리가 10칸 필요해요':'Need 10 free bag slots','방이 꽉 찼어요 (최대 8명)':'Room is full (max 8)','혼자 하기 인원 (나 + 봇)':'Solo players (me + bots)','장비 강화를 한 번 해 봐요.':'Try upgrading a piece of gear.','촉수: 4m 안의 적을 끌어옴':'Tentacle: pulls a foe within 4m','아직 친구랑 한 판이 없어요.':'No games with friends yet.','방패 돌진: 부딪힌 적 밀쳐냄':'Shield Charge: knocks foes back','방장이 시작하기를 기다리는 중…':'Waiting for the host to start…','파이어베이스를 불러오지 못했어요':'Couldn’t load the server','그 코드의 친구를 찾지 못했어요':'No player with that code','방장 화면이 꺼져 있으면 멈춰요':'The game pauses if the host’s screen is off','중앙에서 부수면 황금 젤리 8개':'Break it at the center for 8 golden jelly','계정 코드 10자리를 입력하세요':'Enter the 10-character account code','그 코드의 계정을 찾지 못했어요':'No account with that code','연막: 1.5초 투명 + 빨라짐':'Smoke: invisible + faster for 1.5s','받는 피해 -50%, 밀리지 않음':'-50% damage taken, can’t be pushed','닉네임은 2~8글자로 정해 주세요':'Nicknames are 2–8 characters','바꿔치기: 가까운 적과 자리 바꿈':'Swap: trade places with a nearby foe','파괴될 뻔! 방지권이 지켜 줬어요':'Almost destroyed! The shield saved it','가방이 가득 차서 골드로 받았어요':'Bag full — got gold instead','한 번 더 누르면 친구에서 삭제돼요':'Tap again to remove this friend','그 닉네임이나 코드를 찾지 못했어요':'No player with that name or code','내 친구 코드 (친구에게 알려 주세요)':'My friend code (share it with friends)','젤리를 모으고, 털고, 금고에 숨겨라!':'Grab jelly, steal it, stash it in the vault!','닉네임은 1주일에 한 번 바꿀 수 있어요':'You can change your nickname once a week','중앙 황금 젤리 증가 · 1위 위치 공개':'More golden jelly · leader revealed','친구별 (같이 한 판 · 내가 앞선 판)':'Friends (games together · games I placed higher)','그런 방이 없어요. 코드를 확인해 주세요':'No such room. Check the code','연결에 실패했어요. 잠시 후 다시 해 주세요':'Connection failed. Please try again soon','이미 계정이 있어요 (계정 코드로 불러오기)':'I already have an account (load by code)','(기본 모드 기준 · 능력치당 최대 +5%)':'(Standard mode · max +5% per stat)','가방이 가득 차요. 먼저 장비를 팔아 주세요':'Bag is full. Sell some gear first','강화하다 파괴될 때 장비를 지켜 줘요 · 보유':'Protects gear from breaking on upgrade · owned','이미 게임 중이에요. 끝나면 다시 참가해 주세요':'Game in progress. Join when it ends','처음 오신 기념으로 장비 뽑기 10회가 무료예요!':'Welcome gift: 10 free gear draws!','[강화하기]를 눌러 보세요. 이번 한 번은 무료예요!':'Tap [Upgrade]. This one is free!','열린 방이 없어요. 방을 만들어 친구를 불러 보세요!':'No open rooms. Create one and invite friends!','처음 오신 기념 선물! 무료로 장비 10개를 뽑아 보세요.':'Welcome gift! Draw 10 pieces of gear for free.','이제 강화를 해 봐요! 장비를 누르고 [강화]를 누르세요.':'Now upgrade! Tap an item, then [Upgrade].','아직 친구가 없어요. 친구 코드나 닉네임으로 신청해 보세요!':'No friends yet. Add one by code or nickname!','레어 55 · 에픽 37 · 유니크 6 · 레전드 2 (%)':'Rare 55 · Epic 37 · Unique 6 · Legend 2 (%)','다른 기기 \'내 정보\'에서 본 계정 코드 10자리를 넣으세요.':'Enter the 10-character code from “My Info” on your other device.','필요 없는 장비는 가방 → 판매하기에서 골드로 바꿀 수 있어요.':'Sell unwanted gear for gold in Bag → Sell.','방장 폰이 게임을 계산하니까, 방장은 화면을 켜 둔 채로 해 주세요.':'The host’s phone runs the game — host, keep your screen on.','3D를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.':'Couldn’t load 3D. Check your connection and refresh.','일반 55 · 레어 28 · 에픽 13 · 유니크 3 · 레전드 1 (%)':'Common 55 · Rare 28 · Epic 13 · Unique 3 · Legend 1 (%)','좋아 보이는 장비를 누르고 [장착]을 눌러 보세요. 캐릭터 모습이 바뀌어요!':'Tap a nice item, then [Equip]. Your character’s look changes!','강화할 때마다 주 옵션 +10% · +5·+10·+15 달성 시 추가 옵션 하나가 강해져요':'Each level: main stat +10% · at +5/+10/+15 one extra stat gets stronger','주머니 젤리는 금고에 넣어야 점수가 돼요. 금고 위에서 노란 보관 버튼을 누르세요. 맞으면 보관이 끊겨요.':'Jelly only scores once banked. Stand on a vault and tap the yellow Bank button. Getting hit interrupts it.','왼쪽 화면 아무 곳이나 끌면 이동해요. 빨간 공격 버튼을 누르고 있으면 가까운 상대나 슬라임을 계속 때려요.':'Drag anywhere on the left to move. Hold the red Attack button to keep hitting nearby players and slimes.','강화 성공! +4부터는 실패, +7부터는 파괴될 수도 있어요. 상점의 파괴 방지권으로 장비를 지킬 수 있어요.':'Upgraded! From +4 it can fail, from +7 it can break. Break Shields from the shop protect your gear.','젤리를 주우면 주머니에 쌓여요. 상대를 때리면 젤리를 흘리니까 얼른 주워 가세요. 여우는 때릴 때 바로 훔쳐요!':'Picked-up jelly goes in your pouch. Hit others to make them drop jelly, then grab it. The fox steals on hit!','PC: WASD 이동 · 스페이스 공격 · K 능력 · L 궁극 · E 보관 · 1·2 아이템 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · L ultimate · E bank · 1·2 items · Z·X·C cards','+1~3 실패 없음 · +4~6 실패 20% · +7~9 파괴 5% · +10~12 파괴 10% · +13~15 파괴 15%':'+1–3 never fail · +4–6 fail 20% · +7–9 break 5% · +10–12 break 10% · +13–15 break 15%','슬라임을 잡고 젤리를 먹으면 레벨이 올라요(최대 10). 레벨마다 카드 3장 중 하나를 고르고, Lv6에 궁극 스킬이 열려요.':'Beat slimes and eat jelly to level up (max 10). Pick 1 of 3 cards each level; your ultimate unlocks at Lv6.','다른 폰이나 PC에서 이 코드를 넣으면 같은 계정(골드·가방·기록)으로 할 수 있어요. 코드는 다른 사람에게 알려 주지 마세요.':'Enter this code on another phone or PC to use the same account (gold, bag, records). Don’t share it.','경기가 끝나면 골드와 장비 상자를 받아요. 상점에서 뽑고, 가방에서 끼고, 강화하세요. 기본 모드에서는 장비 효과가 줄어들어 공평해요.':'After each match you get gold and a gear chest. Draw in the shop, equip in the bag, and upgrade. Standard mode shrinks gear bonuses to keep it fair.',
-'캐릭터':'Character','내 계정 코드':'My account code','이 코드가 있으면 폰을 바꾸거나 기록을 지워도 계정을 되찾을 수 있어요. 메모장이나 사진으로 꼭 저장해 두세요!':'With this code you can get your account back even on a new phone or after clearing data. Save it in notes or take a screenshot!','골드와 장비가 쌓였어요! 계정 코드를 아직 저장 안 했다면 지금 저장해 두세요.':'You’ve built up gold and gear! If you haven’t saved your account code yet, do it now.','코드는 다른 사람에게 알려 주지 마세요 · 내 정보에서 다시 볼 수 있어요':'Don’t share it · you can see it again in My Info','저장했어요':'Saved it','나중에':'Later','그래픽 가볍게':'Graphics: light','그래픽 보통':'Graphics: normal','그래픽':'Graphics','협동 보스전 (킹 슬라임)':'Co-op Boss (King Slime)','도전':'Tries','클리어':'Clears','최단':'Best','협동 보스전!':'Co-op Boss Battle!','슬라임을 잡고 레벨을 올려 두세요':'Beat slimes and level up first','엘리트 슬라임 등장!':'Elite slimes!','상자도 다시 채워졌어요':'Boxes are refilled','킹 슬라임 등장!':'King Slime appears!','빨간 원이 뜨면 피하세요':'Dodge the red circles','킹 슬라임 분열!':'King Slime splits!','작은 슬라임을 먼저 정리해요':'Clear the small slimes first','킹 슬라임이 화났다!':'King Slime is angry!','더 빨라져요':'It gets faster','킹 슬라임 처치!':'King Slime defeated!','클리어!':'Clear!','목숨이 없어요. 친구가 살려 줘야 해요':'No lives left — a friend must revive you','멈칫!':'Staggered!','30초 남았어요!':'30 seconds left!','서둘러 보스를 잡아요':'Hurry, beat the boss','도와줘!':'Help!','보스':'Boss','협동 보스전':'Co-op Boss','대결':'Versus','모드':'Mode','난이도':'Difficulty','쉬움':'Easy','보통':'Normal','어려움':'Hard','실패…':'Failed…','보스 피해':'Boss dmg','팀 젤리':'Team jelly','킹 슬라임':'King Slime','봇 동료와 보스 사냥':'Hunt the boss with bot allies','방이 꽉 찼어요 (협동은 최대 4명)':'Room is full (co-op max 4)','협동':'Co-op','🏦 보관':'🏦 Bank','지금!':'Now!','금고로':'To vault','레벨이 오를수록 능력이 조금씩 강해져요':'Your skill gets a little stronger each level','슬라임을 잡고 젤리를 먹으면 레벨이 올라요(최대 10). 레벨마다 카드 3장 중 하나를 고르고, 캐릭터 능력도 조금씩 강해져요.':'Beat slimes and eat jelly to level up (max 10). Pick 1 of 3 cards each level, and your skill gets a bit stronger.','PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · E bank · Z·X·C cards','크리티컬!':'Critical!','경험치 2배!':'2× XP!','레드존!':'Red zone!','빨간 구역에 폭탄이 떨어져요':'Bombs are falling in the red area','공격력 UP!':'Attack UP!','이속 UP!':'Speed UP!','황금 젤리!':'Golden jelly!','PC: WASD 이동 · 스페이스 공격 · K 능력 · L 궁극 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · L ultimate · E bank · Z·X·C cards','경기 보상 골드':'Match gold','같이 한 판':'Games together','내가 앞섬':'I placed higher','레전드 특수':'Legend special','주 옵션':'Main stat','고유':'Signature','추가':'Extra','전용':'Exclusive','방장':'Host','젤리':'Jelly','장비 도감':'Gear book','언어':'Language',
+'캐릭터':'Character','현상금!':'Bounty!','1단계 하락':'Drop 1 level','방지권이 지켜 줬어요!':'The shield protected it!','방지권 사용 (보유':'Use shield (owned','+1~3 실패 없음 · +4~6 실패 20% · +7~9 하락 5% · +10~12 하락 10% · +13~15 파괴 15%':'+1–3 never fail · +4–6 fail 20% · +7–9 drop 5% · +10–12 drop 10% · +13–15 break 15%','강화 성공! +4부터는 실패, +7부터는 단계가 내려가고, +13부터는 파괴될 수도 있어요. 상점의 방지권으로 장비를 지킬 수 있어요.':'Upgraded! From +4 it can fail, from +7 it can drop a level, and from +13 it can break. Shields from the shop protect your gear.','기본 (완만한 한도)':'Standard (soft cap)','장비 모드 (대결)':'Gear mode (Versus)','(협동: 장비 효과 100%)':'(Co-op: full gear effects)','(대결 무제한 기준)':'(Versus unlimited)','(대결 기본: +10%까지 그대로, 넘는 건 절반, 최대 +20%)':'(Versus standard: full up to +10%, half beyond, max +20%)','보스 킬러':'Boss Slayer','구조대':'Rescuer','샌드백':'Punching Bag','슬라임 학살자':'Slime Slayer','젤리 청소기':'Jelly Vacuum','약탈왕':'Loot King','싸움꾼':'Brawler','불굴의 의지':'Never Gives Up','부지런한 일꾼':'Hard Worker','미션':'Missions','오늘의 미션':'Today’s missions','매일 새로운 미션 3개 · 판이 끝나면 진행도가 올라가요':'3 new missions daily · progress updates after each match','판 3번 하기':'Play 3 matches','대결에서 1위 하기':'Win a Versus match','남의 젤리 30개 챙기기':'Grab 30 of others’ jelly','슬라임 40마리 잡기':'Defeat 40 slimes','금고에 젤리 150개 보관':'Bank 150 jelly','킹 슬라임 잡기':'Defeat King Slime','상대 5명 쓰러뜨리기':'KO 5 opponents','받기':'Claim','완료':'Done','이번 주 친구 랭킹':'This week’s friend ranking','약탈':'Loot','판':'Games','젤리 강':'Jelly River','내 계정 코드':'My account code','이 코드가 있으면 폰을 바꾸거나 기록을 지워도 계정을 되찾을 수 있어요. 메모장이나 사진으로 꼭 저장해 두세요!':'With this code you can get your account back even on a new phone or after clearing data. Save it in notes or take a screenshot!','골드와 장비가 쌓였어요! 계정 코드를 아직 저장 안 했다면 지금 저장해 두세요.':'You’ve built up gold and gear! If you haven’t saved your account code yet, do it now.','코드는 다른 사람에게 알려 주지 마세요 · 내 정보에서 다시 볼 수 있어요':'Don’t share it · you can see it again in My Info','저장했어요':'Saved it','나중에':'Later','그래픽 가볍게':'Graphics: light','그래픽 보통':'Graphics: normal','그래픽':'Graphics','협동 보스전 (킹 슬라임)':'Co-op Boss (King Slime)','도전':'Tries','클리어':'Clears','최단':'Best','협동 보스전!':'Co-op Boss Battle!','슬라임을 잡고 레벨을 올려 두세요':'Beat slimes and level up first','엘리트 슬라임 등장!':'Elite slimes!','상자도 다시 채워졌어요':'Boxes are refilled','킹 슬라임 등장!':'King Slime appears!','빨간 원이 뜨면 피하세요':'Dodge the red circles','킹 슬라임 분열!':'King Slime splits!','작은 슬라임을 먼저 정리해요':'Clear the small slimes first','킹 슬라임이 화났다!':'King Slime is angry!','더 빨라져요':'It gets faster','킹 슬라임 처치!':'King Slime defeated!','클리어!':'Clear!','목숨이 없어요. 친구가 살려 줘야 해요':'No lives left — a friend must revive you','멈칫!':'Staggered!','30초 남았어요!':'30 seconds left!','서둘러 보스를 잡아요':'Hurry, beat the boss','도와줘!':'Help!','보스':'Boss','협동 보스전':'Co-op Boss','대결':'Versus','모드':'Mode','난이도':'Difficulty','쉬움':'Easy','보통':'Normal','어려움':'Hard','실패…':'Failed…','보스 피해':'Boss dmg','팀 젤리':'Team jelly','킹 슬라임':'King Slime','봇 동료와 보스 사냥':'Hunt the boss with bot allies','방이 꽉 찼어요 (협동은 최대 4명)':'Room is full (co-op max 4)','협동':'Co-op','🏦 보관':'🏦 Bank','지금!':'Now!','금고로':'To vault','레벨이 오를수록 능력이 조금씩 강해져요':'Your skill gets a little stronger each level','슬라임을 잡고 젤리를 먹으면 레벨이 올라요(최대 10). 레벨마다 카드 3장 중 하나를 고르고, 캐릭터 능력도 조금씩 강해져요.':'Beat slimes and eat jelly to level up (max 10). Pick 1 of 3 cards each level, and your skill gets a bit stronger.','PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · E bank · Z·X·C cards','크리티컬!':'Critical!','경험치 2배!':'2× XP!','레드존!':'Red zone!','빨간 구역에 폭탄이 떨어져요':'Bombs are falling in the red area','공격력 UP!':'Attack UP!','이속 UP!':'Speed UP!','황금 젤리!':'Golden jelly!','PC: WASD 이동 · 스페이스 공격 · K 능력 · L 궁극 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · L ultimate · E bank · Z·X·C cards','경기 보상 골드':'Match gold','같이 한 판':'Games together','내가 앞섬':'I placed higher','레전드 특수':'Legend special','주 옵션':'Main stat','고유':'Signature','추가':'Extra','전용':'Exclusive','방장':'Host','젤리':'Jelly','장비 도감':'Gear book','언어':'Language',
 '때리면 젤리 1개 더 흘림':'Hits drop +1 jelly','받은 피해':'Damage taken','보관 점수':'Banked score','부활 직후 무적':'Spawn protection','레벨업하면 체력 전부 회복 ':'Full heal on level up','파괴 방지권 사용 (보유':'Use Break Shield (owned','장)':')','기본':'Standard','m':'m','%':'%',
 '말랑이':'Squishy','쫀득이':'Chewy','몰랑':'Mushy','통통':'Chubby','말캉':'Bouncy','젤리킹':'JellyKing','꾸덕':'Gooey','몽글':'Fluffy','뽀짝':'Cutie',
 '혼자':'Solo','공격 쿨타임':'Attack cooldown'
 };
 const P=[ // [정규식, 영어 ($1.. 자리)]
+[/^(.+)이\(가\) 1위를 쓰러뜨렸어요$/,'$1 took down the leader'],[/^실패… 1단계 내려갔어요 \(\+(\d+)\)$/,'Failed… dropped to +$1'],[/^장비 점수 (\d+) · (.+)$/,'Gear score $1 · @2'],[/^(.+) · 보상 (\d+)골드$/,'$1 · reward $2 gold'],[/^보스에게 (\d+) 피해$/,'$1 boss damage'],[/^친구를 (\d+) 번 살림$/,'Revived friends $1×'],[/^(\d+) 피해를 받음$/,'Took $1 damage'],[/^슬라임 (\d+) 마리$/,'$1 slimes'],[/^젤리 (\d+) 개 주움$/,'Picked up $1 jelly'],[/^남의 젤리 (\d+) 개 챙김$/,'Grabbed $1 of others’ jelly'],[/^(\d+) 명 처치$/,'$1 KOs'],[/^(\d+) 번 쓰러짐$/,'Down $1×'],
 [/^클리어! (.+)$/,'Clear! $1'],[/^(.+) 부활!$/,'$1 revived!'],[/^목숨 (.*)$/,'Lives $1'],[/^(\d+)명 접속 · 전체 (\d+)명 · 협동 보스전 · (.+) · 장비 (.+)$/,'$1 online · $2 total · Co-op Boss · @3 · gear @4'],
 [/^(.+) 강화!$/,'@1 upgraded!'],
 [/^공격력 UP (\d+)초$/,'Attack UP $1s'],[/^경험치 2배 (\d+)초$/,'2× XP $1s'],
@@ -564,10 +584,19 @@ const SK={
 const ITEMS={shoes:'황금 신발',shield:'젤리 보호막',bomb:'폭탄 사탕',magnet:'젤리 자석'};
 const TH=[0,20,45,75,110,150,195,245,300,360];
 const JV={n:1,g:5,b:10},JCOL=['#ff6f91','#5fd3a0','#6fb7ff','#ffb347','#c98bff'];
-const ROCKS=[[6,8,3,1.4],[31,8,1.4,3],[7.5,19,1.4,3],[24,20.5,3,1.4],[15,20,1.4,2.2],[26.5,12.5,1.4,2.2],[12.5,11,2.4,1.4],[18,23.5,1.2,1.2],[33.5,17,1.2,1.2],[4.5,4,1.6,1.2],[36,26.5,1.6,1.2]].map(r=>({x:r[0]*M,y:r[1]*M,w:r[2]*M,h:r[3]*M}));
-const PADS=[{x:12*M,y:4*M},{x:28*M,y:4*M}];
-const PORTALS=[{x:3*M,y:15*M,to:1},{x:33*M,y:4.5*M,to:0}];
-const BOXPOS=[[34,9],[37,13],[37,18.5],[34,22.5],[21,8],[9,24]];
+const MAPS=[
+ {n:'젤리 왕국',rocks:[[6,8,3,1.4],[31,8,1.4,3],[7.5,19,1.4,3],[24,20.5,3,1.4],[15,20,1.4,2.2],[26.5,12.5,1.4,2.2],[12.5,11,2.4,1.4],[18,23.5,1.2,1.2],[33.5,17,1.2,1.2],[4.5,4,1.6,1.2],[36,26.5,1.6,1.2]],
+  pads:[[12,4],[28,4]],portals:[[3,15,1],[33,4.5,0]],boxes:[[34,9],[37,13],[37,18.5],[34,22.5],[21,8],[9,24]],vaults:[[11,26],[29,26]],v3:[20,4]},
+ {n:'젤리 강',rocks:[[0,14,7,2,'w'],[10,14,8,2,'w'],[22,14,8,2,'w'],[33,14,7,2,'w'],[6,6,2.4,1.4],[31,6,1.4,2.4],[8,22,1.4,2.4],[30.5,23,2.4,1.4],[19,5,1.4,1.4],[19.5,24,1.4,1.4]],
+  pads:[[4,22],[36,8]],portals:[[2,3,1],[38,27,0]],boxes:[[5,9],[35,21],[14,10],[26,20],[20,9.5],[20,20.5]],vaults:[[11,25],[29,5]],v3:[3,27]}
+];
+const ROCKS=[],PADS=[],PORTALS=[],BOXPOS=[];let MAPID=-1,MAPV=[];
+function setMap(i){if(i===MAPID)return;MAPID=i;const m=MAPS[i];
+ ROCKS.length=0;m.rocks.forEach(r=>ROCKS.push({x:r[0]*M,y:r[1]*M,w:r[2]*M,h:r[3]*M,w2:r[4]==='w'}));
+ PADS.length=0;m.pads.forEach(p=>PADS.push({x:p[0]*M,y:p[1]*M}));
+ PORTALS.length=0;m.portals.forEach(p=>PORTALS.push({x:p[0]*M,y:p[1]*M,to:p[2]}));
+ BOXPOS.length=0;m.boxes.forEach(b=>BOXPOS.push(b));MAPV=m.vaults.map(v=>({x:v[0]*M,y:v[1]*M}));}
+setMap(0);
 const NAMES=LANG==='en'?['Squishy','Chewy','Mushy','Chubby','Bouncy','JellyKing','Gooey','Fluffy','Cutie']:['말랑이','쫀득이','몰랑','통통','말캉','젤리킹','꾸덕','몽글','뽀짝'];
 const DECOR=[];for(let i=0;i<70;i++)DECOR.push({x:rnd(0,WW),y:rnd(0,WH),r:rnd(.3,1.1)*M,k:Math.random()});
 const FLOW=[];for(let i=0;i<40;i++)FLOW.push({x:rnd(M,WW-M),y:rnd(M,WH-M),c:pick(['#fff','#ffe066','#ffd1e0'])});
@@ -580,7 +609,8 @@ const inp={x:0,y:0,atk:false,kx:0,ky:0};
 const CL={acts:{},card:{s:0,i:0},picked:0,cardSig:0,lastSend:0,lastIn:'',gid:'',snapAt:0};
 
 /* ===== 수치 ===== */
-function sv(p,id){const s=p.sk[id];return s?SK[id].b*GRADES[s.g].m*s.lv:0}
+const CB=1.5;
+function sv(p,id){const s=p.sk[id];return s?CB*SK[id].b*GRADES[s.g].m*s.lv:0}
 function st(p,k){return (p.st&&p.st[k])||0}
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp'))*(1+st(p,'hp')/100))}
 function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='rabbit'?8:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot)b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
@@ -598,9 +628,10 @@ function mkPlayer(i,name,ch,bot){
  bankThresh:rnd(18,40),aggr:rnd(.05,.3),think:0,tgt:null,atkT:null,mode:'',flee:false,avoidT:0,avoidS:1,lx:0,ly:0,noise:rnd(0,6),fightT:0,peaceT:0}
 }
 function newGame(humans){
+ setMap(cfg.mode==='coop'?0:(cfg.map>=0?cfg.map:Math.floor(Math.random()*MAPS.length)));
  const n=Math.max(cfg.n,humans.length),mult=n<=3?.6:n<=6?1:1.3;
- G={t:0,dur:cfg.dur,mult,players:[],jel:[],mons:[],decoys:[],fx:[],txt:[],feed:[],boxes:[],vaults:[{x:11*M,y:26*M},{x:29*M,y:26*M}],storm:null,rainT:0,acc:0,goldNext:cfg.dur*.39,events:[],evDone:0,leaderT:0,leaderShown:false,over:false,hudT:0,cam:{x:WW/2,y:WH/2},ev:[],sendT:0,gid:'',heals:[],healNext:8,healMax:n<=3?2:n<=6?3:4};
- if(n>=7)G.vaults.push({x:20*M,y:4*M});
+ G={t:0,dur:cfg.dur,mult,players:[],jel:[],mons:[],decoys:[],fx:[],txt:[],feed:[],boxes:[],vaults:MAPV.map(v=>({x:v.x,y:v.y})),mapId:MAPID,storm:null,rainT:0,acc:0,goldNext:cfg.dur*.39,events:[],evDone:0,leaderT:0,leaderShown:false,over:false,hudT:0,cam:{x:WW/2,y:WH/2},ev:[],sendT:0,gid:'',heals:[],healNext:8,healMax:n<=3?2:n<=6?3:4};
+ if(n>=7){const v3=MAPS[MAPID].v3;G.vaults.push({x:v3[0]*M,y:v3[1]*M})}
  G.bombs=[];G.events=[{t:cfg.dur*.28,k:'storm'},{t:cfg.dur*.5,k:Math.random()<.5?'rain':'chest'},{t:cfg.dur*.72,k:'storm'}];
  humans.forEach((h,i)=>{const p=mkPlayer(i,h.name,h.ch,false);p.pid=h.pid;p.st=h.st||{};p.look=h.look||'';if(!h.local){p.remote=true;p.rin={x:0,y:0,atk:0}}G.players.push(p);if(h.local)G.me=p});
  const used=new Set(humans.map(h=>h.name)),names=NAMES.filter(x=>!used.has(x)).sort(()=>Math.random()-.5);
@@ -629,6 +660,8 @@ function banner(s,sub=''){const b=$('banner');b.textContent=s;if(sub){const sm=d
 function bannerFor(p,s,sub=''){if(p===G.me)banner(s,sub);else if(EMIT()&&p.remote)G.ev.push(['b',p.id,s,sub])}
 function bannerAll(s,sub=''){banner(s,sub);if(EMIT())G.ev.push(['b',-1,s,sub])}
 function sparks(x,y,c,n=8,em=true){for(let i=0;i<n;i++){const a=rnd(0,7),s=rnd(1,4)*M;G.fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rnd(.3,.6),c})}if(em&&EMIT())G.ev.push(['s',Math.round(x),Math.round(y),c,n])}
+const EMO=['😂','😡','👍','🫵'];
+function emote(p,i){const n=performance.now()/1000;if(p.emoCd>n)return;p.emoCd=n+1;p.emo={e:i,until:n+2.2};if(EMIT())G.ev.push(['E',p.id,i])}
 function shake(p,a){if(!p)return;if(p===G.me)SHAKE=Math.max(SHAKE,a);else if(EMIT()&&p.remote)G.ev.push(['K',p.id,a])}
 let SHAKE=0;
 function ring(x,y,r,em=true){G.fx.push({ring:true,x,y,t:.4,r});if(em&&EMIT())G.ev.push(['r',Math.round(x),Math.round(y),r])}
@@ -657,7 +690,7 @@ function hurt(att,v,dmg,loot=true){
  if(v.uT>0&&v.ch==='turtle')red+=50;
  if(att&&v.ch==='turtle'){let a=Math.atan2(att.y-v.y,att.x-v.x)-v.face;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<1.1){front=true;red+=20+sv(v,'tfront')}}
  dmg*=1-Math.min(60,red)/100;
- v.hp-=dmg;v.hitFlash=.12;v.bankT=0;v.lastHit=G.t;sfxAt('hit',v.x,v.y);
+ v.hp-=dmg;v.dmgT=(v.dmgT||0)+dmg;if(att&&!att.isMon&&att.id!==undefined)att.dmgD=(att.dmgD||0)+dmg;v.hitFlash=.12;v.bankT=0;v.lastHit=G.t;sfxAt('hit',v.x,v.y);
  if(st(v,'flee'))v.buffs.push({v:st(v,'flee'),t:.6});
  ftxt(v.x+rnd(-8,8),v.y-1.9*M,Math.round(dmg),HITC||(front?'#bdf':'#fff'),!!HITC);
  sparks(v.x,v.y-.4*M,HITC?'#ffb02e':'#fff6c8',HITC?12:7);shake(v,HITC?.35:.22);if(att&&!att.isMon)shake(att,HITC?.3:.1);
@@ -674,6 +707,7 @@ function hurt(att,v,dmg,loot=true){
    let s=1+Math.round(sv(att,'fsteal'));if(att.uT>0)s*=2;s=Math.min(s,6,Math.max(1,Math.floor(v.carry*.25)),v.carry,100-att.carry);
    if(s>0){v.carry-=s;att.carry+=s;att.steals+=s;att.stealCd[v.id]=Math.max(1.5,5-sv(att,'fquick'));sfxFor(att,'steal');sfxFor(v,'steal');ftxt(att.x,att.y-2.2*M,`+${s} 훔침!`,'#ffb347',true);feedFor(v,`${att.name}에게 젤리 ${s}개를 털렸어요!`);feedFor(att,`${v.name}의 젤리 ${s}개를 훔쳤어요!`)}}
   if(isP&&att.ch==='octo'&&sv(att,'osuck')&&Math.random()*100<Math.min(90,sv(att,'osuck'))&&v.carry>0&&att.carry<100){v.carry--;att.carry++;att.steals++}
+  if(isP&&!G.coop&&v===leader()&&v.bank>0)n*=2;
   n=Math.min(n,v.carry);if(n>0){v.carry-=n;scatter(v.x,v.y,n,'n',v.id)}
  }
  if(v.hp<=0)kill(att,v);
@@ -683,6 +717,7 @@ function kill(att,v){
  if(v.dead)return;v.dead=true;v.deaths++;v.hp=0;v.bankT=0;v.dash=null;v.kb=null;v.stunT=0;
  const d=Math.min(20,Math.floor(v.carry*.5));if(d>0){v.carry-=d;scatter(v.x,v.y,d,'n',v.id)}
  v.respT=Math.max(.5,3-st(v,'resp'));sparks(v.x,v.y,CHARS[v.ch].col,16);sfxAt('die',v.x,v.y);
+ if(att&&!att.isMon&&att!==v&&att.id!==undefined&&!G.coop&&v.bank>0&&v===leader()){scatter(v.x,v.y,8,'n',-1);bannerAll('현상금!',`${att.name}이(가) 1위를 쓰러뜨렸어요`);sparks(v.x,v.y,'#ffc83a',24)}
  if(att&&!att.isMon&&att!==v&&att.id!==undefined){att.kills++;addXp(att,Math.round(15*(v.lv>att.lv?1.5:1)));
   const ks=sv(att,'killspd')+st(att,'killspd');if(ks)att.buffs.push({v:ks,t:3});if(st(att,'killheal'))att.hp=Math.min(maxHp(att),att.hp+st(att,'killheal'));feed(`${att.name} ▸ ${v.name} 처치`)}
  else feed(`${v.name} 쓰러짐`);
@@ -701,7 +736,7 @@ function doAttack(p){
  for(const q of G.decoys){if(q.dead||q.owner===p)continue;const d=dist(p,q);if(d<rng&&d<bd){bd=d;tg=q}}
  for(const m of G.mons){if(m.dead||m.air>0)continue;const d=dist(p,m);if(d<rng+(m.k==='e'?.4*M:m.k==='b'?1*M:0)&&d<bd){bd=d;tg=m}}
  if(tg){p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const r=Math.random();
-  if(r<(tg.k?.08:.04)&&!tg.isDecoy){ftxt(tg.x,tg.y-1.9*M,'MISS','#b9b9c9');sfxAt('dash',tg.x,tg.y)}
+  if(tg.k&&r<.08){ftxt(tg.x,tg.y-1.9*M,'MISS','#b9b9c9');sfxAt('dash',tg.x,tg.y)}
   else{const cr=r>.85;let k=1;if(cr){k=1.6;HITC='#ffb02e';ftxt(tg.x,tg.y-2.7*M,'크리티컬!','#ffb02e',true)}
    if(tg.k)hitMon(p,tg,atkDmg(p,true)*k);else hurt(p,tg,atkDmg(p)*k);HITC=null}}
  if(p.invisT>0)p.invisT=Math.min(p.invisT,.05);
@@ -714,7 +749,7 @@ function hitMon(p,m,dmg){
  if(m.hp<=0){m.dead=true;
   if(m.mini){m.gone=true;scatter(m.x,m.y,3,'n',-1);addXp(p,8);return}
   if(m.k==='c'){scatter(m.x,m.y,8,'g',-1);sparks(m.x,m.y,'#ffc83a',20);feed(`${p.name}이(가) 황금 상자를 열었다!`);m.gone=true;return}
-  m.respT=m.k==='e'?35:4;sparks(m.x,m.y,m.k==='e'?'#b46bff':'#7be07b',12);
+  p.mk=(p.mk||0)+1;m.respT=m.k==='e'?35:4;sparks(m.x,m.y,m.k==='e'?'#b46bff':'#7be07b',12);
   const xm=1+sv(p,'mhunt')*.8/100;
   if(m.k==='e'){scatter(m.x,m.y,1,'b',-1);addXp(p,Math.round(18*xm))}else{scatter(m.x,m.y,2,'n',-1);addXp(p,Math.round(6*xm))}
  }
@@ -768,7 +803,7 @@ function useItem(p,i){
 function addXp(p,n){n=Math.round(n*(1+st(p,'xp')/100)*(p.xpT>0?2:1));p.xp+=n;
  while(p.lv<10&&p.xp>=TH[p.lv]){p.lv++;sparks(p.x,p.y,'#5fd3a0',14);ftxt(p.x,p.y-2.4*M,'레벨 업!','#5fd3a0',true);sfxFor(p,'lvl');
   if(st(p,'lvheal'))p.hp=maxHp(p);
-  if(p.cards)p.cardQ++;else genCards(p);
+  if(p.lv%2===0){if(p.cards)p.cardQ++;else genCards(p)}
   ftxtFor(p,p.x,p.y-3*M,`${CHARS[p.ch].ab} 강화!`,'#6fb7ff')}}
 function rollGrade(){let r=Math.random(),a=0;for(let i=0;i<GRADES.length;i++){a+=GRADES[i].p;if(r<a)return i}return 0}
 function genCards(p){
@@ -876,7 +911,7 @@ function updJellies(dt){
    if(d<pr&&d>1&&!j.fake){const s=9*M*dt/d;j.x+=(p.x-j.x)*Math.min(1,s);j.y+=(p.y-j.y)*Math.min(1,s)}
    if(d<.6*M*(1+(sv(p,'mag')+st(p,'mag'))/100)+(j.type==='b'?.2*M:0)){
     if(j.fake){if(j.owner===p.id)continue;p.slowT=Math.max(p.slowT,.6);ftxtFor(p,p.x,p.y-2*M,'가짜 젤리!','#ff9db5',true);taken=true;break}
-    const v=JV[j.type];
+    const v=JV[j.type];p.pick=(p.pick||0)+v;if(j.owner>=0&&j.owner!==p.id)p.loot=(p.loot||0)+v;
     if(G.coop){p.bank+=v;sfxFor(p,j.type==='n'?'pick':'gold');if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);if(p.sk.pheal)p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'));taken=true;break}
     if(p.carry+v>100){if(!p.bot&&p.fullMsg<=0){ftxtFor(p,p.x,p.y-2*M,'주머니 가득! 금고로!','#ff9db5',true);p.fullMsg=2}continue}
     p.carry+=v;sfxFor(p,j.type==='n'?'pick':'gold');if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);if(p.sk.pheal)p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'));
@@ -1157,7 +1192,9 @@ function rollItem(tab){const r=Math.random();let a=0,g=0;for(let i=0;i<5;i++){a+
 function mainVal(it){return r1(MAINB[it.g]*(1+it.lv*.1))}
 function itemRaw(it){const o={},add=(k,v)=>o[k]=r1((o[k]||0)+v);const P=PART[ITYPES[it.t].p];add(P.main,mainVal(it));for(const k in ITYPES[it.t].sig)add(k,ITYPES[it.t].sig[k]);for(const[k,v]of it.o)add(k,v);if(it.sp)o[it.sp]=1;return o}
 function rawStats(items){const o={};for(const it of items){if(!it)continue;const r=itemRaw(it);for(const k in r)o[k]=r1((o[k]||0)+r[k])}return o}
-function modeStats(raw,em){const o={};for(const k in raw){let v=raw[k];if(em!=='unl'){if(PCT.includes(k))v=v>0?Math.min(5,v*.3):v*.3;else if(!['knock','inv2','bank5','lvheal'].includes(k))v=v*.5}o[k]=r1(v)}return o}
+function modeStats(raw,em){const o={};for(const k in raw){let v=raw[k];if(em!=='unl'){if(PCT.includes(k))v=v>10?Math.min(20,10+(v-10)/2):v;else if(!['knock','inv2','bank5','lvheal'].includes(k))v=v*.7}o[k]=r1(v)}return o}
+function emEff(){return cfg.mode==='coop'?'unl':cfg.em}
+function gearScore(items){let s=0;for(const it of items){if(it)s+=[10,20,35,55,80][it.g]*(1+it.lv*.12)}return Math.round(s)}
 function fmtStat(k,v){const n=STN[k]||[k,''];if(['knock','inv2','bank5','lvheal'].includes(k))return n[0];const sign=v<0?'':'+';return `${n[0]} ${sign}${r1(v)}${n[1]}`}
 function itemName(it){return `${ITYPES[it.t].n}${it.lv?' +'+it.lv:''}`}
 function sellPrice(it){return [50,120,300,800,2000][it.g]+it.lv*it.lv*20}
@@ -1240,10 +1277,10 @@ function renderBag(){
  const eq=eqItems();
  for(const P of PARTS){const box=$('es_'+P.k);box.textContent='';const it=eq[P.k];
   if(it){const c=itemCell(it);c.addEventListener('click',()=>openDet(it.id));box.append(c)}else{const e=document.createElement('div');e.className='cell empty';e.textContent=P.n;box.append(e)}}
- const tot=modeStats(myRaw(),cfg.em),sl=$('estats');sl.textContent='';
+ const tot=modeStats(myRaw(),emEff()),sl=$('estats');sl.textContent='';
  Object.keys(tot).filter(k=>tot[k]).forEach(k=>{const s=document.createElement('span');s.textContent=fmtStat(k,tot[k]);sl.append(s)});
  if(!sl.childNodes.length)sl.textContent='장비 효과 없음';
- const em=document.createElement('small');em.textContent=cfg.em==='unl'?'(무제한 모드 기준)':'(기본 모드 기준 · 능력치당 최대 +5%)';sl.append(em);
+ const em=document.createElement('small');em.textContent=`장비 점수 ${gearScore(Object.values(eqItems()))} · `+(cfg.mode==='coop'?'(협동: 장비 효과 100%)':cfg.em==='unl'?'(대결 무제한 기준)':'(대결 기본: +10%까지 그대로, 넘는 건 절반, 최대 +20%)');sl.append(em);
  let list=invList();if(bagFilter!=='all')list=list.filter(it=>ITYPES[it.t].p===bagFilter);
  const eqIds=new Set(Object.values(ACC.eq));
  list.sort((a,b)=>bagSort==='g'?(b.g-a.g||b.lv-a.lv):bagSort==='lv'?(b.lv-a.lv||b.g-a.g):0);
@@ -1304,7 +1341,7 @@ function renderEnh(){
  if(it.lv>=15){$('enhinfo').textContent='최대 강화(+15)예요';$('enhrates').textContent='';$('enhgo').disabled=true;return}
  const[s,f,d]=ENH[it.lv+1],cost=enhCost(it);
  $('enhinfo').textContent=`+${it.lv} → +${it.lv+1} · 주 옵션 ${r1(mainVal(it))} → ${r1(MAINB[it.g]*(1+(it.lv+1)*.1))}${[5,10,15].includes(it.lv+1)?' · 추가 옵션 하나 강화!':''}`;
- const rr=$('enhrates');rr.textContent='';[['성공',s,'ok'],['실패',f,'no'],['파괴',d,'bad']].forEach(([a,b,c])=>{const sp=document.createElement('span');sp.className=c;const big=document.createElement('b');big.textContent=b+'%';sp.append(big,document.createTextNode(a));rr.append(sp)});
+ const rr=$('enhrates');rr.textContent='';[['성공',s,'ok'],['실패',f,'no'],[it.lv+1>=13?'파괴':'1단계 하락',d,'bad']].forEach(([a,b,c])=>{const sp=document.createElement('span');sp.className=c;const big=document.createElement('b');big.textContent=b+'%';sp.append(big,document.createTextNode(a));rr.append(sp)});
  $('eprot').disabled=!(ACC.prot>0)||d===0;if($('eprot').disabled)$('eprot').checked=false;
  $('enhgo').textContent=cost?`강화하기 · ${gnum(cost)}골드`:'강화하기 · 무료!';$('enhgo').disabled=ACC.gold<cost||enhBusy;
 }
@@ -1316,13 +1353,13 @@ $('enhgo').addEventListener('click',()=>{
  let k=0;const iv=setInterval(()=>{sfx('hit');if(++k>=3){clearInterval(iv);
   const r=Math.random()*100;let out;
   if(r<s){it.lv++;if([5,10,15].includes(it.lv)&&it.o.length){const o=pick(it.o);o[1]=r1(o[1]*1.3)}out='ok'}
-  else if(r<s+f)out='no';else out=useP?'saved':'bad';
+  else if(r<s+f)out='no';else if(useP)out='saved';else if(it.lv+1>=13)out='bad';else{it.lv=Math.max(0,it.lv-1);out='drop'}
   if(out==='bad'){const eqk=Object.keys(ACC.eq).find(k=>ACC.eq[k]===it.id);if(eqk)delete ACC.eq[eqk];delete ACC.inv[it.id]}
   accSave();enhBusy=false;renderEnh();
-  res.className=out==='ok'?'rok':out==='bad'?'rbad':'rno';
-  res.textContent=out==='ok'?`성공! +${it.lv}`:out==='no'?'실패… 단계는 그대로예요':out==='saved'?'파괴될 뻔! 방지권이 지켜 줬어요':'파괴… 장비가 사라졌어요';
+  res.className=out==='ok'?'rok':out==='bad'||out==='drop'?'rbad':'rno';
+  res.textContent=out==='ok'?`성공! +${it.lv}`:out==='no'?'실패… 단계는 그대로예요':out==='saved'?'방지권이 지켜 줬어요!':out==='drop'?`실패… 1단계 내려갔어요 (+${it.lv})`:'파괴… 장비가 사라졌어요';
   sfx(out==='ok'?'lvl':out==='bad'?'die':'lose');
-  if(gs()===2){ACC.gs=3;accSave();setTimeout(()=>coach('강화 성공! +4부터는 실패, +7부터는 파괴될 수도 있어요. 상점의 파괴 방지권으로 장비를 지킬 수 있어요.','튜토리얼 끝!',()=>{coachOff();menuRefresh();showScreen('menu')}),900)}
+  if(gs()===2){ACC.gs=3;accSave();setTimeout(()=>coach('강화 성공! +4부터는 실패, +7부터는 단계가 내려가고, +13부터는 파괴될 수도 있어요. 상점의 방지권으로 장비를 지킬 수 있어요.','튜토리얼 끝!',()=>{coachOff();menuRefresh();showScreen('menu')}),900)}
   if(out==='bad'){$('enhgo').disabled=true;$('enhcard').textContent=''}}},280);
 });
 $('enhback').addEventListener('click',()=>openBag());
@@ -1355,6 +1392,7 @@ function grantRewards(rows){
  const box=$('reward');box.hidden=true;box.textContent='';
  if(!G||G.rewarded||!G.me||!ACC)return;G.rewarded=true;
  const mp=G.me.pid,i=rows.findIndex(r=>r[6]===mp);if(i<0)return;
+ const me=G.me,stt={play:1,loot:(me.loot||0)+(me.steals||0),mk:me.mk||0,kills:me.kills||0,bank:G.coop?0:me.bank,win:!G.coop&&i===0?1:0,boss:G.coop&&G.win?1:0};trackGame(stt);
  if(G.coop){const{gold,it}=coopRewards(rows);accSave(true);codeRemind();sfx(G.win?'win':'lose');
   const g=document.createElement('div');g.className='rwg';g.textContent=`골드 +${gnum(gold)}`;box.append(g);
   if(it){const b=document.createElement('button');b.className='chestb';b.textContent='보상 상자 열기';
@@ -1416,6 +1454,7 @@ const nameKey=n=>'N_'+encodeURIComponent(n).replace(/\./g,'%2E');
 function myPub(){if(!ACC.pub){ACC.pub=genPub();accSave()}ACC.friends=ACC.friends||{};return ACC.pub}
 function presence(extra){
  if(!ACC)return;const pub=myPub();
+ if(ACC.wk&&ACC.wk.k===weekKey()&&!(extra&&extra.wk))extra=Object.assign({wk:ACC.wk},extra||{});
  const v=Object.assign({name:ACC.name,ch:cfg.ch,look:myLook(),on:true,at:Date.now(),room:NET?NET.code:null},extra||{});
  netReady().then(()=>{Net.update(`users/P_${pub}`,v);if(!FR.dis){FR.dis=1;Net.r(`users/P_${pub}`).onDisconnect().update({on:false,room:null})}}).catch(()=>{});
 }
@@ -1479,6 +1518,7 @@ function renderFriends(){
  const g=$('frgot');g.textContent='';const rq=Object.entries(FR.reqs||{});
  $('frgoth').hidden=!rq.length;rq.forEach(([k,p])=>g.append(frRow(k,p,'got')));
  const box=$('frlist');box.textContent='';const ks=Object.keys(ACC.friends||{});
+ renderWeek();
  $('frcount').textContent=`친구 ${ks.length}명`;
  if(!ks.length){const p=document.createElement('p');p.textContent='아직 친구가 없어요. 친구 코드나 닉네임으로 신청해 보세요!';box.append(p);return}
  ks.sort((a,b)=>((FR.st[b]&&FR.st[b].on)?1:0)-((FR.st[a]&&FR.st[a].on)?1:0)).forEach(k=>box.append(frRow(k,FR.st[k],'friend')));
@@ -1506,6 +1546,39 @@ function guideShow(){
 }
 $('coachskip').addEventListener('click',()=>{ACC.gs=3;accSave();coachOff()});
 
+/* ===== 일일 미션 · 주간 기록 ===== */
+const MS={play:{n:'판 3번 하기',t:3,g:300},win:{n:'대결에서 1위 하기',t:1,g:300},loot:{n:'남의 젤리 30개 챙기기',t:30,g:300},mk:{n:'슬라임 40마리 잡기',t:40,g:300},bank:{n:'금고에 젤리 150개 보관',t:150,g:300},boss:{n:'킹 슬라임 잡기',t:1,g:500},kills:{n:'상대 5명 쓰러뜨리기',t:5,g:300}};
+function dayKey(d=new Date()){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return dayKey(d)}
+function missions(){
+ const k=dayKey();if(!ACC.ms||ACC.ms.d!==k){const ids=Object.keys(MS).sort(()=>Math.random()-.5).slice(0,3);ACC.ms={d:k,l:ids.map(id=>({id,p:0,c:0}))};accSave()}
+ if(!ACC.wk||ACC.wk.k!==weekKey())ACC.wk={k:weekKey(),w:0,g:0,l:0};
+ return ACC.ms.l;
+}
+function trackGame(st){
+ const L=missions();for(const m of L){if(m.c)continue;const v=st[m.id]||0;m.p=Math.min(MS[m.id].t,m.p+v)}
+ const W=ACC.wk;W.g++;if(st.win)W.w++;W.l+=st.loot||0;msBadge();presence({wk:W});
+}
+function msBadge(){if(!ACC)return;const n=missions().filter(m=>!m.c&&m.p>=MS[m.id].t).length;const b=$('mmsb');b.textContent=n;b.hidden=!n}
+function openMissions(){
+ const box=$('mslist');box.textContent='';
+ for(const m of missions()){const M=MS[m.id],d=document.createElement('div');d.className='msr';
+  const t=document.createElement('div');t.className='frt';const b=document.createElement('b');b.textContent=M.n;const s=document.createElement('small');s.textContent=`${m.p} / ${M.t} · 보상 ${M.g}골드`;
+  const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');i.style.width=Math.min(100,m.p/M.t*100)+'%';i.style.background='#5fd3a0';bar.append(i);t.append(b,s,bar);d.append(t);
+  const btn=document.createElement('button');btn.className='go gold small2';btn.textContent=m.c?'완료':'받기';btn.disabled=m.c||m.p<M.t;
+  btn.addEventListener('click',()=>{if(m.c||m.p<M.t)return;m.c=1;ACC.gold+=M.g;accSave(true);sfx('gold');openMissions();msBadge()});d.append(btn);box.append(d)}
+ showScreen('missions');
+}
+function renderWeek(){
+ const box=$('frweek');box.textContent='';const wk=weekKey();
+ const rows=[[ACC.name,ACC.wk&&ACC.wk.k===wk?ACC.wk:{w:0,g:0,l:0},true]];
+ for(const k in ACC.friends){const p=FR.st[k];rows.push([(p&&p.name)||ACC.friends[k].name,p&&p.wk&&p.wk.k===wk?p.wk:{w:0,g:0,l:0},false])}
+ rows.sort((a,b)=>b[1].w-a[1].w||b[1].l-a[1].l||b[1].g-a[1].g);
+ const t=document.createElement('table');t.innerHTML='<thead><tr><th>순위</th><th>이름</th><th>1위</th><th>약탈</th><th>판</th></tr></thead>';const bd=document.createElement('tbody');
+ rows.forEach((r,i)=>{const tr=document.createElement('tr');if(r[2])tr.className='me';[i+1,r[0],r[1].w,r[1].l,r[1].g].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});bd.append(tr)});t.append(bd);box.append(t);
+}
+$('msback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
+
 /* ===== 협동 보스전 (킹 슬라임) ===== */
 const DIFF={easy:{n:'쉬움',hp:.7,dmg:.8,slam:7,warn:1.4,gold:300,tab:[.55,.28,.13,.03,.01]},normal:{n:'보통',hp:1,dmg:1,slam:6,warn:1.2,gold:600,tab:[0,.6,.3,.08,.02]},hard:{n:'어려움',hp:1.5,dmg:1.3,slam:4.8,warn:1,gold:1200,tab:[0,0,.85,.1,.05]}};
 const CO_T={elite:75,boss:120};
@@ -1526,7 +1599,7 @@ function coopUpdate(dt){
  // 부활
  for(const p of G.players){if(!p.dead)continue;
   let near=false;for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M&&(!q.bot||q.rescue===p))near=true;
-  if(near){p.revT=(p.revT||0)+dt;if(p.revT>=3){p.revT=0;coopRevive(p,false)}}else p.revT=Math.max(0,(p.revT||0)-dt)}
+  if(near){p.revT=(p.revT||0)+dt;if(p.revT>=3){p.revT=0;coopRevive(p,false);for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M)q.revs=(q.revs||0)+1}}else p.revT=Math.max(0,(p.revT||0)-dt)}
  if(G.players.every(p=>p.dead)&&G.lives<=0){coopEnd(false);return}
 }
 function shakeAll(a){for(const p of G.players)shake(p,a)}
@@ -1680,17 +1753,25 @@ function r3Map(){
  for(let k=0;k<260;k++){let x,z;do{x=rnd(-30,30);z=rnd(-24,22)}while(Math.abs(x)<20.6&&Math.abs(z)<15.6);D.position.set(x,.25,z);D.rotation.set(rnd(-.2,.2),0,rnd(-.2,.2));const q=rnd(.7,1.4);D.scale.set(q,q,q);D.updateMatrix();gc.setMatrixAt(k,D.matrix)}
  gc.castShadow=true;s.add(gc);D.rotation.set(0,0,0);
  const bush=lamb('#58a842');[[-22.5,-12],[22.8,10],[-23,9],[22.5,-13],[-8,-17.2],[9,17.4],[0,-17.4]].forEach(([x,z])=>{for(let k=0;k<3;k++){const b=mk(MDL.SP,bush,x+k*.7-.7,.5,z+(k%2)*.3,.75,.6,.7);b.castShadow=true;s.add(b)}});
+ r3MapDyn();
+}
+function r3MapDyn(){
+ const T=R3.T,lamb=c=>new T.MeshLambertMaterial({color:c});
+ if(R3.mapG)R3.scene.remove(R3.mapG);const g0=new T.Group();R3.mapG=g0;R3.scene.add(g0);R3.mapId=MAPID;
  const side=lamb('#c9683f'),top=lamb('#f2a26c');
- for(const k of ROCKS){const w=k.w/M,d=k.h/M,b=mk(new T.BoxGeometry(w,.9,d),[side,side,top,side,side,side],wx(k.x)+w/2,.45,wz(k.y)+d/2);b.castShadow=true;b.receiveShadow=true;s.add(b)}
+ const wat=new T.MeshPhongMaterial({color:'#5ab8f0',shininess:90,specular:0xffffff,transparent:true,opacity:.9}),bank=lamb('#9be0ff');
+ for(const k of ROCKS){const w=k.w/M,d=k.h/M;if(k.w2){const b=mk(new T.BoxGeometry(w,.08,d),wat,wx(k.x)+w/2,.03,wz(k.y)+d/2);b.receiveShadow=true;g0.add(b);g0.add(mk(new T.BoxGeometry(w,.06,.12),bank,wx(k.x)+w/2,.05,wz(k.y)));g0.add(mk(new T.BoxGeometry(w,.06,.12),bank,wx(k.x)+w/2,.05,wz(k.y)+d));continue}
+  const b=mk(new T.BoxGeometry(w,.9,d),[side,side,top,side,side,side],wx(k.x)+w/2,.45,wz(k.y)+d/2);b.castShadow=true;b.receiveShadow=true;g0.add(b)}
+ if(MAPID===1){const br=lamb('#c98a4a');[[7,10],[18,22],[30,33]].forEach(([a,c])=>{const w=c-a;g0.add(mk(new T.BoxGeometry(w,.12,2.6),br,wx(a*M)+w/2,.06,wz(15*M)));for(const sd of[-1,1])g0.add(mk(new T.BoxGeometry(w,.3,.12),lamb('#8a5a2a'),wx(a*M)+w/2,.2,wz(15*M)+sd*1.3))})}
  R3.pads=PADS.map(p=>{const g=new T.Group();g.position.set(wx(p.x),0,wz(p.y));g.add(flat(mk(new T.CircleGeometry(1.2,32),lamb('#4aa3ff'),0,.012,0)));
   const sh=new T.Shape();sh.moveTo(-.38,.12);sh.lineTo(0,-.22);sh.lineTo(.38,.12);sh.lineTo(.38,.3);sh.lineTo(0,-.04);sh.lineTo(-.38,.3);
-  const cg=new T.ShapeGeometry(sh),cm=bas('#d6ecff');g.userData.ch=[0,1].map(()=>{const m=flat(mk(cg,cm,0,.02,0));g.add(m);return m});s.add(g);return g});
+  const cg=new T.ShapeGeometry(sh),cm=bas('#d6ecff');g.userData.ch=[0,1].map(()=>{const m=flat(mk(cg,cm,0,.02,0));g.add(m);return m});g0.add(g);return g});
  R3.portals=PORTALS.map(p=>{const g=new T.Group();g.position.set(wx(p.x),0,wz(p.y));g.add(flat(mk(new T.CircleGeometry(.9,32),bas('#6a2fd0'),0,.015,0)));
   const t=mk(new T.TorusGeometry(.75,.09,8,32),new T.MeshLambertMaterial({color:'#c48bff',emissive:'#3a1070'}),0,.12,0);t.rotation.x=-Math.PI/2;g.add(t);
-  const sw=flat(mk(new T.RingGeometry(.2,.55,24,1,0,4),bas('#e3c6ff',{transparent:true,opacity:.8,side:T.DoubleSide}),0,.03,0));g.add(sw);g.userData.sw=sw;s.add(g);return g});
+  const sw=flat(mk(new T.RingGeometry(.2,.55,24,1,0,4),bas('#e3c6ff',{transparent:true,opacity:.8,side:T.DoubleSide}),0,.03,0));g.add(sw);g.userData.sw=sw;g0.add(g);return g});
  const qc=document.createElement('canvas');qc.width=qc.height=64;const q=qc.getContext('2d');q.fillStyle='#c98a4a';q.fillRect(0,0,64,64);q.strokeStyle='#8a5a2a';q.lineWidth=6;q.strokeRect(3,3,58,58);q.fillStyle='#fff';q.font='bold 40px sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText('?',32,35);
  const qm=new T.MeshLambertMaterial({map:new T.CanvasTexture(qc)});
- R3.boxes=BOXPOS.map(b=>{const m=mk(new T.BoxGeometry(.7,.7,.7),qm,wx(b[0]*M),.35,wz(b[1]*M));m.castShadow=true;s.add(m);return m});
+ R3.boxes=BOXPOS.map(b=>{const m=mk(new T.BoxGeometry(.7,.7,.7),qm,wx(b[0]*M),.35,wz(b[1]*M));m.castShadow=true;g0.add(m);return m});
 }
 function r3Pools(){
  const T=R3.T,s=R3.scene;
@@ -1714,6 +1795,7 @@ function r3Reset(){for(const mp of[R3.pm,R3.mm]){for(const o of mp.values()){R3.
 function proj(x,y,h){const v=R3.v.set(wx(x),h,wz(y)).project(R3.cam);return[(v.x+1)/2*VW,(1-v.y)/2*VH,v.z<1]}
 function render(){
  if(!R3.ok){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,VW,VH);ctx.fillStyle='#fff';ctx.font='18px Jua,sans-serif';ctx.textAlign='center';ctx.fillText('3D를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.',VW/2,VH/2);return}
+ if(R3.mapId!==MAPID)r3MapDyn();
  if(R3.G!==G){r3Reset();R3.G=G;if(G&&G.me){R3.tx=wx(G.me.x);R3.tz=wz(G.me.y)}}
  if(R3.w!==VW||R3.h!==VH){R3.w=VW;R3.h=VH;R3.ren.setSize(VW,VH,false);R3.cam.aspect=VW/VH;R3.cam.updateProjectionMatrix()}
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,VW,VH);
@@ -1797,18 +1879,19 @@ function overlay(){
  for(const v of G.vaults){const[x,y,ok]=proj(v.x,v.y,0);if(!ok)continue;ctx.font=`${13*S}px Jua,sans-serif`;ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.45)';ctx.strokeText('금고',x,y+26*S);ctx.fillStyle='#fff3c4';ctx.fillText('금고',x,y+26*S)}
  for(const m of G.mons){if(m.dead||m.hp>=m.max||m.k==='b')continue;const[x,y,ok]=proj(m.x,m.y,m.k==='e'?1.6:m.k==='c'?1.2:1);if(ok)hpBar(x,y,m.hp/m.max,m.k==='c'?'#ffc83a':'#ff5d5d')}
  if(G.coop){for(const p of G.players)if(p.dead){const[x,y,ok]=proj(p.x,p.y,.3);if(ok){ctx.font=`${14*S}px Jua,sans-serif`;ctx.fillStyle='#ff9db5';ctx.fillText('도와줘!',x,y)}}const b=G.mons.find(m=>m.k==='b'&&!m.dead);if(b&&b!==me)arrow(b.x,b.y,'#7be07b','보스')}
- const ld=G.leaderT>0?leader():null;
+ const ld=!G.coop?leader():null;const ldOk=ld&&ld.bank>0;
  for(const p of G.players){if(p.dead||(p.invisT>0&&p!==me))continue;const[x,y,ok]=proj(p.x,p.y,p.ch==='rabbit'?1.85:1.6);if(!ok)continue;const isMe=p===me;
   ctx.font=`${Math.max(11,13*S)}px Jua,sans-serif`;ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.strokeText(p.name,x,y-12*S);ctx.fillStyle=isMe?'#ffe066':'#fff';ctx.fillText(p.name,x,y-12*S);
   hpBar(x,y-6*S,p.hp/maxHp(p),isMe?'#5fd3a0':'#ff5d5d');
   if(p.carry>0){const s=`${p.carry}`,w=ctx.measureText(s).width+14*S;ctx.fillStyle='#ff5d8f';ctx.beginPath();ctx.roundRect(x+22*S,y-19*S,w,16*S,8*S);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(s,x+22*S+w/2,y-6.5*S)}
   ctx.fillStyle='#2d1b4e';ctx.beginPath();ctx.arc(x-28*S,y-8*S,8*S,0,7);ctx.fill();ctx.fillStyle='#ffc83a';ctx.font=`${Math.max(9,10*S)}px Jua,sans-serif`;ctx.fillText(p.lv,x-28*S,y-4.5*S);
-  if(ld===p){ctx.fillStyle='#ffc83a';ctx.font=`${20*S}px Jua,sans-serif`;ctx.fillText('1위',x,y-28*S)}}
+  if(p.emo&&p.emo.until>performance.now()/1000){const k=p.emo.until-performance.now()/1000;ctx.font=`${34*S*(k>1.9?1+(k-1.9)*2:1)}px sans-serif`;ctx.fillText(EMO[p.emo.e],x+(ldOk&&ld===p?30*S:0),y-34*S)}
+  if(ldOk&&ld===p){ctx.font=`${22*S}px sans-serif`;ctx.fillText('👑',x,y-28*S)}}
  for(const t of G.txt){const[x,y,ok]=proj(t.x,t.y,1.6);if(!ok)continue;ctx.globalAlpha=clamp(t.t*1.5,0,1);const pop=1+Math.max(0,t.t-.9)*3;ctx.font=`${(t.big?20:15)*S*pop}px Jua,sans-serif`;ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.strokeText(t.s,x,y);ctx.fillStyle=t.c;ctx.fillText(t.s,x,y)}ctx.globalAlpha=1;
  if(me.carry>=20&&G.vaults.length){const v=nearVault(me);arrow(v.x,v.y,'#ffc83a','금고')}
  if(me.sk.rsense){let b=null,bd=1e9;for(const j of G.jel)if(j.type==='g'){const d=dist(me,j);if(d<bd){bd=d;b=j}}if(b)arrow(b.x,b.y,'#ffe066','황금')}
  if(!me.dead&&me.hp<maxHp(me)*.4&&G.heals.length){let b=null,bd=1e9;for(const h of G.heals){const d=dist(me,h);if(d<bd){bd=d;b=h}}arrow(b.x,b.y,'#ff5d8f','힐팩')}
- if(ld&&ld!==me)arrow(ld.x,ld.y,'#ff5d8f','1위');
+ if(ldOk&&ld!==me&&G.leaderT>0)arrow(ld.x,ld.y,'#ff5d8f','1위');
  if(me.dead){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,VW,VH);ctx.fillStyle='#fff';ctx.font='26px Jua,sans-serif';ctx.fillText(`부활까지 ${Math.max(0,me.respT).toFixed(1)}초`,VW/2,VH/2+60)}
 }
 function arrow(tx,ty,col,label){
@@ -1835,12 +1918,13 @@ function act(k,i){
   if(k==='card'){if(!me.cards)return;sfx('card');CL.picked=CL.cardSig;me.cards=null;renderCards();CL.card={s:CL.card.s+1,i}}
   else CL.acts[k]=(CL.acts[k]||0)+1;
   sendInput(true);return}
+ if(k[0]==='e'&&k.length===2){emote(me,+k[1]);return}
  if(k==='ab')useAbility(me);else if(k==='bank')startBank(me);
  else if(k==='i0')useItem(me,0);else if(k==='i1')useItem(me,1);else if(k==='card'){if(me.cards)sfx('card');pickCard(me,i)}
 }
 function procRemote(p){
  const r=p.rin;if(!r)return;const a=r.a||{},L=p.ra;
- const F={ab:()=>useAbility(p),bank:()=>startBank(p),i0:()=>useItem(p,0),i1:()=>useItem(p,1)};
+ const F={e0:()=>emote(p,0),e1:()=>emote(p,1),e2:()=>emote(p,2),e3:()=>emote(p,3),ab:()=>useAbility(p),bank:()=>startBank(p),i0:()=>useItem(p,0),i1:()=>useItem(p,1)};
  for(const k in F){const v=+a[k]||0;if(v>(L[k]||0)){L[k]=v;F[k]()}}
  const c=r.c;if(c&&+c.s>(L.c||0)){L.c=+c.s;if(p.cards)pickCard(p,+c.i||0)}
 }
@@ -1854,7 +1938,7 @@ function snap(){
   p.cards?[p.cardN,p.cards.map(c=>[c.id,c.g])]:0,p.cardRec||0,f1(p.cardT),p.items,f1(p.abCd),f1(p.ultCd),f1(p.bankT),f1(p.bankMax||1),f1(p.respT),r(speed(p)),f1(p.swingT),p.look||'',Math.round(p.dmgB||0)]);
  return JSON.stringify({t:f1(G.t),d:G.dur,P,
   J:G.jel.map(j=>[j.type==='n'?0:j.type==='g'?1:2,r(j.x),r(j.y)]),
-  Mo:G.mons.map(m=>[m.k,r(m.x),r(m.y),r(Math.max(0,m.hp)),m.max,(m.dead?1:0)|(m.hitT>0?2:0)|(m.anim>0?4:0),r(m.hx),f1(m.air||0),m.mini?1:0,m.col||0]),CO:G.coop?[G.phase,G.lives,G.diff]:0,W:(G.warns||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t),f1(w.T)]),
+  Mo:G.mons.map(m=>[m.k,r(m.x),r(m.y),r(Math.max(0,m.hp)),m.max,(m.dead?1:0)|(m.hitT>0?2:0)|(m.anim>0?4:0),r(m.hx),f1(m.air||0),m.mini?1:0,m.col||0]),CO:G.coop?[G.phase,G.lives,G.diff]:0,Mp:G.mapId,Va:G.vaults.map(v=>[r(v.x),r(v.y)]),W:(G.warns||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t),f1(w.T)]),
   Hl:G.heals.map(h=>[r(h.x),r(h.y),f1(h.t)]),Bx:G.boxes.map(b=>b.on?1:0),
   Dc:G.decoys.map(q=>[r(q.x),r(q.y),Math.round(q.face*100)/100,q.owner.name]),
   St:G.storm?[r(G.storm.x),r(G.storm.y),G.storm.r,G.storm.warn>0?1:0]:0,Bm:G.bombs.map(b=>[r(b.x),r(b.y),f1(b.t)]),Pw:G.players.filter(p=>p.powT>0||p.xpT>0).map(p=>[p.id,f1(p.powT),f1(p.xpT)]),L:G.leaderT>0?1:0,V:G.vaults.length,ev:G.ev});
@@ -1863,7 +1947,7 @@ function sendSnap(){if(!NET)return;Net.set(`rooms/${NET.code}/st`,snap());G.ev=[
 
 /* ---------- 참가자: 상태 받기 ---------- */
 function clientG(){return{t:0,dur:270,mult:1,players:[],jel:[],mons:[],decoys:[],fx:[],txt:[],feed:[],ev:[],
- boxes:BOXPOS.map(b=>({x:b[0]*M,y:b[1]*M,on:true})),vaults:[{x:11*M,y:26*M},{x:29*M,y:26*M}],storm:null,bombs:[],heals:[],leaderT:0,hudT:0,cam:{x:WW/2,y:WH/2},me:null}}
+ boxes:BOXPOS.map(b=>({x:b[0]*M,y:b[1]*M,on:true})),vaults:[],storm:null,bombs:[],heals:[],leaderT:0,hudT:0,cam:{x:WW/2,y:WH/2},me:null}}
 function applySnap(str){
  if(!str||MODE!=='client'||!G)return;let s;try{s=JSON.parse(str)}catch(e){return}
  CL.snapAt=performance.now();G.t=s.t;G.dur=s.d;G.leaderT=s.L?1:0;
@@ -1891,6 +1975,7 @@ function applySnap(str){
  const om=G.mons;
  G.mons=(s.Mo||[]).map((a,i)=>{const o=om[i]&&om[i].k===a[0]&&om[i].hx===a[6]?om[i]:{x:a[1],y:a[2]};
   return Object.assign(o,{k:a[0],sx:a[1],sy:a[2],hp:a[3],max:a[4],dead:!!(a[5]&1),hitT:a[5]&2?.1:0,anim:a[5]&4?.1:0,hx:a[6],air:a[7]||0,mini:a[8]||0,col:a[9]||0})});
+ if(s.Mp!==undefined&&s.Mp!==MAPID){setMap(s.Mp);G.boxes=BOXPOS.map(b=>({x:b[0]*M,y:b[1]*M,on:true}))}G.mapId=MAPID;if(s.Va)G.vaults=s.Va.map(a=>({x:a[0],y:a[1]}));
  G.coop=!!s.CO;if(s.CO){G.phase=s.CO[0];G.lives=s.CO[1];G.diff=s.CO[2];G.vaults=[]}G.warns=(s.W||[]).map(a=>({x:a[0],y:a[1],r:a[2],t:a[3],T:a[4]}));
  G.heals=(s.Hl||[]).map(a=>({x:a[0],y:a[1],t:a[2]}));
  (s.Bx||[]).forEach((v,i)=>{if(G.boxes[i])G.boxes[i].on=!!v});
@@ -1911,6 +1996,7 @@ function playEv(e){
   case'F':if(e[1]===mid)feed(e[2],false);break;
   case'S':if(G.me&&Math.hypot(G.me.x-e[2],G.me.y-e[3])<11*M)sfx(e[1]);break;
   case'Z':if(e[1]===mid)sfx(e[2]);break;
+  case'E':{const p=G.players.find(q=>q.id===e[1]);if(p)p.emo={e:e[2],until:performance.now()/1000+2.2}}break;
   case'K':if(e[1]===mid)SHAKE=Math.max(SHAKE,e[2]);break;
  }
 }
@@ -1981,7 +2067,7 @@ function copyTxt(t,b){const o=b.textContent,done=()=>{b.textContent='복사됨!'
 /* ---------- 방 ---------- */
 function genCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ';let s='';for(let i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
 function myName(){return (ACC&&ACC.name)||NICK||'나'}
-function myPl(){return{pub:myPub(),name:myName(),ch:cfg.ch,on:true,at:Date.now(),rst:myRaw(),look:myLook(),uid:LS.get('jelly_uid')||''}}
+function myPl(){return{gs:gearScore(Object.values(eqItems())),pub:myPub(),name:myName(),ch:cfg.ch,on:true,at:Date.now(),rst:myRaw(),look:myLook(),uid:LS.get('jelly_uid')||''}}
 function needNet(e){mmsg('연결 실패: '+(e&&e.message||e))}
 let busy=false;
 async function createRoom(){
@@ -2027,7 +2113,7 @@ function renderLobby(){
  if(!NET)return;const hs=humans(),box=$('lplayers'),m=NET.meta;box.textContent='';
  hs.forEach(([k,p])=>{const d=document.createElement('div');d.className='lp'+(k===PID?' me':'');
   const c=document.createElement('img');c.alt='';c.src=charIcon(CHARS[p.ch]?p.ch:'fox',p.look||'');
-  const n=document.createElement('span');n.textContent=p.name+(m&&k===m.host?' · 방장':'');d.append(c,n);
+  const n=document.createElement('span');n.textContent=p.name+(m&&k===m.host?' · 방장':'')+(p.gs?` · ⚔${p.gs}`:'');d.append(c,n);
   if(k!==PID&&p.pub&&p.pub!==myPub()&&!ACC.friends[p.pub]){const b=document.createElement('button');b.className='addf';b.textContent='친구 추가';b.addEventListener('click',()=>{sendReq(p.pub);b.textContent='신청함';b.disabled=true});d.append(b)}
   box.append(d)});
  if(NET.host&&cfg.n<hs.length){cfg.n=hs.length;Net.update(`rooms/${NET.code}/meta`,{n:cfg.n})}
@@ -2035,7 +2121,7 @@ function renderLobby(){
  const total=Math.max(m?m.n:cfg.n,hs.length),bots=total-hs.length;
  const mmode=(m&&m.mode)||cfg.mode,mdiff=(m&&m.diff)||cfg.diff;
  $('linfo').textContent=mmode==='coop'?`${hs.length}명 접속 · 전체 ${total}명 · 협동 보스전 · ${DIFF[mdiff].n} · 장비 ${((m&&m.em)||cfg.em)==='unl'?'무제한':'기본'}`:`${hs.length}명 접속 · 전체 ${total}명 · ${(m?m.dur:cfg.dur)===150?'2분 30초':'4분 30초'} · 장비 ${((m&&m.em)||cfg.em)==='unl'?'무제한':'기본'}`;
- $('ldurw').hidden=mmode==='coop';$('ldiffw').hidden=mmode!=='coop';
+ $('ldurw').hidden=mmode==='coop';$('lemw').hidden=mmode==='coop';$('ldiffw').hidden=mmode!=='coop';
  $('lmode').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.mode));$('ldiff').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.diff));
  $('lbots').textContent=bots>0?`빈자리 ${bots}개는 봇이 채워요`:'봇 없이 사람끼리!';
  $('lhost').hidden=!NET.host;$('lwait').hidden=NET.host;
@@ -2050,14 +2136,14 @@ function onMeta(m){
  if(!NET.host){
   if(m.status==='closed'){leaveRoom('방장이 방을 닫았어요');return}
   if(m.status==='play'&&m.gid&&!(MODE==='client'&&CL.gid===m.gid))startClient(m.gid);
-  else if(m.status==='end'&&MODE==='client'&&running){running=false;let rows=[];try{rows=JSON.parse(m.res||'[]')}catch(e){}try{COOPRES=m.cres?JSON.parse(m.cres):null}catch(e){COOPRES=null}showEnd(rows)}
+  else if(m.status==='end'&&MODE==='client'&&running){running=false;let rows=[];try{rows=JSON.parse(m.res||'[]')}catch(e){}try{COOPRES=m.cres?JSON.parse(m.cres):null}catch(e){COOPRES=null}try{TITLES=m.ttl?JSON.parse(m.ttl):null}catch(e){TITLES=null}showEnd(rows)}
   else if(m.status==='lobby'&&MODE==='client'){running=false;MODE='solo';G=null;showLobby()}
  }
  renderLobby();
 }
 function startHost(){
  const hs=humans();if(!hs.length)return;MODE='host';
- newGame(hs.map(([k,p])=>({pid:k,name:p.name,ch:CHARS[p.ch]?p.ch:'fox',local:k===PID,st:modeStats(p.rst||{},cfg.em),look:p.look||''})));
+ newGame(hs.map(([k,p])=>({pid:k,name:p.name,ch:CHARS[p.ch]?p.ch:'fox',local:k===PID,st:modeStats(p.rst||{},emEff()),look:p.look||''})));
  G.gid=Math.random().toString(36).slice(2,8);
  const c=NET.code;Net.remove(`rooms/${c}/in`);Net.remove(`rooms/${c}/st`);
  Net.update(`lobby/${c}`,{st:'play'});
@@ -2095,7 +2181,7 @@ $('again').addEventListener('click',()=>{
   b.addEventListener('click',()=>{if(!NET||!NET.host||b.disabled)return;cfg[key]=v;const up={[key]:v};
    if(key==='mode'){const hn=humans().length;if(v==='coop'&&cfg.n>4){cfg.n=Math.max(4,hn);up.n=cfg.n}if(v==='vs'&&cfg.n<2){cfg.n=2;up.n=2}Net.update(`lobby/${NET.code}`,{mode:v})}
    Net.update(`rooms/${NET.code}/meta`,up);renderLobby()});$(box).append(b)});
- mk('lcnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');mk('lmode',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');mk('ldiff',['easy','normal','hard'],'diff',v=>DIFF[v].n);mk('lem',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (최대 +5%)');mk('ldur',[270,150],'dur',v=>v===270?'4분 30초':'2분 30초');
+ mk('lcnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');mk('lmode',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');mk('ldiff',['easy','normal','hard'],'diff',v=>DIFF[v].n);mk('lem',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 한도)');mk('ldur',[270,150],'dur',v=>v===270?'4분 30초':'2분 30초');
  CH_IDS.forEach(id=>{const b=document.createElement('button');b.dataset.v=id;const c=document.createElement('img');c.alt='';c.dataset.ch=id;
   const n=document.createElement('span');n.textContent=CHARS[id].name;b.append(c,n);
   b.addEventListener('click',()=>{cfg.ch=id;if(ACC){ACC.ch=id;accSave()}if(NET)Net.update(`rooms/${NET.code}/players/${PID}`,{ch:id});renderLobby()});$('lchars').append(b)});
@@ -2131,7 +2217,7 @@ $('rrefresh').addEventListener('click',()=>{stopRoomList();openRooms()});
 $('code').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase()});
 
 /* ===== 화면 ===== */
-const SCREENS=['start','menu','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel'];
+const SCREENS=['start','menu','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
 function showScreen(id){$('loading').hidden=true;for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}
 
 /* ===== HUD ===== */
@@ -2144,7 +2230,7 @@ function renderCards(){
  me.cards.forEach((c,i)=>{const gr=GRADES[c.g],s=SK[c.id],cur=me.sk[c.id];const b=document.createElement('button');b.className='card'+(i===me.cardRec?' rec':'');b.style.borderColor=gr.c;
   const g=document.createElement('span');g.className='g';g.style.background=gr.c;g.textContent=gr.n+(s.c?' · 전용':'');
   const n=document.createElement('b');n.textContent=s.n+(cur?` ${cur.lv+1}단계`:'');
-  const d=document.createElement('small');d.textContent=s.d(s.b*Math.max(gr.m,cur?GRADES[cur.g].m:0)*(cur?cur.lv+1:1));
+  const d=document.createElement('small');d.textContent=s.d(CB*s.b*Math.max(gr.m,cur?GRADES[cur.g].m:0)*(cur?cur.lv+1:1));
   b.append(g,n,d);if(cur){const u=document.createElement('span');u.className='lvup';u.textContent='겹치기 (최대 3단계)';b.append(u)}
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('card',i)});box.append(b)});
  const t=document.createElement('div');t.id='ctime';t.append(document.createElement('i'));box.append(t);
@@ -2172,17 +2258,29 @@ function updHud(){
  hudEls.bankbar.hidden=!(me.bankT>0);if(me.bankT>0)hudEls.bankbar.firstChild.style.width=(1-me.bankT/me.bankMax)*100+'%';
 }
 
+let TITLES=null;
+/* ===== 칭호 ===== */
+function makeTitles(){
+ const P=G.players,T=[],used=new Set();
+ const top=(f,min,name,desc)=>{let b=null,bv=min;for(const p of P){const v=f(p);if(v>bv){bv=v;b=p}}if(b&&!used.has(b)){used.add(b);T.push([b.name,name,desc.replace('#',Math.round(bv))])}};
+ if(G.coop){top(p=>p.dmgB||0,0,'보스 킬러','보스에게 # 피해');top(p=>p.revs||0,0,'구조대','친구를 # 번 살림');top(p=>p.dmgT||0,0,'샌드백','# 피해를 받음');top(p=>p.mk||0,0,'슬라임 학살자','슬라임 # 마리');top(p=>p.pick||0,0,'젤리 청소기','젤리 # 개 주움')}
+ else{top(p=>(p.loot||0)+(p.steals||0),0,'약탈왕','남의 젤리 # 개 챙김');top(p=>p.dmgT||0,0,'샌드백','# 피해를 받음');top(p=>p.mk||0,0,'슬라임 학살자','슬라임 # 마리');top(p=>p.kills||0,0,'싸움꾼','# 명 처치');top(p=>p.deaths||0,1,'불굴의 의지','# 번 쓰러짐');top(p=>p.pick||0,0,'부지런한 일꾼','젤리 # 개 주움')}
+ return T.slice(0,4);
+}
+function showTitles(T){const box=$('titles');box.textContent='';(T||[]).forEach(([n,t,d])=>{const c=document.createElement('div');c.className='ttl';const b=document.createElement('b');b.textContent=t;const nm=document.createElement('span');nm.textContent=n;const s=document.createElement('small');s.textContent=d;c.append(b,nm,s);box.append(c)});box.hidden=!(T&&T.length)}
 /* ===== 끝 ===== */
 function endGame(){
  running=false;G.over=true;
  if(G.coop){const rk=G.players.slice().sort((a,b)=>(b.dmgB||0)-(a.dmgB||0));
   const rows=rk.map((p,i)=>[i+1,`${p.name} (${CHARS[p.ch].name})`,Math.round(p.dmgB||0),p.bank,p.kills,p.lv,p.pid||('bot'+p.id),p.bot?0:1,p.name]);
   COOPRES={win:!!G.win,ct:Math.round(G.clearT||0),diff:G.diff};
-  if(MODE==='host'&&NET){sendSnap();Net.update(`rooms/${NET.code}/meta`,{status:'end',res:JSON.stringify(rows),cres:JSON.stringify(COOPRES)});Net.update(`lobby/${NET.code}`,{st:'lobby'})}
+  TITLES=makeTitles();
+  if(MODE==='host'&&NET){sendSnap();Net.update(`rooms/${NET.code}/meta`,{status:'end',res:JSON.stringify(rows),cres:JSON.stringify(COOPRES),ttl:JSON.stringify(TITLES)});Net.update(`lobby/${NET.code}`,{st:'lobby'})}
   showEnd(rows);return}
  COOPRES=null;const rk=G.players.slice().sort((a,b)=>b.bank-a.bank||b.kills-a.kills);
  const rows=rk.map((p,i)=>[i+1,`${p.name} (${CHARS[p.ch].name})`,p.bank,p.kills,p.steals,p.lv,p.pid||('bot'+p.id),p.bot?0:1,p.name]);
- if(MODE==='host'&&NET){sendSnap();Net.update(`rooms/${NET.code}/meta`,{status:'end',res:JSON.stringify(rows)});Net.update(`lobby/${NET.code}`,{st:'lobby'})}
+ TITLES=makeTitles();
+ if(MODE==='host'&&NET){sendSnap();Net.update(`rooms/${NET.code}/meta`,{status:'end',res:JSON.stringify(rows),ttl:JSON.stringify(TITLES)});Net.update(`lobby/${NET.code}`,{st:'lobby'})}
  showEnd(rows);
 }
 function showEnd(rows){
@@ -2192,6 +2290,7 @@ function showEnd(rows){
  else{$('endt').textContent=myi===0?'1위! 최고의 도둑':myi>0?`${myi+1}위`:'경기 끝';$('endh').textContent='';['순위','이름','점수','처치','훔침','Lv'].forEach(t=>{const th=document.createElement('th');th.textContent=t;$('endh').append(th)})}
  const tb=$('endb');tb.textContent='';
  rows.forEach(r=>{const tr=document.createElement('tr');if(r[6]===mp)tr.className='me';r.slice(0,6).forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});tb.append(tr)});
+ showTitles(TITLES);
  $('again').textContent=NET?'로비로':'다시 하기';bgmStop();grantRewards(rows);showScreen('end');
 }
 
@@ -2205,11 +2304,11 @@ function mkLoop(lg){const f=ts=>{
  requestAnimationFrame(f)};return f}
 function beginRun(){
  showScreen('hud');$('cards').hidden=true;G.feedDirty=true;running=true;last=performance.now();
- bannerAll('젤리를 모아라!','금고에 넣어야 점수가 돼요');bgmStart();requestAnimationFrame(mkLoop(G));
+ if(!G.coop)bannerAll('젤리를 모아라!',MAPS[MAPID].n+' · 금고에 넣어야 점수가 돼요');bgmStart();requestAnimationFrame(mkLoop(G));
 }
 function startSolo(){
  if(!ACC.tut){showTut(startSolo);return}
- MODE='solo';NET=null;newGame([{pid:'me',name:ACC.name,ch:cfg.ch,local:true,st:modeStats(myRaw(),cfg.em),look:myLook()}]);beginRun();
+ MODE='solo';NET=null;newGame([{pid:'me',name:ACC.name,ch:cfg.ch,local:true,st:modeStats(myRaw(),emEff()),look:myLook()}]);beginRun();
 }
 
 /* ===== 입력 ===== */
@@ -2222,6 +2321,8 @@ const btn=(id,down,up)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.pr
 btn('bAtk',()=>{inp.atk=true},()=>{inp.atk=false});
 btn('bAb',()=>act('ab'));btn('bBank',()=>act('bank'));
 btn('i0',()=>act('i0'));btn('i1',()=>act('i1'));
+$('emob').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();$('emop').hidden=!$('emop').hidden});
+$('emop').querySelectorAll('button').forEach((b,i)=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('e'+i);$('emop').hidden=true}));
 $('quit').addEventListener('click',()=>{if(NET)leaveRoom('');else{running=false;bgmStop();menuRefresh();showScreen('menu')}});
 const keys={};
 addEventListener('keydown',e=>{if(!running)return;const k=e.key.toLowerCase();keys[k]=true;
@@ -2248,15 +2349,15 @@ function charImgs(){
  document.querySelectorAll('#lchars img[data-ch]').forEach(im=>{im.src=charIcon(im.dataset.ch,'')});
  $('mmeimg').src=charIcon(cfg.ch,look);
 }
-function menuRefresh(){if(!ACC)return;presence();$('mgold').textContent=`골드 ${gnum(ACC.gold)}`;$('mname').textContent=ACC.name;menuChars();charImgs()}
+function menuRefresh(){if(!ACC)return;presence();msBadge();$('mgold').textContent=`골드 ${gnum(ACC.gold)}`;$('mname').textContent=ACC.name;menuChars();charImgs()}
 const opt=(boxId,vals,key,lab)=>{const box=$(boxId);vals.forEach(v=>{const b=document.createElement('button');b.className='pill';b.textContent=lab(v);b.dataset.v=v;b.addEventListener('click',()=>{cfg[key]=v;if(ACC&&['em','mode','diff'].includes(key)){ACC[key]=v;accSave()}optSync()});box.append(b)})};
 opt('modesel',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');opt('diffsel',['easy','normal','hard'],'diff',v=>DIFF[v].n);
 opt('cnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');
 opt('dur',[270,150],'dur',v=>v===270?'4분 30초':'2분 30초');
-opt('emsolo',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (최대 +5%)');
+opt('emsolo',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 한도)');
 function optSync(){if(cfg.mode==='coop'&&cfg.n>4)cfg.n=4;if(cfg.mode!=='coop'&&cfg.n<2)cfg.n=2;if(ACC){ACC.mode=cfg.mode;ACC.diff=cfg.diff}
  [['cnt','n'],['dur','dur'],['emsolo','em'],['modesel','mode'],['diffsel','diff']].forEach(([b,k])=>$(b).querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',String(cfg[k])===x.dataset.v)));
- $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=cfg.mode!=='coop';$('durw').hidden=cfg.mode==='coop';
+ $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=cfg.mode!=='coop';$('emw').hidden=cfg.mode==='coop';$('durw').hidden=cfg.mode==='coop';
  $('bsolo').querySelector('small').textContent=cfg.mode==='coop'?'봇 동료와 보스 사냥':'봇이랑 연습'}
 optSync();
 $('bsolo').addEventListener('click',()=>{sfx('click');startSolo()});
@@ -2266,6 +2367,7 @@ $('mbag').addEventListener('click',()=>{sfx('click');openBag()});
 $('mshop').addEventListener('click',()=>{sfx('click');openShop()});
 $('mrec').addEventListener('click',()=>{sfx('click');openRec()});
 $('mfr').addEventListener('click',()=>{sfx('click');openFriends()});
+$('mms').addEventListener('click',()=>{sfx('click');openMissions()});
 $('mtut').addEventListener('click',()=>{sfx('click');showTut()});
 $('sfxb').addEventListener('click',()=>{SND.sfx=!SND.sfx;LS.set('jelly_sfx',SND.sfx?'1':'0');sndBtns();sfx('click')});
 $('bgmb').addEventListener('click',()=>{SND.bgm=!SND.bgm;LS.set('jelly_bgm',SND.bgm?'1':'0');sndBtns();if(!SND.bgm)bgmStop();else if(running)bgmStart()});

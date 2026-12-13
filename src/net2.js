@@ -9,12 +9,13 @@ function act(k,i){
   if(k==='card'){if(!me.cards)return;sfx('card');CL.picked=CL.cardSig;me.cards=null;renderCards();CL.card={s:CL.card.s+1,i}}
   else CL.acts[k]=(CL.acts[k]||0)+1;
   sendInput(true);return}
+ if(k[0]==='e'&&k.length===2){emote(me,+k[1]);return}
  if(k==='ab')useAbility(me);else if(k==='bank')startBank(me);
  else if(k==='i0')useItem(me,0);else if(k==='i1')useItem(me,1);else if(k==='card'){if(me.cards)sfx('card');pickCard(me,i)}
 }
 function procRemote(p){
  const r=p.rin;if(!r)return;const a=r.a||{},L=p.ra;
- const F={ab:()=>useAbility(p),bank:()=>startBank(p),i0:()=>useItem(p,0),i1:()=>useItem(p,1)};
+ const F={e0:()=>emote(p,0),e1:()=>emote(p,1),e2:()=>emote(p,2),e3:()=>emote(p,3),ab:()=>useAbility(p),bank:()=>startBank(p),i0:()=>useItem(p,0),i1:()=>useItem(p,1)};
  for(const k in F){const v=+a[k]||0;if(v>(L[k]||0)){L[k]=v;F[k]()}}
  const c=r.c;if(c&&+c.s>(L.c||0)){L.c=+c.s;if(p.cards)pickCard(p,+c.i||0)}
 }
@@ -28,7 +29,7 @@ function snap(){
   p.cards?[p.cardN,p.cards.map(c=>[c.id,c.g])]:0,p.cardRec||0,f1(p.cardT),p.items,f1(p.abCd),f1(p.ultCd),f1(p.bankT),f1(p.bankMax||1),f1(p.respT),r(speed(p)),f1(p.swingT),p.look||'',Math.round(p.dmgB||0)]);
  return JSON.stringify({t:f1(G.t),d:G.dur,P,
   J:G.jel.map(j=>[j.type==='n'?0:j.type==='g'?1:2,r(j.x),r(j.y)]),
-  Mo:G.mons.map(m=>[m.k,r(m.x),r(m.y),r(Math.max(0,m.hp)),m.max,(m.dead?1:0)|(m.hitT>0?2:0)|(m.anim>0?4:0),r(m.hx),f1(m.air||0),m.mini?1:0,m.col||0]),CO:G.coop?[G.phase,G.lives,G.diff]:0,W:(G.warns||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t),f1(w.T)]),
+  Mo:G.mons.map(m=>[m.k,r(m.x),r(m.y),r(Math.max(0,m.hp)),m.max,(m.dead?1:0)|(m.hitT>0?2:0)|(m.anim>0?4:0),r(m.hx),f1(m.air||0),m.mini?1:0,m.col||0]),CO:G.coop?[G.phase,G.lives,G.diff]:0,Mp:G.mapId,Va:G.vaults.map(v=>[r(v.x),r(v.y)]),W:(G.warns||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t),f1(w.T)]),
   Hl:G.heals.map(h=>[r(h.x),r(h.y),f1(h.t)]),Bx:G.boxes.map(b=>b.on?1:0),
   Dc:G.decoys.map(q=>[r(q.x),r(q.y),Math.round(q.face*100)/100,q.owner.name]),
   St:G.storm?[r(G.storm.x),r(G.storm.y),G.storm.r,G.storm.warn>0?1:0]:0,Bm:G.bombs.map(b=>[r(b.x),r(b.y),f1(b.t)]),Pw:G.players.filter(p=>p.powT>0||p.xpT>0).map(p=>[p.id,f1(p.powT),f1(p.xpT)]),L:G.leaderT>0?1:0,V:G.vaults.length,ev:G.ev});
@@ -37,7 +38,7 @@ function sendSnap(){if(!NET)return;Net.set(`rooms/${NET.code}/st`,snap());G.ev=[
 
 /* ---------- 참가자: 상태 받기 ---------- */
 function clientG(){return{t:0,dur:270,mult:1,players:[],jel:[],mons:[],decoys:[],fx:[],txt:[],feed:[],ev:[],
- boxes:BOXPOS.map(b=>({x:b[0]*M,y:b[1]*M,on:true})),vaults:[{x:11*M,y:26*M},{x:29*M,y:26*M}],storm:null,bombs:[],heals:[],leaderT:0,hudT:0,cam:{x:WW/2,y:WH/2},me:null}}
+ boxes:BOXPOS.map(b=>({x:b[0]*M,y:b[1]*M,on:true})),vaults:[],storm:null,bombs:[],heals:[],leaderT:0,hudT:0,cam:{x:WW/2,y:WH/2},me:null}}
 function applySnap(str){
  if(!str||MODE!=='client'||!G)return;let s;try{s=JSON.parse(str)}catch(e){return}
  CL.snapAt=performance.now();G.t=s.t;G.dur=s.d;G.leaderT=s.L?1:0;
@@ -65,6 +66,7 @@ function applySnap(str){
  const om=G.mons;
  G.mons=(s.Mo||[]).map((a,i)=>{const o=om[i]&&om[i].k===a[0]&&om[i].hx===a[6]?om[i]:{x:a[1],y:a[2]};
   return Object.assign(o,{k:a[0],sx:a[1],sy:a[2],hp:a[3],max:a[4],dead:!!(a[5]&1),hitT:a[5]&2?.1:0,anim:a[5]&4?.1:0,hx:a[6],air:a[7]||0,mini:a[8]||0,col:a[9]||0})});
+ if(s.Mp!==undefined&&s.Mp!==MAPID){setMap(s.Mp);G.boxes=BOXPOS.map(b=>({x:b[0]*M,y:b[1]*M,on:true}))}G.mapId=MAPID;if(s.Va)G.vaults=s.Va.map(a=>({x:a[0],y:a[1]}));
  G.coop=!!s.CO;if(s.CO){G.phase=s.CO[0];G.lives=s.CO[1];G.diff=s.CO[2];G.vaults=[]}G.warns=(s.W||[]).map(a=>({x:a[0],y:a[1],r:a[2],t:a[3],T:a[4]}));
  G.heals=(s.Hl||[]).map(a=>({x:a[0],y:a[1],t:a[2]}));
  (s.Bx||[]).forEach((v,i)=>{if(G.boxes[i])G.boxes[i].on=!!v});
@@ -85,6 +87,7 @@ function playEv(e){
   case'F':if(e[1]===mid)feed(e[2],false);break;
   case'S':if(G.me&&Math.hypot(G.me.x-e[2],G.me.y-e[3])<11*M)sfx(e[1]);break;
   case'Z':if(e[1]===mid)sfx(e[2]);break;
+  case'E':{const p=G.players.find(q=>q.id===e[1]);if(p)p.emo={e:e[2],until:performance.now()/1000+2.2}}break;
   case'K':if(e[1]===mid)SHAKE=Math.max(SHAKE,e[2]);break;
  }
 }
@@ -155,7 +158,7 @@ function copyTxt(t,b){const o=b.textContent,done=()=>{b.textContent='복사됨!'
 /* ---------- 방 ---------- */
 function genCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ';let s='';for(let i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
 function myName(){return (ACC&&ACC.name)||NICK||'나'}
-function myPl(){return{pub:myPub(),name:myName(),ch:cfg.ch,on:true,at:Date.now(),rst:myRaw(),look:myLook(),uid:LS.get('jelly_uid')||''}}
+function myPl(){return{gs:gearScore(Object.values(eqItems())),pub:myPub(),name:myName(),ch:cfg.ch,on:true,at:Date.now(),rst:myRaw(),look:myLook(),uid:LS.get('jelly_uid')||''}}
 function needNet(e){mmsg('연결 실패: '+(e&&e.message||e))}
 let busy=false;
 async function createRoom(){
@@ -201,7 +204,7 @@ function renderLobby(){
  if(!NET)return;const hs=humans(),box=$('lplayers'),m=NET.meta;box.textContent='';
  hs.forEach(([k,p])=>{const d=document.createElement('div');d.className='lp'+(k===PID?' me':'');
   const c=document.createElement('img');c.alt='';c.src=charIcon(CHARS[p.ch]?p.ch:'fox',p.look||'');
-  const n=document.createElement('span');n.textContent=p.name+(m&&k===m.host?' · 방장':'');d.append(c,n);
+  const n=document.createElement('span');n.textContent=p.name+(m&&k===m.host?' · 방장':'')+(p.gs?` · ⚔${p.gs}`:'');d.append(c,n);
   if(k!==PID&&p.pub&&p.pub!==myPub()&&!ACC.friends[p.pub]){const b=document.createElement('button');b.className='addf';b.textContent='친구 추가';b.addEventListener('click',()=>{sendReq(p.pub);b.textContent='신청함';b.disabled=true});d.append(b)}
   box.append(d)});
  if(NET.host&&cfg.n<hs.length){cfg.n=hs.length;Net.update(`rooms/${NET.code}/meta`,{n:cfg.n})}
@@ -209,7 +212,7 @@ function renderLobby(){
  const total=Math.max(m?m.n:cfg.n,hs.length),bots=total-hs.length;
  const mmode=(m&&m.mode)||cfg.mode,mdiff=(m&&m.diff)||cfg.diff;
  $('linfo').textContent=mmode==='coop'?`${hs.length}명 접속 · 전체 ${total}명 · 협동 보스전 · ${DIFF[mdiff].n} · 장비 ${((m&&m.em)||cfg.em)==='unl'?'무제한':'기본'}`:`${hs.length}명 접속 · 전체 ${total}명 · ${(m?m.dur:cfg.dur)===150?'2분 30초':'4분 30초'} · 장비 ${((m&&m.em)||cfg.em)==='unl'?'무제한':'기본'}`;
- $('ldurw').hidden=mmode==='coop';$('ldiffw').hidden=mmode!=='coop';
+ $('ldurw').hidden=mmode==='coop';$('lemw').hidden=mmode==='coop';$('ldiffw').hidden=mmode!=='coop';
  $('lmode').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.mode));$('ldiff').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.diff));
  $('lbots').textContent=bots>0?`빈자리 ${bots}개는 봇이 채워요`:'봇 없이 사람끼리!';
  $('lhost').hidden=!NET.host;$('lwait').hidden=NET.host;
@@ -224,14 +227,14 @@ function onMeta(m){
  if(!NET.host){
   if(m.status==='closed'){leaveRoom('방장이 방을 닫았어요');return}
   if(m.status==='play'&&m.gid&&!(MODE==='client'&&CL.gid===m.gid))startClient(m.gid);
-  else if(m.status==='end'&&MODE==='client'&&running){running=false;let rows=[];try{rows=JSON.parse(m.res||'[]')}catch(e){}try{COOPRES=m.cres?JSON.parse(m.cres):null}catch(e){COOPRES=null}showEnd(rows)}
+  else if(m.status==='end'&&MODE==='client'&&running){running=false;let rows=[];try{rows=JSON.parse(m.res||'[]')}catch(e){}try{COOPRES=m.cres?JSON.parse(m.cres):null}catch(e){COOPRES=null}try{TITLES=m.ttl?JSON.parse(m.ttl):null}catch(e){TITLES=null}showEnd(rows)}
   else if(m.status==='lobby'&&MODE==='client'){running=false;MODE='solo';G=null;showLobby()}
  }
  renderLobby();
 }
 function startHost(){
  const hs=humans();if(!hs.length)return;MODE='host';
- newGame(hs.map(([k,p])=>({pid:k,name:p.name,ch:CHARS[p.ch]?p.ch:'fox',local:k===PID,st:modeStats(p.rst||{},cfg.em),look:p.look||''})));
+ newGame(hs.map(([k,p])=>({pid:k,name:p.name,ch:CHARS[p.ch]?p.ch:'fox',local:k===PID,st:modeStats(p.rst||{},emEff()),look:p.look||''})));
  G.gid=Math.random().toString(36).slice(2,8);
  const c=NET.code;Net.remove(`rooms/${c}/in`);Net.remove(`rooms/${c}/st`);
  Net.update(`lobby/${c}`,{st:'play'});
@@ -269,7 +272,7 @@ $('again').addEventListener('click',()=>{
   b.addEventListener('click',()=>{if(!NET||!NET.host||b.disabled)return;cfg[key]=v;const up={[key]:v};
    if(key==='mode'){const hn=humans().length;if(v==='coop'&&cfg.n>4){cfg.n=Math.max(4,hn);up.n=cfg.n}if(v==='vs'&&cfg.n<2){cfg.n=2;up.n=2}Net.update(`lobby/${NET.code}`,{mode:v})}
    Net.update(`rooms/${NET.code}/meta`,up);renderLobby()});$(box).append(b)});
- mk('lcnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');mk('lmode',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');mk('ldiff',['easy','normal','hard'],'diff',v=>DIFF[v].n);mk('lem',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (최대 +5%)');mk('ldur',[270,150],'dur',v=>v===270?'4분 30초':'2분 30초');
+ mk('lcnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');mk('lmode',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');mk('ldiff',['easy','normal','hard'],'diff',v=>DIFF[v].n);mk('lem',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 한도)');mk('ldur',[270,150],'dur',v=>v===270?'4분 30초':'2분 30초');
  CH_IDS.forEach(id=>{const b=document.createElement('button');b.dataset.v=id;const c=document.createElement('img');c.alt='';c.dataset.ch=id;
   const n=document.createElement('span');n.textContent=CHARS[id].name;b.append(c,n);
   b.addEventListener('click',()=>{cfg.ch=id;if(ACC){ACC.ch=id;accSave()}if(NET)Net.update(`rooms/${NET.code}/players/${PID}`,{ch:id});renderLobby()});$('lchars').append(b)});

@@ -6,6 +6,7 @@ const nameKey=n=>'N_'+encodeURIComponent(n).replace(/\./g,'%2E');
 function myPub(){if(!ACC.pub){ACC.pub=genPub();accSave()}ACC.friends=ACC.friends||{};return ACC.pub}
 function presence(extra){
  if(!ACC)return;const pub=myPub();
+ if(ACC.wk&&ACC.wk.k===weekKey()&&!(extra&&extra.wk))extra=Object.assign({wk:ACC.wk},extra||{});
  const v=Object.assign({name:ACC.name,ch:cfg.ch,look:myLook(),on:true,at:Date.now(),room:NET?NET.code:null},extra||{});
  netReady().then(()=>{Net.update(`users/P_${pub}`,v);if(!FR.dis){FR.dis=1;Net.r(`users/P_${pub}`).onDisconnect().update({on:false,room:null})}}).catch(()=>{});
 }
@@ -69,6 +70,7 @@ function renderFriends(){
  const g=$('frgot');g.textContent='';const rq=Object.entries(FR.reqs||{});
  $('frgoth').hidden=!rq.length;rq.forEach(([k,p])=>g.append(frRow(k,p,'got')));
  const box=$('frlist');box.textContent='';const ks=Object.keys(ACC.friends||{});
+ renderWeek();
  $('frcount').textContent=`친구 ${ks.length}명`;
  if(!ks.length){const p=document.createElement('p');p.textContent='아직 친구가 없어요. 친구 코드나 닉네임으로 신청해 보세요!';box.append(p);return}
  ks.sort((a,b)=>((FR.st[b]&&FR.st[b].on)?1:0)-((FR.st[a]&&FR.st[a].on)?1:0)).forEach(k=>box.append(frRow(k,FR.st[k],'friend')));
@@ -95,3 +97,36 @@ function guideShow(){
  else if(s===2){if(scr==='enh')coach('[강화하기]를 눌러 보세요. 이번 한 번은 무료예요!',null,null,'enhgo');else if(scr==='bag')coach('이제 강화를 해 봐요! 장비를 누르고 [강화]를 누르세요.',null,null,'grid');else coach('장비 강화를 한 번 해 봐요.','가방 열기',()=>openBag())}
 }
 $('coachskip').addEventListener('click',()=>{ACC.gs=3;accSave();coachOff()});
+
+/* ===== 일일 미션 · 주간 기록 ===== */
+const MS={play:{n:'판 3번 하기',t:3,g:300},win:{n:'대결에서 1위 하기',t:1,g:300},loot:{n:'남의 젤리 30개 챙기기',t:30,g:300},mk:{n:'슬라임 40마리 잡기',t:40,g:300},bank:{n:'금고에 젤리 150개 보관',t:150,g:300},boss:{n:'킹 슬라임 잡기',t:1,g:500},kills:{n:'상대 5명 쓰러뜨리기',t:5,g:300}};
+function dayKey(d=new Date()){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return dayKey(d)}
+function missions(){
+ const k=dayKey();if(!ACC.ms||ACC.ms.d!==k){const ids=Object.keys(MS).sort(()=>Math.random()-.5).slice(0,3);ACC.ms={d:k,l:ids.map(id=>({id,p:0,c:0}))};accSave()}
+ if(!ACC.wk||ACC.wk.k!==weekKey())ACC.wk={k:weekKey(),w:0,g:0,l:0};
+ return ACC.ms.l;
+}
+function trackGame(st){
+ const L=missions();for(const m of L){if(m.c)continue;const v=st[m.id]||0;m.p=Math.min(MS[m.id].t,m.p+v)}
+ const W=ACC.wk;W.g++;if(st.win)W.w++;W.l+=st.loot||0;msBadge();presence({wk:W});
+}
+function msBadge(){if(!ACC)return;const n=missions().filter(m=>!m.c&&m.p>=MS[m.id].t).length;const b=$('mmsb');b.textContent=n;b.hidden=!n}
+function openMissions(){
+ const box=$('mslist');box.textContent='';
+ for(const m of missions()){const M=MS[m.id],d=document.createElement('div');d.className='msr';
+  const t=document.createElement('div');t.className='frt';const b=document.createElement('b');b.textContent=M.n;const s=document.createElement('small');s.textContent=`${m.p} / ${M.t} · 보상 ${M.g}골드`;
+  const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');i.style.width=Math.min(100,m.p/M.t*100)+'%';i.style.background='#5fd3a0';bar.append(i);t.append(b,s,bar);d.append(t);
+  const btn=document.createElement('button');btn.className='go gold small2';btn.textContent=m.c?'완료':'받기';btn.disabled=m.c||m.p<M.t;
+  btn.addEventListener('click',()=>{if(m.c||m.p<M.t)return;m.c=1;ACC.gold+=M.g;accSave(true);sfx('gold');openMissions();msBadge()});d.append(btn);box.append(d)}
+ showScreen('missions');
+}
+function renderWeek(){
+ const box=$('frweek');box.textContent='';const wk=weekKey();
+ const rows=[[ACC.name,ACC.wk&&ACC.wk.k===wk?ACC.wk:{w:0,g:0,l:0},true]];
+ for(const k in ACC.friends){const p=FR.st[k];rows.push([(p&&p.name)||ACC.friends[k].name,p&&p.wk&&p.wk.k===wk?p.wk:{w:0,g:0,l:0},false])}
+ rows.sort((a,b)=>b[1].w-a[1].w||b[1].l-a[1].l||b[1].g-a[1].g);
+ const t=document.createElement('table');t.innerHTML='<thead><tr><th>순위</th><th>이름</th><th>1위</th><th>약탈</th><th>판</th></tr></thead>';const bd=document.createElement('tbody');
+ rows.forEach((r,i)=>{const tr=document.createElement('tr');if(r[2])tr.className='me';[i+1,r[0],r[1].w,r[1].l,r[1].g].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});bd.append(tr)});t.append(bd);box.append(t);
+}
+$('msback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
