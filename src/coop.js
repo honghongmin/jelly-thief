@@ -1,0 +1,80 @@
+/* ===== 협동 보스전 (킹 슬라임) ===== */
+const DIFF={easy:{n:'쉬움',hp:.7,dmg:.8,slam:7,warn:1.4,gold:300,tab:[.55,.28,.13,.03,.01]},normal:{n:'보통',hp:1,dmg:1,slam:6,warn:1.2,gold:600,tab:[0,.6,.3,.08,.02]},hard:{n:'어려움',hp:1.5,dmg:1.3,slam:4.8,warn:1,gold:1200,tab:[0,0,.85,.1,.05]}};
+const CO_T={elite:75,boss:120};
+let COOPRES=null;
+function coopSetup(){
+ G.coop=true;G.diff=cfg.diff||'normal';G.dur=300;G.vaults=[];G.events=[];G.lives=3;G.phase='hunt';G.warns=[];G.goldNext=1e9;
+ G.mons=G.mons.filter(m=>m.k!=='e');
+ bannerAll('협동 보스전!','슬라임을 잡고 레벨을 올려 두세요');
+}
+function coopUpdate(dt){
+ if(G.phase==='hunt'&&G.t>=CO_T.elite){G.phase='elite';for(let i=0;i<3;i++){const a=i/3*Math.PI*2;G.mons.push(mkMon('e',WW/2+Math.cos(a)*9*M,WH/2+Math.sin(a)*7*M))}G.boxes.forEach(b=>{b.on=true});bannerAll('엘리트 슬라임 등장!','상자도 다시 채워졌어요')}
+ if(G.phase==='elite'&&G.t>=CO_T.boss){G.phase='boss';G.mons=G.mons.filter(m=>m.k!=='e'||!m.dead);const hn=G.players.filter(p=>!p.bot).length,bn=G.players.length-hn,D=DIFF[G.diff];
+  const hp=Math.round(2500*D.hp*(1+.8*(hn-1)+.15*bn));const b=mkMon('b',WW/2,WH/2);b.hp=b.max=hp;b.st=3;b.air=0;b.stagT=0;b.split=false;b.rage=false;G.mons.push(b);G.boss=b;
+  bannerAll('킹 슬라임 등장!','빨간 원이 뜨면 피하세요');shakeAll(.4)}
+ for(const w of G.warns){w.t-=dt}
+ const done=G.warns.filter(w=>w.t<=0);G.warns=G.warns.filter(w=>w.t>0);
+ for(const w of done)slamHit(w);
+ // 부활
+ for(const p of G.players){if(!p.dead)continue;
+  let near=false;for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M&&(!q.bot||q.rescue===p))near=true;
+  if(near){p.revT=(p.revT||0)+dt;if(p.revT>=3){p.revT=0;coopRevive(p,false)}}else p.revT=Math.max(0,(p.revT||0)-dt)}
+ if(G.players.every(p=>p.dead)&&G.lives<=0){coopEnd(false);return}
+}
+function shakeAll(a){for(const p of G.players)shake(p,a)}
+function coopDead(p,dt){
+ if(p.respT>0){p.respT-=dt;if(p.respT<=0){if(G.lives>0){G.lives--;coopRevive(p,true)}else{p.respT=0;if(!p.noLife){p.noLife=1;feedFor(p,'목숨이 없어요. 친구가 살려 줘야 해요')}}}}
+}
+function coopRevive(p,auto){
+ if(auto){respawn(p)}else{p.dead=false;p.hp=Math.round(maxHp(p)*.5);p.protT=2;sparks(p.x,p.y,'#7dffb0',16);feed(`${p.name} 부활!`)}
+ p.noLife=0;p.revT=0;
+}
+function slamHit(w){
+ const b=G.boss;ring(w.x,w.y,w.r);sparks(w.x,w.y,'#7be07b',22);sfxAt('boom',w.x,w.y);shakeAll(.25);
+ if(b&&!b.dead){b.x=w.x;b.y=w.y;b.air=0}
+ for(const p of G.players)if(!p.dead&&dist(p,w)<w.r){const was=p.hp;hurt({isMon:true,x:w.x,y:w.y},p,w.dmg);if(!p.dead){const a=Math.atan2(p.y-w.y,p.x-w.x);p.kb={vx:Math.cos(a)*7*M,vy:Math.sin(a)*7*M,t:.2}}shake(p,.45)}
+}
+function bossUpd(m,dt){
+ const D=DIFF[G.diff];m.cd-=dt;m.hitT-=dt;m.anim-=dt;m.stagT-=dt;
+ if(!m.split&&m.hp<m.max*.5){m.split=true;for(let i=0;i<4;i++){const a=i/4*Math.PI*2,s=mkMon('n',m.x+Math.cos(a)*2*M,m.y+Math.sin(a)*2*M);s.hp=s.max=60;s.col=1;s.mini=1;G.mons.push(s)}bannerAll('킹 슬라임 분열!','작은 슬라임을 먼저 정리해요');sparks(m.x,m.y,'#7be07b',30)}
+ if(!m.rage&&m.hp<m.max*.25){m.rage=true;bannerAll('킹 슬라임이 화났다!','더 빨라져요')}
+ if(m.air>0){m.air-=dt;return}
+ if(m.stagT>0)return;
+ let tg=null,bd=1e9;for(const p of G.players){if(p.dead||p.invisT>0)continue;const d=dist(m,p);if(d<bd){bd=d;tg=p}}
+ if(!tg)return;
+ m.face=Math.atan2(tg.y-m.y,tg.x-m.x);
+ m.st-=dt;
+ if(m.st<=0){m.st=D.slam*(m.rage?.7:1)+rnd(-.5,.5);const wt=D.warn*(m.rage?.85:1);
+  G.warns.push({x:tg.x,y:tg.y,r:2.6*M,t:wt,T:wt,dmg:Math.round(30*D.dmg)});m.air=wt;sfxAt('dash',m.x,m.y);return}
+ const sp=(m.rage?2:1.5)*M*(G.diff==='hard'?1.15:1);
+ if(bd>1.9*M)moveEnt(m,Math.cos(m.face)*sp*dt,Math.sin(m.face)*sp*dt,1.1*M);
+ else if(m.cd<=0){m.cd=1.3;m.anim=.25;hurt({isMon:true,x:m.x,y:m.y},tg,Math.round(14*D.dmg))}
+}
+function bossDie(m,p){
+ m.dead=true;m.gone=true;scatter(m.x,m.y,12,'g',-1);sparks(m.x,m.y,'#ffc83a',40);ring(m.x,m.y,4*M);sfxAt('boom',m.x,m.y);shakeAll(.5);
+ bannerAll('킹 슬라임 처치!','클리어!');setTimeout(()=>{if(G&&G.coop&&!G.over)coopEnd(true)},1800);G.clearT=G.t-CO_T.boss;
+}
+function coopEnd(win){
+ if(G.over)return;G.win=win;endGame();
+}
+/* 봇: 일부러 서툴게 */
+function coopBotThink(p){
+ p.flee=false;p.atkT=null;p.mode='';p.rescue=null;
+ if(p.lost>0){p.lost-=.5;return}
+ if(Math.random()<.25){p.lost=rnd(1,3);const f=randFree();p.tgt={x:f.x,y:f.y};return}
+ for(const w of G.warns)if(dist(p,w)<w.r+.5*M&&Math.random()<.35){p.flee=true;p.tgt={x:w.x,y:w.y};return}
+ const down=G.players.find(q=>q.dead&&dist(p,q)<8*M);if(down&&Math.random()<.4){p.rescue=down;p.tgt=down;return}
+ if(p.hp<maxHp(p)*.35){let bh=null,bhd=10*M;for(const h of G.heals){const d=dist(p,h);if(d<bhd){bhd=d;bh=h}}if(bh){p.tgt=bh;return}}
+ let bm=null,bmd=1e9;for(const m of G.mons){if(m.dead)continue;let d=dist(p,m);if(m.k==='b')d*=.7;if(d<bmd){bmd=d;bm=m}}
+ if(bm){p.tgt=bm;p.atkT=bm;return}
+ let bj=null,bs=0;for(const j of G.jel){const d=dist(p,j);const s=1/(d/M+2);if(s>bs){bs=s;bj=j}}p.tgt=bj;
+}
+function coopRewards(rows){
+ const D=DIFF[G.diff],team=G.players.reduce((a,p)=>a+p.bank,0);let gold,it=null;
+ if(G.win){gold=D.gold+Math.round(team/2);if(invList().length<INV_MAX){it=rollItem(D.tab);ACC.inv[it.id]=it}else gold+=200}
+ else gold=100+Math.round(team/4);
+ gold=Math.round(gold*(1+(st(G.me,'gold')||0)/100));ACC.gold+=gold;
+ const R=ACC.rec;R.coop=R.coop||{};const c=R.coop[G.diff]=R.coop[G.diff]||{p:0,c:0,best:0};c.p++;if(G.win){c.c++;const t=Math.round(G.clearT||0);if(!c.best||t<c.best)c.best=t}
+ return{gold,it};
+}
+const fmtT=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;

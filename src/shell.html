@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>젤리 대소동</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--grape:#2d1b4e;--grape2:#45297a;--grape3:#5a36a0;--gold:#ffc83a;--berry:#ff5d8f;--mint:#5fd3a0;--ink:#2b1d14;--paper:#fffaf0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:#2d1b4e;font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#fff}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{filter:grayscale(1);opacity:.45;cursor:default}
+#gl,#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:3px solid transparent;border-radius:14px;padding:10px 12px;min-height:46px;user-select:text;-webkit-user-select:text;width:100%}
+input:focus-visible{outline:none;border-color:var(--gold)}
+select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border-radius:12px;border:0;padding:6px 10px;min-height:38px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scr{position:fixed;inset:0;background:var(--grape);overflow-y:auto;touch-action:pan-y;padding:max(16px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;z-index:25}
+.scr>*{width:100%;max-width:640px}
+.scr h2{font-size:30px;margin:2px 0 0;color:var(--gold);font-weight:400;line-height:1.1;text-align:center}
+.scr p{margin:0;font-size:15px;color:#d9c9ff;text-align:center;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cen{justify-content:center}
+.pill{background:var(--grape2);border-radius:999px;padding:9px 15px;font-size:16px;min-height:44px;border:3px solid transparent}
+.pill[aria-pressed=true]{border-color:var(--gold);background:var(--grape3)}
+.go{background:var(--berry);border-radius:14px;padding:10px 18px;font-size:17px;min-height:46px;box-shadow:0 4px 0 #a8305a}
+.go.gold{background:var(--gold);color:#4a2a00;box-shadow:0 4px 0 #b3741a}
+.go.mint{background:var(--mint);color:#0f3d2b;box-shadow:0 4px 0 #2f8a63}
+.go.blue{background:#4aa3ff;box-shadow:0 4px 0 #1f64b0}
+.go:active{transform:translateY(3px);box-shadow:none}
+.sm{font-size:15px;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 14px;min-height:42px}
+.note{min-height:1.2em;color:#ffd9e6!important;font-size:14px!important}
+.small{font-size:13px!important}
+.top{display:flex;align-items:center;gap:8px}
+.top .back{flex:none}
+.top h2{flex:1}
+.goldtag{background:var(--gold);color:#4a2a00;border-radius:999px;padding:6px 14px;font-size:16px;white-space:nowrap}
+.card2{background:var(--grape2);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+/* 시작 */
+#start{justify-content:center}
+#start h1,#menu h1{font-size:50px;line-height:1.05;margin:6px 0 0;color:var(--gold);text-shadow:0 4px 0 #b3741a,0 8px 0 rgba(0,0,0,.25);font-weight:400;text-align:center}
+/* 메뉴 */
+#mtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#mme{display:flex;align-items:center;gap:8px;background:var(--grape2);border-radius:999px;padding:4px 14px 4px 4px;min-height:44px;font-size:17px}
+#mme img{width:38px;height:38px;border-radius:50%;background:var(--grape3)}
+#chars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ch{background:var(--grape2);border-radius:18px;padding:6px 6px 10px;text-align:center;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:1px}
+.ch img{width:86px;height:86px}
+.ch b{font-weight:400;font-size:19px}
+.ch small{font-size:12px;color:#d9c9ff;line-height:1.3}
+.ch[aria-pressed=true]{border-color:var(--gold);background:var(--grape3)}
+#chinfo{font-size:14px;color:#ffe9a8;text-align:center;line-height:1.5;margin:0}
+#mbig{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mbig button{border-radius:20px;padding:16px 8px;font-size:22px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#mbig small{font-size:13px;opacity:.85}
+#bsolo{background:var(--gold);color:#4a2a00;box-shadow:0 6px 0 #b3741a}
+#bmulti{background:var(--berry);box-shadow:0 6px 0 #a8305a}
+#mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#mgrid button{position:relative}
+#mfrb{position:absolute;top:4px;right:6px;background:var(--berry);border-radius:999px;font-size:12px;min-width:20px;padding:0 5px}
+#mgrid button{background:var(--grape2);border-radius:16px;padding:10px 4px;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:70px}
+#mgrid i{font-style:normal;font-size:26px;line-height:1}
+.opts h3{font-weight:400;font-size:16px;margin:0 0 6px;color:#fff}
+/* 내 정보 */
+#mecode{font-size:30px;letter-spacing:3px;color:#fff;text-align:center}
+/* 방 목록 */
+#rlist{display:flex;flex-direction:column;gap:8px}
+.room{display:flex;align-items:center;gap:10px;background:var(--grape2);border-radius:16px;padding:10px 12px;text-align:left;width:100%}
+.room b{font-weight:400;font-size:18px;flex:1}
+.room small{color:#d9c9ff;font-size:13px}
+.room .rc{font-size:13px;background:rgba(255,255,255,.12);border-radius:8px;padding:2px 8px;letter-spacing:2px}
+/* 로비 */
+#lcode{font-size:56px;letter-spacing:10px;color:#fff;line-height:1;text-align:center}
+#lplayers{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.lp{background:var(--grape2);border-radius:14px;padding:4px 10px 4px 4px;display:flex;align-items:center;gap:6px;font-size:15px}
+.lp img{width:44px;height:44px;flex:none}
+.lp.me{outline:3px solid var(--gold)}
+#lchars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#lchars button{background:var(--grape2);border-radius:12px;border:3px solid transparent;padding:2px;display:flex;flex-direction:column;align-items:center;font-size:12px}
+#lchars button[aria-pressed=true]{border-color:var(--gold);background:var(--grape3)}
+#lchars img{width:44px;height:44px}
+#lstart{background:var(--gold);color:#4a2a00;font-size:24px;border-radius:18px;padding:12px 44px;box-shadow:0 6px 0 #b3741a;align-self:center;width:auto}
+/* 가방 */
+#bag{gap:10px}
+#eqwrap{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:center}
+#eqwrap .col{display:flex;flex-direction:column;gap:8px}
+#eqcv{width:100%;height:220px;display:block;position:static}
+.eslot{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#d9c9ff}
+#estats{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:#ffe9a8;justify-content:center}
+#estats small{width:100%;text-align:center;color:#b9a9df}
+#bfilt{display:flex;gap:4px;overflow-x:auto}
+#bfilt button{background:var(--grape2);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px;white-space:nowrap;border:2px solid transparent}
+#bfilt button[aria-pressed=true]{border-color:var(--gold)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+.cell{position:relative;aspect-ratio:1;border-radius:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--gc) 45%,#2d1b4e),#2d1b4e 85%);border:3px solid var(--gc);display:flex;align-items:center;justify-content:center;padding:2px;min-width:52px}
+.cell img{width:100%;height:100%;object-fit:contain}
+.cell .ab{font-size:13px}
+.cell .lv{position:absolute;right:2px;bottom:0;font-style:normal;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}
+.cell .pt{position:absolute;left:1px;bottom:0;font-style:normal;font-size:14px;line-height:1;filter:drop-shadow(0 1px 1px #000)}
+.cell .eqm{position:absolute;left:2px;top:0;font-style:normal;font-size:11px;background:var(--mint);color:#0f3d2b;border-radius:6px;padding:0 4px}
+.cell.empty{border:2px dashed rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#9a8ac0;font-size:12px}
+.cell.sel{box-shadow:0 0 0 3px #fff;filter:brightness(1.2)}
+.cell.sel::after{content:'✓';position:absolute;right:3px;top:0;font-size:14px;color:#fff;text-shadow:0 1px 2px #000}
+.cell.pop{animation:pop .45s both}
+@keyframes pop{0%{transform:scale(.2) rotate(-12deg);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+#sellbar{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--grape2);border-radius:14px;padding:8px 10px;position:sticky;bottom:0}
+/* 대화상자 */
+.dlg{position:fixed;inset:0;background:rgba(20,10,40,.72);z-index:45;display:flex;align-items:center;justify-content:center;padding:16px}
+.dbox{background:var(--paper);color:var(--ink);border-radius:22px;padding:16px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:10px;max-height:90vh;overflow-y:auto}
+.dtop{display:flex;gap:12px;align-items:center}
+.dtop .cell{width:74px;flex:none}
+.dtop b{display:block;font-weight:400;font-size:22px}
+.gtag{display:inline-block;color:#fff;border-radius:8px;padding:1px 8px;font-size:13px;margin-top:2px}
+.dbox ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.dbox li{background:#f1e7d6;border-radius:10px;padding:5px 10px}
+.dbox li.main{background:#ffe7a6}.dbox li.sig{background:#d9ecff}.dbox li.sp{background:#ffd1c4}
+.dbox .small{color:#7a6a5a}
+.dbox .row button{flex:1}
+/* 강화 */
+#enhcard{display:flex;flex-direction:column;align-items:center;gap:6px}
+#enhcard .cell{width:110px}
+#enhcard b{font-weight:400;font-size:24px}
+#enhrates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#enhrates span{background:var(--grape2);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;font-size:14px}
+#enhrates b{font-weight:400;font-size:24px}
+#enhrates .ok b{color:var(--mint)}#enhrates .no b{color:#ffd166}#enhrates .bad b{color:#ff6b6b}
+#enhres{text-align:center;font-size:28px;min-height:40px}
+#enhres.ham{animation:shake .28s infinite}
+#enhres.rok{color:var(--mint);animation:pop .5s}#enhres.rno{color:#ffd166}#enhres.rbad{color:#ff6b6b;animation:pop .5s}
+@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.chk{display:flex;align-items:center;gap:8px;justify-content:center;font-size:15px}
+.chk input{width:22px;height:22px;min-height:0}
+/* 상점 */
+.shopbox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shopc{background:var(--grape2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.shopc h3{margin:0;font-weight:400;font-size:20px}
+.shopc p{font-size:12px!important}
+.shopc button{width:100%;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.shopc button small{font-size:12px;opacity:.85}
+#sres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+/* 기록 */
+.recsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.recsum div{background:var(--grape2);border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center}
+.recsum b{font-weight:400;font-size:26px;color:var(--gold)}.recsum small{color:#d9c9ff;font-size:13px}
+#recbody{display:flex;flex-direction:column;gap:8px}
+#recbody h3{font-weight:400;margin:6px 0 0;font-size:18px}
+#recbody table{width:100%;border-collapse:collapse;font-size:15px}#recbody td,#recbody th{padding:6px;text-align:center;font-weight:400}#recbody th{color:#d9c9ff;font-size:13px}#recbody tbody tr{border-top:1px solid rgba(255,255,255,.15)}
+/* 게임 방법 */
+#tutbox img{width:120px;height:120px;align-self:center}
+#tutt{font-size:26px;margin:0;color:#c8264f;font-weight:400;text-align:center}#tutd{margin:0;font-size:16px;line-height:1.55;color:#4a3a2c;text-align:center}#tutn{font-size:13px;color:#9a8a7a;text-align:center}
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#hud button,#gl,#cv{touch-action:none}
+#hud button{pointer-events:auto}
+.panel{background:rgba(45,27,78,.82);border-radius:14px;padding:6px 10px}
+#tl{position:absolute;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));width:168px;font-size:14px;line-height:1.3}
+#lvrow{display:flex;align-items:center;gap:6px}
+#lv{font-size:17px;color:var(--gold)}
+.bar{flex:1;height:9px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mint);border-radius:9px}
+#tl b{font-weight:400;font-size:18px}
+#carryv{color:#ffd9e6}#bankv{color:var(--gold)}
+#timer{position:absolute;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);font-size:24px;padding:4px 16px;border-radius:14px;background:rgba(45,27,78,.85)}
+#timer.hot{background:#c8264f}
+#rank{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));font-size:14px;min-width:126px;line-height:1.45}
+#rank div{display:flex;justify-content:space-between;gap:10px}
+#rank .me{color:var(--gold)}
+#feed{position:absolute;left:max(8px,env(safe-area-inset-left));top:150px;font-size:13px;display:flex;flex-direction:column;gap:4px;max-width:230px}
+#feed div{background:rgba(0,0,0,.35);border-radius:10px;padding:3px 8px}
+#banner{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);text-align:center;font-size:34px;color:var(--gold);text-shadow:0 3px 0 #7a3d00,0 0 14px rgba(0,0,0,.5);white-space:nowrap;transition:opacity .3s;opacity:0}
+#banner small{display:block;font-size:17px;color:#fff}
+#cards{position:absolute;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 46px);transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
+.card{width:116px;background:var(--paper);color:var(--ink);border-radius:14px;border:4px solid #ccc;padding:6px 7px 8px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;gap:2px;min-height:118px}
+.card .g{font-size:12px;border-radius:8px;color:#fff;padding:1px 0}
+.card b{font-weight:400;font-size:16px;line-height:1.15}
+.card small{font-size:13px;line-height:1.25;color:#5b4a3c}
+.card .lvup{font-size:11px;color:#c8264f}
+.card.rec{box-shadow:0 0 0 3px #fff,0 4px 0 rgba(0,0,0,.25)}
+#ctime{position:absolute;left:0;right:0;bottom:-8px;height:5px;background:rgba(255,255,255,.4);border-radius:5px;overflow:hidden}
+#ctime i{display:block;height:100%;background:var(--gold)}
+@media(max-width:400px){.card{width:104px}}
+@media(max-width:560px){#tl,#rank{top:calc(max(8px,env(safe-area-inset-top)) + 48px)}#tl{width:156px}#cards{top:calc(max(8px,env(safe-area-inset-top)) + 150px)}#feed{top:300px}}
+#joy{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.45);transform:translate(-50%,-50%)}
+#joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.85)}
+#btns{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:210px;height:210px}
+.rb{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.1;box-shadow:0 4px 0 rgba(0,0,0,.3);overflow:hidden}
+.rb .cd{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:20px}
+.rb.off{filter:grayscale(.85);opacity:.6}
+#bAtk{right:0;bottom:0;width:96px;height:96px;background:#ff5d5d;font-size:20px}
+#bAb{right:104px;bottom:6px;width:72px;height:72px;background:#4aa3ff}
+#bUlt{right:20px;bottom:106px;width:72px;height:72px;background:#b46bff}
+#bUlt.ready{box-shadow:0 0 0 4px #e3c6ff,0 4px 0 rgba(0,0,0,.3);animation:pulse 1.2s infinite}
+#bBank{right:20px;bottom:106px;width:84px;height:84px;background:var(--gold);color:#4a2a00;font-size:18px}
+#bBank.go2{animation:pulse 1s infinite;box-shadow:0 0 0 4px #fff3c4,0 4px 0 rgba(0,0,0,.3)}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#items{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 214px);display:flex;gap:8px}
+.it{width:58px;height:58px;border-radius:14px;background:rgba(45,27,78,.8);font-size:12px;line-height:1.15;border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
+.it.empty{opacity:.35}
+#quit{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));font-size:13px;background:rgba(0,0,0,.3);border-radius:10px;padding:6px 10px;min-height:32px}
+#bossbar{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(8px,env(safe-area-inset-top)) + 44px);width:min(420px,70vw);text-align:center;font-size:15px}
+#bossbar b{font-weight:400;color:#c6ffb8;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.bbar{height:14px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden;border:2px solid #fff;margin-top:2px}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#5fd36e,#b6ff7a);width:100%;transition:width .15s}
+#bossbar small{font-size:12px}
+@media(max-width:560px){#bossbar{top:calc(max(8px,env(safe-area-inset-top)) + 150px)}}
+#bankbar{position:absolute;left:50%;top:60%;transform:translateX(-50%);width:140px;height:12px;background:rgba(0,0,0,.4);border-radius:8px;overflow:hidden}
+#bankbar i{display:block;height:100%;background:var(--gold)}
+/* 결과 */
+#end{background:rgba(45,27,78,.95);z-index:30}
+#end table{border-collapse:collapse;font-size:15px;width:100%}
+#end td,#end th{padding:7px 4px;text-align:center;font-weight:400}
+#end th{color:#d9c9ff;font-size:13px}
+#end tr.me td{color:var(--gold)}
+#end tbody tr{border-top:1px solid rgba(255,255,255,.15)}
+#reward{display:flex;flex-direction:column;align-items:center;gap:10px}
+.rwg{font-size:26px;color:var(--gold)}
+.chestb{background:linear-gradient(#ffd34d,#e8a400);color:#4a2a00;font-size:20px;border-radius:16px;padding:14px 28px;box-shadow:0 5px 0 #8a5a00;animation:pulse 1s infinite}
+.rwc{background:var(--paper);color:var(--ink);border:5px solid #ccc;border-radius:18px;padding:12px 22px;display:flex;flex-direction:column;align-items:center;gap:4px;animation:pop .5s}
+.rwc .cell{width:80px}
+.rwc b{font-weight:400;font-size:22px}.rwc small{font-size:14px;color:#5b4a3c}
+#again{background:var(--gold);color:#4a2a00;font-size:22px;border-radius:18px;padding:12px 40px;box-shadow:0 6px 0 #b3741a;width:auto;align-self:center}
+/* 친구 */
+#frcode{font-size:30px;letter-spacing:4px;color:#fff;text-align:center}
+.frl{display:flex;flex-direction:column;gap:8px}
+.fr{display:flex;align-items:center;gap:8px;background:var(--grape2);border-radius:16px;padding:6px 10px 6px 4px}
+.fr img{width:52px;height:52px;flex:none}
+.frt{flex:1;display:flex;flex-direction:column}.frt b{font-weight:400;font-size:17px}.frt small{font-size:13px;color:#b9a9df}.frt small.on{color:var(--mint)}
+.small2{font-size:14px!important;padding:6px 12px!important;min-height:38px!important}
+.addf{font-size:12px;background:var(--mint);color:#0f3d2b;border-radius:10px;padding:4px 8px;margin-left:auto}
+.dr{display:flex;flex-direction:column;align-items:center;gap:2px}.dr small{font-size:12px;text-align:center}
+#sfree{background:linear-gradient(90deg,#ff5d8f,#ffc83a);color:#3a1500;font-size:20px;border-radius:18px;padding:14px;box-shadow:0 5px 0 #a8305a;animation:pulse 1.2s infinite}
+/* 안내 */
+#coach{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 20px));background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 14px;z-index:42;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:8px;border:3px solid var(--gold)}
+#coacht{margin:0;font-size:16px;line-height:1.45;color:var(--ink)!important;text-align:left}
+#coach .row{justify-content:flex-end}
+.hl{outline:4px solid var(--gold)!important;outline-offset:3px;border-radius:14px;animation:hlp 1s infinite}
+@keyframes hlp{50%{outline-color:#fff}}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold);z-index:60;background:var(--grape)}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="cv"></canvas>
+<div id="loading">젤리 굽는 중…</div>
+
+<div id="langsel" class="scr" hidden style="justify-content:center">
+  <h1 style="font-size:44px;margin:0;color:var(--gold);font-weight:400;text-align:center">젤리 대소동<br><span style="font-size:28px">Jelly Rumble</span></h1>
+  <p style="font-size:18px">언어를 고르세요 · Choose your language</p>
+  <button class="go gold" id="lgko" style="font-size:22px">한국어</button>
+  <button class="go blue" id="lgen" style="font-size:22px">English</button>
+</div>
+<div id="start" class="scr" hidden>
+  <h1>젤리 대소동</h1>
+  <p>젤리를 모으고, 털고, 금고에 숨겨라!</p>
+  <div class="card2">
+    <p style="color:#fff;font-size:18px">닉네임을 정해 주세요</p>
+    <input id="stname" maxlength="8" placeholder="2~8글자" autocomplete="off">
+    <button class="go gold" id="stgo">시작하기</button>
+    <p class="note" id="stmsg"></p>
+    <button class="sm" id="sthave">이미 계정이 있어요 (계정 코드로 불러오기)</button>
+    <div id="stloadbox" hidden style="display:flex;flex-direction:column;gap:8px">
+      <p class="small">다른 기기 '내 정보'에서 본 계정 코드 10자리를 넣으세요.</p>
+      <input id="stcode" maxlength="11" placeholder="XXXXX-XXXXX" autocomplete="off" autocapitalize="characters">
+      <button class="go" id="stload">불러오기</button>
+    </div>
+  </div>
+</div>
+
+<div id="menu" class="scr" hidden>
+  <div id="mtop"><button id="mme"><img id="mmeimg" alt=""><span id="mname">나</span></button><span class="goldtag" id="mgold">골드 0</span></div>
+  <h1>젤리 대소동</h1>
+  <div id="chars"></div>
+  <p id="chinfo"></p>
+  <div id="mbig"><button id="bsolo">혼자 하기<small>봇이랑 연습</small></button><button id="bmulti">친구랑 하기<small>방 목록 · 방 만들기</small></button></div>
+  <div id="mgrid">
+    <button id="mbag"><i>🎒</i>가방</button><button id="mshop"><i>🛒</i>상점</button><button id="mfr"><i>👫</i>친구<span id="mfrb" hidden>0</span></button><button id="mrec"><i>🏆</i>기록</button><button id="mtut"><i>❓</i>방법</button>
+  </div>
+  <div class="card2 opts">
+    <div><h3>모드</h3><div class="row" id="modesel"></div></div>
+    <div id="diffw"><h3>난이도</h3><div class="row" id="diffsel"></div></div>
+    <div><h3>혼자 하기 인원 (나 + 봇)</h3><div class="row" id="cnt"></div></div>
+    <div id="durw"><h3>경기 시간</h3><div class="row" id="dur"></div></div>
+    <div><h3>장비 모드</h3><div class="row" id="emsolo"></div></div>
+    <div class="row"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
+  </div>
+  <p class="small">PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드</p>
+</div>
+
+<div id="me" class="scr" hidden>
+  <div class="top"><button class="sm back" id="meback">← 메뉴</button><h2>내 정보</h2><span style="width:64px"></span></div>
+  <div class="card2">
+    <p>닉네임</p><p style="font-size:26px;color:#fff" id="mename"></p>
+    <input id="menewname" maxlength="8" placeholder="새 닉네임 (2~8글자)" autocomplete="off">
+    <button class="go" id="menick">닉네임 바꾸기</button>
+    <p class="note" id="menickmsg"></p>
+  </div>
+  <div class="card2">
+    <p>내 계정 코드</p>
+    <div id="mecode">●●●●●-●●●●●</div>
+    <div class="row cen"><button class="sm" id="meshow">코드 보기</button><button class="sm" id="mecopy">복사</button></div>
+    <p class="small">다른 폰이나 PC에서 이 코드를 넣으면 같은 계정(골드·가방·기록)으로 할 수 있어요. 코드는 다른 사람에게 알려 주지 마세요.</p>
+  </div>
+  <div class="card2">
+    <p>언어 · Language</p>
+    <div class="row cen"><button class="pill" id="mlko">한국어</button><button class="pill" id="mlen">English</button></div>
+  </div>
+  <div class="card2">
+    <p>다른 계정 불러오기</p>
+    <input id="meother" maxlength="11" placeholder="XXXXX-XXXXX" autocomplete="off" autocapitalize="characters">
+    <button class="go blue" id="meload">이 코드로 바꾸기</button>
+    <p class="note" id="mecodemsg"></p>
+  </div>
+</div>
+
+<div id="rooms" class="scr" hidden>
+  <div class="top"><button class="sm back" id="rback">← 메뉴</button><h2>친구랑 하기</h2><button class="sm" id="rrefresh">새로고침</button></div>
+  <button class="go gold" id="mkroom">방 만들기</button>
+  <p>참가할 방을 누르세요</p>
+  <div id="rlist"></div>
+  <div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="4" placeholder="방 코드 4자리" autocomplete="off" autocapitalize="characters"><button class="go" id="join" style="flex:none">코드로 참가</button></div>
+  <p class="note" id="mmsg"></p>
+  <p class="small">방장 폰이 게임을 계산하니까, 방장은 화면을 켜 둔 채로 해 주세요.</p>
+</div>
+
+<div id="lobby" class="scr" hidden>
+  <p>방 코드</p>
+  <div id="lcode">----</div>
+  <div class="row cen"><button class="sm" id="linvite">초대 링크 복사</button><button class="sm" id="lleave">나가기</button></div>
+  <p id="linfo"></p>
+  <div id="lplayers"></div>
+  <p id="lbots"></p>
+  <p>내 캐릭터</p>
+  <div id="lchars"></div>
+  <div id="lhost" class="card2">
+    <p>모드</p><div class="row cen" id="lmode"></div>
+    <div id="ldiffw"><p>난이도</p><div class="row cen" id="ldiff"></div></div>
+    <p>전체 인원 (빈자리는 봇)</p><div class="row cen" id="lcnt"></div>
+    <div id="ldurw"><p>경기 시간</p><div class="row cen" id="ldur"></div></div>
+    <p>장비 모드</p><div class="row cen" id="lem"></div>
+    <button id="lstart">시작!</button>
+  </div>
+  <p id="lwait">방장이 시작하기를 기다리는 중…</p>
+</div>
+
+<div id="bag" class="scr" hidden>
+  <div class="top"><button class="sm back" id="bback">← 메뉴</button><h2>가방</h2><span class="goldtag" id="bgoldtag">골드 <span id="bgold">0</span></span></div>
+  <div class="card2">
+    <div id="eqwrap">
+      <div class="col"><div class="eslot"><div id="es_h"></div>모자</div><div class="eslot"><div id="es_a"></div>갑옷</div><div class="eslot"><div id="es_g"></div>장갑</div></div>
+      <canvas id="eqcv"></canvas>
+      <div class="col"><div class="eslot"><div id="es_w"></div>무기</div><div class="eslot"><div id="es_s"></div>신발</div><div class="eslot" style="font-size:11px">방지권<b id="bprot" style="font-weight:400;font-size:20px;color:#fff">0</b></div></div>
+    </div>
+    <div id="estats"></div>
+  </div>
+  <div class="row" style="justify-content:space-between"><div id="bfilt"><button data-f="all">전체</button><button data-f="w">무기</button><button data-f="h">모자</button><button data-f="a">갑옷</button><button data-f="g">장갑</button><button data-f="s">신발</button></div></div>
+  <div class="row" style="justify-content:space-between"><span id="bcount" class="small">0 / 80</span><div class="row"><select id="bsort" aria-label="정렬"><option value="g">등급순</option><option value="lv">강화순</option><option value="new">최근순</option></select><button class="sm" id="bsell">판매하기</button></div></div>
+  <div id="grid"></div>
+  <div id="sellbar" hidden><span id="sellinfo"></span><div class="row"><button class="sm" id="sellall0">일반 전부 선택</button><button class="go gold" id="sellgo">판매</button></div></div>
+</div>
+
+<div id="enh" class="scr" hidden>
+  <div class="top"><button class="sm back" id="enhback">← 가방</button><h2>강화</h2><span class="goldtag">골드 <span id="egold">0</span></span></div>
+  <div class="card2">
+    <div id="enhcard"></div>
+    <p id="enhinfo"></p>
+    <div id="enhrates"></div>
+    <label class="chk"><input type="checkbox" id="eprot"> 파괴 방지권 사용 (보유 <span id="eprotn">0</span>장)</label>
+    <div id="enhres"></div>
+    <button class="go gold" id="enhgo">강화하기</button>
+  </div>
+  <p class="small">+1~3 실패 없음 · +4~6 실패 20% · +7~9 파괴 5% · +10~12 파괴 10% · +13~15 파괴 15%<br>강화할 때마다 주 옵션 +10% · +5·+10·+15 달성 시 추가 옵션 하나가 강해져요</p>
+</div>
+
+<div id="shop" class="scr" hidden>
+  <div class="top"><button class="sm back" id="sback">← 메뉴</button><h2>상점</h2><span class="goldtag">골드 <span id="sgold">0</span></span></div>
+  <p id="sinv" class="small"></p>
+  <button id="sfree" hidden>🎁 무료 뽑기 10회 받기</button>
+  <div class="shopbox">
+    <div class="shopc"><h3>일반 뽑기</h3><p>일반 55 · 레어 28 · 에픽 13 · 유니크 3 · 레전드 1 (%)</p>
+      <button class="go" data-draw="n" data-n="1">1번 뽑기<small></small></button><button class="go" data-draw="n" data-n="11">10+1 뽑기<small></small></button></div>
+    <div class="shopc"><h3>고급 뽑기</h3><p>레어 55 · 에픽 37 · 유니크 6 · 레전드 2 (%)</p>
+      <button class="go gold" data-draw="p" data-n="1">1번 뽑기<small></small></button><button class="go gold" data-draw="p" data-n="11">10+1 뽑기<small></small></button></div>
+  </div>
+  <div class="shopc"><h3>파괴 방지권</h3><p>강화하다 파괴될 때 장비를 지켜 줘요 · 보유 <span id="sprot">0</span>장</p><button class="go blue" id="sbuyprot" style="width:auto">3,000골드에 사기</button></div>
+  <p class="note" id="smsg"></p>
+  <p class="small">필요 없는 장비는 가방 → 판매하기에서 골드로 바꿀 수 있어요.</p>
+</div>
+
+<div id="friends" class="scr" hidden>
+  <div class="top"><button class="sm back" id="frback">← 메뉴</button><h2>친구</h2><span style="width:64px"></span></div>
+  <div class="card2">
+    <p>내 친구 코드 (친구에게 알려 주세요)</p>
+    <div id="frcode">------</div>
+    <div class="row cen"><button class="sm" id="frcopy">복사</button></div>
+    <div class="row" style="flex-wrap:nowrap"><input id="frq" maxlength="11" placeholder="친구 닉네임 또는 친구 코드" autocomplete="off"><button class="go" id="frsearch" style="flex:none">찾기</button></div>
+    <p class="note" id="frmsg"></p>
+    <div id="frres" class="frl"></div>
+  </div>
+  <p id="frgoth" hidden style="color:#fff">받은 친구 신청</p>
+  <div id="frgot" class="frl"></div>
+  <p id="frcount" style="color:#fff">친구</p>
+  <div id="frlist" class="frl"></div>
+</div>
+<div id="rec" class="scr" hidden>
+  <div class="top"><button class="sm back" id="recback">← 메뉴</button><h2>기록</h2><span style="width:64px"></span></div>
+  <div id="recbody"></div>
+</div>
+
+<div id="hud" hidden>
+  <div id="tl" class="panel">
+    <div id="lvrow"><span id="lv">Lv.1</span><div class="bar"><i id="xpb"></i></div></div>
+    <div id="tlc">들고 있는 젤리 <b id="carryv">0</b><span>/100</span></div>
+    <div><span id="bankl2">금고 점수</span> <b id="bankv">0</b></div>
+    <div id="lives" hidden></div>
+    <div id="buffs" hidden style="color:#ffd166;font-size:13px"></div>
+  </div>
+  <div id="timer">4:30</div>
+  <div id="rank" class="panel"></div>
+  <div id="bossbar" hidden><b id="bossn">킹 슬라임</b><div class="bbar"><i id="bossf"></i></div><small id="bossp"></small></div>
+  <div id="feed"></div>
+  <div id="banner"></div>
+  <div id="cards" hidden></div>
+  <div id="bankbar" hidden><i></i></div>
+  <div id="joy" hidden><i></i></div>
+  <div id="items" hidden><button class="it empty" id="i0">빈칸</button><button class="it empty" id="i1">빈칸</button></div>
+  <div id="btns">
+    <button class="rb" id="bAtk">공격</button>
+    <button class="rb" id="bAb"><span id="abn">능력</span><span id="abl" style="font-size:11px">Lv1</span><span class="cd" id="abcd" hidden></span></button>
+    <button class="rb off" id="bBank"><span>🏦 보관</span><span id="bankl" style="font-size:11px"></span></button>
+  </div>
+  <button id="quit">나가기</button>
+</div>
+
+<div id="end" class="scr" hidden>
+  <h2 id="endt">결과</h2>
+  <table><thead><tr id="endh"><th>순위</th><th>이름</th><th>점수</th><th>처치</th><th>훔침</th><th>Lv</th></tr></thead><tbody id="endb"></tbody></table>
+  <div id="reward" hidden></div>
+  <button id="again">다시 하기</button>
+</div>
+
+<div id="det" class="dlg" hidden><div class="dbox"><div id="detbody"></div><div class="row"><button class="go mint" id="deq">장착</button><button class="go gold" id="denh">강화</button></div><div class="row"><button class="go" id="dsell">판매</button><button class="sm" id="dclose" style="background:#eee2d0;color:#5b4a3c">닫기</button></div></div></div>
+<div id="sresbox" class="dlg" hidden><div class="dbox" style="max-width:420px"><p id="sresmsg" style="text-align:center;font-size:24px;margin:0"></p><div id="sres"></div><button class="go gold" id="sresok">확인</button></div></div>
+<div id="codedlg" class="dlg" hidden style="z-index:50"><div class="dbox"><p style="font-size:22px;margin:0;text-align:center;color:#c8264f">내 계정 코드</p><div id="cdcode" style="font-size:30px;letter-spacing:3px;text-align:center;color:#2b1d14"></div><p id="cdmsg" style="margin:0;color:#4a3a2c;text-align:center;line-height:1.5"></p><p class="small" style="margin:0;text-align:center;color:#9a8a7a">코드는 다른 사람에게 알려 주지 마세요 · 내 정보에서 다시 볼 수 있어요</p><div class="row"><button class="go gold" id="cdcopy">복사</button><button class="go mint" id="cdok">저장했어요</button></div><button class="sm" id="cdlater" style="background:#eee2d0;color:#5b4a3c">나중에</button></div></div>
+<div id="coach" hidden><p id="coacht"></p><div class="row"><button class="sm" id="coachskip" style="background:#eee2d0;color:#5b4a3c">안내 그만 보기</button><button class="go" id="coachb" hidden></button></div></div>
+<div id="tut" class="dlg" hidden><div class="dbox" id="tutbox"><img id="tuti" alt=""><h3 id="tutt"></h3><p id="tutd"></p><span id="tutn"></span><div class="row"><button class="sm" id="tutskip" style="color:#5b4a3c;background:#eee2d0">건너뛰기</button><button class="go" id="tutnext">다음</button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

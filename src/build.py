@@ -1,0 +1,20 @@
+import subprocess
+order=['i18n.js','core.js','models.js','items.js','social.js','coop.js','snd.js','r3d.js','net2.js','ui.js']
+js='\n'.join(open(f,encoding='utf-8').read() for f in order)
+js='{\n'+js+'\n}'
+open('/tmp/all.js','w',encoding='utf-8').write(js)
+r=subprocess.run(['node','--check','/tmp/all.js'],capture_output=True,text=True)
+print(r.stderr or 'syntax ok')
+h=open('shell.html',encoding='utf-8').read().replace('/*JS*/',js)
+open('index.html','w',encoding='utf-8').write(h)
+print(len(h))
+# test build
+hook="""
+window.__t={get G(){return G},get MODE(){return MODE},get NET(){return NET},get ACC(){return ACC},get cfg(){return cfg},addXp,ITYPES,makeItem,rawStats,modeStats,genCards,pickCard,act,accSave,botLoadout,get running(){return running}};
+"""
+tj=js.replace("const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};",
+ "const LS={get(k){try{return localStorage.getItem(NS+k)}catch(e){return null}},set(k,v){try{localStorage.setItem(NS+k,v)}catch(e){}},del(k){try{localStorage.removeItem(NS+k)}catch(e){}}};")
+assert tj!=js
+tj='{\nconst NS=location.search;'+tj[2:-2]+hook+'\n}'
+th=open('shell.html',encoding='utf-8').read().replace('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>','<script src="fake.js"></script>').replace('/*JS*/',tj)
+open('/tmp/mt/index.html','w',encoding='utf-8').write(th)
