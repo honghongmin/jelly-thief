@@ -16,7 +16,7 @@ async def main():
     print('warns',await pg.evaluate("__t.G.warns.length"),'players',await pg.evaluate("__t.G.players.map(p=>p.name+':'+Math.round(p.hp)+(p.dead?'X':'')+' dmg'+Math.round(p.dmgB||0)).join(' | ')"),'lives',await pg.evaluate("__t.G.lives"))
     await pg.evaluate("const b=__t.G.mons.find(m=>m.k==='b');b.hp=b.max*.45");await pg.wait_for_timeout(500)
     print('split minis',await pg.evaluate("__t.G.mons.filter(m=>m.mini).length"))
-    await pg.evaluate("const b=__t.G.mons.find(m=>m.k==='b');b.hp=5;__t.G.me.x=b.x+30;__t.G.me.y=b.y");await pg.keyboard.down(' ');await pg.wait_for_timeout(3500);await pg.keyboard.up(' ')
+    await pg.evaluate("const b=__t.G.mons.find(m=>m.k==='b');b.hp=5;__t.G.me.x=b.x+30;__t.G.me.y=b.y");await pg.keyboard.down(' ');await pg.wait_for_timeout(300);print('mid',await pg.evaluate("JSON.stringify({sw:__t.G.me.swingT,cd:__t.G.me.atkCd,kb:!!__t.G.me.kb,stun:__t.G.me.stunT,bank:__t.G.me.bankT,d:Math.round(Math.hypot(__t.G.me.x-__t.G.mons.find(m=>m.k==='b').x,__t.G.me.y-__t.G.mons.find(m=>m.k==='b').y)),air:__t.G.mons.find(m=>m.k==='b').air,ch:__t.G.me.ch,dash:!!__t.G.me.dash})"));await pg.wait_for_timeout(3200);await pg.keyboard.up(' ')
     print('dbg',await pg.evaluate("JSON.stringify({b:__t.G.mons.filter(m=>m.k==='b').map(b=>[b.hp,b.dead,b.gone]),over:__t.G.over,run:__t.running,me:[__t.G.me.dead,Math.round(__t.G.me.hp),__t.G.me.stunT,__t.G.lives],win:__t.G.win,end:document.getElementById('end').hidden})"))
     await pg.wait_for_timeout(2500)
     print('end',await pg.is_visible('#end'),await pg.text_content('#endt'),await pg.text_content('#end table'),await pg.text_content('#reward'))
