@@ -109,6 +109,8 @@ function render(){
  R3.heals.forEach((g,i)=>{const h=G.heals[i];g.visible=!!h&&!(h.t<5&&Math.floor(h.t*6)%2);if(h){g.position.set(wx(h.x),0,wz(h.y));g.userData.h.rotation.y=now*2;g.userData.h.position.y=.6+Math.sin(now*3+i)*.08}});
  const sm=G.storm;R3.stormEdge.visible=!!sm;if(sm){R3.stormEdge.position.set(wx(sm.x),.025,wz(sm.y));R3.stormEdge.scale.set(sm.r/M,sm.r/M,1)}
  r3Bombs(now);r3Warns(now);
+ {const T=R3.T,W=G.wells||[];R3.wl=R3.wl||[];while(R3.wl.length<W.length){const g=new T.Group();const d=flat(mk(new T.CircleGeometry(1,40),bas('#5fe39a',{transparent:true,opacity:.28,depthWrite:false}),0,.035,0));const e=flat(mk(new T.RingGeometry(.94,1,48),bas('#b8ffd4',{transparent:true,opacity:.9,depthWrite:false}),0,.04,0));g.add(d,e);g.userData={d,e};R3.scene.add(g);R3.wl.push(g)}
+  R3.wl.forEach((g,i)=>{const w=W[i];g.visible=!!w;if(!w)return;g.position.set(wx(w.x),0,wz(w.y));const s=w.r/M*(w.t<.4?w.t/.4:1);g.scale.set(s,1,s);g.userData.d.material.opacity=.22+.08*Math.sin(now*4)})}
  const ar=atkRange(me)/M;R3.rng.visible=!me.dead;R3.rng.position.set(wx(me.x),.03,wz(me.y));R3.rng.scale.set(ar,ar,1);R3.rng.material.opacity=me.atkCd>0?.2:.4;R3.rng.material.color.set(me.powT>0?'#ff6b6b':'#ffffff');
  R3.storm.visible=!!sm;if(sm){R3.storm.position.set(wx(sm.x),.02,wz(sm.y));R3.storm.scale.set(sm.r/M,sm.r/M,1);R3.storm.material.opacity=sm.warn>0?.14+Math.sin(now*10)*.06:.38}
  // 슬라임

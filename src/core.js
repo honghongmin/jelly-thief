@@ -18,7 +18,7 @@ const CHARS={
  rabbit:{name:'토끼',role:'기동',col:'#fff3e8',ab:'질주',abCd:5,ult:'번개',desc:'이동속도 +8%'},
  pig:{name:'돼지',role:'파이터',col:'#ffa6bb',ab:'박치기',abCd:8,ult:'폭식왕',desc:'주변 젤리 자동 흡입'},
  octo:{name:'문어',role:'견제',col:'#c77dff',ab:'촉수',abCd:8,ult:'소용돌이',desc:'공격 사거리 +0.5m'},
- duck:{name:'오리',role:'교란',col:'#ffe066',ab:'바꿔치기',abCd:10,ult:'대혼란',desc:'기절·둔화 30% 덜 받음'}
+ duck:{name:'힐러',role:'회복',col:'#7dffb0',ab:'회복의 샘',abCd:12,ult:'',desc:'공격력 -15% · 회복의 샘으로 버팀 (협동에선 동료도 회복)'}
 };
 const CH_IDS=Object.keys(CHARS);
 const GRADES=[{n:'일반',m:1,c:'#9a9aa8',p:.4},{n:'레어',m:1.2,c:'#3d8fe6',p:.33},{n:'에픽',m:1.4,c:'#9b55e8',p:.2},{n:'유니크',m:1.7,c:'#e8a400',p:.05},{n:'레전드',m:2,c:'#ff4d2e',p:.02}];
@@ -48,9 +48,9 @@ const SK={
  oslow:{n:'먹물',b:1.5,c:'octo',d:v=>`끌려온 적 ${r1(v)}초 둔화`},
  orange:{n:'긴 촉수',b:1,c:'octo',d:v=>`촉수 사거리 +${r1(v)}m`},
  osuck:{n:'젤리 흡수',b:30,c:'octo',d:v=>`때리면 ${Math.round(Math.min(90,v))}% 확률로 젤리 1개`},
- dfake:{n:'가짜 젤리',b:3,c:'duck',d:v=>`바꾼 자리에 가짜 젤리 ${Math.round(v)}개`},
- dconf:{n:'혼란의 깃털',b:1,c:'duck',d:v=>`바꾼 적 ${r1(v)}초 조작 반전`},
- dneck:{n:'긴 목',b:1.5,c:'duck',d:v=>`바꿔치기 사거리 +${r1(v)}m`}
+ hwide:{n:'넓은 샘',b:15,c:'duck',d:v=>`회복의 샘 크기 +${Math.round(v)}%`},
+ hpow:{n:'맑은 샘물',b:20,c:'duck',d:v=>`샘 회복량 +${Math.round(v)}%`},
+ hspd:{n:'바람의 축복',b:10,c:'duck',d:v=>`샘 위에서 이동속도 +${Math.round(v)}%`}
 };
 const ITEMS={shoes:'황금 신발',shield:'젤리 보호막',bomb:'폭탄 사탕',magnet:'젤리 자석'};
 const TH=[0,20,45,75,110,150,195,245,300,360];
@@ -85,11 +85,11 @@ function sv(p,id){const s=p.sk[id];return s?CB*SK[id].b*GRADES[s.g].m*s.lv:0}
 function st(p,k){return (p.st&&p.st[k])||0}
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp'))*(1+st(p,'hp')/100))}
 function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='rabbit'?8:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot)b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
-function atkDmg(p,mon){let m=1+st(p,'atk')/100+(p.powT>0?.3:0);if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
+function atkDmg(p,mon){let m=(p.ch==='duck'?.85:1)+st(p,'atk')/100+(p.powT>0?.3:0);if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
 function atkCdOf(p){return Math.max(.55,1.2*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){return 1.5*M+R+(p.ch==='octo'?.5*M:0)+st(p,'range')*M}
 function cdMul(p,ult){return 1-Math.min(40,st(p,'cd')+(ult?st(p,'ultcd'):0))/100}
-function ccMul(p){return 1-Math.min(60,st(p,'ccres')+(p.ch==='duck'?30:0))/100}
+function ccMul(p){return 1-Math.min(60,st(p,'ccres'))/100}
 
 function freeAt(x,y,r){if(x<r||y<r||x>WW-r||y>WH-r)return false;for(const k of ROCKS)if(x>k.x-r&&x<k.x+k.w+r&&y>k.y-r&&y<k.y+k.h+r)return false;return true}
 function randFree(r=R){for(let i=0;i<30;i++){const x=rnd(1.5*M,WW-1.5*M),y=rnd(1.5*M,WH-1.5*M);if(freeAt(x,y,r)&&!G.vaults.some(v=>Math.hypot(v.x-x,v.y-y)<2*M))return{x,y}}return{x:WW/2,y:WH/2}}
@@ -103,7 +103,7 @@ function newGame(humans){
  const n=Math.max(cfg.n,humans.length),mult=n<=3?.6:n<=6?1:1.3;
  G={t:0,dur:cfg.dur,mult,players:[],jel:[],mons:[],decoys:[],fx:[],txt:[],feed:[],boxes:[],vaults:MAPV.map(v=>({x:v.x,y:v.y})),mapId:MAPID,storm:null,rainT:0,acc:0,goldNext:cfg.dur*.39,events:[],evDone:0,leaderT:0,leaderShown:false,over:false,hudT:0,cam:{x:WW/2,y:WH/2},ev:[],sendT:0,gid:'',heals:[],healNext:8,healMax:n<=3?2:n<=6?3:4};
  if(n>=7){const v3=MAPS[MAPID].v3;G.vaults.push({x:v3[0]*M,y:v3[1]*M})}
- G.bombs=[];G.events=[{t:cfg.dur*.28,k:'storm'},{t:cfg.dur*.5,k:Math.random()<.5?'rain':'chest'},{t:cfg.dur*.72,k:'storm'}];
+ G.bombs=[];G.wells=[];G.events=[{t:cfg.dur*.28,k:'storm'},{t:cfg.dur*.5,k:Math.random()<.5?'rain':'chest'},{t:cfg.dur*.72,k:'storm'}];
  humans.forEach((h,i)=>{const p=mkPlayer(i,h.name,h.ch,false);p.pid=h.pid;p.st=h.st||{};p.look=h.look||'';if(!h.local){p.remote=true;p.rin={x:0,y:0,atk:0}}G.players.push(p);if(h.local)G.me=p});
  const used=new Set(humans.map(h=>h.name)),names=NAMES.filter(x=>!used.has(x)).sort(()=>Math.random()-.5);
  for(let i=humans.length;i<n;i++){const b=mkPlayer(i,names[i-humans.length]||('봇'+i),pick(CH_IDS),true);const bl=botLoadout();b.st=bl.st;b.look=bl.look;G.players.push(b)}
@@ -157,7 +157,7 @@ function hurt(att,v,dmg,loot=true){
  if(v.dead||v.protT>0||v.evadeT>0)return false;
  if(v.isDecoy){v.dead=true;sparks(v.x,v.y,'#ccc',10);return true}
  if(v.shield){v.shield=false;ftxt(v.x,v.y-1.6*M,'막음!','#6fb7ff');return true}
- let red=st(v,'dmgred'),front=false;
+ let red=st(v,'dmgred')+(v.inWell?20:0),front=false;
  if(v.uT>0&&v.ch==='turtle')red+=50;
  if(att&&v.ch==='turtle'){let a=Math.atan2(att.y-v.y,att.x-v.x)-v.face;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<1.1){front=true;red+=20+sv(v,'tfront')}}
  dmg*=1-Math.min(60,red)/100;
@@ -235,10 +235,8 @@ function useAbility(p){
  else if(ch==='rabbit'){startDash(p,3*M*(1+L*.04),.18,'rabbit',sv(p,'rkick'))}
  else if(ch==='pig'){startDash(p,2.5*M*(1+L*.03),.2,'pbutt',20*pw)}
  else if(ch==='octo'&&G.coop){let q=null,bd=(4+L*.15+sv(p,'orange'))*M;for(const m of G.mons)if(!m.dead&&m.k!=='b'&&m.k!=='c'){const d=dist(p,m);if(d<bd){bd=d;q=m}}if(!q)return;const a=Math.atan2(p.y-q.y,p.x-q.x),d=dist(p,q)-1.2*M;moveEnt(q,Math.cos(a)*d,Math.sin(a)*d,.45*M);q.cd=Math.max(q.cd,1);ring(q.x,q.y,1*M)}
- else if(ch==='duck'&&G.coop){let q=null,bd=(5+L*.15+sv(p,'dneck'))*M;for(const o of G.players)if(o!==p&&!o.dead){let d=dist(p,o);if(o.hp<maxHp(o)*.5)d*=.5;if(d<bd){bd=d;q=o}}if(!q)return;const ox=p.x,oy=p.y;p.x=q.x;p.y=q.y;q.x=ox;q.y=oy;q.protT=Math.max(q.protT,1);sparks(ox,oy,'#ffe066',10);sparks(p.x,p.y,'#ffe066',10)}
  else if(ch==='octo'){const q=nearestEnemy(p,(4+L*.15+sv(p,'orange'))*M);if(!q)return;const a=Math.atan2(p.y-q.y,p.x-q.x),d=dist(p,q)-1.2*M;if(applyCC(q,'kb',.35,Math.cos(a)*d/.35,Math.sin(a)*d/.35)){if(sv(p,'oslow'))q.slowT=sv(p,'oslow')}p.face=a+Math.PI;ring(q.x,q.y,1*M)}
- else if(ch==='duck'){const q=nearestEnemy(p,(5+L*.15+sv(p,'dneck'))*M);if(!q)return;const ox=p.x,oy=p.y;p.x=q.x;p.y=q.y;q.x=ox;q.y=oy;q.bankT=0;
-  if(sv(p,'dfake'))scatter(ox,oy,Math.round(sv(p,'dfake')),'n',p.id,true);if(sv(p,'dconf'))q.confT=Math.max(q.confT,sv(p,'dconf')*ccMul(q));sparks(ox,oy,'#ffe066',10);sparks(p.x,p.y,'#ffe066',10)}
+ else if(ch==='duck'){const r=(2.5+L*.08)*M*(1+sv(p,'hwide')/100);G.wells.push({x:p.x,y:p.y,r,t:4+L*.1,o:p.id});ring(p.x,p.y,r,true);sparks(p.x,p.y,'#7dffb0',16);sfxAt('heal',p.x,p.y)}
  p.abCd=cd*cdMul(p);sfxAt('dash',p.x,p.y);
 }
 function useUlt(p){
@@ -329,7 +327,7 @@ function botMove(p,dt){
  if(p.atkT&&!p.atkT.dead){const rng=atkRange(p)+(p.atkT.k==='e'?.4*M:p.atkT.k==='b'?1*M:0);
   if(d<rng){if(Math.random()<(G.coop?.12:.3))doAttack(p);}
   else if(!p.atkT.k){p.face=Math.atan2(dy,dx);
-   if(((p.ch==='rabbit'&&d<5*M&&d>2.5*M)||((p.ch==='pig'||p.ch==='turtle')&&d<2.8*M)||(p.ch==='octo'&&d<4*M&&d>2*M)||(p.ch==='duck'&&d<5*M&&Math.random()<.02))&&Math.random()<.25)useAbility(p)}}
+   if(((p.ch==='rabbit'&&d<5*M&&d>2.5*M)||((p.ch==='pig'||p.ch==='turtle')&&d<2.8*M)||(p.ch==='octo'&&d<4*M&&d>2*M)||(p.ch==='duck'&&p.hp<maxHp(p)*.6))&&Math.random()<.25)useAbility(p)}}
  if(p.ch==='fox'&&p.hp<maxHp(p)*.5&&p.lastHit>G.t-.5)useAbility(p);
  if(p.mode==='bank'){if(canBank(p)){startBank(p);return[0,0]}}
  if(p.flee){dx=-dx;dy=-dy}else if(d<.25*M)return[0,0];
@@ -424,6 +422,10 @@ function update(dt){
   for(const p of G.players)if(!p.dead&&dist(p,b)<R2){hurt(null,p,26);if(!p.dead&&!p.kb){const a=Math.atan2(p.y-b.y,p.x-b.x);p.kb={vx:Math.cos(a)*5*M,vy:Math.sin(a)*5*M,t:.15}}}
   for(const m of G.mons)if(!m.dead&&m.k!=='c'&&dist(m,b)<R2){m.hp-=26;m.hitT=.12;if(m.hp<=0){m.dead=true;m.respT=m.k==='e'?35:4;scatter(m.x,m.y,2,'n',-1)}}}}
  G.bombs=G.bombs.filter(b=>b.t>0);
+ for(const p of G.players)p.inWell=false;
+ for(const w of G.wells){w.t-=dt;const o=G.players.find(q=>q.id===w.o);if(!o)continue;const hp=8*(1+sv(o,'hpow')/100);
+  for(const p of G.players){if(p.dead||dist(p,w)>w.r)continue;if(p!==o&&!G.coop)continue;p.inWell=true;p.hp=Math.min(maxHp(p),p.hp+hp*dt);if(p===o&&sv(o,'hspd')&&!p.buffs.some(b=>b.well))p.buffs.push({v:sv(o,'hspd'),t:.3,well:true})}}
+ G.wells=G.wells.filter(w=>w.t>0);
  for(const b of G.boxes)if(!b.on){b.t-=dt;if(b.t<=0)b.on=true}
  for(const h of G.heals)h.t-=dt;G.heals=G.heals.filter(h=>!h.used&&h.t>0);
  if(G.t>=G.healNext){G.healNext=G.t+20;if(G.heals.length<G.healMax){let f=null;for(let i=0;i<20;i++){const c=randFree();if(Math.hypot(c.x-WW/2,c.y-WH/2)>6*M&&!G.heals.some(h=>dist(h,c)<8*M)){f=c;break}}if(f)G.heals.push({x:f.x,y:f.y,t:30,used:false})}}

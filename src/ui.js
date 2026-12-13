@@ -115,7 +115,7 @@ function updKeys(){inp.kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;inp.atk=false;updKeys()});
 
 /* ===== 메뉴 ===== */
-const ABD={fox:'연막: 1.5초 투명 + 빨라짐',turtle:'방패 돌진: 부딪힌 적 밀쳐냄',rabbit:'질주: 앞으로 슝 (5초)',pig:'박치기: 돌진하며 20 피해',octo:'촉수: 4m 안의 적을 끌어옴',duck:'바꿔치기: 가까운 적과 자리 바꿈'};
+const ABD={fox:'연막: 1.5초 투명 + 빨라짐',turtle:'방패 돌진: 부딪힌 적 밀쳐냄',rabbit:'질주: 앞으로 슝 (5초)',pig:'박치기: 돌진하며 20 피해',octo:'촉수: 4m 안의 적을 끌어옴',duck:'회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)'};
 const ULTD={fox:'훔치는 젤리 2배 (5초)',turtle:'받는 피해 -50%, 밀리지 않음',rabbit:'질주 쿨 1초 (5초)',pig:'4m 젤리 흡입 (6초)',octo:'주변 적을 모두 끌어와 기절',duck:'근처 모두의 자리를 섞음'};
 const chBox=$('chars');
 CH_IDS.forEach(id=>{const C=CHARS[id],b=document.createElement('button');b.className='ch';b.dataset.ch=id;
