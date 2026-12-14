@@ -219,7 +219,7 @@ function skSpawn(k,x,y,a,c){
   skAdd('ring','#6fb7ff',.45,(e,u)=>{skFlat(e);const s=.5+u*2;e.o.scale.set(s,s,s);e.o.position.set(X,.05,Z);skFade(e,u,.2)},.7);dust(6,'#b8a58a')}
  else if(k==='taunt'){skAdd('cyl','#ffd166',.7,(e,u)=>{const r=.6+u*4.6;e.o.scale.set(r,.9*(1-u*.5),r);e.o.position.set(X,.45,Z);skFade(e,u,.3)},.5);
   skAdd('ring','#ffd166',.7,(e,u)=>{skFlat(e);const r=.6+u*4.8;e.o.scale.set(r,r,r);e.o.position.set(X,.06,Z);skFade(e,u,.3)},.8)}
- else if(k==='roll'){dust(8,'#c9a26b');for(const da of[-.35,0,.35]){const b=a+da,cb=Math.cos(b),sb=Math.sin(b);skAdd('plane','#fff2a8',.3,(e,u)=>{const L=6.5*Math.min(1,u*3);e.o.scale.set(L,.14,1);e.o.position.set(X+cb*(.6+L/2),.6,Z+sb*(.6+L/2));e.o.rotation.set(-Math.PI/2,0,-b);skFade(e,u,.4)},.75)}}
+ else if(k==='roll'){dust(8,'#c9a26b');for(const da of[-.35,0,.35]){const b=a+da,cb=Math.cos(b),sb=Math.sin(b);skAdd('plane','#fff2a8',.3,(e,u)=>{const L=6.5*Math.min(1,u*3);e.o.scale.set(L,.09,1);e.o.position.set(X+cb*(.6+L/2),.6,Z+sb*(.6+L/2));e.o.rotation.set(-Math.PI/2,0,-b);skFade(e,u,.3)},.5)}}
  else if(k==='dash'){skAdd('plane','#ff5a3a',.5,(e,u)=>{const L=.6+Math.min(1,u*2.5)*2.6;e.o.scale.set(L,1,1);e.o.position.set(X+ca*L/2,.08,Z+sa*L/2);e.o.rotation.set(-Math.PI/2,0,-a);skFade(e,u,.3)},.6);
   for(let i=0;i<3;i++)skAdd('sph','#ff7a4a',.35,(e,u)=>{const d=u*2.5-i*.5;e.o.visible=d>0;const s=.55-i*.12;e.o.scale.set(s,s,s);e.o.position.set(X+ca*d,.6,Z+sa*d);skFade(e,u,.2)},.35);dust(8,'#a8916f')}
  else if(k==='pull'){skAdd('tor','#b46bff',.55,(e,u)=>{e.o.rotation.set(Math.PI/2,0,u*9);const s=1.5-u*1.1;e.o.scale.set(s,s,s);e.o.position.set(X,.5,Z);skFade(e,u,.4)},.9);
