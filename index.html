@@ -269,6 +269,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 .tb{position:relative;width:48px;height:48px;border-radius:50%;background:rgba(30,20,55,.72);font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.25)}
 .tb .bdg,#mfrb{position:absolute;top:-4px;right:-4px;background:var(--berry);border-radius:999px;font-size:12px;min-width:20px;padding:0 5px}
 #mlogo{width:min(78vw,360px)}
+#mevent{background:linear-gradient(#ff8fb4,#ff4f86);color:#fff;border:3px solid #ffd6e4;border-radius:999px;padding:6px 16px;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.25);margin-top:-6px;max-width:90%;text-align:center}
 #mhero>*,#menu>*{flex-shrink:0}
 @media (orientation:landscape) and (max-height:500px){#mlogo{width:min(40vw,240px)}#mside{top:56%}#mbig{width:min(60vw,380px)}}
 #mside{position:absolute;right:10px;top:52%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
@@ -332,6 +333,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <div id="mtop"><button id="mme"><img id="mmeimg" alt=""><span class="mmt"><b id="mname">나</b><span id="mgold">골드 0</span></span></button>
    <div id="mtr"><button id="mfr" class="tb" aria-label="친구">👫<span id="mfrb" hidden>0</span></button><button id="mms" class="tb" aria-label="미션">📋<span id="mmsb" class="bdg" hidden>0</span></button><button id="mset" class="tb" aria-label="설정">⚙️</button></div></div>
   <img class="logo" id="mlogo" src="assets/logo.png" alt="홍알 HONG-R">
+  <div id="mevent" hidden></div>
   <div id="mside"><button id="mbag"><i>🎒</i>가방</button><button id="mshop"><i>🛒</i>상점</button><button id="mrec"><i>🏆</i>기록</button><button id="mtut"><i>❓</i>방법</button></div>
   <div id="mbig"><button id="bsolo">▶ 혼자 하기<small>봇이랑 연습</small></button><button id="bmulti">친구랑 하기<small>방 목록 · 방 만들기</small></button></div>
  </div>
@@ -523,6 +525,9 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
 </div></div>
+<div id="ndlg" class="dlg" hidden style="z-index:47"><div class="dbox" style="max-width:380px;display:flex;flex-direction:column;gap:10px"><p id="ntitle" style="font-size:22px;margin:0;text-align:center;color:#c8264f">공지</p><p id="ntxt" style="white-space:pre-wrap;margin:0;color:var(--ink);font-size:16px;line-height:1.5"></p><button class="go gold" id="nok">확인</button></div></div>
+<div id="mdlg" class="dlg" hidden style="z-index:47"><div class="dbox" style="max-width:360px;display:flex;flex-direction:column;gap:10px;text-align:center"><p style="font-size:24px;margin:0;color:#c8264f">📮 우편 도착</p><p id="mtxt" style="margin:0;color:var(--ink);font-size:16px"></p><p id="mgot" style="margin:0;color:#7a3d00;font-size:17px"></p><button class="go gold" id="mok">받기</button></div></div>
+<div id="bandlg" class="dlg" hidden style="z-index:60"><div class="dbox" style="max-width:340px;text-align:center"><p style="font-size:24px;margin:0;color:#c8264f">이용이 정지된 계정이에요</p><p id="banmsg" style="color:var(--ink)"></p></div></div>
 <div id="codedlg" class="dlg" hidden style="z-index:50"><div class="dbox"><p style="font-size:22px;margin:0;text-align:center;color:#c8264f">내 계정 코드</p><div id="cdcode" style="font-size:30px;letter-spacing:3px;text-align:center;color:#2b1d14"></div><p id="cdmsg" style="margin:0;color:#4a3a2c;text-align:center;line-height:1.5"></p><p class="small" style="margin:0;text-align:center;color:#9a8a7a">코드는 다른 사람에게 알려 주지 마세요 · 내 정보에서 다시 볼 수 있어요</p><div class="row"><button class="go gold" id="cdcopy">복사</button><button class="go mint" id="cdok">저장했어요</button></div><button class="sm" id="cdlater" style="background:#eee2d0;color:#5b4a3c">나중에</button></div></div>
 <div id="coach" hidden><p id="coacht"></p><div class="row"><button class="sm" id="coachskip" style="background:#eee2d0;color:#5b4a3c">안내 그만 보기</button><button class="go" id="coachb" hidden></button></div></div>
 <div id="tut" class="dlg" hidden><div class="dbox" id="tutbox"><img id="tuti" alt=""><h3 id="tutt"></h3><p id="tutd"></p><span id="tutn"></span><div class="row"><button class="sm" id="tutskip" style="color:#5b4a3c;background:#eee2d0">건너뛰기</button><button class="go" id="tutnext">다음</button></div></div></div>
@@ -683,7 +688,7 @@ function st(p,k){return (p.st&&p.st[k])||0}
 const RANGED={rabbit:{r:6.5,sp:18,vs:.9,co:.95,k:0},octo:{r:5.5,sp:13,vs:.85,co:.95,k:1,aoe:1.1}};
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'?.9:1))}
 function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='rabbit'?8:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot)b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
-function atkDmg(p,mon){let m=(p.ch==='duck'?.85:1)+st(p,'atk')/100+(p.powT>0?.3:0);if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
+function atkDmg(p,mon){let m=((p.ch==='duck'?.85:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+(p.powT>0?.3:0);if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
 function atkCdOf(p){return Math.max(.55,1.2*(p.ch==='rabbit'?.8:1)*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){const rg=RANGED[p.ch];if(rg)return rg.r*M+st(p,'range')*M;return 1.5*M+R+st(p,'range')*M}
 function cdMul(p,ult){return 1-Math.min(40,st(p,'cd')+(ult?st(p,'ultcd'):0))/100}
@@ -887,7 +892,7 @@ function useItem(p,i){
 }
 
 /* ===== 성장 ===== */
-function addXp(p,n){n=Math.round(n*(1+st(p,'xp')/100)*(p.xpT>0?2:1));p.xp+=n;
+function addXp(p,n){n=Math.round(n*(1+st(p,'xp')/100)*(p.xpT>0?2:1)*(+LIVE.xp||1));p.xp+=n;
  while(p.lv<10&&p.xp>=TH[p.lv]){p.lv++;sparks(p.x,p.y,'#5fd3a0',14);ftxt(p.x,p.y-2.4*M,'레벨 업!','#5fd3a0',true);sfxFor(p,'lvl');
   if(st(p,'lvheal'))p.hp=maxHp(p);
   if(p.lv%2===0){if(p.cards)p.cardQ++;else genCards(p)}
@@ -1353,6 +1358,39 @@ function poseKChar(o,t,moving,swing,st){
  for(const f of o.anims)f(t);
 }
 
+/* ===== 운영: 원격 설정 · 공지 · 우편 · 정지 ===== */
+const LIVE={gold:1,xp:1,draw:0,dmg:{},msg:''};
+let liveOn=false;
+function liveTab(tab){const d=+LIVE.draw||0;if(!d)return tab;const t=tab.map((p,i)=>i>=2?p*(1+d):p),s=t.reduce((a,b)=>a+b,0)||1;return t.map(p=>p/s)}
+function liveBoot(){
+ if(liveOn||!ACC)return;liveOn=true;
+ netReady().then(()=>{
+  const uid=LS.get('jelly_uid');
+  Net.get(`bans/${uid}`).then(b=>{if(b)liveBan(b)}).catch(()=>{});
+  Net.on('config/live',v=>{Object.assign(LIVE,{gold:1,xp:1,draw:0,dmg:{},msg:''},v||{});liveMsg()});
+  Net.on('config/notice',v=>{if(v&&v.text&&v.at&&ACC.noticeAt!==v.at)liveNotice(v)});
+  Net.on(`mail/${uid}`,v=>{if(v)for(const id in v)liveClaim(id,v[id],`mail/${uid}/${id}`)});
+  Net.on('mail/_all',v=>{if(v)for(const id in v){const m=v[id];if(m&&(m.at||0)>=(ACC.created||0))liveClaim(id,m,null)}});
+ }).catch(()=>{});
+}
+function liveMsg(){const el=$('mevent');if(!el)return;el.hidden=!LIVE.msg;el.textContent=LIVE.msg||''}
+function liveBan(b){const d=$('bandlg');$('banmsg').textContent=(b&&b.why)?`사유: ${b.why}`:'';d.hidden=false;running=false}
+function liveNotice(v){$('ntxt').textContent=v.text;$('ntitle').textContent=v.title||'공지';$('ndlg').hidden=false;$('nok').onclick=()=>{$('ndlg').hidden=true;ACC.noticeAt=v.at;accSave()}}
+const MAILQ=[];
+function liveClaim(id,m,path){
+ ACC.mailSeen=ACC.mailSeen||{};if(ACC.mailSeen[id]){if(path)Net.remove(path);return}
+ ACC.mailSeen[id]=Date.now();const got=[];
+ if(m.gold){ACC.gold=Math.max(0,ACC.gold+Math.round(+m.gold||0));got.push(`골드 ${m.gold>0?'+':''}${gnum(+m.gold)}`)}
+ if(m.prot){ACC.prot=Math.max(0,(ACC.prot||0)+(+m.prot||0));got.push(`방지권 ${m.prot>0?'+':''}${m.prot}`)}
+ if(Array.isArray(m.items))for(const x of m.items){if(!ITYPES[x.t])continue;if(invList().length>=INV_MAX){ACC.gold+=200;continue}const it=makeItem(x.t,Math.max(0,Math.min(4,x.g|0)));ACC.inv[it.id]=it;got.push(`${IG[it.g].n} ${ITYPES[x.t].n}`)}
+ if(m.name&&String(m.name).length>=2){ACC.name=String(m.name).slice(0,8);NICK=ACC.name;got.push(`닉네임이 '${ACC.name}'(으)로 바뀌었어요`)}
+ const ks=Object.keys(ACC.mailSeen);if(ks.length>200){ks.sort((a,b)=>ACC.mailSeen[a]-ACC.mailSeen[b]).slice(0,ks.length-200).forEach(k=>delete ACC.mailSeen[k])}
+ accSave(true);if(path)Net.remove(path);
+ MAILQ.push({msg:m.msg||'운영자 선물이 도착했어요',got});liveMailShow();try{menuRefresh()}catch(e){}
+}
+function liveMailShow(){if(!$('mdlg').hidden||!MAILQ.length)return;const q=MAILQ.shift();$('mtxt').textContent=q.msg;$('mgot').textContent=q.got.join(' · ');$('mdlg').hidden=false;sfx('card');
+ $('mok').onclick=()=>{$('mdlg').hidden=true;liveMailShow()}}
+
 /* ===== 장비 데이터 ===== */
 const PARTS=[{k:'w',n:'무기',main:'atk'},{k:'h',n:'모자',main:'cd'},{k:'a',n:'갑옷',main:'hp'},{k:'g',n:'장갑',main:'drop'},{k:'s',n:'신발',main:'spd'}];
 const PART_EMO={w:'🗡️',h:'🎩',a:'🦺',g:'🧤',s:'👟'};
@@ -1381,7 +1419,7 @@ function makeItem(type,g){
  if(g===4)it.sp=pick(SPECIALS);
  return it;
 }
-function rollItem(tab){const r=Math.random();let a=0,g=0;for(let i=0;i<5;i++){a+=tab[i];if(r<a){g=i;break}}return makeItem(pick(Object.keys(ITYPES)),g)}
+function rollItem(tab){tab=liveTab(tab);const r=Math.random();let a=0,g=0;for(let i=0;i<5;i++){a+=tab[i];if(r<a){g=i;break}}return makeItem(pick(Object.keys(ITYPES)),g)}
 function mainVal(it){return r1(MAINB[it.g]*(1+it.lv*.1))}
 function itemRaw(it){const o={},add=(k,v)=>o[k]=r1((o[k]||0)+v);const P=PART[ITYPES[it.t].p];add(P.main,mainVal(it));for(const k in ITYPES[it.t].sig)add(k,ITYPES[it.t].sig[k]);for(const[k,v]of it.o)add(k,v);if(it.sp)o[it.sp]=1;return o}
 function rawStats(items){const o={};for(const it of items){if(!it)continue;const r=itemRaw(it);for(const k in r)o[k]=r1((o[k]||0)+r[k])}return o}
@@ -1424,7 +1462,7 @@ async function accBoot(){
  if(!LANG){showScreen('langsel');return}
  showScreen('start');
 }
-function afterLogin(){cfg.em=ACC.em||'basic';cfg.ch=ACC.ch||'fox';cfg.mode=ACC.mode||'vs';cfg.diff=ACC.diff||'normal';optSync();NICK=ACC.name;myPub();menuRefresh();showScreen('menu');socialBoot();if(!ACC.tut)showTut(guideShow)}
+function afterLogin(){setTimeout(liveBoot,0);cfg.em=ACC.em||'basic';cfg.ch=ACC.ch||'fox';cfg.mode=ACC.mode||'vs';cfg.diff=ACC.diff||'normal';optSync();NICK=ACC.name;myPub();menuRefresh();showScreen('menu');socialBoot();if(!ACC.tut)showTut(guideShow)}
 $('stgo').addEventListener('click',()=>{
  const n=$('stname').value.trim().slice(0,8);if(n.length<2){$('stmsg').textContent='닉네임은 2~8글자로 정해 주세요';return}
  const uid=genUid();LS.set('jelly_uid',uid);ACC=newAcc(n);accSave(true);sfx('lvl');afterLogin();showCode(true);
@@ -1591,7 +1629,7 @@ function grantRewards(rows){
   if(it){const b=document.createElement('button');b.className='chestb';b.textContent='보상 상자 열기';
    b.addEventListener('click',()=>{const card=document.createElement('div');card.className='rwc';card.style.borderColor=IG[it.g].c;card.append(itemCell(it));const n=document.createElement('b');n.textContent=ITYPES[it.t].n;const s=document.createElement('small');s.textContent=`${IG[it.g].n} · 가방에 들어갔어요`;card.append(n,s);b.replaceWith(card);sfx('chest')},{once:true});box.append(b)}
   box.hidden=false;return}
- const rank=i+1,row=rows[i];let gold=150+(rank===1?300:rank<=3?150:0);gold=Math.round(gold*(1+(st(G.me,'gold')||0)/100));ACC.gold+=gold;
+ const rank=i+1,row=rows[i];let gold=150+(rank===1?300:rank<=3?150:0);gold=Math.round(gold*(1+(st(G.me,'gold')||0)/100)*(+LIVE.gold||1));ACC.gold+=gold;
  let it=null,ref=0;if(invList().length<INV_MAX){it=rollItem(DRAW.n.p);ACC.inv[it.id]=it}else{ref=200;ACC.gold+=ref}
  const R=ACC.rec;R.g++;if(rank===1)R.w++;R.best=Math.max(R.best,row[2]);R.steal+=row[4];R.kill+=row[3];
  const c=G.me.ch;R.ch[c]=R.ch[c]||[0,0];R.ch[c][0]++;if(rank===1)R.ch[c][1]++;
@@ -1848,7 +1886,7 @@ function coopRewards(rows){
  const D=DIFF[G.diff],team=G.players.reduce((a,p)=>a+p.bank,0);let gold,it=null;
  if(G.win){gold=D.gold+Math.round(team/2);if(invList().length<INV_MAX){it=rollItem(D.tab);ACC.inv[it.id]=it}else gold+=200}
  else gold=100+Math.round(team/4);
- gold=Math.round(gold*(1+(st(G.me,'gold')||0)/100));ACC.gold+=gold;
+ gold=Math.round(gold*(1+(st(G.me,'gold')||0)/100)*(+LIVE.gold||1));ACC.gold+=gold;
  const R=ACC.rec;R.coop=R.coop||{};const c=R.coop[G.diff]=R.coop[G.diff]||{p:0,c:0,best:0};c.p++;if(G.win){c.c++;const t=Math.round(G.clearT||0);if(!c.best||t<c.best)c.best=t}
  return{gold,it};
 }
@@ -2260,7 +2298,7 @@ function netReady(){
  if(Net.db)return Promise.resolve();
  if(window.__FAKE_NET){Net.db=window.__FAKE_NET;return Promise.resolve()}
  const c=getFb();if(!c)return Promise.reject(new Error('nocfg'));
- if(!netP)netP=loadScript(FBV+'firebase-app-compat.js').then(()=>loadScript(FBV+'firebase-database-compat.js')).then(()=>{if(!firebase.apps.length)firebase.initializeApp(c);Net.db=firebase.database()});
+ if(!netP)netP=loadScript(FBV+'firebase-app-compat.js').then(()=>Promise.all([loadScript(FBV+'firebase-database-compat.js'),loadScript(FBV+'firebase-auth-compat.js').catch(()=>{})])).then(()=>{if(!firebase.apps.length)firebase.initializeApp(c);Net.db=firebase.database();if(!firebase.auth)return;const a=firebase.auth();if(a.currentUser)return;return Promise.race([new Promise(r=>{const u=a.onAuthStateChanged(x=>{if(x){u();r()}})}).then(()=>{}),a.signInAnonymously().then(()=>{}),new Promise(r=>setTimeout(r,5000))]).catch(e=>console.warn('auth',e))});
  return netP.catch(e=>{netP=null;throw e});
 }
 function shareLink(code){return location.origin+location.pathname+(code?'#r='+code:'')}
