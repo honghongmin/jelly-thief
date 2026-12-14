@@ -184,6 +184,7 @@ function makeSlime(k,col){
 /* ----- 아이콘 ----- */
 function iconOf(type,g){
  const key=type+g;if(MDL.icons[key])return MDL.icons[key];if(!MDL.ok)return '';
+ if(typeof KC!=='undefined'&&KC.ok){try{return MDL.icons[key]=kcIcon(type,g)}catch(e){}}
  try{
   const T=MDL.T;if(!MDL.iren){MDL.iren=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});MDL.iren.setSize(128,128,false);MDL.iscene=new T.Scene();MDL.iscene.add(new T.HemisphereLight(0xffffff,0x8a78b8,.7));const d=new T.DirectionalLight(0xffffff,.6);d.position.set(2,3,4);MDL.iscene.add(d);MDL.icam=new T.PerspectiveCamera(30,1,.01,50)}
   const prev=ANIMS;ANIMS=[];const o=makeItemModel(type,g);const an=ANIMS;ANIMS=prev;for(const f of an)f(1);

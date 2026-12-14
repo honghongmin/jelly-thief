@@ -15,7 +15,7 @@ function kcLoad(){
  if(KC.tried||!window.THREE||!THREE.GLTFLoader)return;KC.tried=true;
  const L=new THREE.GLTFLoader(),get=u=>new Promise((res,rej)=>L.load(KDIR+u,res,undefined,rej));
  const ms=['Knight','Barbarian','Rogue','Rogue_Hooded','Mage','Ranger'],as=['a_gen','a_move','a_adv','a_melee','a_ranged','a_sim'];
- const ws=[...new Set(Object.values(KCLS).flatMap(c=>c.r.concat(c.l)))];
+ const ws=[...new Set(Object.values(KCLS).flatMap(c=>c.r.concat(c.l)).concat(['axe_1handed','shield_round_barbarian']))];
  Promise.all([...ms.map(n=>get(n+KEXT).then(g=>KC.base[n]=g.scene)),...as.map(n=>get(n+KEXT).then(g=>{for(const c of g.animations)KC.clips[c.name]=c})),...ws.map(n=>get('w_'+n+KEXT).then(g=>KC.weap[n]=g.scene))])
  .then(()=>{kcPrep();KC.ok=true;KC.v='k';MDL.icons={};if(typeof menuRefresh==='function')try{menuRefresh()}catch(e){}})
  .catch(e=>{console.warn('캐릭터 불러오기 실패',e)});
@@ -66,6 +66,16 @@ function kcOutfit(m,C,L,sc){
  const G2=L.g&&OUTF[L.g.t];if(G2){if(G2.arms)part('g',G2.arms,['ArmLeft','ArmRight']);if(G2.tint)for(const n of G2.tint[0]){const o=own(n);if(o)o.material.color.setHex(G2.tint[1])}}
  const S=L.s&&OUTF[L.s.t];if(S&&S.legs)part('s',S.legs,['LegLeft','LegRight']);
 }
+const WICON={dagger:['dagger'],pdagger:['dagger',0x7dff9a],ksword:['sword_1handed'],kshield:['shield_badge_color',0x8fc4ff],hbow:['bow_withString'],rbow:['bow_withString',0xffd36a],gaxe:['axe_2handed'],haxe:['axe_1handed'],staff:['staff'],wand:['wand',0xe0a8ff],book:['spellbook_open'],fstaff:['staff',0xa8ffd6]};
+function kcIcon(type,g){
+ const T=THREE,P=ITYPES[type]&&ITYPES[type].p;if(!P)return '';
+ if(!MDL.iren){MDL.iren=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});MDL.iren.setSize(128,128,false);MDL.iscene=new T.Scene();MDL.iscene.add(new T.HemisphereLight(0xffffff,0x8a78b8,.75));const d=new T.DirectionalLight(0xffffff,.6);d.position.set(2,3,4);MDL.iscene.add(d);MDL.icam=new T.PerspectiveCamera(30,1,.01,50)}
+ let o,c,sz;
+ if(P==='w'){const W=WICON[type]||['dagger'];o=kcClone(KC.weap[W[0]]);o.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,0);if(W[1])x.material.color.setHex(W[1])}});o.rotation.set(0,.6,-.75);const g0=new T.Group();g0.add(o);o=g0;MDL.iscene.add(o);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o);c=b.getCenter(new T.Vector3());sz=b.getSize(new T.Vector3()).length()*.62}
+ else{const look=['-','-','-','-','-'];look['whags'.indexOf(P)]=type+'.'+g;const k=makeKChar(P==='a'||P==='h'?'fox':'fox',look.join('|'));o=k.root;o.rotation.y=P==='g'?.5:.25;MDL.iscene.add(o);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o),H=b.max.y-b.min.y,y0=b.min.y;
+  const F={h:[.82,.36],a:[.47,.4],g:[.47,.52],s:[.13,.32]}[P];c=new T.Vector3((b.min.x+b.max.x)/2,y0+H*F[0],(b.min.z+b.max.z)/2);sz=H*F[1]}
+ MDL.icam.position.set(c.x,c.y+sz*.12,c.z+sz*2.1);MDL.icam.lookAt(c);
+ MDL.iren.render(MDL.iscene,MDL.icam);const url=MDL.iren.domElement.toDataURL();MDL.iscene.remove(o);return url}
 function makeKChar(ch,look){
  const T=THREE,C=KCLS[ch]||KCLS.fox,L=typeof look==='string'?parseLook(look):(look||{});
  const anims=[];const prev=ANIMS;ANIMS=anims;
@@ -74,8 +84,8 @@ function makeKChar(ch,look){
  m.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint);x.castShadow=true;x.frustumCulled=false;}});
  const hr=kcFind(m,'handslotr'),hl=kcFind(m,'handslotl'),head=kcFind(m,'head'),chest=kcFind(m,'chest'),fl=kcFind(m,'footl'),fr=kcFind(m,'footr'),wl=kcFind(m,'handl'),wr=kcFind(m,'handr');
  try{kcOutfit(m,C,L,sc)}catch(e){console.warn('outfit',e)}
- const wg=L.w?L.w.g:0,WTC={pdagger:0x7dff9a,kshield:0x8fc4ff,rbow:0xffd36a,haxe:0xff9a7a,wand:0xe0a8ff,fstaff:0xa8ffd6},wtc=L.w&&WTC[L.w.t];const wtint=w=>{if(wtc)w.traverse(x=>{if(x.isMesh&&x.material&&x.material.color)x.material.color.setHex(wtc)})};
- for(const n of C.r){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint&&0);x.castShadow=true}});if(!(L.w&&L.w.t==='kshield'))wtint(w);if(wg>=2)glowFx(w,wg,.6,.4);kcAttach(hr,w,sc,m)}
+ const wg=L.w?L.w.g:0,WTC={pdagger:0x7dff9a,kshield:0x8fc4ff,rbow:0xffd36a,wand:0xe0a8ff,fstaff:0xa8ffd6},wtc=L.w&&WTC[L.w.t];const wtint=w=>{if(wtc)w.traverse(x=>{if(x.isMesh&&x.material&&x.material.color)x.material.color.setHex(wtc)})};
+ for(const n0 of C.r){const n=L.w&&L.w.t==='haxe'&&n0==='axe_2handed'&&KC.weap.axe_1handed?'axe_1handed':n0;const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint&&0);x.castShadow=true}});if(!(L.w&&L.w.t==='kshield'))wtint(w);if(wg>=2)glowFx(w,wg,.6,.4);kcAttach(hr,w,sc,m)}
  for(const n of C.l){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,0);x.castShadow=true}});if(!C.r.length||L.w&&L.w.t==='kshield')wtint(w);if(wg>=2&&!C.r.length)glowFx(w,wg,.6,.4);kcAttach(hl,w,sc,m)}
  // 모자·갑옷·장갑·신발은 KayKit 모델 고유 외형을 유지 (등급은 무기 빛으로 표시)
  ANIMS=prev;
