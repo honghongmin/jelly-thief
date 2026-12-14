@@ -1295,16 +1295,12 @@ function makeKChar(ch,look){
  const anims=[];const prev=ANIMS;ANIMS=anims;
  const root=new T.Group(),body=new T.Group();root.add(body);
  const src=KC.base[C.m];const m=kcClone(src);const H=1.42,sc=H/(src.userData.h||2.4);m.scale.setScalar(sc);body.add(m);
- m.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint);x.castShadow=true;x.frustumCulled=false;if(C.hide.includes(x.name)&&L.h)x.visible=false}});
+ m.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint);x.castShadow=true;x.frustumCulled=false;}});
  const hr=kcFind(m,'handslotr'),hl=kcFind(m,'handslotl'),head=kcFind(m,'head'),chest=kcFind(m,'chest'),fl=kcFind(m,'footl'),fr=kcFind(m,'footr'),wl=kcFind(m,'handl'),wr=kcFind(m,'handr');
  const wg=L.w?L.w.g:0;
  for(const n of C.r){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint&&0);x.castShadow=true}});if(wg>=2)glowFx(w,wg,.6,.4);kcAttach(hr,w,sc,m)}
  for(const n of C.l){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,0);x.castShadow=true}});if(wg>=2&&!C.r.length)glowFx(w,wg,.6,.4);kcAttach(hl,w,sc,m)}
- // 장비(모자·갑옷·장갑·신발): 기존 등급 모델을 뼈에 붙임
- if(L.h&&head){const h=makeItemModel(L.h.t,L.h.g);const g=new T.Group();g.add(h);h.position.y=KSZ.hy/KSZ.h;kcAttach(head,g,KSZ.h,m);g.userData.k='h'}
- if(L.a&&chest){const a=makeItemModel(L.a.t,L.a.g);const g=new T.Group();g.add(a);a.position.y=KSZ.ay/KSZ.a;kcAttach(chest,g,KSZ.a,m)}
- if(L.g){for(const b of[wl,wr])if(b){const it=makeItemModel(L.g.t,L.g.g);const g=new T.Group();g.add(it);kcAttach(b,g,KSZ.g,m)}}
- if(L.s){for(const b of[fl,fr])if(b){const it=makeItemModel(L.s.t,L.s.g);const g=new T.Group();g.add(it);kcAttach(b,g,KSZ.s,m)}}
+ // 모자·갑옷·장갑·신발은 KayKit 모델 고유 외형을 유지 (등급은 무기 빛으로 표시)
  ANIMS=prev;
  const mix=new T.AnimationMixer(m),acts={};
  const act=n=>{if(acts[n])return acts[n];const c=KC.clips[n];if(!c)return null;const a=mix.clipAction(c);acts[n]=a;return a};
