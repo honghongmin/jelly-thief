@@ -145,6 +145,8 @@ optSync();
 $('bsolo').addEventListener('click',()=>{sfx('click');startSolo()});
 $('bmulti').addEventListener('click',()=>{sfx('click');mmsg('');openRooms()});
 $('mme').addEventListener('click',()=>{sfx('click');openMe()});
+$('mdown').addEventListener('click',()=>{sfx('click');$('mprep').scrollIntoView({behavior:'smooth'})});
+$('mset').addEventListener('click',()=>{sfx('click');document.querySelector('#menu .opts').scrollIntoView({behavior:'smooth',block:'center'})});
 $('mbag').addEventListener('click',()=>{sfx('click');openBag()});
 $('mshop').addEventListener('click',()=>{sfx('click');openShop()});
 $('mrec').addEventListener('click',()=>{sfx('click');openRec()});

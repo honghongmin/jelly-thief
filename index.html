@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>젤리 대소동</title>
+<title>홍알</title>
+<link rel="icon" href="assets/fav.png">
+<link rel="apple-touch-icon" href="assets/icon180.png">
+<link rel="manifest" href="assets/manifest.json">
+<meta name="theme-color" content="#3a7bd5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -247,6 +251,36 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #coach .row{justify-content:flex-end}
 .hl{outline:4px solid var(--gold)!important;outline-offset:3px;border-radius:14px;animation:hlp 1s infinite}
 @keyframes hlp{50%{outline-color:#fff}}
+/* 홍알 title style */
+#langsel,#start,#menu{background:#3a7bd5}
+#langsel::before,#start::before,#menu::before{content:'';position:fixed;inset:0;background:url(assets/bg.jpg) center 72%/cover no-repeat;z-index:-1}
+.logo{width:min(82vw,380px);height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));margin-top:4px}
+.tagl{color:#fff!important;background:rgba(35,20,70,.72);padding:6px 16px;border-radius:999px;font-size:16px!important}
+#start .card2,#langsel>p{background:rgba(35,20,70,.78);backdrop-filter:blur(6px)}
+#langsel>p{padding:6px 14px;border-radius:999px;color:#fff}
+#menu{gap:0;padding-left:0;padding-right:0}
+#mhero{position:relative;width:100%;max-width:560px;min-height:calc(100svh - max(16px,env(safe-area-inset-top)) - 10px);display:flex;flex-direction:column;align-items:center;padding:0 12px 14px;gap:10px}
+#mtop{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#mme{display:flex;align-items:center;gap:8px;background:rgba(30,20,55,.72);border-radius:999px;padding:4px 16px 4px 4px;min-height:52px;text-align:left;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+#mme img{width:44px;height:44px;border-radius:50%;background:#ffe9a8;border:3px solid var(--gold)}
+.mmt{display:flex;flex-direction:column;line-height:1.15}.mmt b{font-weight:400;font-size:17px;color:#fff}.mmt span{font-size:13px;color:var(--gold)}
+#mtr{display:flex;gap:6px}
+.rb{position:relative;width:48px;height:48px;border-radius:50%;background:rgba(30,20,55,.72);font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.25)}
+.rb .bdg,#mfrb{position:absolute;top:-4px;right:-4px;background:var(--berry);border-radius:999px;font-size:12px;min-width:20px;padding:0 5px}
+#mlogo{width:min(78vw,360px)}
+#mside{position:absolute;right:10px;top:52%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+#mside button{display:flex;align-items:center;gap:6px;background:rgba(30,20,55,.75);border-radius:16px;padding:7px 14px 7px 8px;font-size:16px;color:#fff;min-height:46px;box-shadow:0 3px 8px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.2)}
+#mside i{font-style:normal;font-size:22px;line-height:1}
+#mbig{margin-top:auto;width:min(86vw,380px);display:flex;flex-direction:column;gap:12px}
+#mbig button{border-radius:999px;padding:12px 10px;font-size:26px;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+#mbig small{font-size:13px;opacity:.85}
+#bsolo{background:linear-gradient(#ffe066,#ffb21e);color:#5a3200;border:4px solid #fff3c4;box-shadow:0 6px 0 #c77a00,0 10px 16px rgba(0,0,0,.3)}
+#bmulti{background:linear-gradient(#ff8fb4,#ff4f86);color:#fff;border:4px solid #ffd6e4;box-shadow:0 6px 0 #b8305f,0 10px 16px rgba(0,0,0,.3);font-size:22px!important}
+#mdown{background:rgba(30,20,55,.7);border-radius:999px;padding:8px 18px;font-size:15px;color:#fff;margin-top:4px}
+#mprep{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 12px 0;background:linear-gradient(rgba(35,20,70,.0),rgba(35,20,70,.85) 60px);}
+#mprep .card2{background:rgba(45,27,78,.88)}
+#mprep .ch{background:rgba(45,27,78,.88)}
+#mprep .ch[aria-pressed=true]{background:var(--grape3)}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold);z-index:60;background:var(--grape)}
 </style>
 </head>
@@ -256,14 +290,14 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="loading">젤리 굽는 중…</div>
 
 <div id="langsel" class="scr" hidden style="justify-content:center">
-  <h1 style="font-size:44px;margin:0;color:var(--gold);font-weight:400;text-align:center">젤리 대소동<br><span style="font-size:28px">Jelly Rumble</span></h1>
+  <img class="logo" src="assets/logo.png" alt="홍알 HONG-R">
   <p style="font-size:18px">언어를 고르세요 · Choose your language</p>
   <button class="go gold" id="lgko" style="font-size:22px">한국어</button>
   <button class="go blue" id="lgen" style="font-size:22px">English</button>
 </div>
 <div id="start" class="scr" hidden>
-  <h1>젤리 대소동</h1>
-  <p>젤리를 모으고, 털고, 금고에 숨겨라!</p>
+  <img class="logo" src="assets/logo.png" alt="홍알 HONG-R">
+  <p class="tagl">젤리를 모으고, 털고, 금고에 숨겨라!</p>
   <div class="card2">
     <p style="color:#fff;font-size:18px">닉네임을 정해 주세요</p>
     <input id="stname" maxlength="8" placeholder="2~8글자" autocomplete="off">
@@ -279,14 +313,17 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 </div>
 
 <div id="menu" class="scr" hidden>
-  <div id="mtop"><button id="mme"><img id="mmeimg" alt=""><span id="mname">나</span></button><span class="goldtag" id="mgold">골드 0</span></div>
-  <h1>젤리 대소동</h1>
+ <div id="mhero">
+  <div id="mtop"><button id="mme"><img id="mmeimg" alt=""><span class="mmt"><b id="mname">나</b><span id="mgold">골드 0</span></span></button>
+   <div id="mtr"><button id="mfr" class="rb" aria-label="친구">👫<span id="mfrb" hidden>0</span></button><button id="mms" class="rb" aria-label="미션">📋<span id="mmsb" class="bdg" hidden>0</span></button><button id="mset" class="rb" aria-label="설정">⚙️</button></div></div>
+  <img class="logo" id="mlogo" src="assets/logo.png" alt="홍알 HONG-R">
+  <div id="mside"><button id="mbag"><i>🎒</i>가방</button><button id="mshop"><i>🛒</i>상점</button><button id="mrec"><i>🏆</i>기록</button><button id="mtut"><i>❓</i>방법</button></div>
+  <div id="mbig"><button id="bsolo">▶ 혼자 하기<small>봇이랑 연습</small></button><button id="bmulti">친구랑 하기<small>방 목록 · 방 만들기</small></button></div>
+  <button id="mdown">캐릭터 · 모드 고르기 ▼</button>
+ </div>
+ <div id="mprep">
   <div id="chars"></div>
   <p id="chinfo"></p>
-  <div id="mbig"><button id="bsolo">혼자 하기<small>봇이랑 연습</small></button><button id="bmulti">친구랑 하기<small>방 목록 · 방 만들기</small></button></div>
-  <div id="mgrid">
-    <button id="mbag"><i>🎒</i>가방</button><button id="mshop"><i>🛒</i>상점</button><button id="mms"><i>📋</i>미션<span id="mmsb" class="bdg" hidden>0</span></button><button id="mfr"><i>👫</i>친구<span id="mfrb" hidden>0</span></button><button id="mrec"><i>🏆</i>기록</button><button id="mtut"><i>❓</i>방법</button>
-  </div>
   <div class="card2 opts">
     <div><h3>모드</h3><div class="row" id="modesel"></div></div>
     <div id="diffw"><h3>난이도</h3><div class="row" id="diffsel"></div></div>
@@ -296,6 +333,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div class="row"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
   </div>
   <p class="small">PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드</p>
+ </div>
 </div>
 
 <div id="me" class="scr" hidden>
@@ -473,7 +511,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 const LANG=(()=>{try{return localStorage.getItem((typeof NS!=='undefined'?NS:'')+'jelly_lang')||''}catch(e){return ''}})();
 const EN={
 '초':'s','장':'','개':'','나':'Me','봇':'Bot','명':'','토끼':'Rabbit','경기':'Games','거절':'Decline','금고':'Vault','파괴':'Destroy','촉수':'Tentacle','강화':'Upgrade','수락':'Accept','훔침':'Stolen','찾기':'Search','희귀':'Rare','여우':'Fox','가방':'Bag','삭제':'Remove','신발':'Shoes','연막':'Smoke','갑옷':'Armor','확인':'OK','조끼':'Vest','질주':'Dash','왕관':'Crown','승률':'Win %','장비':'Gear','먹물':'Ink','헬멧':'Helmet','복사':'Copy','황금':'Gold','전체':'All','보관':'Bank','장화':'Rain Boots','친구':'Friends','레어':'Rare','방법':'Help','1위':'1st','모자':'Hat','다음':'Next','탱커':'Tank','신청':'Add','이름':'Name','기동':'Speed','약탈':'Thief','견제':'Control','흡혈':'Lifesteal','연타':'Rapid Hits','처치':'KOs','교란':'Trickster','전설':'Legendary','실패':'Fail','판매':'Sell','무기':'Weapon','능력':'Skill','망토':'Cape','장갑':'Gloves','닫기':'Close','성공':'Success','에픽':'Epic','요새':'Fortress','순위':'Rank','골드':'Gold','영웅':'Epic','점수':'Score','철갑':'Iron Shell','문어':'Octopus','분노':'Rage','일반':'Common','기록':'Records','잔상':'Afterimage','힐팩':'Heal','폭식':'Gluttony','장착':'Equip','공격':'Attack','결과':'Results','빈칸':'Empty','번개':'Lightning','돼지':'Pig','궁극':'Ultimate','상점':'Shop','오리':'Duck','참가':'Join','효과음':'Sound FX','뚝딱…':'Clink…','박치기':'Headbutt','후드티':'Hoodie','유니크':'Unique','레전드':'Legend','방지권':'Shields','닉네임':'Nickname','대혼란':'Chaos','공격력':'Attack','기절!':'Stunned!','대도둑':'Master Thief','최근순':'Newest','폭식왕':'Glutton King','운동화':'Sneakers','강화순':'By level','무제한':'Unlimited','가속!':'Boost!','파이터':'Fighter','시작!':'Start!','나가기':'Leave','거북이':'Turtle','배경음':'Music','막음!':'Blocked!','긴 목':'Long Neck','경험치':'XP','뿅망치':'Squeaky Hammer','털모자':'Beanie','신청함':'Sent','로비로':'Back to lobby','등급순':'By grade','넓은 코':'Big Snout','판매하기':'Sell','새로고침':'Refresh','복사됨!':'Copied!','내 정보':'My Info','프라이팬':'Frying Pan','방 코드':'Room code','← 메뉴':'← Menu','시작하기':'Start','고무장갑':'Rubber Gloves','건너뛰기':'Skip','권투장갑':'Boxing Gloves','구명조끼':'Life Vest','잽싼 손':'Quick Hands','강화하기':'Upgrade','게임 중':'In game','가시장갑':'Spiked Gloves','← 가방':'← Bag','이동속도':'Move speed','총 처치':'Total KOs','야구모자':'Baseball Cap','바꿔치기':'Swap','생선 검':'Fish Sword','소용돌이':'Whirlpool','긴 촉수':'Long Tentacle','불러오기':'Load','움직이기':'Moving','경기 끝':'Game over','날쌘 발':'Swift Feet','접속 중':'Online','오프라인':'Offline','총 훔침':'Total stolen','캐릭터별':'By character','반사 갑옷':'Thorn Shell','장비 모드':'Gear mode','서버 오류':'Server error','코드 보기':'Show code','혼자 하기':'Solo','2~8글자':'2–8 characters','고급 뽑기':'Premium Draw','가짜 젤리':'Fake Jelly','내 캐릭터':'My character','젤리 흡수':'Jelly Siphon','빠른 보관':'Fast Banking','보관 속도':'Banking speed','젤리 망치':'Jelly Hammer','보물 감각':'Treasure Sense','쓰러졌다!':'Knocked out!','방 만들기':'Create room','장착 해제':'Unequip','최고 점수':'Best score','판금 갑옷':'Plate Armor','피해 반사':'Damage reflect','금고 점수':'Vault score',' · 방장':' · Host','가방 열기':'Open bag','폭탄 사탕':'Candy Bomb','날개 신발':'Winged Shoes','연결 중…':'Connecting…','최대 체력':'Max HP','약탈 본능':'Looter','공격 속도':'Attack speed','판매 취소':'Cancel','황금 신발':'Golden Shoes','다시 하기':'Play again','레벨 업!':'Level up!','튼튼한 몸':'Sturdy Body','벙어리장갑':'Mittens','일반 뽑기':'Standard Draw','방패 돌진':'Shield Charge','경기 시간':'Match length','도둑의 손':'Thief’s Hand','젤리 자석':'Jelly Magnet','친구 추가':'Add friend','정보 없음':'No info','1번 뽑기':'Draw ×1','효과음 켜짐':'Sound FX on','마법사 모자':'Wizard Hat','사탕 지팡이':'Candy Cane','몬스터 피해':'Monster damage','힐팩 회복량':'Heal pack bonus','혼란의 깃털':'Confusing Feather','공격 사거리':'Attack range','젤리 보호막':'Jelly Shield','젤리 대소동':'Jelly Rumble','코드로 참가':'Join by code','배경음 켜짐':'Music on','내 코드예요':'That’s your own code','친구랑 하기':'Play with friends','금고에 보관':'Bank at the vault','토끼 발차기':'Rabbit Kick','봇이랑 연습':'Practice vs bots','효과음 꺼짐':'Sound FX off','가짜 젤리!':'Fake jelly!','롤러스케이트':'Roller Skates','2분 30초':'2:30','파괴 방지권':'Break Shield','코드 숨기기':'Hide code','철벽 주머니':'Iron Pouch','젤리 폭우!':'Jelly rain!','4분 30초':'4:30','배경음 꺼짐':'Music off','승리의 질주':'Victory Sprint','내 계정 코드':'My account code','레벨업과 카드':'Levels and cards','이미 친구예요':'Already friends','처치하면 이속':'Speed on KO','때리면 밀쳐냄':'Knockback on hit','단단한 주머니':'Tough Pouch','몬스터 사냥꾼':'Monster Hunter','닉네임 바꾸기':'Change nickname','10+1 뽑기':'Draw 10+1','그림자 발걸음':'Shadow Step','불러오는 중…':'Loading…','튜토리얼 끝!':'Tutorial done!','마지막 30초!':'Last 30 seconds!','젤리를 모아라!':'Grab the jelly!','이동속도 +8%':'Move speed +8%','경기 보상 골드':'Match gold','부활 시간 감소':'Faster respawn','일반 전부 선택':'Select all Common','들고 있는 젤리':'Carrying','젤리 줍는 범위':'Pickup range','받은 친구 신청':'Friend requests','초대 링크 복사':'Copy invite link','방 코드 4자리':'4-letter room code','안내 그만 보기':'Stop tips','젤리 굽는 중…':'Baking jelly…','보상 상자 열기':'Open reward chest','방이 없어졌어요':'The room is gone','장비 효과 없음':'No gear bonuses','받는 피해 감소':'Damage taken down','기절·둔화 저항':'Stun/slow resist','황금 젤리 등장!':'Golden jelly!','연결에 실패했어요':'Connection failed','스킬 쿨타임 감소':'Skill cooldown down','보관 점수 +5%':'Banked score +5%','황금 상자 등장!':'Golden chest!','이 코드로 바꾸기':'Switch to this code','궁극 스킬 해금!':'Ultimate unlocked!','젤리 모으고 털기':'Collect and steal','맞으면 잠깐 이속':'Speed burst when hit','마법 폭풍 경고!':'Magic storm!','궁극 쿨타임 감소':'Ultimate cooldown down','1위! 최고의 도둑':'1st! Top thief','친구 신청이 왔어요':'Wants to be friends','때릴 때 체력 회복':'Heal on hit','때릴 때 기절 확률':'Stun chance on hit','봇 없이 사람끼리!':'No bots — people only!','맵 중앙에 5점짜리':'Worth 5 each, at the center','다른 계정 불러오기':'Load another account','처치 시 체력 회복':'Heal on KO','강화하기 · 무료!':'Upgrade · Free!','주변 젤리 자동 흡입':'Sucks in nearby jelly','기본 (최대 +5%)':'Standard (max +5%)','3,000골드에 사기':'Buy for 3,000 gold','(무제한 모드 기준)':'(Unlimited mode)','닉네임을 정해 주세요':'Pick a nickname','방장이 방을 닫았어요':'The host closed the room','때리면 젤리 더 흘림':'Hits drop more jelly','황금 젤리 방향 표시':'Points to golden jelly','부활 직후 무적 2배':'2× spawn protection','빨간 원에서 피하세요':'Get out of the red circle','참가할 방을 누르세요':'Tap a room to join','방장 화면에 연결 중…':'Connecting to host…','뽑은 장비를 껴 봐요.':'Try on your new gear.','방 목록 불러오는 중…':'Loading rooms…','공격 사거리 +0.5m':'Attack range +0.5m','질주 쿨 1초 (5초)':'Dash cooldown 1s (5s)','최대 강화(+15)예요':'Max level (+15)','방 목록 · 방 만들기':'Room list · Create','정면 피해 20% 감소':'20% less damage from the front','무료 뽑기 받으러 가기':'Get free draws','주머니 가득! 금고로!':'Pouch full! To the vault!','15초 동안 젤리 2배':'2× jelly for 15s','겹치기 (최대 3단계)':'Stacks (up to 3)','2~8글자로 정해 주세요':'Use 2–8 characters','파괴… 장비가 사라졌어요':'Destroyed… the item is gone','새 닉네임 (2~8글자)':'New nickname (2–8 chars)','방장 연결 기다리는 중…':'Waiting for host…','4m 젤리 흡입 (6초)':'Vacuum jelly in 4m (6s)','실패… 단계는 그대로예요':'Failed… level unchanged','근처 모두의 자리를 섞음':'Shuffles everyone nearby','잠시 후 다시 해 주세요':'Please try again soon','레벨업하면 체력 전부 회복':'Full heal on level up','전체 인원 (빈자리는 봇)':'Players (bots fill empty slots)','때리면 젤리를 바로 훔쳐요':'Steals jelly on hit','기절·둔화 30% 덜 받음':'30% less stun and slow','지금 쓰고 있는 계정이에요':'That’s the account you’re using','훔치는 젤리 2배 (5초)':'Steals 2× jelly (5s)','질주: 앞으로 슝 (5초)':'Dash: zoom forward (5s)','맞을 때 흘리는 젤리 감소':'Drops less jelly when hit','🎁 무료 뽑기 10회 받기':'🎁 10 free draws','금고에 넣어야 점수가 돼요':'Only banked jelly scores','친구 닉네임 또는 친구 코드':'Friend’s nickname or code','주변 적을 모두 끌어와 기절':'Pulls in and stuns nearby foes','박치기: 돌진하며 20 피해':'Headbutt: charge for 20 damage','방 코드 4자리를 입력하세요':'Enter the 4-letter room code','가방 자리가 10칸 필요해요':'Need 10 free bag slots','방이 꽉 찼어요 (최대 8명)':'Room is full (max 8)','혼자 하기 인원 (나 + 봇)':'Solo players (me + bots)','장비 강화를 한 번 해 봐요.':'Try upgrading a piece of gear.','촉수: 4m 안의 적을 끌어옴':'Tentacle: pulls a foe within 4m','아직 친구랑 한 판이 없어요.':'No games with friends yet.','방패 돌진: 부딪힌 적 밀쳐냄':'Shield Charge: knocks foes back','방장이 시작하기를 기다리는 중…':'Waiting for the host to start…','파이어베이스를 불러오지 못했어요':'Couldn’t load the server','그 코드의 친구를 찾지 못했어요':'No player with that code','방장 화면이 꺼져 있으면 멈춰요':'The game pauses if the host’s screen is off','중앙에서 부수면 황금 젤리 8개':'Break it at the center for 8 golden jelly','계정 코드 10자리를 입력하세요':'Enter the 10-character account code','그 코드의 계정을 찾지 못했어요':'No account with that code','연막: 1.5초 투명 + 빨라짐':'Smoke: invisible + faster for 1.5s','받는 피해 -50%, 밀리지 않음':'-50% damage taken, can’t be pushed','닉네임은 2~8글자로 정해 주세요':'Nicknames are 2–8 characters','바꿔치기: 가까운 적과 자리 바꿈':'Swap: trade places with a nearby foe','파괴될 뻔! 방지권이 지켜 줬어요':'Almost destroyed! The shield saved it','가방이 가득 차서 골드로 받았어요':'Bag full — got gold instead','한 번 더 누르면 친구에서 삭제돼요':'Tap again to remove this friend','그 닉네임이나 코드를 찾지 못했어요':'No player with that name or code','내 친구 코드 (친구에게 알려 주세요)':'My friend code (share it with friends)','젤리를 모으고, 털고, 금고에 숨겨라!':'Grab jelly, steal it, stash it in the vault!','닉네임은 1주일에 한 번 바꿀 수 있어요':'You can change your nickname once a week','중앙 황금 젤리 증가 · 1위 위치 공개':'More golden jelly · leader revealed','친구별 (같이 한 판 · 내가 앞선 판)':'Friends (games together · games I placed higher)','그런 방이 없어요. 코드를 확인해 주세요':'No such room. Check the code','연결에 실패했어요. 잠시 후 다시 해 주세요':'Connection failed. Please try again soon','이미 계정이 있어요 (계정 코드로 불러오기)':'I already have an account (load by code)','(기본 모드 기준 · 능력치당 최대 +5%)':'(Standard mode · max +5% per stat)','가방이 가득 차요. 먼저 장비를 팔아 주세요':'Bag is full. Sell some gear first','강화하다 파괴될 때 장비를 지켜 줘요 · 보유':'Protects gear from breaking on upgrade · owned','이미 게임 중이에요. 끝나면 다시 참가해 주세요':'Game in progress. Join when it ends','처음 오신 기념으로 장비 뽑기 10회가 무료예요!':'Welcome gift: 10 free gear draws!','[강화하기]를 눌러 보세요. 이번 한 번은 무료예요!':'Tap [Upgrade]. This one is free!','열린 방이 없어요. 방을 만들어 친구를 불러 보세요!':'No open rooms. Create one and invite friends!','처음 오신 기념 선물! 무료로 장비 10개를 뽑아 보세요.':'Welcome gift! Draw 10 pieces of gear for free.','이제 강화를 해 봐요! 장비를 누르고 [강화]를 누르세요.':'Now upgrade! Tap an item, then [Upgrade].','아직 친구가 없어요. 친구 코드나 닉네임으로 신청해 보세요!':'No friends yet. Add one by code or nickname!','레어 55 · 에픽 37 · 유니크 6 · 레전드 2 (%)':'Rare 55 · Epic 37 · Unique 6 · Legend 2 (%)','다른 기기 \'내 정보\'에서 본 계정 코드 10자리를 넣으세요.':'Enter the 10-character code from “My Info” on your other device.','필요 없는 장비는 가방 → 판매하기에서 골드로 바꿀 수 있어요.':'Sell unwanted gear for gold in Bag → Sell.','방장 폰이 게임을 계산하니까, 방장은 화면을 켜 둔 채로 해 주세요.':'The host’s phone runs the game — host, keep your screen on.','3D를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.':'Couldn’t load 3D. Check your connection and refresh.','일반 55 · 레어 28 · 에픽 13 · 유니크 3 · 레전드 1 (%)':'Common 55 · Rare 28 · Epic 13 · Unique 3 · Legend 1 (%)','좋아 보이는 장비를 누르고 [장착]을 눌러 보세요. 캐릭터 모습이 바뀌어요!':'Tap a nice item, then [Equip]. Your character’s look changes!','강화할 때마다 주 옵션 +10% · +5·+10·+15 달성 시 추가 옵션 하나가 강해져요':'Each level: main stat +10% · at +5/+10/+15 one extra stat gets stronger','주머니 젤리는 금고에 넣어야 점수가 돼요. 금고 위에서 노란 보관 버튼을 누르세요. 맞으면 보관이 끊겨요.':'Jelly only scores once banked. Stand on a vault and tap the yellow Bank button. Getting hit interrupts it.','왼쪽 화면 아무 곳이나 끌면 이동해요. 빨간 공격 버튼을 누르고 있으면 가까운 상대나 슬라임을 계속 때려요.':'Drag anywhere on the left to move. Hold the red Attack button to keep hitting nearby players and slimes.','강화 성공! +4부터는 실패, +7부터는 파괴될 수도 있어요. 상점의 파괴 방지권으로 장비를 지킬 수 있어요.':'Upgraded! From +4 it can fail, from +7 it can break. Break Shields from the shop protect your gear.','젤리를 주우면 주머니에 쌓여요. 상대를 때리면 젤리를 흘리니까 얼른 주워 가세요. 여우는 때릴 때 바로 훔쳐요!':'Picked-up jelly goes in your pouch. Hit others to make them drop jelly, then grab it. The fox steals on hit!','PC: WASD 이동 · 스페이스 공격 · K 능력 · L 궁극 · E 보관 · 1·2 아이템 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · L ultimate · E bank · 1·2 items · Z·X·C cards','+1~3 실패 없음 · +4~6 실패 20% · +7~9 파괴 5% · +10~12 파괴 10% · +13~15 파괴 15%':'+1–3 never fail · +4–6 fail 20% · +7–9 break 5% · +10–12 break 10% · +13–15 break 15%','슬라임을 잡고 젤리를 먹으면 레벨이 올라요(최대 10). 레벨마다 카드 3장 중 하나를 고르고, Lv6에 궁극 스킬이 열려요.':'Beat slimes and eat jelly to level up (max 10). Pick 1 of 3 cards each level; your ultimate unlocks at Lv6.','다른 폰이나 PC에서 이 코드를 넣으면 같은 계정(골드·가방·기록)으로 할 수 있어요. 코드는 다른 사람에게 알려 주지 마세요.':'Enter this code on another phone or PC to use the same account (gold, bag, records). Don’t share it.','경기가 끝나면 골드와 장비 상자를 받아요. 상점에서 뽑고, 가방에서 끼고, 강화하세요. 기본 모드에서는 장비 효과가 줄어들어 공평해요.':'After each match you get gold and a gear chest. Draw in the shop, equip in the bag, and upgrade. Standard mode shrinks gear bonuses to keep it fair.',
-'캐릭터':'Character','원거리':'Ranged','원거리 견제':'Ranged control','활로 멀리서 공격 (6.5m) · 이동속도 +8% · 체력 -10%':'Bow attacks from range (6.5m) · move speed +8% · HP -10%','마법 구슬로 범위 공격 (5.5m) · 체력 -10%':'Magic orb area attacks (5.5m) · HP -10%','보스 사냥꾼':'Boss Hunter','구조 전문가':'Rescue Expert','응원가':'Cheerleader','힐러':'Healer','회복':'Support','회복의 샘':'Healing Spring','공격력 -15% · 회복의 샘으로 버팀 (협동에선 동료도 회복)':'Attack -15% · survives with Healing Spring (heals allies in Co-op)','회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)':'Healing Spring: 4s healing zone (heals allies in Co-op, revives 2× faster)','넓은 샘':'Wide Spring','맑은 샘물':'Clear Water','바람의 축복':'Wind Blessing','현상금!':'Bounty!','1단계 하락':'Drop 1 level','방지권이 지켜 줬어요!':'The shield protected it!','방지권 사용 (보유':'Use shield (owned','+1~3 실패 없음 · +4~6 실패 20% · +7~9 하락 5% · +10~12 하락 10% · +13~15 파괴 15%':'+1–3 never fail · +4–6 fail 20% · +7–9 drop 5% · +10–12 drop 10% · +13–15 break 15%','강화 성공! +4부터는 실패, +7부터는 단계가 내려가고, +13부터는 파괴될 수도 있어요. 상점의 방지권으로 장비를 지킬 수 있어요.':'Upgraded! From +4 it can fail, from +7 it can drop a level, and from +13 it can break. Shields from the shop protect your gear.','기본 (완만한 한도)':'Standard (soft cap)','장비 모드 (대결)':'Gear mode (Versus)','(협동: 장비 효과 100%)':'(Co-op: full gear effects)','(대결 무제한 기준)':'(Versus unlimited)','(대결 기본: +10%까지 그대로, 넘는 건 절반, 최대 +20%)':'(Versus standard: full up to +10%, half beyond, max +20%)','보스 킬러':'Boss Slayer','구조대':'Rescuer','샌드백':'Punching Bag','슬라임 학살자':'Slime Slayer','젤리 청소기':'Jelly Vacuum','약탈왕':'Loot King','싸움꾼':'Brawler','불굴의 의지':'Never Gives Up','부지런한 일꾼':'Hard Worker','미션':'Missions','오늘의 미션':'Today’s missions','매일 새로운 미션 3개 · 판이 끝나면 진행도가 올라가요':'3 new missions daily · progress updates after each match','판 3번 하기':'Play 3 matches','대결에서 1위 하기':'Win a Versus match','남의 젤리 30개 챙기기':'Grab 30 of others’ jelly','슬라임 40마리 잡기':'Defeat 40 slimes','금고에 젤리 150개 보관':'Bank 150 jelly','킹 슬라임 잡기':'Defeat King Slime','상대 5명 쓰러뜨리기':'KO 5 opponents','받기':'Claim','완료':'Done','이번 주 친구 랭킹':'This week’s friend ranking','약탈':'Loot','판':'Games','젤리 강':'Jelly River','내 계정 코드':'My account code','이 코드가 있으면 폰을 바꾸거나 기록을 지워도 계정을 되찾을 수 있어요. 메모장이나 사진으로 꼭 저장해 두세요!':'With this code you can get your account back even on a new phone or after clearing data. Save it in notes or take a screenshot!','골드와 장비가 쌓였어요! 계정 코드를 아직 저장 안 했다면 지금 저장해 두세요.':'You’ve built up gold and gear! If you haven’t saved your account code yet, do it now.','코드는 다른 사람에게 알려 주지 마세요 · 내 정보에서 다시 볼 수 있어요':'Don’t share it · you can see it again in My Info','저장했어요':'Saved it','나중에':'Later','그래픽 가볍게':'Graphics: light','그래픽 보통':'Graphics: normal','그래픽':'Graphics','협동 보스전 (킹 슬라임)':'Co-op Boss (King Slime)','도전':'Tries','클리어':'Clears','최단':'Best','협동 보스전!':'Co-op Boss Battle!','슬라임을 잡고 레벨을 올려 두세요':'Beat slimes and level up first','엘리트 슬라임 등장!':'Elite slimes!','상자도 다시 채워졌어요':'Boxes are refilled','킹 슬라임 등장!':'King Slime appears!','빨간 원이 뜨면 피하세요':'Dodge the red circles','킹 슬라임 분열!':'King Slime splits!','작은 슬라임을 먼저 정리해요':'Clear the small slimes first','킹 슬라임이 화났다!':'King Slime is angry!','더 빨라져요':'It gets faster','킹 슬라임 처치!':'King Slime defeated!','클리어!':'Clear!','목숨이 없어요. 친구가 살려 줘야 해요':'No lives left — a friend must revive you','멈칫!':'Staggered!','30초 남았어요!':'30 seconds left!','서둘러 보스를 잡아요':'Hurry, beat the boss','도와줘!':'Help!','보스':'Boss','협동 보스전':'Co-op Boss','대결':'Versus','모드':'Mode','난이도':'Difficulty','쉬움':'Easy','보통':'Normal','어려움':'Hard','실패…':'Failed…','보스 피해':'Boss dmg','팀 젤리':'Team jelly','킹 슬라임':'King Slime','봇 동료와 보스 사냥':'Hunt the boss with bot allies','방이 꽉 찼어요 (협동은 최대 4명)':'Room is full (co-op max 4)','협동':'Co-op','🏦 보관':'🏦 Bank','지금!':'Now!','금고로':'To vault','레벨이 오를수록 능력이 조금씩 강해져요':'Your skill gets a little stronger each level','슬라임을 잡고 젤리를 먹으면 레벨이 올라요(최대 10). 레벨마다 카드 3장 중 하나를 고르고, 캐릭터 능력도 조금씩 강해져요.':'Beat slimes and eat jelly to level up (max 10). Pick 1 of 3 cards each level, and your skill gets a bit stronger.','PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · E bank · Z·X·C cards','크리티컬!':'Critical!','경험치 2배!':'2× XP!','레드존!':'Red zone!','빨간 구역에 폭탄이 떨어져요':'Bombs are falling in the red area','공격력 UP!':'Attack UP!','이속 UP!':'Speed UP!','황금 젤리!':'Golden jelly!','PC: WASD 이동 · 스페이스 공격 · K 능력 · L 궁극 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · L ultimate · E bank · Z·X·C cards','경기 보상 골드':'Match gold','같이 한 판':'Games together','내가 앞섬':'I placed higher','레전드 특수':'Legend special','주 옵션':'Main stat','고유':'Signature','추가':'Extra','전용':'Exclusive','방장':'Host','젤리':'Jelly','장비 도감':'Gear book','언어':'Language',
+'캐릭터':'Character','캐릭터 · 모드 고르기 ▼':'Choose character · mode ▼','▶ 혼자 하기':'▶ Play solo','박치기로 돌진하며 큰 피해':'Charges in with a heavy headbutt','원거리':'Ranged','원거리 견제':'Ranged control','활로 멀리서 공격 (6.5m) · 이동속도 +8%':'Bow attacks from range (6.5m) · move speed +8%','마법 구슬로 범위 공격 (5.5m) · 체력 -10%':'Magic orb area attacks (5.5m) · HP -10%','보스 사냥꾼':'Boss Hunter','구조 전문가':'Rescue Expert','응원가':'Cheerleader','힐러':'Healer','회복':'Support','회복의 샘':'Healing Spring','공격력 -15% · 회복의 샘으로 버팀 (협동에선 동료도 회복)':'Attack -15% · survives with Healing Spring (heals allies in Co-op)','회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)':'Healing Spring: 4s healing zone (heals allies in Co-op, revives 2× faster)','넓은 샘':'Wide Spring','맑은 샘물':'Clear Water','바람의 축복':'Wind Blessing','현상금!':'Bounty!','1단계 하락':'Drop 1 level','방지권이 지켜 줬어요!':'The shield protected it!','방지권 사용 (보유':'Use shield (owned','+1~3 실패 없음 · +4~6 실패 20% · +7~9 하락 5% · +10~12 하락 10% · +13~15 파괴 15%':'+1–3 never fail · +4–6 fail 20% · +7–9 drop 5% · +10–12 drop 10% · +13–15 break 15%','강화 성공! +4부터는 실패, +7부터는 단계가 내려가고, +13부터는 파괴될 수도 있어요. 상점의 방지권으로 장비를 지킬 수 있어요.':'Upgraded! From +4 it can fail, from +7 it can drop a level, and from +13 it can break. Shields from the shop protect your gear.','기본 (완만한 한도)':'Standard (soft cap)','장비 모드 (대결)':'Gear mode (Versus)','(협동: 장비 효과 100%)':'(Co-op: full gear effects)','(대결 무제한 기준)':'(Versus unlimited)','(대결 기본: +10%까지 그대로, 넘는 건 절반, 최대 +20%)':'(Versus standard: full up to +10%, half beyond, max +20%)','보스 킬러':'Boss Slayer','구조대':'Rescuer','샌드백':'Punching Bag','슬라임 학살자':'Slime Slayer','젤리 청소기':'Jelly Vacuum','약탈왕':'Loot King','싸움꾼':'Brawler','불굴의 의지':'Never Gives Up','부지런한 일꾼':'Hard Worker','미션':'Missions','오늘의 미션':'Today’s missions','매일 새로운 미션 3개 · 판이 끝나면 진행도가 올라가요':'3 new missions daily · progress updates after each match','판 3번 하기':'Play 3 matches','대결에서 1위 하기':'Win a Versus match','남의 젤리 30개 챙기기':'Grab 30 of others’ jelly','슬라임 40마리 잡기':'Defeat 40 slimes','금고에 젤리 150개 보관':'Bank 150 jelly','킹 슬라임 잡기':'Defeat King Slime','상대 5명 쓰러뜨리기':'KO 5 opponents','받기':'Claim','완료':'Done','이번 주 친구 랭킹':'This week’s friend ranking','약탈':'Loot','판':'Games','젤리 강':'Jelly River','내 계정 코드':'My account code','이 코드가 있으면 폰을 바꾸거나 기록을 지워도 계정을 되찾을 수 있어요. 메모장이나 사진으로 꼭 저장해 두세요!':'With this code you can get your account back even on a new phone or after clearing data. Save it in notes or take a screenshot!','골드와 장비가 쌓였어요! 계정 코드를 아직 저장 안 했다면 지금 저장해 두세요.':'You’ve built up gold and gear! If you haven’t saved your account code yet, do it now.','코드는 다른 사람에게 알려 주지 마세요 · 내 정보에서 다시 볼 수 있어요':'Don’t share it · you can see it again in My Info','저장했어요':'Saved it','나중에':'Later','그래픽 가볍게':'Graphics: light','그래픽 보통':'Graphics: normal','그래픽':'Graphics','협동 보스전 (킹 슬라임)':'Co-op Boss (King Slime)','도전':'Tries','클리어':'Clears','최단':'Best','협동 보스전!':'Co-op Boss Battle!','슬라임을 잡고 레벨을 올려 두세요':'Beat slimes and level up first','엘리트 슬라임 등장!':'Elite slimes!','상자도 다시 채워졌어요':'Boxes are refilled','킹 슬라임 등장!':'King Slime appears!','빨간 원이 뜨면 피하세요':'Dodge the red circles','킹 슬라임 분열!':'King Slime splits!','작은 슬라임을 먼저 정리해요':'Clear the small slimes first','킹 슬라임이 화났다!':'King Slime is angry!','더 빨라져요':'It gets faster','킹 슬라임 처치!':'King Slime defeated!','클리어!':'Clear!','목숨이 없어요. 친구가 살려 줘야 해요':'No lives left — a friend must revive you','멈칫!':'Staggered!','30초 남았어요!':'30 seconds left!','서둘러 보스를 잡아요':'Hurry, beat the boss','도와줘!':'Help!','보스':'Boss','협동 보스전':'Co-op Boss','대결':'Versus','모드':'Mode','난이도':'Difficulty','쉬움':'Easy','보통':'Normal','어려움':'Hard','실패…':'Failed…','보스 피해':'Boss dmg','팀 젤리':'Team jelly','킹 슬라임':'King Slime','봇 동료와 보스 사냥':'Hunt the boss with bot allies','방이 꽉 찼어요 (협동은 최대 4명)':'Room is full (co-op max 4)','협동':'Co-op','🏦 보관':'🏦 Bank','지금!':'Now!','금고로':'To vault','레벨이 오를수록 능력이 조금씩 강해져요':'Your skill gets a little stronger each level','슬라임을 잡고 젤리를 먹으면 레벨이 올라요(최대 10). 레벨마다 카드 3장 중 하나를 고르고, 캐릭터 능력도 조금씩 강해져요.':'Beat slimes and eat jelly to level up (max 10). Pick 1 of 3 cards each level, and your skill gets a bit stronger.','PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · E bank · Z·X·C cards','크리티컬!':'Critical!','경험치 2배!':'2× XP!','레드존!':'Red zone!','빨간 구역에 폭탄이 떨어져요':'Bombs are falling in the red area','공격력 UP!':'Attack UP!','이속 UP!':'Speed UP!','황금 젤리!':'Golden jelly!','PC: WASD 이동 · 스페이스 공격 · K 능력 · L 궁극 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · L ultimate · E bank · Z·X·C cards','경기 보상 골드':'Match gold','같이 한 판':'Games together','내가 앞섬':'I placed higher','레전드 특수':'Legend special','주 옵션':'Main stat','고유':'Signature','추가':'Extra','전용':'Exclusive','방장':'Host','젤리':'Jelly','장비 도감':'Gear book','언어':'Language',
 '때리면 젤리 1개 더 흘림':'Hits drop +1 jelly','받은 피해':'Damage taken','보관 점수':'Banked score','부활 직후 무적':'Spawn protection','레벨업하면 체력 전부 회복 ':'Full heal on level up','파괴 방지권 사용 (보유':'Use Break Shield (owned','장)':')','기본':'Standard','m':'m','%':'%',
 '말랑이':'Squishy','쫀득이':'Chewy','몰랑':'Mushy','통통':'Chubby','말캉':'Bouncy','젤리킹':'JellyKing','꾸덕':'Gooey','몽글':'Fluffy','뽀짝':'Cutie',
 '혼자':'Solo','공격 쿨타임':'Attack cooldown'
@@ -520,7 +558,7 @@ function trCore(s){
  r=pat(PG);return r===null?s:r;
 }
 if(LANG==='en'){
- document.documentElement.lang='en';document.title='Jelly Rumble';
+ document.documentElement.lang='en';document.title='HONG-R';
  const walk=n=>{if(n.nodeType===3){const v=n.nodeValue;if(/[가-힣]/.test(v)){const x=tr(v.trim());if(x!==v.trim())n.nodeValue=v.replace(v.trim(),x)}}else if(n.nodeType===1){if(n.tagName==='SCRIPT'||n.tagName==='INPUT'&&n.type!=='button'){}if(n.placeholder&&/[가-힣]/.test(n.placeholder))n.placeholder=tr(n.placeholder);if(n.title&&/[가-힣]/.test(n.title))n.title=tr(n.title);for(const c of n.childNodes)walk(c)}};
  walk(document.body);
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')walk(m.target);else for(const a of m.addedNodes)walk(a)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
@@ -546,8 +584,8 @@ addEventListener('resize',resize);resize();
 const CHARS={
  fox:{name:'여우',role:'약탈',col:'#f5893a',ab:'연막',abCd:10,ult:'대도둑',desc:'때리면 젤리를 바로 훔쳐요'},
  turtle:{name:'거북이',role:'탱커',col:'#86d46e',ab:'방패 돌진',abCd:8,ult:'요새',desc:'정면 피해 20% 감소'},
- rabbit:{name:'토끼',role:'원거리',col:'#fff3e8',ab:'질주',abCd:5,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 이동속도 +8% · 체력 -10%'},
- pig:{name:'돼지',role:'파이터',col:'#ffa6bb',ab:'박치기',abCd:8,ult:'폭식왕',desc:'주변 젤리 자동 흡입'},
+ rabbit:{name:'토끼',role:'원거리',col:'#fff3e8',ab:'질주',abCd:5,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 이동속도 +8%'},
+ pig:{name:'돼지',role:'파이터',col:'#ffa6bb',ab:'박치기',abCd:9,ult:'폭식왕',desc:'박치기로 돌진하며 큰 피해'},
  octo:{name:'문어',role:'원거리 견제',col:'#c77dff',ab:'촉수',abCd:8,ult:'소용돌이',desc:'마법 구슬로 범위 공격 (5.5m) · 체력 -10%'},
  duck:{name:'힐러',role:'회복',col:'#7dffb0',ab:'회복의 샘',abCd:12,ult:'',desc:'공격력 -15% · 회복의 샘으로 버팀 (협동에선 동료도 회복)'}
 };
@@ -577,8 +615,8 @@ const SK={
  rkick:{n:'토끼 발차기',b:15,c:'rabbit',d:v=>`질주로 부딪히면 ${Math.round(v)} 피해`},
  rsense:{n:'보물 감각',b:1,c:'rabbit',d:()=>`황금 젤리 방향 표시`},
  prage:{n:'분노',b:20,c:'pig',d:v=>`체력 40% 이하 공격력 +${Math.round(v)}%`},
- pheal:{n:'폭식',b:1,c:'pig',d:v=>`젤리 먹을 때 체력 +${r1(v)}`},
- pnose:{n:'넓은 코',b:.5,c:'pig',d:v=>`흡입 범위 +${r1(v)}m`},
+ pheal:{n:'폭식',b:.5,c:'pig',d:v=>`젤리 먹을 때 체력 +${r1(v)}`},
+ pnose:{n:'넓은 코',b:.3,c:'pig',d:v=>`흡입 범위 +${r1(v)}m`},
  oslow:{n:'먹물',b:1.5,c:'octo',d:v=>`끌려온 적 ${r1(v)}초 둔화`},
  orange:{n:'긴 촉수',b:1,c:'octo',d:v=>`촉수 사거리 +${r1(v)}m`},
  osuck:{m:'vs',n:'젤리 흡수',b:30,c:'octo',d:v=>`때리면 ${Math.round(Math.min(90,v))}% 확률로 젤리 1개`},
@@ -587,7 +625,7 @@ const SK={
  hspd:{n:'바람의 축복',b:10,c:'duck',d:v=>`샘 위에서 이동속도 +${Math.round(v)}%`}
 };
 const ITEMS={shoes:'황금 신발',shield:'젤리 보호막',bomb:'폭탄 사탕',magnet:'젤리 자석'};
-const TH=[0,20,45,75,110,150,195,245,300,360];
+const TH=[0,17,38,64,94,128,166,208,255,305];
 const JV={n:1,g:5,b:10},JCOL=['#ff6f91','#5fd3a0','#6fb7ff','#ffb347','#c98bff'];
 const MAPS=[
  {n:'젤리 왕국',rocks:[[6,8,3,1.4],[31,8,1.4,3],[7.5,19,1.4,3],[24,20.5,3,1.4],[15,20,1.4,2.2],[26.5,12.5,1.4,2.2],[12.5,11,2.4,1.4],[18,23.5,1.2,1.2],[33.5,17,1.2,1.2],[4.5,4,1.6,1.2],[36,26.5,1.6,1.2]],
@@ -617,11 +655,11 @@ const CL={acts:{},card:{s:0,i:0},picked:0,cardSig:0,lastSend:0,lastIn:'',gid:'',
 const CB=1.5;
 function sv(p,id){const s=p.sk[id];return s?CB*SK[id].b*GRADES[s.g].m*s.lv:0}
 function st(p,k){return (p.st&&p.st[k])||0}
-const RANGED={rabbit:{r:6.5,sp:16,vs:.7,co:.95,k:0},octo:{r:5.5,sp:11,vs:.75,co:.95,k:1,aoe:1.1}};
-function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp'))*(1+st(p,'hp')/100)*(RANGED[p.ch]?.9:1))}
+const RANGED={rabbit:{r:6.5,sp:18,vs:.9,co:.95,k:0},octo:{r:5.5,sp:13,vs:.85,co:.95,k:1,aoe:1.1}};
+function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'?.9:1))}
 function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='rabbit'?8:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot)b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
 function atkDmg(p,mon){let m=(p.ch==='duck'?.85:1)+st(p,'atk')/100+(p.powT>0?.3:0);if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
-function atkCdOf(p){return Math.max(.55,1.2*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
+function atkCdOf(p){return Math.max(.55,1.2*(p.ch==='rabbit'?.8:1)*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){const rg=RANGED[p.ch];if(rg)return rg.r*M+st(p,'range')*M;return 1.5*M+R+st(p,'range')*M}
 function cdMul(p,ult){return 1-Math.min(40,st(p,'cd')+(ult?st(p,'ultcd'):0))/100}
 function ccMul(p){return 1-Math.min(60,st(p,'ccres'))/100}
@@ -742,7 +780,7 @@ function doAttack(p){
  for(const q of G.decoys){if(q.dead||q.owner===p)continue;const d=dist(p,q);if(d<rng&&d<bd){bd=d;tg=q}}
  for(const m of G.mons){if(m.dead||m.air>0)continue;const d=dist(p,m);if(d<rng+(m.k==='e'?.4*M:m.k==='b'?1*M:0)&&d<bd){bd=d;tg=m}}
  const rg=RANGED[p.ch];
- if(tg&&rg){p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const cr=Math.random()>.85;const a=p.face,sp=rg.sp*M;G.shots.push({x:p.x+Math.cos(a)*.6*M,y:p.y+Math.sin(a)*.6*M,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rng/sp+.25,o:p.id,cr,k:rg.k,aoe:rg.aoe||0});sfxAt('dash',p.x,p.y);tg=null}
+ if(tg&&rg){p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const cr=Math.random()>.85;const sp=rg.sp*M;let ax=tg.x,ay=tg.y;if(tg.moving&&!tg.k){const tt=dist(p,tg)/sp*.8,vs=speed(tg);ax+=Math.cos(tg.face)*vs*tt;ay+=Math.sin(tg.face)*vs*tt}const a=Math.atan2(ay-p.y,ax-p.x);p.face=a;G.shots.push({x:p.x+Math.cos(a)*.6*M,y:p.y+Math.sin(a)*.6*M,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rng/sp+.25,o:p.id,cr,k:rg.k,aoe:rg.aoe||0});sfxAt('dash',p.x,p.y);tg=null}
  if(tg){p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const r=Math.random();
   if(tg.k&&r<.08){ftxt(tg.x,tg.y-1.9*M,'MISS','#b9b9c9');sfxAt('dash',tg.x,tg.y)}
   else{const cr=r>.85;let k=1;if(cr){k=1.6;HITC='#ffb02e';ftxt(tg.x,tg.y-2.7*M,'크리티컬!','#ffb02e',true)}
@@ -788,7 +826,7 @@ function useAbility(p){
  if(ch==='fox'){p.invisT=1.5*pw+sv(p,'fhide');p.buffs.push({v:20*pw,t:p.invisT});sparks(p.x,p.y,'#ddd',10)}
  else if(ch==='turtle'){startDash(p,3*M*(1+L*.03),.22,'tcharge',12*pw)}
  else if(ch==='rabbit'){startDash(p,3*M*(1+L*.04),.18,'rabbit',sv(p,'rkick'))}
- else if(ch==='pig'){startDash(p,2.5*M*(1+L*.03),.2,'pbutt',20*pw)}
+ else if(ch==='pig'){startDash(p,2.5*M*(1+L*.03),.2,'pbutt',12*pw)}
  else if(ch==='octo'&&G.coop){let q=null,bd=(4+L*.15+sv(p,'orange'))*M;for(const m of G.mons)if(!m.dead&&m.k!=='b'&&m.k!=='c'){const d=dist(p,m);if(d<bd){bd=d;q=m}}if(!q)return;const a=Math.atan2(p.y-q.y,p.x-q.x),d=dist(p,q)-1.2*M;moveEnt(q,Math.cos(a)*d,Math.sin(a)*d,.45*M);q.cd=Math.max(q.cd,1);ring(q.x,q.y,1*M)}
  else if(ch==='octo'){const q=nearestEnemy(p,(4+L*.15+sv(p,'orange'))*M);if(!q)return;const a=Math.atan2(p.y-q.y,p.x-q.x),d=dist(p,q)-1.2*M;if(applyCC(q,'kb',.35,Math.cos(a)*d/.35,Math.sin(a)*d/.35)){if(sv(p,'oslow'))q.slowT=sv(p,'oslow')}p.face=a+Math.PI;ring(q.x,q.y,1*M)}
  else if(ch==='duck'){const r=(2.5+L*.08)*M*(1+sv(p,'hwide')/100);G.wells.push({x:p.x,y:p.y,r,t:4+L*.1,o:p.id});ring(p.x,p.y,r,true);sparks(p.x,p.y,'#7dffb0',16);sfxAt('heal',p.x,p.y)}
@@ -931,7 +969,7 @@ function updJellies(dt){
   if(j.vx||j.vy){const ox=j.x,oy=j.y;j.x+=j.vx*dt;j.y+=j.vy*dt;const f=Math.pow(.02,dt);j.vx*=f;j.vy*=f;if(Math.abs(j.vx)+Math.abs(j.vy)<5){j.vx=0;j.vy=0}if(!freeAt(j.x,j.y,6)){j.x=ox;j.y=oy;j.vx=-j.vx*.5;j.vy=-j.vy*.5}}
   let taken=false;
   for(const p of ps){if(j.owner===p.id&&j.np>0)continue;const d=dist(p,j);
-   let pr=0;if(p.ch==='pig')pr=(1.5+sv(p,'pnose'))*M;if(p.ch==='pig'&&p.uT>0)pr=4*M;if(p.magT>0)pr=Math.max(pr,4*M);
+   let pr=0;if(p.ch==='pig')pr=sv(p,'pnose')*M;if(p.ch==='pig'&&p.uT>0)pr=4*M;if(p.magT>0)pr=Math.max(pr,4*M);
    if(d<pr&&d>1&&!j.fake){const s=9*M*dt/d;j.x+=(p.x-j.x)*Math.min(1,s);j.y+=(p.y-j.y)*Math.min(1,s)}
    if(d<.6*M*(1+(sv(p,'mag')+st(p,'mag'))/100)+(j.type==='b'?.2*M:0)){
     if(j.fake){if(j.owner===p.id)continue;p.slowT=Math.max(p.slowT,.6);ftxtFor(p,p.x,p.y-2*M,'가짜 젤리!','#ff9db5',true);taken=true;break}
@@ -2401,6 +2439,8 @@ optSync();
 $('bsolo').addEventListener('click',()=>{sfx('click');startSolo()});
 $('bmulti').addEventListener('click',()=>{sfx('click');mmsg('');openRooms()});
 $('mme').addEventListener('click',()=>{sfx('click');openMe()});
+$('mdown').addEventListener('click',()=>{sfx('click');$('mprep').scrollIntoView({behavior:'smooth'})});
+$('mset').addEventListener('click',()=>{sfx('click');document.querySelector('#menu .opts').scrollIntoView({behavior:'smooth',block:'center'})});
 $('mbag').addEventListener('click',()=>{sfx('click');openBag()});
 $('mshop').addEventListener('click',()=>{sfx('click');openShop()});
 $('mrec').addEventListener('click',()=>{sfx('click');openRec()});
