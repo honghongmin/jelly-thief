@@ -10,7 +10,7 @@ function coopSetup(){
 function coopUpdate(dt){
  if(G.phase==='hunt'&&G.t>=CO_T.elite){G.phase='elite';for(let i=0;i<3;i++){const a=i/3*Math.PI*2;G.mons.push(mkMon('e',WW/2+Math.cos(a)*9*M,WH/2+Math.sin(a)*7*M))}G.boxes.forEach(b=>{b.on=true});bannerAll('엘리트 슬라임 등장!','상자도 다시 채워졌어요')}
  if(G.phase==='elite'&&G.t>=CO_T.boss){G.phase='boss';G.mons=G.mons.filter(m=>m.k!=='e'||!m.dead);const hn=G.players.filter(p=>!p.bot).length,bn=G.players.length-hn,D=DIFF[G.diff];
-  const hp=Math.round(2500*D.hp*(1+.8*(hn-1)+.15*bn));const b=mkMon('b',WW/2,WH/2);b.hp=b.max=hp;b.st=3;b.air=0;b.stagT=0;b.split=false;b.rage=false;G.mons.push(b);G.boss=b;
+  const hp=Math.round(2500*D.hp*(1+.8*(hn-1)+.15*bn));const b=mkMon('b',WW/2,WH/2);b.hp=b.max=hp;b.st=3;b.air=0;b.stagT=0;b.split=false;b.rage=false;G.mons.push(b);G.boss=b;{const ns=G.mons.filter(m=>m.k==='n'&&!m.mini&&!m.gone);ns.sort(()=>Math.random()-.5).slice(0,Math.floor(ns.length/2)).forEach(m=>{if(!m.dead)sparks(m.x,m.y,'#7be07b',8);m.dead=true;m.gone=true})}
   bannerAll('킹 슬라임 등장!','빨간 원이 뜨면 피하세요');shakeAll(.4)}
  for(const w of G.warns){w.t-=dt}
  const done=G.warns.filter(w=>w.t<=0);G.warns=G.warns.filter(w=>w.t>0);

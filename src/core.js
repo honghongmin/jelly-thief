@@ -258,7 +258,7 @@ function hitMon(p,m,dmg){
  if(m.hp<=0){m.dead=true;procKill(p,true);
   if(m.mini){m.gone=true;scatter(m.x,m.y,3,'n',-1);addXp(p,8);return}
   if(m.k==='c'){scatter(m.x,m.y,8,'g',-1);sparks(m.x,m.y,'#ffc83a',20);feed(`${p.name}이(가) 황금 상자를 열었다!`);m.gone=true;return}
-  p.mk=(p.mk||0)+1;m.respT=m.k==='e'?35:4;sparks(m.x,m.y,m.k==='e'?'#b46bff':'#7be07b',12);
+  p.mk=(p.mk||0)+1;m.respT=m.k==='e'?35:(G.coop&&G.phase==='boss'?12:4);sparks(m.x,m.y,m.k==='e'?'#b46bff':'#7be07b',12);
   const xm=1+sv(p,'mhunt')*.8/100;
   if(m.k==='e'){scatter(m.x,m.y,1,'b',-1);addXp(p,Math.round(18*xm))}else{scatter(m.x,m.y,2,'n',-1);addXp(p,Math.round(6*xm))}
  }
@@ -424,7 +424,7 @@ function updJellies(dt){
    if(d<.6*M*(1+(sv(p,'mag')+st(p,'mag'))/100)+(j.type==='b'?.2*M:0)){
     if(j.fake){if(j.owner===p.id)continue;p.slowT=Math.max(p.slowT,.6);ftxtFor(p,p.x,p.y-2*M,'가짜 젤리!','#ff9db5',true);taken=true;break}
     const v=JV[j.type];p.pick=(p.pick||0)+v;if(j.owner>=0&&j.owner!==p.id)p.loot=(p.loot||0)+v;
-    if(G.coop){p.bank+=v;sfxFor(p,j.type==='n'?'pick':'gold');{const mh=maxHp(p);if(p.hp<mh){const h=Math.min(mh-p.hp,j.type==='n'?2:j.type==='g'?4:6);p.hp+=h;ftxtFor(p,p.x,p.y-1.6*M,'+'+h,'#5fe08a')}}if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);if(p.sk.pheal)p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'));taken=true;break}
+    if(G.coop){p.bank+=v;sfxFor(p,j.type==='n'?'pick':'gold');{const mh=maxHp(p);if(p.hp<mh){const h=Math.min(mh-p.hp,j.type==='n'?1:j.type==='g'?2:3);p.hp+=h;ftxtFor(p,p.x,p.y-1.6*M,'+'+h,'#5fe08a')}}if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);if(p.sk.pheal)p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'));taken=true;break}
     if(p.carry+v>100){if(!p.bot&&p.fullMsg<=0){ftxtFor(p,p.x,p.y-2*M,'주머니 가득! 금고로!','#ff9db5',true);p.fullMsg=2}continue}
     p.carry+=v;sfxFor(p,j.type==='n'?'pick':'gold');if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);if(p.sk.pheal)p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'));
     if(j.type!=='n')ftxt(j.x,j.y-M,`+${v}`,'#ffc83a',true);taken=true;break}}
@@ -463,7 +463,7 @@ function update(dt){
   if(s.act<=0)G.storm=null}}
  for(const b of G.bombs){b.t-=dt;if(b.t<=0){const R2=1.4*M;ring(b.x,b.y,R2);sparks(b.x,b.y,'#ff7a2a',14);sfxAt('boom',b.x,b.y);
   for(const p of G.players)if(!p.dead&&dist(p,b)<R2){hurt(null,p,26);if(!p.dead&&!p.kb){const a=Math.atan2(p.y-b.y,p.x-b.x);p.kb={vx:Math.cos(a)*5*M,vy:Math.sin(a)*5*M,t:.15}}}
-  for(const m of G.mons)if(!m.dead&&m.k!=='c'&&dist(m,b)<R2){m.hp-=26;m.hitT=.12;if(m.hp<=0){m.dead=true;m.respT=m.k==='e'?35:4;scatter(m.x,m.y,2,'n',-1)}}}}
+  for(const m of G.mons)if(!m.dead&&m.k!=='c'&&dist(m,b)<R2){m.hp-=26;m.hitT=.12;if(m.hp<=0){m.dead=true;m.respT=m.k==='e'?35:(G.coop&&G.phase==='boss'?12:4);scatter(m.x,m.y,2,'n',-1)}}}}
  G.bombs=G.bombs.filter(b=>b.t>0);
  for(const p of G.players)p.inWell=false;
  for(const w of G.wells){w.t-=dt;const o=G.players.find(q=>q.id===w.o);if(!o)continue;const hp=(G.coop?10:6)*(1+sv(o,'hpow')/100);
