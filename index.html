@@ -118,7 +118,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 /* 대화상자 */
 .dlg{position:fixed;inset:0;background:rgba(20,10,40,.72);z-index:45;display:flex;align-items:center;justify-content:center;padding:16px}
 .dbox{background:var(--paper);color:var(--ink);border-radius:22px;padding:16px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:10px;max-height:90vh;overflow-y:auto}
-.dtop{display:flex;gap:12px;align-items:center}
+.dtop{display:flex;gap:12px;align-items:center}.dcmp{margin-top:10px;padding:10px;border-radius:14px;background:rgba(45,27,78,.07)}.dcmph{display:flex;gap:10px;align-items:center}.dcmph .cell{width:48px;height:48px;flex:none}.dcmph small{display:block;font-size:12px;opacity:.7}.dcmph b{display:block;font-size:16px}.dcmps{margin:6px 0 0!important;gap:0!important;font-size:12.5px!important;line-height:1.45;opacity:.8}.dbox .dcmps li,.dbox .dcmpl li{background:none;padding:0;border-radius:0}.dcmpc{display:block;margin-top:8px;font-size:12px;opacity:.7}.dcmpl{margin:2px 0 0!important;flex-direction:row!important;flex-wrap:wrap;gap:2px 12px!important;font-size:14px!important;font-weight:700}.dcmpl .up{color:#2a9d55}.dcmpl .dn{color:#d9484f}
 .dtop .cell{width:74px;flex:none}
 .dtop b{display:block;font-weight:400;font-size:22px}
 .gtag{display:inline-block;color:#fff;border-radius:8px;padding:1px 8px;font-size:13px;margin-top:2px}
@@ -452,7 +452,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="eqwrap">
       <div class="col"><div class="eslot"><div id="es_h"></div>모자</div><div class="eslot"><div id="es_a"></div>갑옷</div><div class="eslot"><div id="es_g"></div>장갑</div></div>
       <canvas id="eqcv"></canvas>
-      <div class="col"><div class="eslot"><div id="es_w"></div>무기</div><div class="eslot"><div id="es_s"></div>신발</div><div class="eslot" style="font-size:11px">방지권<b id="bprot" style="font-weight:400;font-size:20px;color:#fff">0</b></div></div>
+      <div class="col"><div class="eslot"><div id="es_w"></div>무기</div><div class="eslot"><div id="es_s"></div>신발</div><div class="eslot" style="font-size:11px">파괴방지권<b id="bprot" style="font-weight:400;font-size:20px;color:#fff">0</b></div></div>
     </div>
     <div id="esum"></div>
     <details id="estd"><summary>능력치 자세히</summary><div id="estats"></div></details>
@@ -471,7 +471,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="enhcard"></div>
     <p id="enhinfo"></p>
     <div id="enhrates"></div>
-    <label class="chk"><input type="checkbox" id="eprot"> 방지권 사용 (보유 <span id="eprotn">0</span>장)</label>
+    <label class="chk"><input type="checkbox" id="eprot"> 파괴방지권 사용 (보유 <span id="eprotn">0</span>장)</label>
     <div id="enhres"></div>
     <button class="go gold" id="enhgo">강화하기</button>
   </div>
@@ -629,6 +629,28 @@ const PG=[
 [/^골드 \+(.+)$/,'Gold +$1'],[/^골드 (.+)$/,'Gold $1'],[/^(.+)골드$/,'$1 gold'],[/^(\d)명$/,'$1 players'],[/^(.+) \((.+)\)$/,'$1 ($2)'],
 [/^(.+) \+([\d.]+)(%|개|m|초)?$/,'@1 +$2$3'],[/^(.+) -([\d.]+)(%|개|m|초)?$/,'@1 -$2$3'],[/^(.+) 획득!$/,'Got @1!'],[/^(.+) 단계$/,'@1']
 ];
+
+/* ===== 추가 번역 (2026-12) ===== */
+Object.assign(EN,{"안녕하세요!": "Hello!", "다들 왔어?": "Everyone here?", "준비 완료!": "Ready!", "잠깐만 기다려줘!": "Wait a sec!", "빨리 시작하자!": "Let's start!", "협동전 하자!": "Let's play Co-op!", "개인전 하자!": "Let's play Versus!", "쉬움!": "Easy!", "보통!": "Normal!", "어려움!": "Hard!", "모여!": "Group up!", "잡몹부터 잡자!": "Clear the mobs first!", "내가 어그로 끌게!": "I'll tank!", "살려줘! 🆘": "Help me! 🆘", "내가 살릴게!": "I'll revive you!", "힐 줄게! 💚": "I'll heal! 💚", "힐 필요해!": "Need heals!", "고마워! 🙏": "Thanks! 🙏", "나이스! 👍": "Nice! 👍", "덤벼! 😤": "Bring it! 😤", "1등 잡자! 👑": "Get the leader! 👑", "살려주세요~": "Spare me~", "아깝다! 😭": "So close! 😭", "초대": "Invite", "말하기": "Say", "보낼 말": "Message", "오늘의 미션": "Today's missions", "매일 5개 · 3판 정도 하면 깰 수 있어요 · 다 깨면 보너스": "5 daily · about 3 matches to clear · bonus for all", "판 3번 하기": "Play 3 matches", "슬라임 30마리 잡기": "Defeat 30 slimes", "대결에서 1위 하기": "Win a Versus match", "남의 젤리 20개 챙기기": "Grab 20 of others' jelly", "금고에 젤리 100개 보관": "Bank 100 jelly", "상대 3명 쓰러뜨리기": "Knock out 3 rivals", "킹 슬라임 잡기": "Defeat the King Slime", "⭐ 오늘 미션 모두 완료": "⭐ All daily missions done", "이번 주 미션": "Weekly missions", "매주 월요일에 새로 시작해요": "Resets every Monday", "판 20번 하기": "Play 20 matches", "대결 1위 5번": "Win Versus 5 times", "킹 슬라임 3번 잡기": "Defeat the King Slime 3 times", "슬라임 300마리 잡기": "Defeat 300 slimes", "일일 미션 15개 완료": "Clear 15 daily missions", "에픽 1개 확정!": "1 Epic guaranteed!", "🎁 무료 뽑기 10회 받기": "🎁 Claim 10 free draws", "무료 뽑기는 에픽까지만 나와요 (유니크·레전드 없음). 받은 장비는 🔒귀속이라 선물할 수 없어요.": "Free draws go up to Epic (no Unique/Legend). The gear is 🔒bound and can't be gifted.", "능력치 자세히": "Stat details", "자동 착용": "Auto-equip", "합성": "Combine", "합성 취소": "Cancel combine", "판매 취소": "Cancel sell", "재료 자동 채우기": "Auto-fill materials", "선택 해제": "Clear selection", "일반 전부": "All Common", "레어 전부": "All Rare", "(대결 기본: +12%까지 그대로, 넘는 건 절반, 최대 +25%)": "(Versus basic: full up to +12%, half above, max +25%)", "(협동: 장비 효과 100%)": "(Co-op: gear at 100%)", "(대결 무제한 기준)": "(Versus unlimited)", "🔒 귀속 장비 · 선물할 수 없어요": "🔒 Bound gear · can't be gifted", "🎁 선물": "🎁 Gift", "선물": "Gift", "판매할까요?": "Sell?", "취소": "Cancel", "판매": "Sell", "먼저 옵션을 바꿀 기준 장비를 고르세요": "First pick the base gear to reroll", "이미 가장 좋은 장비를 끼고 있어요": "Already wearing your best gear", "체력": "HP", "스킬 쿨타임": "Skill cooldown", "공격력": "Attack", "이동속도": "Move speed", "공격 속도": "Attack speed", "젤리 자석": "Jelly magnet", "📲 홈 화면에 추가하기": "📲 Add to Home Screen", "앱처럼 아이콘을 눌러 바로 들어올 수 있어요": "Open it from an icon, just like an app", "아이폰 (사파리)": "iPhone (Safari)", "① 아래쪽": "① Tap the", "공유 버튼 (□↑)": "Share button (□↑)", "누르기": "at the bottom", "'홈 화면에 추가'": "'Add to Home Screen'", "③ 오른쪽 위": "③ Top right", "'추가'": "'Add'", "카카오톡·인스타 안에서 열었다면 먼저 '사파리로 열기'를 해 주세요": "If you opened it inside KakaoTalk or Instagram, choose 'Open in Safari' first", "안드로이드 (크롬)": "Android (Chrome)", "① 오른쪽 위": "① Top right", "⋮ 메뉴": "⋮ menu", "또는": "or", "'앱 설치'": "'Install app'", "③ '추가' 누르기": "③ Tap 'Add'", "📮 우편함": "📮 Mailbox", "받은 우편과 선물은 바로 가방·골드에 들어가요. 최근 30개 기록이에요.": "Mail and gifts go straight to your bag and gold. Showing the last 30.", "아직 받은 우편이 없어요": "No mail yet", "젤리 왕국": "Jelly Kingdom", "젤리 강": "Jelly River", "내 목숨 없음": "My life: none", "WASD·방향키 이동 · K 공격 · J 스킬 · L 보관": "WASD/arrows move · K attack · J skill · L bank", "I O P 카드 선택 · Enter 채팅 · Esc 설정": "I O P pick card · Enter chat · Esc settings", "❤️ 목숨 쓰고 부활": "❤️ Use life & revive", "🙏 친구 기다리기": "🙏 Wait for a friend", "목숨 없음": "No life left", "친구를 기다리는 중…": "Waiting for a friend…", "친구가 옆에서 3초 있으면 살아나요.": "A friend next to you for 3s revives you.", "목숨을 쓰면 바로 부활해요.": "Use a life to revive right away.", "전멸 위기!": "Team wipe!", "10초 안에 목숨을 쓰면 다시 싸울 수 있어요": "Use a life within 10s to keep fighting", "목숨을 쓰거나 친구를 기다려요": "Use a life or wait for a friend", "암살": "Ambush", "도발": "Taunt", "팀 버프": "Team buff", "순간이동": "Blink", "구르기 사격": "Roll Shot", "방패 돌진": "Shield Rush", "회복의 샘": "Healing Spring", "암살 준비": "Ambush ready", "암살!": "Ambush!", "도발!": "Taunt!", "공격력 UP!": "Attack UP!", "방어 UP!": "Defense UP!", "공격 속도 UP!": "Attack speed UP!", "긴 판: 골드 100% · 장비 확정 · 1등은 레어 이상": "Long match: 100% gold · gear guaranteed · 1st gets Rare+", "짧은 판: 골드 50% · 장비 40% 확률 (1등은 확정)": "Short match: 50% gold · 40% gear chance (guaranteed for 1st)", "실패해도 골드 20%": "20% gold even if you fail", "시간 제한 없음": "No time limit", "골드 400 · 장비 1개 (일반 뽑기와 같은 확률)": "400 gold · 1 gear (same odds as a normal draw)", "골드 900 · 장비 1개 (레어 이상 확정)": "900 gold · 1 gear (Rare+ guaranteed)", "협동: 암살 (투명 후 첫 공격 2배)": "Co-op: Ambush (first hit after stealth deals 2x)"});
+P.push([/^천장: 유니크 이상 확정까지 (\d+)회 · 레전드 확정까지 (\d+)회$/,'Pity: Unique+ in $1 · Legend in $2'],
+[/^(\d+) \/ (\d+) · 보상 (.+)$/,'$1 / $2 · Reward @3'],[/^방지권 (\d+)(?:개|장)?$/,'Protection ×$1'],
+[/^일반 ([\d.]+) · 레어 ([\d.]+) · 에픽 ([\d.]+) · 유니크 ([\d.]+) · 레전드 ([\d.]+) \(%\)$/,'Common $1 · Rare $2 · Epic $3 · Unique $4 · Legend $5 (%)'],
+[/^레어 ([\d.]+) · 에픽 ([\d.]+) · 유니크 ([\d.]+) · 레전드 ([\d.]+) \(%\)$/,'Rare $1 · Epic $2 · Unique $3 · Legend $4 (%)'],
+[/^클리어 보상: (.+)$/,'Clear reward: @1'],[/^골드 ([\d,]+) · 장비 (\d+)개? \(레어 이상, 에픽 (\d+)%\)$/,'$1 gold · $2 gear (Rare+, $3% Epic)'],
+[/^내 목숨 (.+)$/,'My life @1'],[/^보스까지 (.+)$/,'Boss in $1'],[/^(.+) 목숨 사용, 부활!$/,'$1 used a life, revived!'],
+[/^전멸 위기! (\d+)초 안에 목숨을 쓰세요$/,'Team wipe! Use a life within $1s'],[/^전멸 위기! 다른 친구가 목숨을 쓰길 기다리는 중 (\d+)$/,'Team wipe! Waiting for a friend to use a life $1'],
+[/^친구가 살리는 중 (\d+)%$/,'Friend reviving you $1%'],
+[/^(도적|기사|레인저|야만전사|마법사|힐러) (.+)$/,'@1 $2'],
+[/^(\d+)개 부위를 가장 좋은 장비로 바꿨어요$/,'Swapped $1 slots to your best gear'],
+[/^(.+)개 → (.+)골드$/,'$1 items → $2 gold']);
+Object.assign(EN,{"(최대)": "(max)", "추가 옵션 하나 강화!": "one bonus stat upgraded!", "3D 초기화 실패": "3D failed to start", "강타!": "Smash!", "같은 등급 장비가 부족해요": "Not enough gear of the same grade", "같은 등급끼리만 합성할 수 있어요": "Only gear of the same grade can be combined", "공지": "Notice", "구르기 발차기": "Roll Kick", "구르기 사격 쿨타임 즉시 초기화": "Instantly resets Roll Shot cooldown", "구르기 사격: 구르며 화살 3발을 부채꼴로 (한 명에게 1발, 발당 기본 공격의 60%)": "Roll Shot: roll and fire 3 arrows in a fan (1 per target, 60% of basic attack each)", "맞은 적 2초간 받는 피해 +10%": "targets hit take +10% damage for 2s", "귀속 장비가 섞여 결과물도 🔒귀속이 돼요": "Bound gear included, so the result will be 🔒bound", "그래픽을 가볍게 바꿨어요": "Switched to lighter graphics", "기준": "Base", "끈적이": "Sticky", "누구에게 선물할까요?": "Who should get this gift?", "도망자": "Runner", "돌격: 돌진하며 22 피해 (기본 공격보다 강함)": "Charge: dash in for 22 damage (stronger than a basic attack)", "보스에겐 1.5배": "1.5x vs boss", "등급업 성공!": "Grade up!", "먼저 기준 장비를 고르세요": "Pick the base gear first", "미니맵": "Minimap", "방패 돌진: 부딪힌 적 밀쳐냄": "Shield Rush: knocks back anyone you hit", "협동: 도발 (3초간 적이 나만 공격, 받는 피해 -30%)": "Co-op: Taunt (enemies target only you for 3s, -30% damage taken)", "배경 불러오기 실패": "Failed to load scenery", "버티기": "Endure", "보내기에 실패했어요. 잠시 후 다시 해 주세요": "Failed to send. Please try again shortly", "사파리로 열기": "Open in Safari", "선물을 보냈어요!": "Gift sent!", "선물하기": "Send gift", "선물할까요?": "Send this gift?", "순간이동: 가까운 적 반대쪽으로 4m 순간이동, 원래 자리에 2초 둔화 장판": "Blink: teleport 4m away from the nearest enemy, leaving a 2s slow field", "협동: 팀 버프 (주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP)": "Co-op: Team buff (nearby allies get Attack, Defense or Attack speed UP for 5s)", "승리의 기세": "Momentum", "앱 설치": "Install app", "약탈자": "Raider", "없음": "None", "연타 강타": "Combo Smash", "영감": "Inspiration", "우편함": "Mailbox", "운영자 선물": "Gift from admin", "운영자 선물이 도착했어요": "A gift from the admin has arrived", "이번엔 꽝!": "No luck this time!", "이용이 정지된 계정이에요": "This account is suspended", "장착 중인 장비는 넣을 수 없어요": "Equipped gear can't be used", "재료": "Material", "재충전!": "Recharged!", "전투 식량": "Rations", "정렬": "Sort", "젤리 방패": "Jelly Shield", "젤리 방패!": "Jelly Shield!", "지금 설치하기": "Install now", "짧은 판은 40% 확률 (1등은 확정)": "Short match: 40% chance (guaranteed for 1st)", "긴 판은 장비 확정": "Long match: gear guaranteed", "채팅": "Chat", "처음 오신 기념 선물! 무료로 장비 10개를 뽑아 보세요. 에픽 1개는 확정이에요. (무료 장비는 🔒귀속이라 선물은 안 돼요)": "Welcome gift! Draw 10 gear for free, with 1 Epic guaranteed. (Free gear is 🔒bound and can't be gifted)", "친구가 없어요. 메뉴의 친구 창에서 먼저 친구를 추가해 주세요.": "No friends yet. Add friends from the Friends screen in the menu first.", "캐릭터 불러오기 실패": "Failed to load characters", "털이범": "Robber", "합성 완료": "Combined!", "합성할까요?": "Combine these?", "홈 화면에 추가": "Add to Home Screen", "홍알": "HONG-R", "홍알 HONG-R": "HONG-R", "화면이 끊겨서 자동으로 바꿨어요": "Switched automatically because the game was stuttering", "설정에서 되돌릴 수 있어요": "You can change it back in Settings", "흡수": "Absorb", "🎮 홍알 같이 하자! 젤리 뺏고 보스 잡는 게임이야": "🎮 Play HONG-R with me! Steal jelly and beat bosses", "📮 우편 도착": "📮 New mail", "🔒귀속": "🔒Bound", "난이도": "Difficulty", "도전": "Tries", "클리어": "Clears", "최단": "Best", "순위": "Rank", "이름": "Name", "1위": "1st", "약탈": "Loot", "판": "Games", "친구": "Friend", "같이 한 판": "Games together", "내가 앞섬": "I placed higher", "캐릭터": "Character", "경기": "Games", "승률": "Win rate", "쓰러짐": "Down", "발동 효과": "Proc", "특수": "Special", "먼 도약": "Far Leap", "끈적한 장판": "Sticky Field"});
+P.push([/^(.+) 포함! 되돌릴 수 없어요$/,'Includes @1! This cannot be undone'],[/^(\d+)명 처치$/,'$1 knockouts'],[/^(\d+)번 쓰러짐$/,'Down $1 times'],[/^(\d+) 피해를 받음$/,'Took $1 damage'],
+[/^남의 젤리 (\d+)개? 챙김$/,"Grabbed $1 of others' jelly"],[/^보스에게 ([\d,]+) 피해$/,'$1 damage to boss'],[/^슬라임 (\d+)마리$/,'$1 slimes'],[/^젤리 (\d+)개? 주움$/,'Picked up $1 jelly'],[/^친구를 (\d+)번 살림$/,'Revived friends $1 times'],
+[/^서버 오류: (.+)$/,'Server error: $1'],[/^연결 실패: (.+)$/,'Connection failed: $1'],[/^팀 버프: (.+)$/,'Team buff: @1'],[/^발동 효과: (.+)$/,'Proc: @1'],[/^발동 (.+)$/,'Proc @1'],[/^특수 (.+)$/,'Special @1']);
+Object.assign(EN,{"일반 뽑기와 같은 확률": "same odds as a normal draw", "레어 이상 확정": "Rare+ guaranteed"});
+P.unshift([/^(.+) 목숨 사용, 부활!$/,'$1 used a life, revived!'],[/^장비 (\d+)개? \((.+)\)$/,'$1 gear (@2)'],[/^레어 이상, 에픽 (\d+)%$/,'Rare+, $1% Epic']);
+Object.assign(EN,{"파괴방지권":"Protection","파괴방지권이 지켜 줬어요!":"Protection saved your gear!","지금 착용 중":"Equipped now","이 장비로 바꾸면":"If you swap to this","능력치 변화 없음":"No stat change"});
+P.unshift([/^파괴방지권 (\d+)(?:개|장)?$/,'Protection ×$1'],[/^파괴방지권 \+?(-?\d+)$/,'Protection $1']);
 const TRC=new Map();
 function tr(s){
  if(LANG!=='en'||typeof s!=='string'||!/[가-힣]/.test(s))return s;
@@ -1520,7 +1542,7 @@ function liveClaim(id,m,path){
  ACC.mailSeen=ACC.mailSeen||{};if(ACC.mailSeen[id]){if(path)Net.r(path).remove().catch(()=>{});return}
  ACC.mailSeen[id]=Date.now();const got=[];
  if(m.gold){ACC.gold=Math.max(0,ACC.gold+Math.round(+m.gold||0));got.push(`골드 ${m.gold>0?'+':''}${gnum(+m.gold)}`)}
- if(m.prot){ACC.prot=Math.max(0,(ACC.prot||0)+(+m.prot||0));got.push(`방지권 ${m.prot>0?'+':''}${m.prot}`)}
+ if(m.prot){ACC.prot=Math.max(0,(ACC.prot||0)+(+m.prot||0));got.push(`파괴방지권 ${m.prot>0?'+':''}${m.prot}`)}
  if(Array.isArray(m.items))for(const x of m.items){if(!ITYPES[x.t])continue;if(invList().length>=INV_MAX){ACC.gold+=200;continue}const it=makeItem(x.t,Math.max(0,Math.min(4,x.g|0)));ACC.inv[it.id]=it;got.push(`${IG[it.g].n} ${ITYPES[x.t].n}`)}
  if(m.name&&String(m.name).length>=2){ACC.name=String(m.name).slice(0,8);NICK=ACC.name;got.push(`닉네임이 '${ACC.name}'(으)로 바뀌었어요`)}
  const ks=Object.keys(ACC.mailSeen);if(ks.length>200){ks.sort((a,b)=>ACC.mailSeen[a]-ACC.mailSeen[b]).slice(0,ks.length-200).forEach(k=>delete ACC.mailSeen[k])}
@@ -1649,7 +1671,7 @@ $('meback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
 let bagFilter='all',bagSort='g',sellMode=false,sellSel=new Set(),detId=null,synMode=false,synSel=[];
 function itemCell(it,opts={}){
  const b=document.createElement('button');b.className='cell';b.style.setProperty('--gc',IG[it.g].c);
- const src=iconOf(it.t,it.g);if(src){const im=document.createElement('img');im.src=src;im.alt='';b.append(im)}else{const sp=document.createElement('span');sp.className='ab';sp.textContent=ITYPES[it.t].n.slice(0,2);b.append(sp)}
+ const src=iconOf(it.t,it.g);if(src){const im=document.createElement('img');im.src=src;im.alt='';b.append(im)}else{const sp=document.createElement('span');sp.className='ab';sp.textContent=LANG==='en'?tr(ITYPES[it.t].n).split(' ')[0].slice(0,6):ITYPES[it.t].n.slice(0,2);b.append(sp)}
  {const pt=document.createElement('i');pt.className='pt';pt.textContent=PART_EMO[ITYPES[it.t].p];pt.title=PART[ITYPES[it.t].p].n;b.append(pt)}
  if(it.lv){const l=document.createElement('i');l.className='lv';l.textContent='+'+it.lv;b.append(l)}
  if(opts.eq){const e=document.createElement('i');e.className='eqm';e.textContent='E';b.append(e)}
@@ -1698,6 +1720,17 @@ function openDet(id){
  box.append(ul);
  const note=document.createElement('p');note.className='small';note.textContent=`판매가 ${gnum(sellPrice(it))}골드 · 기본 모드에서는 효과가 줄어 적용돼요`;box.append(note);
  if(it.b){const nb=document.createElement('p');nb.className='small';nb.style.color='#c8264f';nb.textContent='🔒 귀속 장비 · 선물할 수 없어요';box.append(nb)}
+ {const pk=ITYPES[it.t].p,cur=ACC.eq[pk]&&ACC.inv[ACC.eq[pk]];
+  if(cur&&cur.id!==id){const cw=document.createElement('div');cw.className='dcmp';const h=document.createElement('div');h.className='dcmph';h.append(itemCell(cur,{eq:true}));
+   const hn=document.createElement('div');const t1=document.createElement('small');t1.textContent='지금 착용 중';const t2=document.createElement('b');t2.textContent=itemName(cur);t2.style.color=IG[cur.g].c;const t3=document.createElement('span');t3.className='gtag';t3.style.background=IG[cur.g].c;t3.textContent=IG[cur.g].n;hn.append(t1,t2,t3);h.append(hn);cw.append(h);
+   const cl=document.createElement('ul');cl.className='dcmps';const cli=t=>{const l=document.createElement('li');l.textContent=t;cl.append(l)};
+   cli('주 옵션 · '+fmtStat(PART[pk].main,mainVal(cur)));{const S=sigOf(cur);for(const k in S)cli('고유 · '+fmtStat(k,S[k]))}for(const[k,v]of cur.o)cli('추가 · '+fmtStat(k,v));if(cur.pr&&PRN[cur.pr])cli('발동 · '+PRN[cur.pr][0]);cw.append(cl);
+   const eq=eqItems(),a=rawStats(Object.values(eq));eq[pk]=it;const b=rawStats(Object.values(eq));
+   const dl=document.createElement('ul');dl.className='dcmpl';let n=0;
+   for(const k of new Set([...Object.keys(a),...Object.keys(b)])){if(k.startsWith('pr_')||!STN[k])continue;const d=r1((b[k]||0)-(a[k]||0));if(!d)continue;const l=document.createElement('li');l.textContent=`${STN[k][0]} ${d>0?'+':''}${d}${STN[k][1]} ${d>0?'▲':'▼'}`;l.className=d>0?'up':'dn';dl.append(l);n++}
+   const prl2=(x,t,c)=>{const l=document.createElement('li');l.textContent=t;l.className=c;dl.append(l);n++};if(cur.pr!==it.pr){if(cur.pr&&PRN[cur.pr])prl2(0,`${PRN[cur.pr][0]} 사라짐 ▼`,'dn');if(it.pr&&PRN[it.pr])prl2(0,`${PRN[it.pr][0]} 생김 ▲`,'up')}
+   if(!n){const l=document.createElement('li');l.textContent='능력치 변화 없음';dl.append(l)}
+   const cap=document.createElement('small');cap.className='dcmpc';cap.textContent='이 장비로 바꾸면';cw.append(cap,dl);box.append(cw)}}
  const eqd=ACC.eq[ITYPES[it.t].p]===id;$('deq').textContent=eqd?'장착 해제':'장착';$('dsell').disabled=eqd;$('dgift').disabled=eqd||!!it.b;
  $('det').hidden=false;
 }
@@ -1759,9 +1792,9 @@ $('enhgo').addEventListener('click',()=>{
   if(out==='bad'){const eqk=Object.keys(ACC.eq).find(k=>ACC.eq[k]===it.id);if(eqk)delete ACC.eq[eqk];delete ACC.inv[it.id]}
   accSave();enhBusy=false;renderEnh();
   res.className=out==='ok'?'rok':out==='bad'||out==='drop'?'rbad':'rno';
-  res.textContent=out==='ok'?`성공! +${it.lv}`:out==='no'?'실패… 단계는 그대로예요':out==='saved'?'방지권이 지켜 줬어요!':out==='drop'?`실패… 1단계 내려갔어요 (+${it.lv})`:'파괴… 장비가 사라졌어요';
+  res.textContent=out==='ok'?`성공! +${it.lv}`:out==='no'?'실패… 단계는 그대로예요':out==='saved'?'파괴방지권이 지켜 줬어요!':out==='drop'?`실패… 1단계 내려갔어요 (+${it.lv})`:'파괴… 장비가 사라졌어요';
   sfx(out==='ok'?'lvl':out==='bad'?'die':'lose');
-  if(gs()===2){ACC.gs=3;accSave();setTimeout(()=>coach('강화 성공! +4부터는 실패, +7부터는 단계가 내려가고, +13부터는 파괴될 수도 있어요. 상점의 방지권으로 장비를 지킬 수 있어요.','튜토리얼 끝!',()=>{coachOff();menuRefresh();showScreen('menu')}),900)}
+  if(gs()===2){ACC.gs=3;accSave();setTimeout(()=>coach('강화 성공! +4부터는 실패, +7부터는 단계가 내려가고, +13부터는 파괴될 수도 있어요. 상점의 파괴방지권으로 장비를 지킬 수 있어요.','튜토리얼 끝!',()=>{coachOff();menuRefresh();showScreen('menu')}),900)}
   if(out==='bad'){$('enhgo').disabled=true;$('enhcard').textContent=''}}},280);
 });
 $('enhback').addEventListener('click',()=>openBag());
@@ -2030,7 +2063,7 @@ function trackGame(st){
  const W=ACC.wk;W.g++;if(st.win)W.w++;W.l+=st.loot||0;msBadge();presence({wk:W});
 }
 function msBadge(){if(!ACC)return;const L=missions();let n=L.filter(m=>!m.c&&m.p>=MS[m.id].t).length+ACC.wq.l.filter(m=>!m.c&&WQ[m.id]&&m.p>=WQ[m.id].t).length;if(!ACC.ms.b&&L.every(m=>m.c))n++;const b=$('mmsb');b.textContent=n;b.hidden=!n}
-function rwTxt(r){return [r.gold?`${gnum(r.gold)}골드`:'',r.prot?`방지권 ${r.prot}장`:''].filter(Boolean).join(' + ')}
+function rwTxt(r){return [r.gold?`${gnum(r.gold)}골드`:'',r.prot?`파괴방지권 ${r.prot}장`:''].filter(Boolean).join(' + ')}
 function msRow(box,name,p,t,rw,done,ok,fn){const d=document.createElement('div');d.className='msr';
  const tt=document.createElement('div');tt.className='frt';const b=document.createElement('b');b.textContent=name;const s=document.createElement('small');s.textContent=`${p} / ${t} · 보상 ${rw}`;
  const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');i.style.width=Math.min(100,p/t*100)+'%';i.style.background='#5fd3a0';bar.append(i);tt.append(b,s,bar);d.append(tt);
@@ -2812,7 +2845,7 @@ function updHud(){
  const sig=JSON.stringify(rows);if(box.dataset.s!==sig){box.dataset.s=sig;box.textContent='';for(const r of rows){const d=document.createElement('div');if(r[3])d.className='me';const a=document.createElement('span');a.textContent=typeof r[0]==='number'?`${r[0]}. ${r[1]}`:`${r[0]} ${r[1]}`;const b=document.createElement('span');b.textContent=r[2];d.append(a,b);box.append(d)}}
  if(G.feedDirty){G.feedDirty=false;hudEls.feed.textContent='';for(const f of G.feed){const d=document.createElement('div');d.textContent=f.s;hudEls.feed.append(d)}}
  hudEls.bBank.hidden=false;const cb=canBank(me);hudEls.bBank.classList.toggle('off',!cb);hudEls.bBank.classList.toggle('go2',cb);setTxt($('bankl'),cb?'지금!':me.carry>0?'금고로':'');
- const C=CHARS[me.ch],abName=G.coop&&ABCO[me.ch]?ABCO[me.ch]:C.ab;if(hudEls.abn.textContent!==abName){setTxt(hudEls.abn,abName);const L=Math.max(...abName.split(' ').map(w=>w.length));hudEls.abn.className=L>=5?'l2':L>=4?'l1':''}
+ const C=CHARS[me.ch],abName=G.coop&&ABCO[me.ch]?ABCO[me.ch]:C.ab;if(hudEls.abn.textContent!==abName){setTxt(hudEls.abn,abName);const en=LANG==='en',L=Math.max(...(en?tr(abName):abName).split(' ').map(w=>w.length));hudEls.abn.className=en?(L>=9?'l2':L>=7?'l1':''):(L>=5?'l2':L>=4?'l1':'')}
  hudEls.abcd.hidden=!(me.abCd>0);if(me.abCd>0)setTxt(hudEls.abcd,Math.ceil(me.abCd)+'');
  setTxt($('abl'),'Lv'+me.lv);
  if(me.cards){const ct=$('ctime');if(ct)ct.firstChild.style.width=clamp(me.cardT/6,0,1)*100+'%'}
