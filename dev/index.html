@@ -1206,7 +1206,7 @@ function makeSlime(k,col){
  const T=MDL.T,root=new T.Group(),b=new T.Group();root.add(b);
  if(k==='c'){const m=shiny('#ffc83a',0x5a3a00);b.add(Mh(MDL.BOX,m,0,.4,0,1.1,.8,.8));b.add(Mh(MDL.BOX,lam('#ffe08a'),0,.86,0,1.14,.22,.84));b.add(Mh(MDL.BOX,lam('#8a5a00'),0,.55,.42,.18,.28,.05));return{root,b,mats:[m]}}
  const el=k==='e',boss=k==='b',r=(el||boss)?1.1:.72,c=boss?'#6fb4ff':el?'#c77dff':SLC[col||0];
- const s=new T.Group();s.scale.setScalar(r/1.05);b.add(s);
+ const s=new T.Group();s.scale.setScalar(r*.6/1.05);b.add(s);
  const m=new T.MeshPhongMaterial({color:c,shininess:120,specular:0xffffff,emissive:0x111111});
  const body=new T.Mesh(slimeGeo(),m);body.position.y=.42;body.scale.set(1.05,1,1.05);s.add(body);
  const wh=new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.85});
@@ -1248,6 +1248,7 @@ function charIcon(ch,look){
 
 /* ===== KayKit 직업 캐릭터 (glb) ===== */
 const KC={ok:false,v:'',base:{},clips:{},weap:{},tried:false};
+const KSZ={h:.62,hy:.12,a:.55,ay:0,g:.45,s:.45};window.__kc={KC,KSZ,get R3(){return typeof R3!=='undefined'?R3:null},get MDL(){return MDL},rebuild(){if(typeof R3!=='undefined'){for(const[k,o]of R3.pm){R3.scene.remove(o.root);R3.scene.remove(o.slash)}R3.pm.clear()}MDL.icons={}}};
 const KDIR='../assets/kk/',KEXT='.glb';
 const KCLS={
  fox:{m:'Rogue',r:['dagger'],l:['dagger'],atk:'Melee_Dualwield_Attack_Slice',hide:[]},
@@ -1300,10 +1301,10 @@ function makeKChar(ch,look){
  for(const n of C.r){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint&&0);x.castShadow=true}});if(wg>=2)glowFx(w,wg,.6,.4);kcAttach(hr,w,sc,m)}
  for(const n of C.l){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,0);x.castShadow=true}});if(wg>=2&&!C.r.length)glowFx(w,wg,.6,.4);kcAttach(hl,w,sc,m)}
  // 장비(모자·갑옷·장갑·신발): 기존 등급 모델을 뼈에 붙임
- if(L.h&&head){const h=makeItemModel(L.h.t,L.h.g);const g=new T.Group();g.add(h);h.position.y=.02;kcAttach(head,g,1.55,m);g.position.y+=.0;g.userData.k='h'}
- if(L.a&&chest){const a=makeItemModel(L.a.t,L.a.g);const g=new T.Group();g.add(a);kcAttach(chest,g,1.35,m);g.position.y-=.0}
- if(L.g){for(const b of[wl,wr])if(b){const it=makeItemModel(L.g.t,L.g.g);const g=new T.Group();g.add(it);kcAttach(b,g,1.1,m)}}
- if(L.s){for(const b of[fl,fr])if(b){const it=makeItemModel(L.s.t,L.s.g);const g=new T.Group();g.add(it);kcAttach(b,g,1.1,m)}}
+ if(L.h&&head){const h=makeItemModel(L.h.t,L.h.g);const g=new T.Group();g.add(h);h.position.y=KSZ.hy/KSZ.h;kcAttach(head,g,KSZ.h,m);g.userData.k='h'}
+ if(L.a&&chest){const a=makeItemModel(L.a.t,L.a.g);const g=new T.Group();g.add(a);a.position.y=KSZ.ay/KSZ.a;kcAttach(chest,g,KSZ.a,m)}
+ if(L.g){for(const b of[wl,wr])if(b){const it=makeItemModel(L.g.t,L.g.g);const g=new T.Group();g.add(it);kcAttach(b,g,KSZ.g,m)}}
+ if(L.s){for(const b of[fl,fr])if(b){const it=makeItemModel(L.s.t,L.s.g);const g=new T.Group();g.add(it);kcAttach(b,g,KSZ.s,m)}}
  ANIMS=prev;
  const mix=new T.AnimationMixer(m),acts={};
  const act=n=>{if(acts[n])return acts[n];const c=KC.clips[n];if(!c)return null;const a=mix.clipAction(c);acts[n]=a;return a};
