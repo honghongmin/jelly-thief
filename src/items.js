@@ -58,8 +58,10 @@ function newAcc(name){
  return a;
 }
 function accFix(a){a.inv=a.inv||{};if(!a.optfix){for(const id in a.inv){const it=a.inv[id];if(!it||!it.o||!(it.g>=0))continue;it.o=it.o.filter(o=>OPTW[o[0]]).slice(0,NOPT[it.g]);for(const o of it.o){const R=o[0]==='cd'&&a.cdfix?[1,2]:OPTR[o[0]],old=(R[0]+R[1])/2*OLDG[it.g];o[1]=optVal(o[0],it.g,.45*o[1]/old)}}a.optfix=1;a.cdfix=1}for(const id in a.inv){const it=a.inv[id];if(it&&it.g>=3&&!it.pr&&ITYPES[it.t])it.pr=pick(PROCS[ITYPES[it.t].p])}a.eq=a.eq||{};a.rec=a.rec||{g:0,w:0,best:0,steal:0,kill:0,ch:{},fr:{}};a.rec.ch=a.rec.ch||{};a.rec.fr=a.rec.fr||{};for(const id in a.inv){const it=a.inv[id];it.o=it.o||[];it.id=id}for(const k in a.eq)if(!a.inv[a.eq[k]])delete a.eq[k];return a}
+let ACCDEL=false;
+function accWipe(){ACCDEL=true;clearTimeout(accTimer);const u=LS.get('jelly_uid');if(u)LS.del('jelly_acc_'+u);LS.del('jelly_uid');ACC=null;running=false;const d=$('deldlg');if(d)d.hidden=false}
 function accSave(now){
- if(!ACC)return;ACC.u=Date.now();const uid=LS.get('jelly_uid');LS.set('jelly_acc_'+uid,JSON.stringify(ACC));
+ if(!ACC||ACCDEL)return;ACC.u=Date.now();const uid=LS.get('jelly_uid');LS.set('jelly_acc_'+uid,JSON.stringify(ACC));
  clearTimeout(accTimer);const push=()=>{netReady().then(()=>Net.set(`users/${uid}`,ACC)).catch(()=>{})};
  if(now)push();else accTimer=setTimeout(push,700);
 }
@@ -71,7 +73,7 @@ async function accBoot(){
  const uid=LS.get('jelly_uid');
  if(uid){try{ACC=accFix(JSON.parse(LS.get('jelly_acc_'+uid)||'null'))}catch(e){ACC=null}
   const TO=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
-  try{await TO(netReady(),8000);const r=await TO(Net.get(`users/${uid}`),6000);if(r&&(!ACC||(r.u||0)>(ACC.u||0))){ACC=accFix(r);LS.set('jelly_acc_'+uid,JSON.stringify(ACC))}else if(ACC&&!r)accSave(true)}catch(e){}
+  try{await TO(netReady(),8000);const bn=await TO(Net.get(`bans/${uid}`),5000).catch(()=>null);if(bn&&bn.del){accWipe();return}const r=await TO(Net.get(`users/${uid}`),6000);if(r&&(!ACC||(r.u||0)>(ACC.u||0))){ACC=accFix(r);LS.set('jelly_acc_'+uid,JSON.stringify(ACC))}else if(ACC&&!r)accSave(true)}catch(e){}
   if(ACC){afterLogin();return}}
  if(!LANG){showScreen('langsel');return}
  showScreen('start');

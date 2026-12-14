@@ -68,14 +68,16 @@ tr.u{cursor:pointer}tr.u:hover{background:#3a2a62}.cp{border:0;border-radius:8px
   <div id="udet" class="hide" style="display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--line);padding-top:12px">
     <h2 id="uname"></h2>
     <div class="kv" id="uinfo"></div>
-    <h3>골드·방지권 지급 / 회수 (빼려면 - 숫자)</h3>
-    <div class="row"><input id="ugold" type="number" placeholder="골드 (예: 1000, -500)" style="width:180px"><input id="uprot" type="number" placeholder="방지권" style="width:110px"><button id="ugive" class="m">보내기</button></div>
+    <h3>골드·파괴방지권 지급 / 회수 (빼려면 - 숫자)</h3>
+    <div class="row"><input id="ugold" type="number" placeholder="골드 (예: 1000, -500)" style="width:180px"><input id="uprot" type="number" placeholder="파괴방지권" style="width:110px"><button id="ugive" class="m">보내기</button></div>
     <h3>장비 지급</h3>
     <div class="row"><select id="uitem"></select><select id="ugrade"></select><input id="ucnt" type="number" value="1" min="1" max="10" style="width:70px"><button id="uitemgo" class="m">보내기</button></div>
-    <h3>메시지 (선물과 같이 보여요)</h3>
-    <input id="umsg" placeholder="운영자 선물이 도착했어요">
+    <h3>메시지 보내기</h3>
+    <div class="row"><input id="umsg" placeholder="보낼 메시지 (선물을 보낼 때도 같이 보여요)" style="flex:1"><button id="umsggo" class="m">메시지만 보내기</button></div>
     <h3>닉네임 강제 변경</h3>
     <div class="row"><input id="unick" maxlength="8" placeholder="새 닉네임 (2~8글자)"><button id="unickgo">변경</button></div>
+    <h3>계정 탈퇴</h3>
+    <div class="row"><button id="udel" class="p">탈퇴시키기</button><span class="small" style="opacity:.75">계정·장비·우편이 모두 지워지고 되돌릴 수 없어요</span></div>
     <h3>이용 정지</h3>
     <div class="row"><input id="ubanwhy" placeholder="정지 사유" style="flex:1"><button id="uban" class="p">정지</button><button id="uunban">정지 풀기</button></div>
     <div class="msg" id="umsgout"></div>
@@ -192,6 +194,10 @@ $('ugive').onclick=async()=>{if(!CUR)return;const g=Math.round(+$('ugold').value
 $('uitemgo').onclick=async()=>{if(!CUR)return;const n=Math.max(1,Math.min(10,+$('ucnt').value||1)),t=$('uitem').value,g=+$('ugrade').value;if(!confirm(`${CUR.name}에게 ${GR[g]} ${IT[t][1]} ${n}개를 보낼까요?`))return;try{await sendMail(CUR.code,{items:Array.from({length:n},()=>({t,g}))});uout('보냈어요.')}catch(e){uout('실패: '+e.message,1)}};
 $('unickgo').onclick=async()=>{if(!CUR)return;const n=$('unick').value.trim();if(n.length<2||n.length>8)return uout('닉네임은 2~8글자',1);if(!confirm(`'${CUR.name}' → '${n}' 으로 바꿀까요?`))return;try{await sendMail(CUR.code,{name:n,msg:'운영자가 닉네임을 바꿨어요'});uout('보냈어요. 다음 접속 때 바뀌어요.')}catch(e){uout('실패: '+e.message,1)}};
 $('uban').onclick=async()=>{if(!CUR)return;if(!confirm(`${CUR.name} 계정을 정지할까요?`))return;try{await db.ref('bans/'+CUR.code).set({why:$('ubanwhy').value.trim()||'',at:Date.now(),name:CUR.name});BANS[CUR.code]=1;uout('정지했어요.');openUser(CUR.code)}catch(e){uout('실패: '+e.message,1)}};
+$('umsggo').onclick=async()=>{if(!CUR)return;const m=$('umsg').value.trim();if(!m)return uout('메시지를 입력해 주세요',1);if(!confirm(`${CUR.name}에게 메시지를 보낼까요?\n\n"${m}"`))return;try{await sendMail(CUR.code,{msg:m,only:1});uout('보냈어요. 다음에 게임을 켜면 보여요.');$('umsg').value=''}catch(e){uout('실패: '+e.message,1)}};
+$('udel').onclick=async()=>{if(!CUR)return;const a=CUR;const t=prompt(`${a.name} 계정을 탈퇴시킬까요?\n계정, 장비, 골드, 우편이 모두 지워지고 되돌릴 수 없어요.\n\n확인하려면 닉네임 '${a.name}'을(를) 입력하세요.`);if(t===null)return;if(t.trim()!==a.name)return uout('닉네임이 맞지 않아 취소했어요',1);
+ try{await db.ref('bans/'+a.code).set({del:1,why:'탈퇴 처리',at:Date.now(),name:a.name});await db.ref('users/'+a.code).remove();await db.ref('mail/'+a.code).remove().catch(()=>{});if(a.pub){await db.ref('users/P_'+a.pub).remove().catch(()=>{});await db.ref('gift/'+a.pub).remove().catch(()=>{})}
+  BANS[a.code]={del:1};USERS=USERS.filter(x=>x.code!==a.code);CUR=null;$('udet').classList.add('hide');showUsers($('q')?$('q').value:'');uout('');alert(`${a.name} 계정을 탈퇴시켰어요.`)}catch(e){uout('실패: '+e.message,1)}};
 $('uunban').onclick=async()=>{if(!CUR)return;try{await db.ref('bans/'+CUR.code).remove();delete BANS[CUR.code];uout('정지를 풀었어요.');openUser(CUR.code)}catch(e){uout('실패: '+e.message,1)}};
 
 /* ---- 공지·우편 ---- */

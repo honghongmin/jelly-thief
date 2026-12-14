@@ -15,7 +15,7 @@ function liveBoot(){
  }).catch(()=>{});
 }
 function liveMsg(){const el=$('mevent');if(!el)return;el.hidden=!LIVE.msg;el.textContent=LIVE.msg||''}
-function liveBan(b){const d=$('bandlg');$('banmsg').textContent=(b&&b.why)?`사유: ${b.why}`:'';d.hidden=false;running=false}
+function liveBan(b){if(b&&b.del){accWipe();return}const d=$('bandlg');$('banmsg').textContent=(b&&b.why)?`사유: ${b.why}`:'';d.hidden=false;running=false}
 function liveNotice(v){$('ntxt').textContent=v.text;$('ntitle').textContent=v.title||'공지';$('ndlg').hidden=false;$('nok').onclick=()=>{$('ndlg').hidden=true;ACC.noticeAt=v.at;accSave()}}
 const MAILQ=[];
 function liveClaim(id,m,path){
@@ -27,9 +27,9 @@ function liveClaim(id,m,path){
  if(m.name&&String(m.name).length>=2){ACC.name=String(m.name).slice(0,8);NICK=ACC.name;got.push(`닉네임이 '${ACC.name}'(으)로 바뀌었어요`)}
  const ks=Object.keys(ACC.mailSeen);if(ks.length>200){ks.sort((a,b)=>ACC.mailSeen[a]-ACC.mailSeen[b]).slice(0,ks.length-200).forEach(k=>delete ACC.mailSeen[k])}
  accSave(true);if(path)Net.r(path).remove().catch(()=>{});
- MAILQ.push({msg:m.msg||'운영자 선물이 도착했어요',got});mailLog(m.msg||'운영자 선물',got);liveMailShow();try{menuRefresh()}catch(e){}
+ MAILQ.push({msg:m.msg||'운영자 선물이 도착했어요',got,only:!got.length});mailLog(m.msg||'운영자 선물',got);liveMailShow();try{menuRefresh()}catch(e){}
 }
-function liveMailShow(){if(!$('mdlg').hidden||!MAILQ.length)return;const q=MAILQ.shift();$('mtxt').textContent=q.msg;$('mgot').textContent=q.got.join(' · ');$('mdlg').hidden=false;sfx('card');
+function liveMailShow(){if(!$('mdlg').hidden||!MAILQ.length)return;const q=MAILQ.shift();$('mtxt').textContent=q.msg;$('mgot').textContent=q.got.join(' · ');$('mgot').hidden=!q.got.length;$('mok').textContent=q.only?'확인':'받기';$('mdtl').textContent=q.only?'💌 운영자 메시지':'📮 우편 도착';$('mdlg').hidden=false;sfx('card');
  $('mok').onclick=()=>{$('mdlg').hidden=true;liveMailShow()}}
 
 function mailLog(msg,got){ACC.mailLog=ACC.mailLog||[];ACC.mailLog.unshift({m:msg,g:got,at:Date.now()});ACC.mailLog=ACC.mailLog.slice(0,30);ACC.mailNew=(ACC.mailNew||0)+1;accSave();mailBadge()}
