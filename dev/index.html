@@ -1248,7 +1248,7 @@ function charIcon(ch,look){
 
 /* ===== KayKit 직업 캐릭터 (glb) ===== */
 const KC={ok:false,v:'',base:{},clips:{},weap:{},tried:false};
-const KSZ={h:.62,hy:.12,a:.55,ay:0,g:.45,s:.45};window.__kc={KC,KSZ,get R3(){return typeof R3!=='undefined'?R3:null},get MDL(){return MDL},rebuild(){if(typeof R3!=='undefined'){for(const[k,o]of R3.pm){R3.scene.remove(o.root);R3.scene.remove(o.slash)}R3.pm.clear()}MDL.icons={}}};
+const KSZ={h:1.1,hy:.5,a:1.45,ay:-.08,g:.9,s:.9};window.__kc={KC,KSZ,get R3(){return typeof R3!=='undefined'?R3:null},get MDL(){return MDL},rebuild(){if(typeof R3!=='undefined'){for(const[k,o]of R3.pm){R3.scene.remove(o.root);R3.scene.remove(o.slash)}R3.pm.clear()}MDL.icons={}}};
 const KDIR='../assets/kk/',KEXT='.glb';
 const KCLS={
  fox:{m:'Rogue',r:['dagger'],l:['dagger'],atk:'Melee_Dualwield_Attack_Slice',hide:[]},
@@ -1296,7 +1296,7 @@ function makeKChar(ch,look){
  const root=new T.Group(),body=new T.Group();root.add(body);
  const src=KC.base[C.m];const m=kcClone(src);const H=1.42,sc=H/(src.userData.h||2.4);m.scale.setScalar(sc);body.add(m);
  m.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint);x.castShadow=true;x.frustumCulled=false;if(C.hide.includes(x.name)&&L.h)x.visible=false}});
- const hr=kcFind(m,'handslot.r'),hl=kcFind(m,'handslot.l'),head=kcFind(m,'head'),chest=kcFind(m,'chest'),fl=kcFind(m,'foot.l'),fr=kcFind(m,'foot.r'),wl=kcFind(m,'hand.l'),wr=kcFind(m,'hand.r');
+ const hr=kcFind(m,'handslotr'),hl=kcFind(m,'handslotl'),head=kcFind(m,'head'),chest=kcFind(m,'chest'),fl=kcFind(m,'footl'),fr=kcFind(m,'footr'),wl=kcFind(m,'handl'),wr=kcFind(m,'handr');
  const wg=L.w?L.w.g:0;
  for(const n of C.r){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint&&0);x.castShadow=true}});if(wg>=2)glowFx(w,wg,.6,.4);kcAttach(hr,w,sc,m)}
  for(const n of C.l){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,0);x.castShadow=true}});if(wg>=2&&!C.r.length)glowFx(w,wg,.6,.4);kcAttach(hl,w,sc,m)}
