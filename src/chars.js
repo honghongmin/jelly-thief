@@ -49,9 +49,9 @@ function makeKChar(ch,look){
  const src=KC.base[C.m];const m=kcClone(src);const H=1.42,sc=H/(src.userData.h||2.4);m.scale.setScalar(sc);body.add(m);
  m.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint);x.castShadow=true;x.frustumCulled=false;}});
  const hr=kcFind(m,'handslotr'),hl=kcFind(m,'handslotl'),head=kcFind(m,'head'),chest=kcFind(m,'chest'),fl=kcFind(m,'footl'),fr=kcFind(m,'footr'),wl=kcFind(m,'handl'),wr=kcFind(m,'handr');
- const wg=L.w?L.w.g:0;
- for(const n of C.r){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint&&0);x.castShadow=true}});if(wg>=2)glowFx(w,wg,.6,.4);kcAttach(hr,w,sc,m)}
- for(const n of C.l){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,0);x.castShadow=true}});if(wg>=2&&!C.r.length)glowFx(w,wg,.6,.4);kcAttach(hl,w,sc,m)}
+ const wg=L.w?L.w.g:0,WTC={pdagger:0x7dff9a,kshield:0x8fc4ff,rbow:0xffd36a,haxe:0xff9a7a,wand:0xe0a8ff,fstaff:0xa8ffd6},wtc=L.w&&WTC[L.w.t];const wtint=w=>{if(wtc)w.traverse(x=>{if(x.isMesh&&x.material&&x.material.color)x.material.color.setHex(wtc)})};
+ for(const n of C.r){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint&&0);x.castShadow=true}});if(!(L.w&&L.w.t==='kshield'))wtint(w);if(wg>=2)glowFx(w,wg,.6,.4);kcAttach(hr,w,sc,m)}
+ for(const n of C.l){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,0);x.castShadow=true}});if(!C.r.length||L.w&&L.w.t==='kshield')wtint(w);if(wg>=2&&!C.r.length)glowFx(w,wg,.6,.4);kcAttach(hl,w,sc,m)}
  // 모자·갑옷·장갑·신발은 KayKit 모델 고유 외형을 유지 (등급은 무기 빛으로 표시)
  ANIMS=prev;
  const mix=new T.AnimationMixer(m),acts={};

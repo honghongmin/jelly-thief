@@ -121,7 +121,7 @@ tr.u{cursor:pointer}tr.u:hover{background:#3a2a62}.cp{border:0;border-radius:8px
 <script>
 (function(){
 const ADMIN='guguoil2@naver.com';
-const IT={"hammer":["w","젤리 망치"],"pan":["w","프라이팬"],"fish":["w","생선 검"],"toy":["w","뿅망치"],"candy":["w","사탕 지팡이"],"beanie":["h","털모자"],"capb":["h","야구모자"],"wizard":["h","마법사 모자"],"crown":["h","왕관"],"helmet":["h","헬멧"],"vest":["a","조끼"],"hoodie":["a","후드티"],"plate":["a","판금 갑옷"],"cape":["a","망토"],"life":["a","구명조끼"],"mitten":["g","벙어리장갑"],"boxing":["g","권투장갑"],"spiky":["g","가시장갑"],"rubber":["g","고무장갑"],"sneaker":["s","운동화"],"boots":["s","장화"],"wing":["s","날개 신발"],"roller":["s","롤러스케이트"]};
+const IT={"dagger":["w","단검 (도적)"],"pdagger":["w","독 단검 (도적)"],"ksword":["w","한손검 (기사)"],"kshield":["w","기사 방패 (기사)"],"hbow":["w","사냥꾼 활 (레인저)"],"rbow":["w","연사 활 (레인저)"],"gaxe":["w","양손 도끼 (야만전사)"],"haxe":["w","한손 도끼 (야만전사)"],"staff":["w","지팡이 (마법사)"],"wand":["w","마법봉 (마법사)"],"book":["w","마법서 (힐러)"],"fstaff":["w","요정 지팡이 (힐러)"],"beanie":["h","털모자"],"capb":["h","야구모자"],"wizard":["h","마법사 모자"],"crown":["h","왕관"],"helmet":["h","헬멧"],"vest":["a","조끼"],"hoodie":["a","후드티"],"plate":["a","판금 갑옷"],"cape":["a","망토"],"life":["a","구명조끼"],"mitten":["g","벙어리장갑"],"boxing":["g","권투장갑"],"spiky":["g","가시장갑"],"rubber":["g","고무장갑"],"sneaker":["s","운동화"],"boots":["s","장화"],"wing":["s","날개 신발"],"roller":["s","롤러스케이트"]};
 const GR=['일반','레어','에픽','유니크','레전드'];
 const CH={fox:'도적',turtle:'기사',rabbit:'레인저',pig:'야만전사',octo:'마법사',duck:'힐러'};
 const $=id=>document.getElementById(id);
@@ -183,8 +183,8 @@ $('qall').onclick=()=>{$('q').value='';loadUsers()};
 function openUser(code){
  const a=USERS.find(x=>x.code===code);if(!a)return;CUR=a;$('udet').classList.remove('hide');$('uname').textContent=a.name;$('umsgout').textContent='';
  const R=a.rec||{},eq=a.eq||{},inv=a.inv||{};
- const gear=Object.values(eq).map(id=>inv[id]).filter(Boolean).map(it=>`${GR[it.g]} ${IT[it.t]?IT[it.t][1]:it.t}${it.lv?' +'+it.lv:''}`).join(', ')||'-';
- const rows=[['계정 코드',code.slice(0,5)+'-'+code.slice(5)],['친구 코드',a.pub||'-'],['골드',(a.gold||0).toLocaleString()],['방지권',a.prot||0],['장비 수',Object.keys(inv).length],['착용 장비',gear],['주 캐릭터',CH[a.ch]||a.ch||'-'],['경기·승리',`${R.g||0}판 · ${R.w||0}승`],['가입',day(a.created)],['최근 접속',ago(a.u)],['상태',BANS[code]?`정지 (${BANS[code].why||'사유 없음'})`:'정상']];
+ const gear=Object.values(eq).concat((a.eqw||{})[a.ch]||[]).map(id=>inv[id]).filter(Boolean).map(it=>`${GR[it.g]} ${IT[it.t]?IT[it.t][1]:it.t}${it.lv?' +'+it.lv:''}`).join(', ')||'-';
+ const rows=[['계정 코드',code.slice(0,5)+'-'+code.slice(5)],['친구 코드',a.pub||'-'],['골드',(a.gold||0).toLocaleString()],['파괴방지권',a.prot||0],['장비 수',Object.keys(inv).length],['착용 장비',gear],['주 캐릭터',CH[a.ch]||a.ch||'-'],['대결 경기·승리',`${R.g||0}판 · ${R.w||0}승`],['협동 도전·클리어',(()=>{const C=R.coop||{},f=k=>C[k]?`${C[k].p||0}/${C[k].c||0}`:'0/0';return `쉬움 ${f('easy')} · 보통 ${f('normal')} · 어려움 ${f('hard')}`})()],['가입',day(a.created)],['최근 접속',ago(a.u)],['상태',BANS[code]?`정지 (${BANS[code].why||'사유 없음'})`:'정상']];
  $('uinfo').innerHTML=rows.map(([k,v])=>`<span>${k}</span><span>${esc(v)}${(k==='계정 코드'||k==='친구 코드')&&v!=='-'?` <button class="cp" data-cp="${esc(v)}">복사</button>`:''}</span>`).join('');
  $('udet').scrollIntoView({behavior:'smooth'});
 }

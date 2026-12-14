@@ -281,7 +281,7 @@ $('again').addEventListener('click',()=>{
  mk('lcnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');mk('lmode',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');mk('ldiff',['easy','normal','hard'],'diff',v=>DIFF[v].n);mk('lem',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 한도)');mk('ldur',[270,150],'dur',v=>v===270?'4분 30초':'2분 30초');
  CH_IDS.forEach(id=>{const b=document.createElement('button');b.dataset.v=id;const c=document.createElement('img');c.alt='';c.dataset.ch=id;
   const n=document.createElement('span');n.textContent=CHARS[id].name;b.append(c,n);
-  b.addEventListener('click',()=>{cfg.ch=id;if(ACC){ACC.ch=id;accSave()}if(NET)Net.update(`rooms/${NET.code}/players/${PID}`,{ch:id});renderLobby()});$('lchars').append(b)});
+  b.addEventListener('click',()=>{cfg.ch=id;if(ACC){ACC.ch=id;accSave()}if(NET)Net.update(`rooms/${NET.code}/players/${PID}`,{ch:id,rst:myRaw(),look:myLook(),gs:gearScore(Object.values(eqItems()))});renderLobby()});$('lchars').append(b)});
  const h=location.hash.slice(1);
  if(h){const q=new URLSearchParams(h),c=q.get('c'),r=q.get('r');
   if(r)INVITE=r.toUpperCase().slice(0,4);
