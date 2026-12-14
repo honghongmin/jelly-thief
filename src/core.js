@@ -15,7 +15,7 @@ addEventListener('resize',resize);resize();
 const CHARS={
  fox:{name:'도적',role:'약탈',col:'#f5893a',ab:'연막',abCd:8,ult:'대도둑',desc:'때리면 젤리를 바로 훔쳐요 · 회피율 12%'},
  turtle:{name:'기사',role:'탱커',col:'#86d46e',ab:'방패 돌진',abCd:8,ult:'요새',desc:'정면 피해 20% 감소'},
- rabbit:{name:'레인저',role:'원거리',col:'#fff3e8',ab:'구르기 사격',abCd:8,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 체력 -10% · 쏠 때 잠깐 느려짐'},
+ rabbit:{name:'레인저',role:'원거리',col:'#fff3e8',ab:'구르기 사격',abCd:8,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -50%'},
  pig:{name:'야만전사',role:'파이터',col:'#ffa6bb',ab:'돌격',abCd:8,ult:'폭식왕',desc:'돌격하며 큰 피해 · 공격력 +10% · 이동속도 +8%'},
  octo:{name:'마법사',role:'원거리 견제',col:'#c77dff',ab:'순간이동',abCd:8,ult:'소용돌이',desc:'마법 구슬로 범위 공격 (5.5m) · 체력 -10%'},
  duck:{name:'힐러',role:'회복',col:'#7dffb0',ab:'회복의 샘',abCd:12,ult:'',desc:'공격력 -5% · 회복의 샘으로 버팀 (협동에선 동료도 회복)'}
@@ -93,7 +93,7 @@ function procAtk(p){if(!prl(p,'p5x'))return 1;p.hitN=(p.hitN||0)+1;if(p.hitN%(pr
 function procKill(att,isMon){if(!att||att.isMon)return;if(prl(att,'pks')&&(G.coop?isMon:!isMon))att.pkT=prl(att,'pks')>1?3:2;const h=prl(att,'phl');if(h)att.hp=Math.min(maxHp(att),att.hp+(h>1?15:10))}
 const RANGED={rabbit:{r:6.5,sp:18,vs:.85,co:.9,k:0},octo:{r:5.5,sp:13,vs:.95,co:.95,k:1,aoe:1.1}};
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp')+cbon(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'||p.ch==='rabbit'?.9:1))}
-function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='pig'?8:0)-(p.shootT>0?30:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot&&(G.coop||G.diff==='easy'))b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
+function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='pig'?8:0)-(p.shootT>0?50:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot&&(G.coop||G.diff==='easy'))b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
 function atkDmg(p,mon){let m=((p.ch==='duck'?.95:p.ch==='pig'?1.1:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0)+cbon(p,'atk')/100;if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
 function atkCdOf(p){return Math.max(.45,1.2*(p.ch==='rabbit'?.8:1)*(p.tbuff&&p.tbuff.k==='spd'?.8:1)*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){const rg=RANGED[p.ch];if(rg)return rg.r*M+st(p,'range')*M;return 1.5*M+R+st(p,'range')*M}
@@ -228,7 +228,7 @@ function doAttack(p){
  for(const q of G.decoys){if(q.dead||q.owner===p)continue;const d=dist(p,q);if(d<rng&&d<bd){bd=d;tg=q}}
  for(const m of G.mons){if(m.dead||m.air>0)continue;const d=dist(p,m);if(d<rng+(m.k==='e'?.4*M:isBoss(m)?1*M:0)&&d<bd){bd=d;tg=m}}
  const rg=RANGED[p.ch];
- if(tg&&rg){if(p.ch==='rabbit')p.shootT=.3;p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const cr=Math.random()<critP(p);const sp=rg.sp*M;let ax=tg.x,ay=tg.y;if(tg.moving&&!tg.k){const tt=dist(p,tg)/sp*.8,vs=speed(tg);ax+=Math.cos(tg.face)*vs*tt;ay+=Math.sin(tg.face)*vs*tt}const a=Math.atan2(ay-p.y,ax-p.x);p.face=a;G.shots.push({x:p.x+Math.cos(a)*.6*M,y:p.y+Math.sin(a)*.6*M,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rng/sp+.25,o:p.id,cr,k:rg.k,aoe:rg.aoe||0,pm:procAtk(p)});sfxAt('dash',p.x,p.y);tg=null}
+ if(tg&&rg){if(p.ch==='rabbit')p.shootT=.6;p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const cr=Math.random()<critP(p);const sp=rg.sp*M;let ax=tg.x,ay=tg.y;if(tg.moving&&!tg.k){const tt=dist(p,tg)/sp*.8,vs=speed(tg);ax+=Math.cos(tg.face)*vs*tt;ay+=Math.sin(tg.face)*vs*tt}const a=Math.atan2(ay-p.y,ax-p.x);p.face=a;G.shots.push({x:p.x+Math.cos(a)*.6*M,y:p.y+Math.sin(a)*.6*M,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rng/sp+.25,o:p.id,cr,k:rg.k,aoe:rg.aoe||0,pm:procAtk(p)});sfxAt('dash',p.x,p.y);tg=null}
  if(tg){p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const r=Math.random();
   if(tg.k&&r<.08){ftxt(tg.x,tg.y-1.9*M,'MISS','#9a9aa6');sfxAt('dash',tg.x,tg.y)}
   else{const cr=r>1-critP(p);let k=1;if(cr){k=1.6;HITC='#ff3b3b';ftxt(tg.x,tg.y-2.7*M,'크리티컬!','#ff3b3b',true);skfx('crit',tg.x,tg.y);shake(p,.12)}

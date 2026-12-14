@@ -1,6 +1,6 @@
 /* ===== 협동 보스전 (킹 슬라임) ===== */
-const DIFF={easy:{n:'쉬움',hp:.7,dmg:.8,slam:5.5,warn:1,spd:2.6,enr:120,gold:300,items:1,tab:[.62,.28,.09,.009,.001],rw:'골드 300 · 장비 1개 (일반 뽑기와 같은 확률)'},normal:{n:'보통',hp:1,dmg:1,slam:4.5,warn:.8,spd:3,enr:90,gold:600,items:1,tab:[0,.65,.32,.025,.005],rw:'골드 600 · 장비 1개 (레어 이상 확정)'},hard:{n:'어려움',hp:1.5,dmg:1.3,slam:3.5,warn:.6,spd:3.4,enr:75,gold:1000,items:2,tab:[0,.5,.43,.06,.01],rw:'골드 1,000 · 장비 2개 (레어 이상, 에픽 43%)'}};
-const COOP_FULL=5;
+const DIFF={easy:{n:'쉬움',hp:5000,dmg:1.4,slam:5.5,warn:1,spd:2.6,enr:150,gold:1000,items:2,tab:[0,.65,.32,.025,.005],rw:'골드 1,000 · 장비 2개 (레어 이상 확정)'},normal:{n:'보통',hp:8000,dmg:1.8,slam:4.5,warn:.8,spd:3,enr:120,gold:2000,items:2,tab:[0,.42,.5,.07,.01],rw:'골드 2,000 · 장비 2개 (레어 이상, 에픽 50%)'},hard:{n:'어려움',hp:12000,dmg:2.3,slam:3.5,warn:.6,spd:3.4,enr:100,gold:4000,items:3,tab:[0,0,.9,.08,.02],rw:'골드 4,000 · 장비 3개 (에픽 이상 확정, 유니크 8%)'}};
+const COOP_FULL=3;
 const CO_T={elite:75,boss:120};const bossLeft=()=>DIFF[G.diff].enr-(G.t-CO_T.boss);
 let COOPRES=null;
 function coopSetup(){
@@ -11,7 +11,7 @@ function coopSetup(){
 function coopUpdate(dt){
  if(G.phase==='hunt'&&G.t>=CO_T.elite){G.phase='elite';for(let i=0;i<3;i++){const a=i/3*Math.PI*2;G.mons.push(mkMon('e',WW/2+Math.cos(a)*9*M,WH/2+Math.sin(a)*7*M))}G.boxes.forEach(b=>{b.on=true});bannerAll('엘리트 슬라임 등장!','상자도 다시 채워졌어요')}
  if(G.phase==='elite'&&G.t>=CO_T.boss){G.phase='boss';G.mons=G.mons.filter(m=>m.k!=='e'||!m.dead);const hn=G.players.filter(p=>!p.bot).length,bn=G.players.length-hn,D=DIFF[G.diff];
-  const hp=Math.round(2500*D.hp*(1+.8*(hn-1)+.15*bn));const b=mkMon('b',WW/2,WH/2);b.hp=b.max=hp;b.st=3;b.air=0;b.stagT=0;b.split=false;b.rage=false;G.mons.push(b);G.boss=b;{const ns=G.mons.filter(m=>m.k==='n'&&!m.mini&&!m.gone);ns.sort(()=>Math.random()-.5).slice(0,Math.floor(ns.length/2)).forEach(m=>{if(!m.dead)sparks(m.x,m.y,'#7be07b',8);m.dead=true;m.gone=true})}
+  const hp=Math.round(D.hp*(1+.5*(Math.max(1,hn)-1)));const b=mkMon('b',WW/2,WH/2);b.hp=b.max=hp;b.st=3;b.air=0;b.stagT=0;b.split=false;b.rage=false;G.mons.push(b);G.boss=b;{const ns=G.mons.filter(m=>m.k==='n'&&!m.mini&&!m.gone);ns.sort(()=>Math.random()-.5).slice(0,Math.floor(ns.length/2)).forEach(m=>{if(!m.dead)sparks(m.x,m.y,'#7be07b',8);m.dead=true;m.gone=true})}
   bannerAll('킹 슬라임 등장!','빨간 원이 뜨면 피하세요');shakeAll(.4)}
  for(const w of G.warns){w.t-=dt}
  G.bwaves=G.bwaves||[];for(const w of G.bwaves){w.t+=dt;if(w.t<0)continue;w.r=w.t*w.spd;for(const p of G.players){if(p.dead||w.hit.has(p.id)||p.protT>0)continue;const d=dist(p,w);if(Math.abs(d-w.r)<.55*M){w.hit.add(p.id);hurt({isMon:true,x:w.x,y:w.y},p,w.dmg);if(!p.dead){const a=Math.atan2(p.y-w.y,p.x-w.x);p.kb={vx:Math.cos(a)*5*M,vy:Math.sin(a)*5*M,t:.15}}}}}G.bwaves=G.bwaves.filter(w=>w.r<11*M);
