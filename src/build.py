@@ -5,7 +5,9 @@ js='{\n'+js+'\n}'
 open('/tmp/all.js','w',encoding='utf-8').write(js)
 r=subprocess.run(['node','--check','/tmp/all.js'],capture_output=True,text=True)
 print(r.stderr or 'syntax ok')
-h=open('shell.html',encoding='utf-8').read().replace('/*JS*/',js)
+import time as _t
+_g=_t.gmtime(_t.time()+9*3600);BUILD=_t.strftime('%m%d%H%M',_g);BTXT=_t.strftime('%m.%d %H:%M',_g)
+h=open('shell.html',encoding='utf-8').read().replace('/*JS*/',js).replace('버전 __BUILD__','버전 '+BTXT).replace('__BUILD__',BUILD)
 open('index.html','w',encoding='utf-8').write(h)
 print(len(h))
 # test build
