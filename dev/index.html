@@ -1465,15 +1465,15 @@ function envStatic(){
 }
 function envSand(){
  if(!R3.sand)return;const c=document.createElement('canvas');c.width=512;c.height=384;const x=c.getContext('2d'),R=envRand(3);
- x.fillStyle='#ecc882';x.fillRect(0,0,512,384);
+ x.fillStyle='#f0cf8c';x.fillRect(0,0,512,384);
  for(let i=0;i<40;i++){const px=R()*512,py=R()*384,r=20+R()*60;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,R()<.5?'rgba(214,170,100,.35)':'rgba(250,222,160,.45)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}
  for(let i=0;i<2600;i++){x.fillStyle=R()<.5?'rgba(170,125,70,.28)':'rgba(255,240,205,.35)';x.fillRect(R()*512,R()*384,1+R()*2,1+R()*2)}
- const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;R3.sand.material=new THREE.MeshLambertMaterial({map:t})}
+ const t=new THREE.CanvasTexture(c);R3.sand.material=new THREE.MeshLambertMaterial({map:t});(R3.decor||[]).forEach(d=>d.visible=false)}
 // 장애물 바위 · 상자 (맵이 바뀔 때마다)
 const ROCKN=['Rock_1_A','Rock_1_C','Rock_1_E','Rock_1_J','Rock_2_A','Rock_2_C','Rock_3_A','Rock_3_C','Rock_3_E','Rock_3_K'];
 function envRock(g0,k){const w=k.w/M,d=k.h/M,cx=wx(k.x)+w/2,cz=wz(k.y)+d/2,R=envRand(Math.round(k.x*7+k.y*13)+1);
  const n=Math.max(1,Math.round(Math.max(w,d)/Math.min(w,d)));const along=w>=d;
- for(let i=0;i<n;i++){const f=(i+.5)/n-.5,pw=along?w/n:w,pd=along?d:d/n;const o=envObj(ROCKN[(R()*ROCKN.length)|0],{x:cx+(along?f*w:0),z:cz+(along?0:f*d),w:pw*1.08,d:pd*1.08,h:.9+R()*.5});if(o)g0.add(o)}
+ for(let i=0;i<n;i++){const f=(i+.5)/n-.5,pw=along?w/n:w,pd=along?d:d/n;const o=envObj(ROCKN[(R()*ROCKN.length)|0],{x:cx+(along?f*w:0),z:cz+(along?0:f*d),w:pw*1.08,d:pd*1.08,h:.9+R()*.5});if(o){o.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.emissive=new THREE.Color(0x4a3a2a)}});g0.add(o)}}
  for(let i=0;i<2;i++){const o=envObj(R()<.5?'Bush_1_A':'Bush_2_A',{x:cx+(R()-.5)*w,z:cz+(along?(R()<.5?-1:1)*(d/2+.15):(R()-.5)*d),h:.45+R()*.25,r:R()*6.28});if(o)g0.add(o)}}
 function envCrate(m){const o=envObj('crate_A_small',{x:0,z:0,h:.72});if(!o)return;m.material=m.material.clone();m.material.visible=false;m.castShadow=false;o.position.y-=.35;m.add(o);
  const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.font='bold 54px sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=8;x.strokeStyle='#5a3200';x.strokeText('?',32,34);x.fillStyle='#ffd34d';x.fillText('?',32,34);
@@ -2194,7 +2194,7 @@ function r3Map(){
  const sand=flat(mk(new T.PlaneGeometry(40,30),lamb('#eecb86')));sand.receiveShadow=true;s.add(sand);R3.sand=sand;
  const curb=lamb('#ddb072');[[0,-15.2,40.8,.4],[0,15.2,40.8,.4],[-20.2,0,.4,30],[20.2,0,.4,30]].forEach(([x,z,w,d])=>{const b=mk(new T.BoxGeometry(w,.18,d),curb,x,.09,z);b.receiveShadow=true;b.castShadow=true;s.add(b)});
  const pg=new T.CircleGeometry(1,24),pm=[lamb('#e2bd80'),lamb('#f6e0b2')];
- for(const d of DECOR){if(d.x<M||d.y<M||d.x>WW-M||d.y>WH-M)continue;const m=flat(mk(pg,pm[d.k<.5?0:1],wx(d.x),.004,wz(d.y),d.r/M,d.r/M*.7,1));m.receiveShadow=true;s.add(m)}
+ R3.decor=[];for(const d of DECOR){if(d.x<M||d.y<M||d.x>WW-M||d.y>WH-M)continue;const m=flat(mk(pg,pm[d.k<.5?0:1],wx(d.x),.004,wz(d.y),d.r/M,d.r/M*.7,1));m.receiveShadow=true;s.add(m);R3.decor.push(m)}
  s.add(flat(mk(new T.CircleGeometry(5,48),bas('#d97a50',{transparent:true,opacity:.18,depthWrite:false}),0,.008,0)));
  s.add(flat(mk(new T.RingGeometry(4.85,5.05,64),bas('#c8502f',{transparent:true,opacity:.5,depthWrite:false}),0,.01,0)));
  const fl=new T.InstancedMesh(new T.SphereGeometry(.07,6,5),bas('#ffffff'),FLOW.length*3);let i=0;
