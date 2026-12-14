@@ -177,7 +177,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #tl b{font-weight:400;font-size:18px}
 #carryv{color:#ffd9e6}#bankv{color:var(--gold)}
 #timer{position:absolute;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);font-size:24px;padding:4px 16px;border-radius:14px;background:rgba(45,27,78,.85)}
-#timer.hot{background:#c8264f}#timer.co{font-size:16px;padding:6px 12px}
+#timer.hot{background:#c8264f}#timer.bers{background:#c8264f;animation:bersP .6s infinite alternate}@keyframes bersP{to{transform:translateX(-50%) scale(1.08)}}#timer.co{font-size:16px;padding:6px 12px}
 #rank{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));font-size:14px;min-width:126px;line-height:1.45}
 #rank div{display:flex;justify-content:space-between;gap:10px}
 #rank .me{color:var(--gold)}

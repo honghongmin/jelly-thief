@@ -286,8 +286,9 @@ function grantRewards(rows){
  if(!G||G.rewarded||!G.me||!ACC)return;G.rewarded=true;
  const mp=G.me.pid,i=rows.findIndex(r=>r[6]===mp);if(i<0)return;
  const me=G.me,stt={play:1,loot:(me.loot||0)+(me.steals||0),mk:me.mk||0,kills:me.kills||0,bank:G.coop?0:me.bank,win:!G.coop&&i===0?1:0,boss:G.coop&&G.win?1:0};trackGame(stt);
- if(G.coop){const{gold,its,cut,dayN}=coopRewards(rows);accSave(true);codeRemind();sfx(G.win?'win':'lose');
+ if(G.coop){const{gold,its,cut,fast,dayN}=coopRewards(rows);accSave(true);codeRemind();sfx(G.win?'win':'lose');
   const g=document.createElement('div');g.className='rwg';g.textContent=`골드 +${gnum(gold)}`;box.append(g);
+  if(fast){const q=document.createElement('small');q.style.cssText='display:block;color:#ffd84a;margin-top:2px';q.textContent='⚡ 광폭화 전에 처치! 골드 +20%';box.append(q)}
   if(G.win){const q=document.createElement('small');q.style.cssText='display:block;opacity:.8;margin-top:2px';q.textContent=cut?`오늘 ${COOP_FULL}판을 넘겨서 골드가 절반이에요 (장비는 그대로)`:`오늘 골드 전부 받는 판 ${Math.min(dayN,COOP_FULL)}/${COOP_FULL}`;box.append(q)}
   for(const it of its||[]){const b=document.createElement('button');b.className='chestb';b.textContent='보상 상자 열기';
    b.addEventListener('click',()=>{const card=document.createElement('div');card.className='rwc';card.style.borderColor=IG[it.g].c;card.append(itemCell(it));const n=document.createElement('b');n.textContent=ITYPES[it.t].n;const s=document.createElement('small');s.textContent=`${IG[it.g].n} · 가방에 들어갔어요`;card.append(n,s);b.replaceWith(card);sfx('chest')},{once:true});box.append(b)}
