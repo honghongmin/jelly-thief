@@ -9,7 +9,7 @@ async def main():
       pg=await ctx.new_page();pg.on('pageerror',lambda e,q=q:errs.append((q,str(e))))
       await pg.goto(U+q);await pg.wait_for_timeout(400);await pg.click('#lgko');await pg.wait_for_timeout(500);await pg.fill('#stname',n);await pg.click('#stgo');await pg.wait_for_timeout(300);await pg.click('#cdlater');await pg.click('#tutskip');await pg.click('#coachskip');P.append(pg)
     H,C=P
-    await H.click('.ch[data-ch=duck]');print('chinfo',await H.text_content('#chinfo'))
+    await H.click('#bsolo');await H.click('.ch[data-ch=duck]');await H.click('#pback');print('chinfo',await H.text_content('#chinfo'))
     await H.click('#bmulti');await H.click('#mkroom');await H.wait_for_timeout(500);await H.click('#lmode .pill[data-v=coop]');await H.wait_for_timeout(200)
     await C.click('#bmulti');await C.wait_for_timeout(500);await C.click('.room');await C.wait_for_timeout(600)
     await H.click('#lstart');await H.wait_for_timeout(1200)

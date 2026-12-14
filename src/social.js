@@ -84,7 +84,7 @@ $('frback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
 // ACC.gs: 0 무료 뽑기 전 · 1 장착 · 2 강화 · 3 끝
 function coach(text,btnTxt,fn,target){
  const c=$('coach');$('coacht').textContent=text;const b=$('coachb');b.hidden=!btnTxt;b.textContent=btnTxt||'';b.onclick=fn||null;
- c.hidden=false;document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(target){const t=$(target);if(t)t.classList.add('hl')}
+ c.classList.toggle('top',!$('menu').hidden);c.hidden=false;document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(target){const t=$(target);if(t)t.classList.add('hl')}
 }
 function coachOff(){$('coach').hidden=true;document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'))}
 function gs(){return ACC?(ACC.gs||0):3}

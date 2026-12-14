@@ -193,18 +193,18 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 @media(max-width:560px){#tl,#rank{top:calc(max(8px,env(safe-area-inset-top)) + 48px)}#tl{width:156px}#cards{top:calc(max(8px,env(safe-area-inset-top)) + 150px)}#feed{top:300px}}
 #joy{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.45);transform:translate(-50%,-50%)}
 #joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.85)}
-#btns{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:210px;height:210px}
+#btns{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:180px;height:190px}
 .rb{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.1;box-shadow:0 4px 0 rgba(0,0,0,.3);overflow:hidden}
 .rb .cd{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:20px}
 .rb.off{filter:grayscale(.85);opacity:.6}
-#bAtk{right:0;bottom:0;width:96px;height:96px;background:#ff5d5d;font-size:20px}
-#bAb{right:104px;bottom:6px;width:72px;height:72px;background:#4aa3ff}
+#bAtk{right:0;bottom:0;width:100px;height:100px;background:#ff5d5d;font-size:20px}
+#bAb{right:106px;bottom:8px;width:70px;height:70px;background:#4aa3ff}
 #bUlt{right:20px;bottom:106px;width:72px;height:72px;background:#b46bff}
 #bUlt.ready{box-shadow:0 0 0 4px #e3c6ff,0 4px 0 rgba(0,0,0,.3);animation:pulse 1.2s infinite}
-#bBank{right:20px;bottom:106px;width:84px;height:84px;background:var(--gold);color:#4a2a00;font-size:18px}
+#bBank{right:8px;bottom:108px;width:78px;height:78px;background:var(--gold);color:#4a2a00;font-size:18px}
 #bBank.go2{animation:pulse 1s infinite;box-shadow:0 0 0 4px #fff3c4,0 4px 0 rgba(0,0,0,.3)}
 @keyframes pulse{50%{transform:scale(1.08)}}
-#items{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 214px);display:flex;gap:8px}
+#items{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 196px);display:flex;gap:8px}
 .it{width:58px;height:58px;border-radius:14px;background:rgba(45,27,78,.8);font-size:12px;line-height:1.15;border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
 .it.empty{opacity:.35}
 #quit{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));font-size:13px;background:rgba(0,0,0,.3);border-radius:10px;padding:6px 10px;min-height:32px}
@@ -213,8 +213,8 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 .bbar{height:14px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden;border:2px solid #fff;margin-top:2px}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#5fd36e,#b6ff7a);width:100%;transition:width .15s}
 #bossbar small{font-size:12px}
 @media(max-width:560px){#bossbar{top:calc(max(8px,env(safe-area-inset-top)) + 150px)}}
-#emob{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 44px);width:44px;height:44px;border-radius:50%;background:rgba(45,27,78,.8);font-size:24px}
-#emop{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 94px);display:flex;gap:6px;background:rgba(45,27,78,.85);padding:6px;border-radius:16px}
+#emob{position:absolute;right:calc(max(12px,env(safe-area-inset-right)) + 106px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 96px);width:44px;height:44px;border-radius:50%;background:rgba(45,27,78,.8);font-size:24px}
+#emop{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 196px);display:flex;gap:6px;background:rgba(45,27,78,.85);padding:6px;border-radius:16px}
 #emop button{font-size:28px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.1)}
 #bankbar{position:absolute;left:50%;top:60%;transform:translateX(-50%);width:140px;height:12px;background:rgba(0,0,0,.4);border-radius:8px;overflow:hidden}
 #bankbar i{display:block;height:100%;background:var(--gold)}
@@ -249,6 +249,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #coach{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 20px));background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 14px;z-index:42;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:8px;border:3px solid var(--gold)}
 #coacht{margin:0;font-size:16px;line-height:1.45;color:var(--ink)!important;text-align:left}
 #coach .row{justify-content:flex-end}
+#coach.top{bottom:auto;top:calc(max(16px,env(safe-area-inset-top)) + 60px)}
 .hl{outline:4px solid var(--gold)!important;outline-offset:3px;border-radius:14px;animation:hlp 1s infinite}
 @keyframes hlp{50%{outline-color:#fff}}
 /* 홍알 title style */
@@ -265,9 +266,11 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #mme img{width:44px;height:44px;border-radius:50%;background:#ffe9a8;border:3px solid var(--gold)}
 .mmt{display:flex;flex-direction:column;line-height:1.15}.mmt b{font-weight:400;font-size:17px;color:#fff}.mmt span{font-size:13px;color:var(--gold)}
 #mtr{display:flex;gap:6px}
-.rb{position:relative;width:48px;height:48px;border-radius:50%;background:rgba(30,20,55,.72);font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.25)}
-.rb .bdg,#mfrb{position:absolute;top:-4px;right:-4px;background:var(--berry);border-radius:999px;font-size:12px;min-width:20px;padding:0 5px}
+.tb{position:relative;width:48px;height:48px;border-radius:50%;background:rgba(30,20,55,.72);font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.25)}
+.tb .bdg,#mfrb{position:absolute;top:-4px;right:-4px;background:var(--berry);border-radius:999px;font-size:12px;min-width:20px;padding:0 5px}
 #mlogo{width:min(78vw,360px)}
+#mhero>*,#menu>*{flex-shrink:0}
+@media (orientation:landscape) and (max-height:500px){#mlogo{width:min(40vw,240px)}#mside{top:56%}#mbig{width:min(60vw,380px)}}
 #mside{position:absolute;right:10px;top:52%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
 #mside button{display:flex;align-items:center;gap:6px;background:rgba(30,20,55,.75);border-radius:16px;padding:7px 14px 7px 8px;font-size:16px;color:#fff;min-height:46px;box-shadow:0 3px 8px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.2)}
 #mside i{font-style:normal;font-size:22px;line-height:1}
@@ -281,6 +284,18 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #mprep .card2{background:rgba(45,27,78,.88)}
 #mprep .ch{background:rgba(45,27,78,.88)}
 #mprep .ch[aria-pressed=true]{background:var(--grape3)}
+#prep{background:#3a7bd5}
+#prep::before{content:'';position:fixed;inset:0;background:url(assets/bg.jpg) center 72%/cover no-repeat;z-index:-1;filter:brightness(.55)}
+#prep .card2,#prep .ch{background:rgba(45,27,78,.9)}
+#prep .ch[aria-pressed=true]{background:var(--grape3)}
+#prep .top{width:100%;max-width:560px}
+#prep>*{flex-shrink:0}
+#pgo{position:sticky;bottom:0;width:100%;max-width:560px;display:flex;justify-content:center;padding:8px 0 2px}
+#pstart{width:min(86vw,380px);border-radius:999px;padding:14px 10px;font-size:26px;background:linear-gradient(#ffe066,#ffb21e);color:#5a3200;border:4px solid #fff3c4;box-shadow:0 6px 0 #c77a00,0 10px 16px rgba(0,0,0,.35)}
+#hset{position:absolute;left:calc(50% + 62px);top:max(8px,env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;background:rgba(45,27,78,.85);font-size:20px}
+.go.berry{background:var(--berry);box-shadow:0 5px 0 #a8305a}
+#setdlg .dbox{display:flex;flex-direction:column;gap:12px}
+#setdlg .pill{white-space:nowrap;font-size:15px;padding:9px 12px}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold);z-index:60;background:var(--grape)}
 </style>
 </head>
@@ -315,25 +330,26 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="menu" class="scr" hidden>
  <div id="mhero">
   <div id="mtop"><button id="mme"><img id="mmeimg" alt=""><span class="mmt"><b id="mname">나</b><span id="mgold">골드 0</span></span></button>
-   <div id="mtr"><button id="mfr" class="rb" aria-label="친구">👫<span id="mfrb" hidden>0</span></button><button id="mms" class="rb" aria-label="미션">📋<span id="mmsb" class="bdg" hidden>0</span></button><button id="mset" class="rb" aria-label="설정">⚙️</button></div></div>
+   <div id="mtr"><button id="mfr" class="tb" aria-label="친구">👫<span id="mfrb" hidden>0</span></button><button id="mms" class="tb" aria-label="미션">📋<span id="mmsb" class="bdg" hidden>0</span></button><button id="mset" class="tb" aria-label="설정">⚙️</button></div></div>
   <img class="logo" id="mlogo" src="assets/logo.png" alt="홍알 HONG-R">
   <div id="mside"><button id="mbag"><i>🎒</i>가방</button><button id="mshop"><i>🛒</i>상점</button><button id="mrec"><i>🏆</i>기록</button><button id="mtut"><i>❓</i>방법</button></div>
   <div id="mbig"><button id="bsolo">▶ 혼자 하기<small>봇이랑 연습</small></button><button id="bmulti">친구랑 하기<small>방 목록 · 방 만들기</small></button></div>
-  <button id="mdown">캐릭터 · 모드 고르기 ▼</button>
  </div>
- <div id="mprep">
+</div>
+
+<div id="prep" class="scr" hidden>
+  <div class="top"><button class="sm back" id="pback">← 메뉴</button><h2>혼자 하기</h2><span style="width:64px"></span></div>
   <div id="chars"></div>
   <p id="chinfo"></p>
   <div class="card2 opts">
     <div><h3>모드</h3><div class="row" id="modesel"></div></div>
     <div id="diffw"><h3>난이도</h3><div class="row" id="diffsel"></div></div>
-    <div><h3>혼자 하기 인원 (나 + 봇)</h3><div class="row" id="cnt"></div></div>
+    <div><h3>인원 (나 + 봇)</h3><div class="row" id="cnt"></div></div>
     <div id="durw"><h3>경기 시간</h3><div class="row" id="dur"></div></div>
     <div id="emw"><h3>장비 모드 (대결)</h3><div class="row" id="emsolo"></div></div>
-    <div class="row"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
   </div>
   <p class="small">PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드</p>
- </div>
+  <div id="pgo"><button id="pstart">▶ 시작하기</button></div>
 </div>
 
 <div id="me" class="scr" hidden>
@@ -485,7 +501,8 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <button class="rb" id="bAb"><span id="abn">능력</span><span id="abl" style="font-size:11px">Lv1</span><span class="cd" id="abcd" hidden></span></button>
     <button class="rb off" id="bBank"><span>🏦 보관</span><span id="bankl" style="font-size:11px"></span></button>
   </div>
-  <button id="quit">나가기</button>
+  <button id="quit" hidden>나가기</button>
+  <button id="hset" aria-label="설정">⚙️</button>
   <button id="emob" aria-label="이모티콘">😀</button>
   <div id="emop" hidden><button>😂</button><button>😡</button><button>👍</button><button>🫵</button></div>
 </div>
@@ -500,18 +517,26 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 
 <div id="det" class="dlg" hidden><div class="dbox"><div id="detbody"></div><div class="row"><button class="go mint" id="deq">장착</button><button class="go gold" id="denh">강화</button></div><div class="row"><button class="go" id="dsell">판매</button><button class="sm" id="dclose" style="background:#eee2d0;color:#5b4a3c">닫기</button></div></div></div>
 <div id="sresbox" class="dlg" hidden><div class="dbox" style="max-width:420px"><p id="sresmsg" style="text-align:center;font-size:24px;margin:0"></p><div id="sres"></div><button class="go gold" id="sresok">확인</button></div></div>
+<div id="setdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:360px">
+  <p style="font-size:24px;margin:0;text-align:center;color:var(--gold)">설정</p>
+  <div class="row cen"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
+  <button class="go berry" id="gexit" hidden>경기 나가기</button>
+  <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
+</div></div>
 <div id="codedlg" class="dlg" hidden style="z-index:50"><div class="dbox"><p style="font-size:22px;margin:0;text-align:center;color:#c8264f">내 계정 코드</p><div id="cdcode" style="font-size:30px;letter-spacing:3px;text-align:center;color:#2b1d14"></div><p id="cdmsg" style="margin:0;color:#4a3a2c;text-align:center;line-height:1.5"></p><p class="small" style="margin:0;text-align:center;color:#9a8a7a">코드는 다른 사람에게 알려 주지 마세요 · 내 정보에서 다시 볼 수 있어요</p><div class="row"><button class="go gold" id="cdcopy">복사</button><button class="go mint" id="cdok">저장했어요</button></div><button class="sm" id="cdlater" style="background:#eee2d0;color:#5b4a3c">나중에</button></div></div>
 <div id="coach" hidden><p id="coacht"></p><div class="row"><button class="sm" id="coachskip" style="background:#eee2d0;color:#5b4a3c">안내 그만 보기</button><button class="go" id="coachb" hidden></button></div></div>
 <div id="tut" class="dlg" hidden><div class="dbox" id="tutbox"><img id="tuti" alt=""><h3 id="tutt"></h3><p id="tutd"></p><span id="tutn"></span><div class="row"><button class="sm" id="tutskip" style="color:#5b4a3c;background:#eee2d0">건너뛰기</button><button class="go" id="tutnext">다음</button></div></div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/utils/SkeletonUtils.js"></script>
 <script>
 {
 /* ===== 언어 (한국어 / English) ===== */
 const LANG=(()=>{try{return localStorage.getItem((typeof NS!=='undefined'?NS:'')+'jelly_lang')||''}catch(e){return ''}})();
 const EN={
 '초':'s','장':'','개':'','나':'Me','봇':'Bot','명':'','토끼':'Rabbit','경기':'Games','거절':'Decline','금고':'Vault','파괴':'Destroy','촉수':'Tentacle','강화':'Upgrade','수락':'Accept','훔침':'Stolen','찾기':'Search','희귀':'Rare','여우':'Fox','가방':'Bag','삭제':'Remove','신발':'Shoes','연막':'Smoke','갑옷':'Armor','확인':'OK','조끼':'Vest','질주':'Dash','왕관':'Crown','승률':'Win %','장비':'Gear','먹물':'Ink','헬멧':'Helmet','복사':'Copy','황금':'Gold','전체':'All','보관':'Bank','장화':'Rain Boots','친구':'Friends','레어':'Rare','방법':'Help','1위':'1st','모자':'Hat','다음':'Next','탱커':'Tank','신청':'Add','이름':'Name','기동':'Speed','약탈':'Thief','견제':'Control','흡혈':'Lifesteal','연타':'Rapid Hits','처치':'KOs','교란':'Trickster','전설':'Legendary','실패':'Fail','판매':'Sell','무기':'Weapon','능력':'Skill','망토':'Cape','장갑':'Gloves','닫기':'Close','성공':'Success','에픽':'Epic','요새':'Fortress','순위':'Rank','골드':'Gold','영웅':'Epic','점수':'Score','철갑':'Iron Shell','문어':'Octopus','분노':'Rage','일반':'Common','기록':'Records','잔상':'Afterimage','힐팩':'Heal','폭식':'Gluttony','장착':'Equip','공격':'Attack','결과':'Results','빈칸':'Empty','번개':'Lightning','돼지':'Pig','궁극':'Ultimate','상점':'Shop','오리':'Duck','참가':'Join','효과음':'Sound FX','뚝딱…':'Clink…','박치기':'Headbutt','후드티':'Hoodie','유니크':'Unique','레전드':'Legend','방지권':'Shields','닉네임':'Nickname','대혼란':'Chaos','공격력':'Attack','기절!':'Stunned!','대도둑':'Master Thief','최근순':'Newest','폭식왕':'Glutton King','운동화':'Sneakers','강화순':'By level','무제한':'Unlimited','가속!':'Boost!','파이터':'Fighter','시작!':'Start!','나가기':'Leave','거북이':'Turtle','배경음':'Music','막음!':'Blocked!','긴 목':'Long Neck','경험치':'XP','뿅망치':'Squeaky Hammer','털모자':'Beanie','신청함':'Sent','로비로':'Back to lobby','등급순':'By grade','넓은 코':'Big Snout','판매하기':'Sell','새로고침':'Refresh','복사됨!':'Copied!','내 정보':'My Info','프라이팬':'Frying Pan','방 코드':'Room code','← 메뉴':'← Menu','시작하기':'Start','고무장갑':'Rubber Gloves','건너뛰기':'Skip','권투장갑':'Boxing Gloves','구명조끼':'Life Vest','잽싼 손':'Quick Hands','강화하기':'Upgrade','게임 중':'In game','가시장갑':'Spiked Gloves','← 가방':'← Bag','이동속도':'Move speed','총 처치':'Total KOs','야구모자':'Baseball Cap','바꿔치기':'Swap','생선 검':'Fish Sword','소용돌이':'Whirlpool','긴 촉수':'Long Tentacle','불러오기':'Load','움직이기':'Moving','경기 끝':'Game over','날쌘 발':'Swift Feet','접속 중':'Online','오프라인':'Offline','총 훔침':'Total stolen','캐릭터별':'By character','반사 갑옷':'Thorn Shell','장비 모드':'Gear mode','서버 오류':'Server error','코드 보기':'Show code','혼자 하기':'Solo','2~8글자':'2–8 characters','고급 뽑기':'Premium Draw','가짜 젤리':'Fake Jelly','내 캐릭터':'My character','젤리 흡수':'Jelly Siphon','빠른 보관':'Fast Banking','보관 속도':'Banking speed','젤리 망치':'Jelly Hammer','보물 감각':'Treasure Sense','쓰러졌다!':'Knocked out!','방 만들기':'Create room','장착 해제':'Unequip','최고 점수':'Best score','판금 갑옷':'Plate Armor','피해 반사':'Damage reflect','금고 점수':'Vault score',' · 방장':' · Host','가방 열기':'Open bag','폭탄 사탕':'Candy Bomb','날개 신발':'Winged Shoes','연결 중…':'Connecting…','최대 체력':'Max HP','약탈 본능':'Looter','공격 속도':'Attack speed','판매 취소':'Cancel','황금 신발':'Golden Shoes','다시 하기':'Play again','레벨 업!':'Level up!','튼튼한 몸':'Sturdy Body','벙어리장갑':'Mittens','일반 뽑기':'Standard Draw','방패 돌진':'Shield Charge','경기 시간':'Match length','도둑의 손':'Thief’s Hand','젤리 자석':'Jelly Magnet','친구 추가':'Add friend','정보 없음':'No info','1번 뽑기':'Draw ×1','효과음 켜짐':'Sound FX on','마법사 모자':'Wizard Hat','사탕 지팡이':'Candy Cane','몬스터 피해':'Monster damage','힐팩 회복량':'Heal pack bonus','혼란의 깃털':'Confusing Feather','공격 사거리':'Attack range','젤리 보호막':'Jelly Shield','젤리 대소동':'Jelly Rumble','코드로 참가':'Join by code','배경음 켜짐':'Music on','내 코드예요':'That’s your own code','친구랑 하기':'Play with friends','금고에 보관':'Bank at the vault','토끼 발차기':'Rabbit Kick','봇이랑 연습':'Practice vs bots','효과음 꺼짐':'Sound FX off','가짜 젤리!':'Fake jelly!','롤러스케이트':'Roller Skates','2분 30초':'2:30','파괴 방지권':'Break Shield','코드 숨기기':'Hide code','철벽 주머니':'Iron Pouch','젤리 폭우!':'Jelly rain!','4분 30초':'4:30','배경음 꺼짐':'Music off','승리의 질주':'Victory Sprint','내 계정 코드':'My account code','레벨업과 카드':'Levels and cards','이미 친구예요':'Already friends','처치하면 이속':'Speed on KO','때리면 밀쳐냄':'Knockback on hit','단단한 주머니':'Tough Pouch','몬스터 사냥꾼':'Monster Hunter','닉네임 바꾸기':'Change nickname','10+1 뽑기':'Draw 10+1','그림자 발걸음':'Shadow Step','불러오는 중…':'Loading…','튜토리얼 끝!':'Tutorial done!','마지막 30초!':'Last 30 seconds!','젤리를 모아라!':'Grab the jelly!','이동속도 +8%':'Move speed +8%','경기 보상 골드':'Match gold','부활 시간 감소':'Faster respawn','일반 전부 선택':'Select all Common','들고 있는 젤리':'Carrying','젤리 줍는 범위':'Pickup range','받은 친구 신청':'Friend requests','초대 링크 복사':'Copy invite link','방 코드 4자리':'4-letter room code','안내 그만 보기':'Stop tips','젤리 굽는 중…':'Baking jelly…','보상 상자 열기':'Open reward chest','방이 없어졌어요':'The room is gone','장비 효과 없음':'No gear bonuses','받는 피해 감소':'Damage taken down','기절·둔화 저항':'Stun/slow resist','황금 젤리 등장!':'Golden jelly!','연결에 실패했어요':'Connection failed','스킬 쿨타임 감소':'Skill cooldown down','보관 점수 +5%':'Banked score +5%','황금 상자 등장!':'Golden chest!','이 코드로 바꾸기':'Switch to this code','궁극 스킬 해금!':'Ultimate unlocked!','젤리 모으고 털기':'Collect and steal','맞으면 잠깐 이속':'Speed burst when hit','마법 폭풍 경고!':'Magic storm!','궁극 쿨타임 감소':'Ultimate cooldown down','1위! 최고의 도둑':'1st! Top thief','친구 신청이 왔어요':'Wants to be friends','때릴 때 체력 회복':'Heal on hit','때릴 때 기절 확률':'Stun chance on hit','봇 없이 사람끼리!':'No bots — people only!','맵 중앙에 5점짜리':'Worth 5 each, at the center','다른 계정 불러오기':'Load another account','처치 시 체력 회복':'Heal on KO','강화하기 · 무료!':'Upgrade · Free!','주변 젤리 자동 흡입':'Sucks in nearby jelly','기본 (최대 +5%)':'Standard (max +5%)','3,000골드에 사기':'Buy for 3,000 gold','(무제한 모드 기준)':'(Unlimited mode)','닉네임을 정해 주세요':'Pick a nickname','방장이 방을 닫았어요':'The host closed the room','때리면 젤리 더 흘림':'Hits drop more jelly','황금 젤리 방향 표시':'Points to golden jelly','부활 직후 무적 2배':'2× spawn protection','빨간 원에서 피하세요':'Get out of the red circle','참가할 방을 누르세요':'Tap a room to join','방장 화면에 연결 중…':'Connecting to host…','뽑은 장비를 껴 봐요.':'Try on your new gear.','방 목록 불러오는 중…':'Loading rooms…','공격 사거리 +0.5m':'Attack range +0.5m','질주 쿨 1초 (5초)':'Dash cooldown 1s (5s)','최대 강화(+15)예요':'Max level (+15)','방 목록 · 방 만들기':'Room list · Create','정면 피해 20% 감소':'20% less damage from the front','무료 뽑기 받으러 가기':'Get free draws','주머니 가득! 금고로!':'Pouch full! To the vault!','15초 동안 젤리 2배':'2× jelly for 15s','겹치기 (최대 3단계)':'Stacks (up to 3)','2~8글자로 정해 주세요':'Use 2–8 characters','파괴… 장비가 사라졌어요':'Destroyed… the item is gone','새 닉네임 (2~8글자)':'New nickname (2–8 chars)','방장 연결 기다리는 중…':'Waiting for host…','4m 젤리 흡입 (6초)':'Vacuum jelly in 4m (6s)','실패… 단계는 그대로예요':'Failed… level unchanged','근처 모두의 자리를 섞음':'Shuffles everyone nearby','잠시 후 다시 해 주세요':'Please try again soon','레벨업하면 체력 전부 회복':'Full heal on level up','전체 인원 (빈자리는 봇)':'Players (bots fill empty slots)','때리면 젤리를 바로 훔쳐요':'Steals jelly on hit','기절·둔화 30% 덜 받음':'30% less stun and slow','지금 쓰고 있는 계정이에요':'That’s the account you’re using','훔치는 젤리 2배 (5초)':'Steals 2× jelly (5s)','질주: 앞으로 슝 (5초)':'Dash: zoom forward (5s)','맞을 때 흘리는 젤리 감소':'Drops less jelly when hit','🎁 무료 뽑기 10회 받기':'🎁 10 free draws','금고에 넣어야 점수가 돼요':'Only banked jelly scores','친구 닉네임 또는 친구 코드':'Friend’s nickname or code','주변 적을 모두 끌어와 기절':'Pulls in and stuns nearby foes','박치기: 돌진하며 20 피해':'Headbutt: charge for 20 damage','방 코드 4자리를 입력하세요':'Enter the 4-letter room code','가방 자리가 10칸 필요해요':'Need 10 free bag slots','방이 꽉 찼어요 (최대 8명)':'Room is full (max 8)','혼자 하기 인원 (나 + 봇)':'Solo players (me + bots)','장비 강화를 한 번 해 봐요.':'Try upgrading a piece of gear.','촉수: 4m 안의 적을 끌어옴':'Tentacle: pulls a foe within 4m','아직 친구랑 한 판이 없어요.':'No games with friends yet.','방패 돌진: 부딪힌 적 밀쳐냄':'Shield Charge: knocks foes back','방장이 시작하기를 기다리는 중…':'Waiting for the host to start…','파이어베이스를 불러오지 못했어요':'Couldn’t load the server','그 코드의 친구를 찾지 못했어요':'No player with that code','방장 화면이 꺼져 있으면 멈춰요':'The game pauses if the host’s screen is off','중앙에서 부수면 황금 젤리 8개':'Break it at the center for 8 golden jelly','계정 코드 10자리를 입력하세요':'Enter the 10-character account code','그 코드의 계정을 찾지 못했어요':'No account with that code','연막: 1.5초 투명 + 빨라짐':'Smoke: invisible + faster for 1.5s','받는 피해 -50%, 밀리지 않음':'-50% damage taken, can’t be pushed','닉네임은 2~8글자로 정해 주세요':'Nicknames are 2–8 characters','바꿔치기: 가까운 적과 자리 바꿈':'Swap: trade places with a nearby foe','파괴될 뻔! 방지권이 지켜 줬어요':'Almost destroyed! The shield saved it','가방이 가득 차서 골드로 받았어요':'Bag full — got gold instead','한 번 더 누르면 친구에서 삭제돼요':'Tap again to remove this friend','그 닉네임이나 코드를 찾지 못했어요':'No player with that name or code','내 친구 코드 (친구에게 알려 주세요)':'My friend code (share it with friends)','젤리를 모으고, 털고, 금고에 숨겨라!':'Grab jelly, steal it, stash it in the vault!','닉네임은 1주일에 한 번 바꿀 수 있어요':'You can change your nickname once a week','중앙 황금 젤리 증가 · 1위 위치 공개':'More golden jelly · leader revealed','친구별 (같이 한 판 · 내가 앞선 판)':'Friends (games together · games I placed higher)','그런 방이 없어요. 코드를 확인해 주세요':'No such room. Check the code','연결에 실패했어요. 잠시 후 다시 해 주세요':'Connection failed. Please try again soon','이미 계정이 있어요 (계정 코드로 불러오기)':'I already have an account (load by code)','(기본 모드 기준 · 능력치당 최대 +5%)':'(Standard mode · max +5% per stat)','가방이 가득 차요. 먼저 장비를 팔아 주세요':'Bag is full. Sell some gear first','강화하다 파괴될 때 장비를 지켜 줘요 · 보유':'Protects gear from breaking on upgrade · owned','이미 게임 중이에요. 끝나면 다시 참가해 주세요':'Game in progress. Join when it ends','처음 오신 기념으로 장비 뽑기 10회가 무료예요!':'Welcome gift: 10 free gear draws!','[강화하기]를 눌러 보세요. 이번 한 번은 무료예요!':'Tap [Upgrade]. This one is free!','열린 방이 없어요. 방을 만들어 친구를 불러 보세요!':'No open rooms. Create one and invite friends!','처음 오신 기념 선물! 무료로 장비 10개를 뽑아 보세요.':'Welcome gift! Draw 10 pieces of gear for free.','이제 강화를 해 봐요! 장비를 누르고 [강화]를 누르세요.':'Now upgrade! Tap an item, then [Upgrade].','아직 친구가 없어요. 친구 코드나 닉네임으로 신청해 보세요!':'No friends yet. Add one by code or nickname!','레어 55 · 에픽 37 · 유니크 6 · 레전드 2 (%)':'Rare 55 · Epic 37 · Unique 6 · Legend 2 (%)','다른 기기 \'내 정보\'에서 본 계정 코드 10자리를 넣으세요.':'Enter the 10-character code from “My Info” on your other device.','필요 없는 장비는 가방 → 판매하기에서 골드로 바꿀 수 있어요.':'Sell unwanted gear for gold in Bag → Sell.','방장 폰이 게임을 계산하니까, 방장은 화면을 켜 둔 채로 해 주세요.':'The host’s phone runs the game — host, keep your screen on.','3D를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.':'Couldn’t load 3D. Check your connection and refresh.','일반 55 · 레어 28 · 에픽 13 · 유니크 3 · 레전드 1 (%)':'Common 55 · Rare 28 · Epic 13 · Unique 3 · Legend 1 (%)','좋아 보이는 장비를 누르고 [장착]을 눌러 보세요. 캐릭터 모습이 바뀌어요!':'Tap a nice item, then [Equip]. Your character’s look changes!','강화할 때마다 주 옵션 +10% · +5·+10·+15 달성 시 추가 옵션 하나가 강해져요':'Each level: main stat +10% · at +5/+10/+15 one extra stat gets stronger','주머니 젤리는 금고에 넣어야 점수가 돼요. 금고 위에서 노란 보관 버튼을 누르세요. 맞으면 보관이 끊겨요.':'Jelly only scores once banked. Stand on a vault and tap the yellow Bank button. Getting hit interrupts it.','왼쪽 화면 아무 곳이나 끌면 이동해요. 빨간 공격 버튼을 누르고 있으면 가까운 상대나 슬라임을 계속 때려요.':'Drag anywhere on the left to move. Hold the red Attack button to keep hitting nearby players and slimes.','강화 성공! +4부터는 실패, +7부터는 파괴될 수도 있어요. 상점의 파괴 방지권으로 장비를 지킬 수 있어요.':'Upgraded! From +4 it can fail, from +7 it can break. Break Shields from the shop protect your gear.','젤리를 주우면 주머니에 쌓여요. 상대를 때리면 젤리를 흘리니까 얼른 주워 가세요. 여우는 때릴 때 바로 훔쳐요!':'Picked-up jelly goes in your pouch. Hit others to make them drop jelly, then grab it. The fox steals on hit!','PC: WASD 이동 · 스페이스 공격 · K 능력 · L 궁극 · E 보관 · 1·2 아이템 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · L ultimate · E bank · 1·2 items · Z·X·C cards','+1~3 실패 없음 · +4~6 실패 20% · +7~9 파괴 5% · +10~12 파괴 10% · +13~15 파괴 15%':'+1–3 never fail · +4–6 fail 20% · +7–9 break 5% · +10–12 break 10% · +13–15 break 15%','슬라임을 잡고 젤리를 먹으면 레벨이 올라요(최대 10). 레벨마다 카드 3장 중 하나를 고르고, Lv6에 궁극 스킬이 열려요.':'Beat slimes and eat jelly to level up (max 10). Pick 1 of 3 cards each level; your ultimate unlocks at Lv6.','다른 폰이나 PC에서 이 코드를 넣으면 같은 계정(골드·가방·기록)으로 할 수 있어요. 코드는 다른 사람에게 알려 주지 마세요.':'Enter this code on another phone or PC to use the same account (gold, bag, records). Don’t share it.','경기가 끝나면 골드와 장비 상자를 받아요. 상점에서 뽑고, 가방에서 끼고, 강화하세요. 기본 모드에서는 장비 효과가 줄어들어 공평해요.':'After each match you get gold and a gear chest. Draw in the shop, equip in the bag, and upgrade. Standard mode shrinks gear bonuses to keep it fair.',
-'캐릭터':'Character','캐릭터 · 모드 고르기 ▼':'Choose character · mode ▼','▶ 혼자 하기':'▶ Play solo','박치기로 돌진하며 큰 피해':'Charges in with a heavy headbutt','원거리':'Ranged','원거리 견제':'Ranged control','활로 멀리서 공격 (6.5m) · 이동속도 +8%':'Bow attacks from range (6.5m) · move speed +8%','마법 구슬로 범위 공격 (5.5m) · 체력 -10%':'Magic orb area attacks (5.5m) · HP -10%','보스 사냥꾼':'Boss Hunter','구조 전문가':'Rescue Expert','응원가':'Cheerleader','힐러':'Healer','회복':'Support','회복의 샘':'Healing Spring','공격력 -15% · 회복의 샘으로 버팀 (협동에선 동료도 회복)':'Attack -15% · survives with Healing Spring (heals allies in Co-op)','회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)':'Healing Spring: 4s healing zone (heals allies in Co-op, revives 2× faster)','넓은 샘':'Wide Spring','맑은 샘물':'Clear Water','바람의 축복':'Wind Blessing','현상금!':'Bounty!','1단계 하락':'Drop 1 level','방지권이 지켜 줬어요!':'The shield protected it!','방지권 사용 (보유':'Use shield (owned','+1~3 실패 없음 · +4~6 실패 20% · +7~9 하락 5% · +10~12 하락 10% · +13~15 파괴 15%':'+1–3 never fail · +4–6 fail 20% · +7–9 drop 5% · +10–12 drop 10% · +13–15 break 15%','강화 성공! +4부터는 실패, +7부터는 단계가 내려가고, +13부터는 파괴될 수도 있어요. 상점의 방지권으로 장비를 지킬 수 있어요.':'Upgraded! From +4 it can fail, from +7 it can drop a level, and from +13 it can break. Shields from the shop protect your gear.','기본 (완만한 한도)':'Standard (soft cap)','장비 모드 (대결)':'Gear mode (Versus)','(협동: 장비 효과 100%)':'(Co-op: full gear effects)','(대결 무제한 기준)':'(Versus unlimited)','(대결 기본: +10%까지 그대로, 넘는 건 절반, 최대 +20%)':'(Versus standard: full up to +10%, half beyond, max +20%)','보스 킬러':'Boss Slayer','구조대':'Rescuer','샌드백':'Punching Bag','슬라임 학살자':'Slime Slayer','젤리 청소기':'Jelly Vacuum','약탈왕':'Loot King','싸움꾼':'Brawler','불굴의 의지':'Never Gives Up','부지런한 일꾼':'Hard Worker','미션':'Missions','오늘의 미션':'Today’s missions','매일 새로운 미션 3개 · 판이 끝나면 진행도가 올라가요':'3 new missions daily · progress updates after each match','판 3번 하기':'Play 3 matches','대결에서 1위 하기':'Win a Versus match','남의 젤리 30개 챙기기':'Grab 30 of others’ jelly','슬라임 40마리 잡기':'Defeat 40 slimes','금고에 젤리 150개 보관':'Bank 150 jelly','킹 슬라임 잡기':'Defeat King Slime','상대 5명 쓰러뜨리기':'KO 5 opponents','받기':'Claim','완료':'Done','이번 주 친구 랭킹':'This week’s friend ranking','약탈':'Loot','판':'Games','젤리 강':'Jelly River','내 계정 코드':'My account code','이 코드가 있으면 폰을 바꾸거나 기록을 지워도 계정을 되찾을 수 있어요. 메모장이나 사진으로 꼭 저장해 두세요!':'With this code you can get your account back even on a new phone or after clearing data. Save it in notes or take a screenshot!','골드와 장비가 쌓였어요! 계정 코드를 아직 저장 안 했다면 지금 저장해 두세요.':'You’ve built up gold and gear! If you haven’t saved your account code yet, do it now.','코드는 다른 사람에게 알려 주지 마세요 · 내 정보에서 다시 볼 수 있어요':'Don’t share it · you can see it again in My Info','저장했어요':'Saved it','나중에':'Later','그래픽 가볍게':'Graphics: light','그래픽 보통':'Graphics: normal','그래픽':'Graphics','협동 보스전 (킹 슬라임)':'Co-op Boss (King Slime)','도전':'Tries','클리어':'Clears','최단':'Best','협동 보스전!':'Co-op Boss Battle!','슬라임을 잡고 레벨을 올려 두세요':'Beat slimes and level up first','엘리트 슬라임 등장!':'Elite slimes!','상자도 다시 채워졌어요':'Boxes are refilled','킹 슬라임 등장!':'King Slime appears!','빨간 원이 뜨면 피하세요':'Dodge the red circles','킹 슬라임 분열!':'King Slime splits!','작은 슬라임을 먼저 정리해요':'Clear the small slimes first','킹 슬라임이 화났다!':'King Slime is angry!','더 빨라져요':'It gets faster','킹 슬라임 처치!':'King Slime defeated!','클리어!':'Clear!','목숨이 없어요. 친구가 살려 줘야 해요':'No lives left — a friend must revive you','멈칫!':'Staggered!','30초 남았어요!':'30 seconds left!','서둘러 보스를 잡아요':'Hurry, beat the boss','도와줘!':'Help!','보스':'Boss','협동 보스전':'Co-op Boss','대결':'Versus','모드':'Mode','난이도':'Difficulty','쉬움':'Easy','보통':'Normal','어려움':'Hard','실패…':'Failed…','보스 피해':'Boss dmg','팀 젤리':'Team jelly','킹 슬라임':'King Slime','봇 동료와 보스 사냥':'Hunt the boss with bot allies','방이 꽉 찼어요 (협동은 최대 4명)':'Room is full (co-op max 4)','협동':'Co-op','🏦 보관':'🏦 Bank','지금!':'Now!','금고로':'To vault','레벨이 오를수록 능력이 조금씩 강해져요':'Your skill gets a little stronger each level','슬라임을 잡고 젤리를 먹으면 레벨이 올라요(최대 10). 레벨마다 카드 3장 중 하나를 고르고, 캐릭터 능력도 조금씩 강해져요.':'Beat slimes and eat jelly to level up (max 10). Pick 1 of 3 cards each level, and your skill gets a bit stronger.','PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · E bank · Z·X·C cards','크리티컬!':'Critical!','경험치 2배!':'2× XP!','레드존!':'Red zone!','빨간 구역에 폭탄이 떨어져요':'Bombs are falling in the red area','공격력 UP!':'Attack UP!','이속 UP!':'Speed UP!','황금 젤리!':'Golden jelly!','PC: WASD 이동 · 스페이스 공격 · K 능력 · L 궁극 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · L ultimate · E bank · Z·X·C cards','경기 보상 골드':'Match gold','같이 한 판':'Games together','내가 앞섬':'I placed higher','레전드 특수':'Legend special','주 옵션':'Main stat','고유':'Signature','추가':'Extra','전용':'Exclusive','방장':'Host','젤리':'Jelly','장비 도감':'Gear book','언어':'Language',
+'캐릭터':'Character','▶ 시작하기':'▶ Start','설정':'Settings','경기 나가기':'Leave match','닫기':'Close','인원 (나 + 봇)':'Players (me + bots)','도적':'Rogue','기사':'Knight','레인저':'Ranger','야만전사':'Barbarian','마법사':'Mage','돌격':'Charge','끌어당기기':'Pull','돌격하며 큰 피해':'Charges in for heavy damage','캐릭터 · 모드 고르기 ▼':'Choose character · mode ▼','▶ 혼자 하기':'▶ Play solo','박치기로 돌진하며 큰 피해':'Charges in with a heavy headbutt','원거리':'Ranged','원거리 견제':'Ranged control','활로 멀리서 공격 (6.5m) · 이동속도 +8%':'Bow attacks from range (6.5m) · move speed +8%','마법 구슬로 범위 공격 (5.5m) · 체력 -10%':'Magic orb area attacks (5.5m) · HP -10%','보스 사냥꾼':'Boss Hunter','구조 전문가':'Rescue Expert','응원가':'Cheerleader','힐러':'Healer','회복':'Support','회복의 샘':'Healing Spring','공격력 -15% · 회복의 샘으로 버팀 (협동에선 동료도 회복)':'Attack -15% · survives with Healing Spring (heals allies in Co-op)','회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)':'Healing Spring: 4s healing zone (heals allies in Co-op, revives 2× faster)','넓은 샘':'Wide Spring','맑은 샘물':'Clear Water','바람의 축복':'Wind Blessing','현상금!':'Bounty!','1단계 하락':'Drop 1 level','방지권이 지켜 줬어요!':'The shield protected it!','방지권 사용 (보유':'Use shield (owned','+1~3 실패 없음 · +4~6 실패 20% · +7~9 하락 5% · +10~12 하락 10% · +13~15 파괴 15%':'+1–3 never fail · +4–6 fail 20% · +7–9 drop 5% · +10–12 drop 10% · +13–15 break 15%','강화 성공! +4부터는 실패, +7부터는 단계가 내려가고, +13부터는 파괴될 수도 있어요. 상점의 방지권으로 장비를 지킬 수 있어요.':'Upgraded! From +4 it can fail, from +7 it can drop a level, and from +13 it can break. Shields from the shop protect your gear.','기본 (완만한 한도)':'Standard (soft cap)','장비 모드 (대결)':'Gear mode (Versus)','(협동: 장비 효과 100%)':'(Co-op: full gear effects)','(대결 무제한 기준)':'(Versus unlimited)','(대결 기본: +10%까지 그대로, 넘는 건 절반, 최대 +20%)':'(Versus standard: full up to +10%, half beyond, max +20%)','보스 킬러':'Boss Slayer','구조대':'Rescuer','샌드백':'Punching Bag','슬라임 학살자':'Slime Slayer','젤리 청소기':'Jelly Vacuum','약탈왕':'Loot King','싸움꾼':'Brawler','불굴의 의지':'Never Gives Up','부지런한 일꾼':'Hard Worker','미션':'Missions','오늘의 미션':'Today’s missions','매일 새로운 미션 3개 · 판이 끝나면 진행도가 올라가요':'3 new missions daily · progress updates after each match','판 3번 하기':'Play 3 matches','대결에서 1위 하기':'Win a Versus match','남의 젤리 30개 챙기기':'Grab 30 of others’ jelly','슬라임 40마리 잡기':'Defeat 40 slimes','금고에 젤리 150개 보관':'Bank 150 jelly','킹 슬라임 잡기':'Defeat King Slime','상대 5명 쓰러뜨리기':'KO 5 opponents','받기':'Claim','완료':'Done','이번 주 친구 랭킹':'This week’s friend ranking','약탈':'Loot','판':'Games','젤리 강':'Jelly River','내 계정 코드':'My account code','이 코드가 있으면 폰을 바꾸거나 기록을 지워도 계정을 되찾을 수 있어요. 메모장이나 사진으로 꼭 저장해 두세요!':'With this code you can get your account back even on a new phone or after clearing data. Save it in notes or take a screenshot!','골드와 장비가 쌓였어요! 계정 코드를 아직 저장 안 했다면 지금 저장해 두세요.':'You’ve built up gold and gear! If you haven’t saved your account code yet, do it now.','코드는 다른 사람에게 알려 주지 마세요 · 내 정보에서 다시 볼 수 있어요':'Don’t share it · you can see it again in My Info','저장했어요':'Saved it','나중에':'Later','그래픽 가볍게':'Graphics: light','그래픽 보통':'Graphics: normal','그래픽':'Graphics','협동 보스전 (킹 슬라임)':'Co-op Boss (King Slime)','도전':'Tries','클리어':'Clears','최단':'Best','협동 보스전!':'Co-op Boss Battle!','슬라임을 잡고 레벨을 올려 두세요':'Beat slimes and level up first','엘리트 슬라임 등장!':'Elite slimes!','상자도 다시 채워졌어요':'Boxes are refilled','킹 슬라임 등장!':'King Slime appears!','빨간 원이 뜨면 피하세요':'Dodge the red circles','킹 슬라임 분열!':'King Slime splits!','작은 슬라임을 먼저 정리해요':'Clear the small slimes first','킹 슬라임이 화났다!':'King Slime is angry!','더 빨라져요':'It gets faster','킹 슬라임 처치!':'King Slime defeated!','클리어!':'Clear!','목숨이 없어요. 친구가 살려 줘야 해요':'No lives left — a friend must revive you','멈칫!':'Staggered!','30초 남았어요!':'30 seconds left!','서둘러 보스를 잡아요':'Hurry, beat the boss','도와줘!':'Help!','보스':'Boss','협동 보스전':'Co-op Boss','대결':'Versus','모드':'Mode','난이도':'Difficulty','쉬움':'Easy','보통':'Normal','어려움':'Hard','실패…':'Failed…','보스 피해':'Boss dmg','팀 젤리':'Team jelly','킹 슬라임':'King Slime','봇 동료와 보스 사냥':'Hunt the boss with bot allies','방이 꽉 찼어요 (협동은 최대 4명)':'Room is full (co-op max 4)','협동':'Co-op','🏦 보관':'🏦 Bank','지금!':'Now!','금고로':'To vault','레벨이 오를수록 능력이 조금씩 강해져요':'Your skill gets a little stronger each level','슬라임을 잡고 젤리를 먹으면 레벨이 올라요(최대 10). 레벨마다 카드 3장 중 하나를 고르고, 캐릭터 능력도 조금씩 강해져요.':'Beat slimes and eat jelly to level up (max 10). Pick 1 of 3 cards each level, and your skill gets a bit stronger.','PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · E bank · Z·X·C cards','크리티컬!':'Critical!','경험치 2배!':'2× XP!','레드존!':'Red zone!','빨간 구역에 폭탄이 떨어져요':'Bombs are falling in the red area','공격력 UP!':'Attack UP!','이속 UP!':'Speed UP!','황금 젤리!':'Golden jelly!','PC: WASD 이동 · 스페이스 공격 · K 능력 · L 궁극 · E 보관 · Z·X·C 카드':'PC: WASD move · Space attack · K skill · L ultimate · E bank · Z·X·C cards','경기 보상 골드':'Match gold','같이 한 판':'Games together','내가 앞섬':'I placed higher','레전드 특수':'Legend special','주 옵션':'Main stat','고유':'Signature','추가':'Extra','전용':'Exclusive','방장':'Host','젤리':'Jelly','장비 도감':'Gear book','언어':'Language',
 '때리면 젤리 1개 더 흘림':'Hits drop +1 jelly','받은 피해':'Damage taken','보관 점수':'Banked score','부활 직후 무적':'Spawn protection','레벨업하면 체력 전부 회복 ':'Full heal on level up','파괴 방지권 사용 (보유':'Use Break Shield (owned','장)':')','기본':'Standard','m':'m','%':'%',
 '말랑이':'Squishy','쫀득이':'Chewy','몰랑':'Mushy','통통':'Chubby','말캉':'Bouncy','젤리킹':'JellyKing','꾸덕':'Gooey','몽글':'Fluffy','뽀짝':'Cutie',
 '혼자':'Solo','공격 쿨타임':'Attack cooldown'
@@ -582,11 +607,11 @@ addEventListener('resize',resize);resize();
 
 /* ===== 캐릭터·스킬 ===== */
 const CHARS={
- fox:{name:'여우',role:'약탈',col:'#f5893a',ab:'연막',abCd:10,ult:'대도둑',desc:'때리면 젤리를 바로 훔쳐요'},
- turtle:{name:'거북이',role:'탱커',col:'#86d46e',ab:'방패 돌진',abCd:8,ult:'요새',desc:'정면 피해 20% 감소'},
- rabbit:{name:'토끼',role:'원거리',col:'#fff3e8',ab:'질주',abCd:5,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 이동속도 +8%'},
- pig:{name:'돼지',role:'파이터',col:'#ffa6bb',ab:'박치기',abCd:9,ult:'폭식왕',desc:'박치기로 돌진하며 큰 피해'},
- octo:{name:'문어',role:'원거리 견제',col:'#c77dff',ab:'촉수',abCd:8,ult:'소용돌이',desc:'마법 구슬로 범위 공격 (5.5m) · 체력 -10%'},
+ fox:{name:'도적',role:'약탈',col:'#f5893a',ab:'연막',abCd:10,ult:'대도둑',desc:'때리면 젤리를 바로 훔쳐요'},
+ turtle:{name:'기사',role:'탱커',col:'#86d46e',ab:'방패 돌진',abCd:8,ult:'요새',desc:'정면 피해 20% 감소'},
+ rabbit:{name:'레인저',role:'원거리',col:'#fff3e8',ab:'질주',abCd:5,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 이동속도 +8%'},
+ pig:{name:'야만전사',role:'파이터',col:'#ffa6bb',ab:'돌격',abCd:9,ult:'폭식왕',desc:'돌격하며 큰 피해'},
+ octo:{name:'마법사',role:'원거리 견제',col:'#c77dff',ab:'끌어당기기',abCd:8,ult:'소용돌이',desc:'마법 구슬로 범위 공격 (5.5m) · 체력 -10%'},
  duck:{name:'힐러',role:'회복',col:'#7dffb0',ab:'회복의 샘',abCd:12,ult:'',desc:'공격력 -15% · 회복의 샘으로 버팀 (협동에선 동료도 회복)'}
 };
 const CH_IDS=Object.keys(CHARS);
@@ -612,13 +637,13 @@ const SK={
  treflect:{n:'반사 갑옷',b:10,c:'turtle',d:v=>`받은 피해 ${Math.round(v)}% 반사`},
  tpouch:{m:'vs',n:'철벽 주머니',b:30,c:'turtle',d:v=>`정면으로 맞으면 흘리는 젤리 -${Math.round(Math.min(90,v))}%`},
  revade:{n:'잔상',b:.6,c:'rabbit',d:v=>`질주 후 ${r1(v)}초 무적`},
- rkick:{n:'토끼 발차기',b:15,c:'rabbit',d:v=>`질주로 부딪히면 ${Math.round(v)} 피해`},
+ rkick:{n:'돌진 발차기',b:15,c:'rabbit',d:v=>`질주로 부딪히면 ${Math.round(v)} 피해`},
  rsense:{n:'보물 감각',b:1,c:'rabbit',d:()=>`황금 젤리 방향 표시`},
  prage:{n:'분노',b:20,c:'pig',d:v=>`체력 40% 이하 공격력 +${Math.round(v)}%`},
- pheal:{n:'폭식',b:.5,c:'pig',d:v=>`젤리 먹을 때 체력 +${r1(v)}`},
- pnose:{n:'넓은 코',b:.3,c:'pig',d:v=>`흡입 범위 +${r1(v)}m`},
+ pheal:{n:'전투 식량',b:.5,c:'pig',d:v=>`젤리 먹을 때 체력 +${r1(v)}`},
+ pnose:{n:'약탈자',b:.3,c:'pig',d:v=>`젤리 자동 흡입 범위 +${r1(v)}m`},
  oslow:{n:'먹물',b:1.5,c:'octo',d:v=>`끌려온 적 ${r1(v)}초 둔화`},
- orange:{n:'긴 촉수',b:1,c:'octo',d:v=>`촉수 사거리 +${r1(v)}m`},
+ orange:{n:'긴 손길',b:1,c:'octo',d:v=>`끌어당기기 사거리 +${r1(v)}m`},
  osuck:{m:'vs',n:'젤리 흡수',b:30,c:'octo',d:v=>`때리면 ${Math.round(Math.min(90,v))}% 확률로 젤리 1개`},
  hwide:{n:'넓은 샘',b:15,c:'duck',d:v=>`회복의 샘 크기 +${Math.round(v)}%`},
  hpow:{n:'맑은 샘물',b:20,c:'duck',d:v=>`샘 회복량 +${Math.round(v)}%`},
@@ -1145,6 +1170,7 @@ const CSKIN={fox:{skin:'#f5893a',shirt:'#4a3a8a',pants:'#2d2650'},turtle:{skin:'
 function eyes3(h,y,z,sp){const k=lam('#1d1d1d'),w=new MDL.T.MeshBasicMaterial({color:'#ffffff'});for(const s of[-1,1]){h.add(Mh(MDL.SP,k,s*(sp||.11),y,z,.045,.06,.03));h.add(Mh(MDL.SP,w,s*(sp||.11)+.015,y+.022,z+.022,.014))}}
 function parseLook(s){const o={};if(!s)return o;String(s).split('|').forEach((x,i)=>{if(!x||x==='-')return;const[t,g]=x.split('.');o['whags'[i]]={t,g:+g||0}});return o}
 function makeChar(ch,look){
+ if(KC.ok&&KCLS[ch])return makeKChar(ch,look);
  const T=MDL.T,C=CSKIN[ch]||CSKIN.fox,L=typeof look==='string'?parseLook(look):(look||{});
  const anims=[];const prev=ANIMS;ANIMS=anims;
  const root=new T.Group(),body=new T.Group();root.add(body);const A={};
@@ -1181,6 +1207,7 @@ function makeChar(ch,look){
  return{root,body,A,anims};
 }
 function poseChar(o,t,moving,swing){
+ if(o.kk)return poseKChar(o,t,moving,swing,o.st);
  const A=o.A,ph=t*11;
  if(moving){A.legs[0].rotation.x=Math.sin(ph)*.7;A.legs[1].rotation.x=-Math.sin(ph)*.7;A.arms[0].rotation.x=-Math.sin(ph)*.6;A.arms[1].rotation.x=Math.sin(ph)*.6;o.body.position.y=Math.abs(Math.sin(ph))*.05}
  else{A.legs[0].rotation.x=A.legs[1].rotation.x=0;A.arms[0].rotation.x=Math.sin(t*2)*.08;A.arms[1].rotation.x=-.2+Math.sin(t*2)*.08;o.body.position.y=Math.abs(Math.sin(t*2.2))*.02}
@@ -1189,17 +1216,30 @@ function poseChar(o,t,moving,swing){
 }
 /* ----- 슬라임 ----- */
 const SLC=['#7be07b','#6fb7ff','#ff9ec7'];
+function slimeGeo(){if(MDL.SLB)return MDL.SLB;const g=new MDL.T.SphereGeometry(1,40,28),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const y=p.getY(i);if(y>=0)p.setY(i,y*.85);else{const t=-y;p.setY(i,-.42*(t<.9?Math.sin(t/.9*Math.PI/2):1))}}
+ g.computeVertexNormals();return MDL.SLB=g}
+function slimeCrown(sz,gem){const T=MDL.T,g=new T.Group(),gold=shiny('#ffc83a',0x5a3a00);
+ const band=new T.Mesh(new T.CylinderGeometry(.42,.38,.22,20,1,true),gold);band.material.side=T.DoubleSide;g.add(band);
+ for(let i=0;i<5;i++){const a=i/5*Math.PI*2;g.add(Mh(MDL.CONE,gold,Math.cos(a)*.4,.24,Math.sin(a)*.4,.1,.3,.1));g.add(Mh(MDL.SP,gold,Math.cos(a)*.4,.4,Math.sin(a)*.4,.055))}
+ g.add(Mh(MDL.OCT,shiny(gem,new T.Color(gem).multiplyScalar(.3).getHex()),0,0,.41,.09,.09,.045));g.scale.setScalar(sz);return g}
 function makeSlime(k,col){
  const T=MDL.T,root=new T.Group(),b=new T.Group();root.add(b);
  if(k==='c'){const m=shiny('#ffc83a',0x5a3a00);b.add(Mh(MDL.BOX,m,0,.4,0,1.1,.8,.8));b.add(Mh(MDL.BOX,lam('#ffe08a'),0,.86,0,1.14,.22,.84));b.add(Mh(MDL.BOX,lam('#8a5a00'),0,.55,.42,.18,.28,.05));return{root,b,mats:[m]}}
- const el=k==='e',r=el?1.1:.72,c=el?'#b46bff':SLC[col||0];
- const m=new T.MeshPhongMaterial({color:c,shininess:100,specular:0xffffff,transparent:true,opacity:.92,emissive:new T.Color(c).multiplyScalar(.12)});
- const body=Mh(MDL.DROP,m,0,0,0,r,r*.9,r);b.add(body);
- const k1=lam('#1d1d1d'),w=new T.MeshBasicMaterial({color:'#ffffff'});
- for(const s of[-1,1]){b.add(Mh(MDL.SP,k1,s*.17*r,.36*r,.44*r,.08*r,.11*r,.05*r));b.add(Mh(MDL.SP,w,s*.17*r+.03*r,.4*r,.48*r,.03*r));b.add(Mh(MDL.SP,w,s*.17*r-.02*r,.33*r,.48*r,.015*r));b.add(Mh(MDL.SP,lam('#ff7fa8'),s*.3*r,.25*r,.4*r,.06*r,.035*r,.02*r))}
- const mouth=Mh(new T.TorusGeometry(.06*r,.014*r,6,12,Math.PI),k1,0,.26*r,.49*r,1,1,1,0,0,Math.PI);b.add(mouth);
- b.add(Mh(MDL.SP,new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.6}),-.2*r,.6*r,.3*r,.08*r,.05*r,.05*r,0,0,.6));
- if(el){const gd=shiny('#ffc83a',0x6a4a00);b.add(Mh(new T.CylinderGeometry(.3,.34,.2,10,1,true),gd,0,.86*r+.05,0));for(let i=0;i<5;i++){const a=i/5*Math.PI*2;b.add(Mh(MDL.CONE,gd,Math.cos(a)*.28,.86*r+.22,Math.sin(a)*.28,.07,.18,.07))}}
+ const el=k==='e',boss=k==='b',r=(el||boss)?1.1:.72,c=boss?'#6fb4ff':el?'#c77dff':SLC[col||0];
+ const s=new T.Group();s.scale.setScalar(r*.6/1.05);b.add(s);
+ const m=new T.MeshPhongMaterial({color:c,shininess:120,specular:0xffffff,emissive:0x111111});
+ const body=new T.Mesh(slimeGeo(),m);body.position.y=.42;body.scale.set(1.05,1,1.05);s.add(body);
+ const wh=new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.85});
+ s.add(Mh(MDL.SP,wh,-.5,.95,.68,.2,.11,.07,0,0,.6));s.add(Mh(MDL.SP,wh,-.18,1.12,.6,.07));
+ const face=new T.Group();face.position.set(0,.5,1.0);s.add(face);
+ const k1=new T.MeshPhongMaterial({color:'#1d1430',shininess:60}),w=new T.MeshBasicMaterial({color:'#ffffff'});
+ for(const sd of[-1,1]){const e=new T.Group();e.position.set(sd*.26,.06,0);e.rotation.y=sd*.25;face.add(e);
+  e.add(Mh(MDL.SP,k1,0,0,0,.13,.17,.07));e.add(Mh(MDL.SP,w,-.04,.07,.07,.055));e.add(Mh(MDL.SP,w,.045,-.06,.07,.025));
+  const bl=new T.Mesh(new T.CircleGeometry(.1,16),new T.MeshBasicMaterial({color:'#ff7aa2',transparent:true,opacity:.55}));bl.scale.y=.6;bl.position.set(sd*.45,-.12,-.01);bl.rotation.y=sd*.5;face.add(bl)}
+ face.add(Mh(new T.TorusGeometry(.07,.02,6,14,Math.PI),k1,0,-.1,.06,1,1,1,0,0,Math.PI));
+ if(el){const cr=slimeCrown(.55,'#5fb8ff');cr.position.set(.28,1.19,0);cr.rotation.z=-.25;s.add(cr)}
+ if(boss){const cr=slimeCrown(.95,'#ff3b5c');cr.position.set(0,1.24,0);s.add(cr)}
  b.traverse(o=>{if(o.isMesh)o.castShadow=true});
  return{root,b,mats:[m],r};
 }
@@ -1225,6 +1265,92 @@ function charIcon(ch,look){
   MDL.iscene.add(o.root);MDL.icam.position.set(0,1.05,3.1);MDL.icam.lookAt(0,.72,0);
   MDL.iren.render(MDL.iscene,MDL.icam);const url=MDL.iren.domElement.toDataURL();MDL.iscene.remove(o.root);
   return MDL.icons[key]=url}catch(e){return ''}
+}
+
+/* ===== KayKit 직업 캐릭터 (glb) ===== */
+const KC={ok:false,v:'',base:{},clips:{},weap:{},tried:false};
+const KSZ={h:1.1,hy:.5,a:1.45,ay:-.08,g:.9,s:.9};window.__kc={KC,KSZ,get R3(){return typeof R3!=='undefined'?R3:null},get MDL(){return MDL},rebuild(){if(typeof R3!=='undefined'){for(const[k,o]of R3.pm){R3.scene.remove(o.root);R3.scene.remove(o.slash)}R3.pm.clear()}MDL.icons={}}};
+const KDIR='assets/kk/',KEXT='.glb';
+const KCLS={
+ fox:{m:'Rogue',r:['dagger'],l:['dagger'],atk:'Melee_Dualwield_Attack_Slice',hide:[]},
+ turtle:{m:'Knight',r:['sword_1handed'],l:['shield_badge_color'],atk:'Melee_1H_Attack_Slice_Diagonal',hide:['Knight_Helmet','Knight_HelmetVisor']},
+ rabbit:{m:'Ranger',r:[],l:['bow_withString'],atk:'Ranged_Bow_Release',run:'Running_HoldingBow',hide:[]},
+ pig:{m:'Barbarian',r:['axe_2handed'],l:[],atk:'Melee_2H_Attack_Chop',hide:['Barbarian_BearHat']},
+ octo:{m:'Mage',r:['staff'],l:[],atk:'Ranged_Magic_Shoot',hide:['Mage_Hat']},
+ duck:{m:'Rogue_Hooded',r:['wand'],l:['spellbook_open'],atk:'Ranged_Magic_Shoot',hide:[],tint:1}
+};
+const KABIL={fox:'Dodge_Forward',turtle:'Melee_Block',rabbit:'Dodge_Forward',pig:'Melee_2H_Attack_Spin',octo:'Ranged_Magic_Raise',duck:'Ranged_Magic_Spellcasting'};
+function kcLoad(){
+ if(KC.tried||!window.THREE||!THREE.GLTFLoader)return;KC.tried=true;
+ const L=new THREE.GLTFLoader(),get=u=>new Promise((res,rej)=>L.load(KDIR+u,res,undefined,rej));
+ const ms=['Knight','Barbarian','Rogue','Rogue_Hooded','Mage','Ranger'],as=['a_gen','a_move','a_adv','a_melee','a_ranged','a_sim'];
+ const ws=[...new Set(Object.values(KCLS).flatMap(c=>c.r.concat(c.l)))];
+ Promise.all([...ms.map(n=>get(n+KEXT).then(g=>KC.base[n]=g.scene)),...as.map(n=>get(n+KEXT).then(g=>{for(const c of g.animations)KC.clips[c.name]=c})),...ws.map(n=>get('w_'+n+KEXT).then(g=>KC.weap[n]=g.scene))])
+ .then(()=>{kcPrep();KC.ok=true;KC.v='k';MDL.icons={};if(typeof menuRefresh==='function')try{menuRefresh()}catch(e){}})
+ .catch(e=>{console.warn('캐릭터 불러오기 실패',e)});
+}
+function kcMat(m,tint){
+ const T=THREE;let map=m.map||null;
+ if(tint&&map&&map.image){map=kcTint(map)}
+ const n=new T.MeshLambertMaterial({color:0xffffff,map});if(map)map.encoding=m.map?m.map.encoding:map.encoding;return n}
+function kcTint(tex){
+ if(KC.tintTex)return KC.tintTex;
+ const im=tex.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
+ const d=x.getImageData(0,0,c.width,c.height),a=d.data;
+ for(let i=0;i<a.length;i+=4){let r=a[i]/255,g=a[i+1]/255,b=a[i+2]/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,s=mx===mn?0:(l>.5?(mx-mn)/(2-mx-mn):(mx-mn)/(mx+mn));
+  let h=0;if(mx!==mn){h=mx===r?(g-b)/(mx-mn)+(g<b?6:0):mx===g?(b-r)/(mx-mn)+2:(r-g)/(mx-mn)+4;h*=60}
+  const skin=h>8&&h<45&&l>.45;if(skin||s<.12)continue;
+  const nh=(h>=180&&h<330)?150:h;const nl=Math.min(.85,l*1.15+.06);const ns=Math.min(1,s*.9);
+  const q=nl<.5?nl*(1+ns):nl+ns-nl*ns,p=2*nl-q,f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};
+  a[i]=f(nh/360+1/3)*255;a[i+1]=f(nh/360)*255;a[i+2]=f(nh/360-1/3)*255}
+ x.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.flipY=tex.flipY;t.encoding=tex.encoding;t.magFilter=tex.magFilter;t.minFilter=tex.minFilter;return KC.tintTex=t}
+function kcPrep(){
+ for(const n in KC.base){const s=KC.base[n];s.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(s);KC.base[n].userData.h=b.max.y-b.min.y||2}
+}
+function kcClone(src){return THREE.SkeletonUtils?THREE.SkeletonUtils.clone(src):src.clone(true)}
+function kcFind(o,name){let r=null;o.traverse(x=>{if(!r&&x.name===name)r=x});return r}
+function kcAttach(bone,obj,size,model){ // size: 원하는 월드 크기 배율
+ if(!bone)return;const ws=new THREE.Vector3();model.updateMatrixWorld(true);bone.getWorldScale(ws);obj.scale.multiplyScalar(size/(ws.x||1));bone.add(obj)}
+function makeKChar(ch,look){
+ const T=THREE,C=KCLS[ch]||KCLS.fox,L=typeof look==='string'?parseLook(look):(look||{});
+ const anims=[];const prev=ANIMS;ANIMS=anims;
+ const root=new T.Group(),body=new T.Group();root.add(body);
+ const src=KC.base[C.m];const m=kcClone(src);const H=1.42,sc=H/(src.userData.h||2.4);m.scale.setScalar(sc);body.add(m);
+ m.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint);x.castShadow=true;x.frustumCulled=false;}});
+ const hr=kcFind(m,'handslotr'),hl=kcFind(m,'handslotl'),head=kcFind(m,'head'),chest=kcFind(m,'chest'),fl=kcFind(m,'footl'),fr=kcFind(m,'footr'),wl=kcFind(m,'handl'),wr=kcFind(m,'handr');
+ const wg=L.w?L.w.g:0;
+ for(const n of C.r){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,C.tint&&0);x.castShadow=true}});if(wg>=2)glowFx(w,wg,.6,.4);kcAttach(hr,w,sc,m)}
+ for(const n of C.l){const w=kcClone(KC.weap[n]);w.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,0);x.castShadow=true}});if(wg>=2&&!C.r.length)glowFx(w,wg,.6,.4);kcAttach(hl,w,sc,m)}
+ // 모자·갑옷·장갑·신발은 KayKit 모델 고유 외형을 유지 (등급은 무기 빛으로 표시)
+ ANIMS=prev;
+ const mix=new T.AnimationMixer(m),acts={};
+ const act=n=>{if(acts[n])return acts[n];const c=KC.clips[n];if(!c)return null;const a=mix.clipAction(c);acts[n]=a;return a};
+ const o={root,body,A:{},anims,kk:1,mix,act,C,ch,cur:null,lt:null,sw:0};
+ kcPlay(o,'Idle_A',0);mix.update(.01);
+ return o;
+}
+function kcPlay(o,n,fade,once){
+ const a=o.act(n);if(!a)return;
+ if(o.cur===n&&!once)return;
+ const p=o.cur&&o.act(o.cur);
+ a.reset();a.enabled=true;a.setEffectiveWeight(1);a.setEffectiveTimeScale(1);
+ if(once){a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true}else a.setLoop(THREE.LoopRepeat);
+ a.play();if(p&&p!==a&&fade)p.crossFadeTo(a,fade,false);else if(p&&p!==a)p.stop();
+ o.cur=n;o.once=!!once;o.onceT=once?a.getClip().duration:0;
+}
+function poseKChar(o,t,moving,swing,st){
+ const dt=o.lt===null?0:Math.max(0,Math.min(.1,t-o.lt));o.lt=t;
+ st=st||{};
+ if(st.ab&&!o.abPrev){const n=KABIL[o.ch];if(n){kcPlay(o,n,.08,true);o.onceT=Math.min(o.onceT,.7)}}
+ o.abPrev=st.ab;
+ if(swing>0&&o.sw<=0){kcPlay(o,o.C.atk,.06,true);const a=o.act(o.C.atk);if(a){const d=a.getClip().duration;a.setEffectiveTimeScale(Math.max(1,d/.42));o.onceT=d/Math.max(1,d/.42)}}
+ o.sw=swing;
+ if(st.hit&&!o.hitPrev&&!o.once){kcPlay(o,'Hit_A',.05,true);o.onceT=.35}
+ o.hitPrev=st.hit;
+ if(o.once){o.onceT-=dt;if(o.onceT<=0)o.once=false}
+ if(!o.once){const run=moving?(o.C.run||'Running_A'):'Idle_A';kcPlay(o,run,.15)}
+ o.mix.update(dt);
+ for(const f of o.anims)f(t);
 }
 
 /* ===== 장비 데이터 ===== */
@@ -1599,7 +1725,7 @@ $('frback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
 // ACC.gs: 0 무료 뽑기 전 · 1 장착 · 2 강화 · 3 끝
 function coach(text,btnTxt,fn,target){
  const c=$('coach');$('coacht').textContent=text;const b=$('coachb');b.hidden=!btnTxt;b.textContent=btnTxt||'';b.onclick=fn||null;
- c.hidden=false;document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(target){const t=$(target);if(t)t.classList.add('hl')}
+ c.classList.toggle('top',!$('menu').hidden);c.hidden=false;document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(target){const t=$(target);if(t)t.classList.add('hl')}
 }
 function coachOff(){$('coach').hidden=true;document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'))}
 function gs(){return ACC?(ACC.gs||0):3}
@@ -1906,14 +2032,14 @@ function render(){
  R3.storm.visible=!!sm;if(sm){R3.storm.position.set(wx(sm.x),.02,wz(sm.y));R3.storm.scale.set(sm.r/M,sm.r/M,1);R3.storm.material.opacity=sm.warn>0?.14+Math.sin(now*10)*.06:.38}
  // 슬라임
  const mons=G.mons.filter(m=>!m.dead);const seenM=new Set();
- for(const m of mons){let o=R3.mm.get(m);const key=m.k+(m.col||0)+(m.mini?'m':'');if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=makeSlime(m.k==='b'?'e':m.k,m.k==='b'?0:m.col);o.key=key;if(m.k==='b')o.root.scale.setScalar(2.3);if(m.mini)o.root.scale.setScalar(1.25);R3.scene.add(o.root);R3.mm.set(m,o)}seenM.add(m);
+ for(const m of mons){let o=R3.mm.get(m);const key=m.k+(m.col||0)+(m.mini?'m':'');if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=makeSlime(m.k,m.k==='b'?0:m.col);o.key=key;if(m.k==='b')o.root.scale.setScalar(2.3);if(m.mini)o.root.scale.setScalar(1.25);R3.scene.add(o.root);R3.mm.set(m,o)}seenM.add(m);
   o.root.position.set(wx(m.x),m.k==='b'&&m.air>0?Math.sin(Math.min(1,m.air/1.2)*Math.PI)*4:0,wz(m.y));const sq=1+Math.sin(now*6+m.hx)*.07+(m.anim>0?.18:0);o.b.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
   if(m.face!==undefined&&m.k!=='c')o.b.rotation.y=Math.sin(Math.PI/2-m.face)*.9;
   for(const mt of o.mats)mt.emissive.setHex(m.hitT>0?0x888888:(m.k==='c'?0x5a3a00:0x111111))}
  for(const[k,o]of R3.mm)if(!seenM.has(k)){R3.scene.remove(o.root);R3.mm.delete(k)}
  // 플레이어
  const seenP=new Set();
- for(const p of G.players){let o=R3.pm.get(p);const key=p.ch+'#'+p.look;if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=makeChar(p.ch,p.look);o.key=key;o.root.scale.setScalar(1.1);
+ for(const p of G.players){let o=R3.pm.get(p);const key=p.ch+'#'+p.look+KC.v;if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=makeChar(p.ch,p.look);o.key=key;o.root.scale.setScalar(1.1);
    o.ring=flat(mk(new R3.T.RingGeometry(.5,.64,36),bas('#ffe066',{transparent:true,opacity:.9,depthWrite:false}),0,.025,0));o.root.add(o.ring);
    o.shield=mk(MDL.SP,bas('#6fb7ff',{transparent:true,opacity:.25,depthWrite:false}),0,.7,0,.85);o.shield.visible=false;o.root.add(o.shield);
    o.slash=new R3.T.Group();{const sg=new R3.T.RingGeometry(.55,1,20,1,-Math.PI*.42,Math.PI*.84);const sm=new R3.T.Mesh(sg,new R3.T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,depthWrite:false,side:R3.T.DoubleSide,blending:R3.T.AdditiveBlending}));sm.rotation.x=-Math.PI/2;sm.position.y=.55;o.slash.add(sm);o.slash.userData.m=sm}R3.scene.add(o.slash);
@@ -1923,6 +2049,7 @@ function render(){
   seenP.add(p);
   const vis=!p.dead&&!(p.invisT>0&&p!==me);o.root.visible=vis;if(!vis)continue;
   o.root.position.set(wx(p.x),0,wz(p.y));o.root.rotation.y=Math.PI/2-p.face;
+  if(o.kk){const ab=p.abCd>(o.lcd||0)+.5;o.lcd=p.abCd;o.st={ab,hit:p.hitFlash>0}}
   poseChar(o,now+p.id,p.moving||!!p.dash,p.swingT);
   const op=p.invisT>0?.45:p.protT>0?.55+.3*Math.sin(now*20):1,fl=p.hitFlash>0;
   if(o.op!==op||o.fl!==fl){for(const m of o.mats){m.opacity=op;m.depthWrite=op>.99;if(m.emissive&&!m.userData.e0)m.userData.e0=m.emissive.getHex();if(m.emissive)m.emissive.setHex(fl?0x888888:m.userData.e0||0)}o.op=op;o.fl=fl}
@@ -2293,7 +2420,7 @@ $('rrefresh').addEventListener('click',()=>{stopRoomList();openRooms()});
 $('code').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase()});
 
 /* ===== 화면 ===== */
-const SCREENS=['start','menu','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
+const SCREENS=['start','menu','prep','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
 function showScreen(id){$('loading').hidden=true;for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}
 
 /* ===== HUD ===== */
@@ -2409,7 +2536,7 @@ function updKeys(){inp.kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;inp.atk=false;updKeys()});
 
 /* ===== 메뉴 ===== */
-const ABD={fox:'연막: 1.5초 투명 + 빨라짐',turtle:'방패 돌진: 부딪힌 적 밀쳐냄',rabbit:'질주: 앞으로 슝 (5초)',pig:'박치기: 돌진하며 20 피해',octo:'촉수: 4m 안의 적을 끌어옴',duck:'회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)'};
+const ABD={fox:'연막: 1.5초 투명 + 빨라짐',turtle:'방패 돌진: 부딪힌 적 밀쳐냄',rabbit:'질주: 앞으로 슝 (5초)',pig:'돌격: 앞으로 돌진하며 12 피해',octo:'끌어당기기: 4m 안의 적을 끌어옴',duck:'회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)'};
 const ULTD={fox:'훔치는 젤리 2배 (5초)',turtle:'받는 피해 -50%, 밀리지 않음',rabbit:'질주 쿨 1초 (5초)',pig:'4m 젤리 흡입 (6초)',octo:'주변 적을 모두 끌어와 기절',duck:'근처 모두의 자리를 섞음'};
 const chBox=$('chars');
 CH_IDS.forEach(id=>{const C=CHARS[id],b=document.createElement('button');b.className='ch';b.dataset.ch=id;
@@ -2436,11 +2563,16 @@ function optSync(){if(cfg.mode==='coop'&&cfg.n>4)cfg.n=4;if(cfg.mode!=='coop'&&c
  $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=cfg.mode!=='coop';$('emw').hidden=cfg.mode==='coop';$('durw').hidden=cfg.mode==='coop';
  $('bsolo').querySelector('small').textContent=cfg.mode==='coop'?'봇 동료와 보스 사냥':'봇이랑 연습'}
 optSync();
-$('bsolo').addEventListener('click',()=>{sfx('click');startSolo()});
+$('bsolo').addEventListener('click',()=>{sfx('click');menuRefresh();showScreen('prep');$('prep').scrollTop=0});
+$('pstart').addEventListener('click',()=>{sfx('click');startSolo()});
+$('pback').addEventListener('click',()=>{sfx('click');menuRefresh();showScreen('menu')});
 $('bmulti').addEventListener('click',()=>{sfx('click');mmsg('');openRooms()});
 $('mme').addEventListener('click',()=>{sfx('click');openMe()});
-$('mdown').addEventListener('click',()=>{sfx('click');$('mprep').scrollIntoView({behavior:'smooth'})});
-$('mset').addEventListener('click',()=>{sfx('click');document.querySelector('#menu .opts').scrollIntoView({behavior:'smooth',block:'center'})});
+function openSet(){$('gexit').hidden=!running;$('setdlg').hidden=false}
+$('mset').addEventListener('click',()=>{sfx('click');openSet()});
+$('hset').addEventListener('click',()=>{sfx('click');openSet()});
+$('setclose').addEventListener('click',()=>{sfx('click');$('setdlg').hidden=true});
+$('gexit').addEventListener('click',()=>{$('setdlg').hidden=true;$('quit').click()});
 $('mbag').addEventListener('click',()=>{sfx('click');openBag()});
 $('mshop').addEventListener('click',()=>{sfx('click');openShop()});
 $('mrec').addEventListener('click',()=>{sfx('click');openRec()});
@@ -2480,7 +2612,7 @@ $('lgko').addEventListener('click',()=>setLang('ko'));$('lgen').addEventListener
 $('mlko').addEventListener('click',()=>{if(LANG!=='en')return;setLang('ko')});$('mlen').addEventListener('click',()=>{if(LANG==='en')return;setLang('en')});
 $('mlko').setAttribute('aria-pressed',LANG!=='en');$('mlen').setAttribute('aria-pressed',LANG==='en');
 /* ===== 시작 ===== */
-mdlInit();initR3();sndBtns();
+mdlInit();initR3();sndBtns();kcLoad();
 if(location.search.includes('dbg'))window.__t={get G(){return G},addXp};
 accBoot();
 

@@ -1,5 +1,5 @@
 /* ===== 화면 ===== */
-const SCREENS=['start','menu','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
+const SCREENS=['start','menu','prep','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
 function showScreen(id){$('loading').hidden=true;for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}
 
 /* ===== HUD ===== */
@@ -115,7 +115,7 @@ function updKeys(){inp.kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;inp.atk=false;updKeys()});
 
 /* ===== 메뉴 ===== */
-const ABD={fox:'연막: 1.5초 투명 + 빨라짐',turtle:'방패 돌진: 부딪힌 적 밀쳐냄',rabbit:'질주: 앞으로 슝 (5초)',pig:'박치기: 돌진하며 20 피해',octo:'촉수: 4m 안의 적을 끌어옴',duck:'회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)'};
+const ABD={fox:'연막: 1.5초 투명 + 빨라짐',turtle:'방패 돌진: 부딪힌 적 밀쳐냄',rabbit:'질주: 앞으로 슝 (5초)',pig:'돌격: 앞으로 돌진하며 12 피해',octo:'끌어당기기: 4m 안의 적을 끌어옴',duck:'회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)'};
 const ULTD={fox:'훔치는 젤리 2배 (5초)',turtle:'받는 피해 -50%, 밀리지 않음',rabbit:'질주 쿨 1초 (5초)',pig:'4m 젤리 흡입 (6초)',octo:'주변 적을 모두 끌어와 기절',duck:'근처 모두의 자리를 섞음'};
 const chBox=$('chars');
 CH_IDS.forEach(id=>{const C=CHARS[id],b=document.createElement('button');b.className='ch';b.dataset.ch=id;
@@ -142,11 +142,16 @@ function optSync(){if(cfg.mode==='coop'&&cfg.n>4)cfg.n=4;if(cfg.mode!=='coop'&&c
  $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=cfg.mode!=='coop';$('emw').hidden=cfg.mode==='coop';$('durw').hidden=cfg.mode==='coop';
  $('bsolo').querySelector('small').textContent=cfg.mode==='coop'?'봇 동료와 보스 사냥':'봇이랑 연습'}
 optSync();
-$('bsolo').addEventListener('click',()=>{sfx('click');startSolo()});
+$('bsolo').addEventListener('click',()=>{sfx('click');menuRefresh();showScreen('prep');$('prep').scrollTop=0});
+$('pstart').addEventListener('click',()=>{sfx('click');startSolo()});
+$('pback').addEventListener('click',()=>{sfx('click');menuRefresh();showScreen('menu')});
 $('bmulti').addEventListener('click',()=>{sfx('click');mmsg('');openRooms()});
 $('mme').addEventListener('click',()=>{sfx('click');openMe()});
-$('mdown').addEventListener('click',()=>{sfx('click');$('mprep').scrollIntoView({behavior:'smooth'})});
-$('mset').addEventListener('click',()=>{sfx('click');document.querySelector('#menu .opts').scrollIntoView({behavior:'smooth',block:'center'})});
+function openSet(){$('gexit').hidden=!running;$('setdlg').hidden=false}
+$('mset').addEventListener('click',()=>{sfx('click');openSet()});
+$('hset').addEventListener('click',()=>{sfx('click');openSet()});
+$('setclose').addEventListener('click',()=>{sfx('click');$('setdlg').hidden=true});
+$('gexit').addEventListener('click',()=>{$('setdlg').hidden=true;$('quit').click()});
 $('mbag').addEventListener('click',()=>{sfx('click');openBag()});
 $('mshop').addEventListener('click',()=>{sfx('click');openShop()});
 $('mrec').addEventListener('click',()=>{sfx('click');openRec()});
@@ -186,6 +191,6 @@ $('lgko').addEventListener('click',()=>setLang('ko'));$('lgen').addEventListener
 $('mlko').addEventListener('click',()=>{if(LANG!=='en')return;setLang('ko')});$('mlen').addEventListener('click',()=>{if(LANG==='en')return;setLang('en')});
 $('mlko').setAttribute('aria-pressed',LANG!=='en');$('mlen').setAttribute('aria-pressed',LANG==='en');
 /* ===== 시작 ===== */
-mdlInit();initR3();sndBtns();
+mdlInit();initR3();sndBtns();kcLoad();
 if(location.search.includes('dbg'))window.__t={get G(){return G},addXp};
 accBoot();

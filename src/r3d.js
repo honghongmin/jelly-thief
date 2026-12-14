@@ -120,14 +120,14 @@ function render(){
  R3.storm.visible=!!sm;if(sm){R3.storm.position.set(wx(sm.x),.02,wz(sm.y));R3.storm.scale.set(sm.r/M,sm.r/M,1);R3.storm.material.opacity=sm.warn>0?.14+Math.sin(now*10)*.06:.38}
  // 슬라임
  const mons=G.mons.filter(m=>!m.dead);const seenM=new Set();
- for(const m of mons){let o=R3.mm.get(m);const key=m.k+(m.col||0)+(m.mini?'m':'');if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=makeSlime(m.k==='b'?'e':m.k,m.k==='b'?0:m.col);o.key=key;if(m.k==='b')o.root.scale.setScalar(2.3);if(m.mini)o.root.scale.setScalar(1.25);R3.scene.add(o.root);R3.mm.set(m,o)}seenM.add(m);
+ for(const m of mons){let o=R3.mm.get(m);const key=m.k+(m.col||0)+(m.mini?'m':'');if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=makeSlime(m.k,m.k==='b'?0:m.col);o.key=key;if(m.k==='b')o.root.scale.setScalar(2.3);if(m.mini)o.root.scale.setScalar(1.25);R3.scene.add(o.root);R3.mm.set(m,o)}seenM.add(m);
   o.root.position.set(wx(m.x),m.k==='b'&&m.air>0?Math.sin(Math.min(1,m.air/1.2)*Math.PI)*4:0,wz(m.y));const sq=1+Math.sin(now*6+m.hx)*.07+(m.anim>0?.18:0);o.b.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
   if(m.face!==undefined&&m.k!=='c')o.b.rotation.y=Math.sin(Math.PI/2-m.face)*.9;
   for(const mt of o.mats)mt.emissive.setHex(m.hitT>0?0x888888:(m.k==='c'?0x5a3a00:0x111111))}
  for(const[k,o]of R3.mm)if(!seenM.has(k)){R3.scene.remove(o.root);R3.mm.delete(k)}
  // 플레이어
  const seenP=new Set();
- for(const p of G.players){let o=R3.pm.get(p);const key=p.ch+'#'+p.look;if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=makeChar(p.ch,p.look);o.key=key;o.root.scale.setScalar(1.1);
+ for(const p of G.players){let o=R3.pm.get(p);const key=p.ch+'#'+p.look+KC.v;if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=makeChar(p.ch,p.look);o.key=key;o.root.scale.setScalar(1.1);
    o.ring=flat(mk(new R3.T.RingGeometry(.5,.64,36),bas('#ffe066',{transparent:true,opacity:.9,depthWrite:false}),0,.025,0));o.root.add(o.ring);
    o.shield=mk(MDL.SP,bas('#6fb7ff',{transparent:true,opacity:.25,depthWrite:false}),0,.7,0,.85);o.shield.visible=false;o.root.add(o.shield);
    o.slash=new R3.T.Group();{const sg=new R3.T.RingGeometry(.55,1,20,1,-Math.PI*.42,Math.PI*.84);const sm=new R3.T.Mesh(sg,new R3.T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,depthWrite:false,side:R3.T.DoubleSide,blending:R3.T.AdditiveBlending}));sm.rotation.x=-Math.PI/2;sm.position.y=.55;o.slash.add(sm);o.slash.userData.m=sm}R3.scene.add(o.slash);
@@ -137,6 +137,7 @@ function render(){
   seenP.add(p);
   const vis=!p.dead&&!(p.invisT>0&&p!==me);o.root.visible=vis;if(!vis)continue;
   o.root.position.set(wx(p.x),0,wz(p.y));o.root.rotation.y=Math.PI/2-p.face;
+  if(o.kk){const ab=p.abCd>(o.lcd||0)+.5;o.lcd=p.abCd;o.st={ab,hit:p.hitFlash>0}}
   poseChar(o,now+p.id,p.moving||!!p.dash,p.swingT);
   const op=p.invisT>0?.45:p.protT>0?.55+.3*Math.sin(now*20):1,fl=p.hitFlash>0;
   if(o.op!==op||o.fl!==fl){for(const m of o.mats){m.opacity=op;m.depthWrite=op>.99;if(m.emissive&&!m.userData.e0)m.userData.e0=m.emissive.getHex();if(m.emissive)m.emissive.setHex(fl?0x888888:m.userData.e0||0)}o.op=op;o.fl=fl}

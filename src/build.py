@@ -1,5 +1,5 @@
 import subprocess
-order=['i18n.js','core.js','models.js','items.js','social.js','coop.js','snd.js','r3d.js','net2.js','ui.js']
+order=['i18n.js','core.js','models.js','chars.js','items.js','social.js','coop.js','snd.js','r3d.js','net2.js','ui.js']
 js='\n'.join(open(f,encoding='utf-8').read() for f in order)
 js='{\n'+js+'\n}'
 open('/tmp/all.js','w',encoding='utf-8').write(js)
@@ -16,5 +16,7 @@ tj=js.replace("const LS={get(k){try{return localStorage.getItem(k)}catch(e){retu
  "const LS={get(k){try{return localStorage.getItem(NS+k)}catch(e){return null}},set(k,v){try{localStorage.setItem(NS+k,v)}catch(e){}},del(k){try{localStorage.removeItem(NS+k)}catch(e){}}};")
 assert tj!=js
 tj='{\nconst NS=location.search;'+tj[2:-2]+hook+'\n}'
-th=open('shell.html',encoding='utf-8').read().replace('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>','<script src="fake.js"></script>').replace('/*JS*/',tj)
+th=open('shell.html',encoding='utf-8').read().replace('<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>','<script src="fake.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>').replace('/*JS*/',tj)
+assert 'fake.js' in th
+th=th.replace("KEXT='.glb'","KEXT='.json'")
 open('/tmp/mt/index.html','w',encoding='utf-8').write(th)
