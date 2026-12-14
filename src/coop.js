@@ -1,5 +1,5 @@
 /* ===== 협동 보스전 (킹 슬라임) ===== */
-const DIFF={easy:{n:'쉬움',hp:5000,dmg:1.4,slam:5.5,warn:1,spd:2.6,enr:150,gold:1000,items:2,tab:[0,.65,.32,.025,.005],rw:'골드 1,000 · 장비 2개 (레어 이상 확정)'},normal:{n:'보통',hp:8000,dmg:1.8,slam:4.5,warn:.8,spd:3,enr:120,gold:2000,items:2,tab:[0,.42,.5,.07,.01],rw:'골드 2,000 · 장비 2개 (레어 이상, 에픽 50%)'},hard:{n:'어려움',hp:12000,dmg:2.3,slam:3.5,warn:.6,spd:3.4,enr:100,gold:4000,items:3,tab:[0,0,.9,.08,.02],rw:'골드 4,000 · 장비 3개 (에픽 이상 확정, 유니크 8%)'}};
+const DIFF={easy:{n:'쉬움',hp:4000,dmg:1.4,slam:5.5,warn:1,spd:2.6,enr:150,gold:1000,items:2,tab:[0,.65,.32,.025,.005],rw:'골드 1,000 · 장비 2개 (레어 이상 확정)'},normal:{n:'보통',hp:6000,dmg:1.8,slam:4.5,warn:.8,spd:3,enr:180,gold:2000,items:2,tab:[0,.42,.5,.07,.01],rw:'골드 2,000 · 장비 2개 (레어 이상, 에픽 50%)'},hard:{n:'어려움',hp:8000,dmg:2.3,slam:3.5,warn:.6,spd:3.4,enr:210,gold:4000,items:3,tab:[0,0,.9,.08,.02],rw:'골드 4,000 · 장비 3개 (에픽 이상 확정, 유니크 8%)'}};
 const COOP_FULL=3;
 const CO_T={elite:75,boss:120};const bossLeft=()=>DIFF[G.diff].enr-(G.t-CO_T.boss);
 let COOPRES=null;
