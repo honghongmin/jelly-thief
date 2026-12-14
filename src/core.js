@@ -266,7 +266,7 @@ function hitMon(p,m,dmg){
 }
 function monXp(k,m,X){const by=m.dmgBy;m.dmgBy=null;if(!G.coop||!by){addXp(k,Math.round(X));return}let tot=0;for(const id in by)tot+=by[id];const got={};
  for(const id in by)got[id]=X*by[id]/Math.max(1,tot);got[k.id]=(got[k.id]||0)+X*.1;
- for(const q of G.players)if(!q.dead&&(q.ch==='turtle'||q.ch==='duck')&&G.t-(q.supT??-99)<=5&&dist(q,m)<6*M)got[q.id]=(got[q.id]||0)+X*.3;
+ for(const q of G.players)if(!q.dead&&(q.ch==='turtle'||q.ch==='duck')&&G.t-(q.supT==null?-99:q.supT)<=5&&dist(q,m)<6*M)got[q.id]=(got[q.id]||0)+X*.3;
  for(const q of G.players){const v=got[q.id];if(v>0){q.xpF=(q.xpF||0)+v;const n=Math.floor(q.xpF);if(n>0){q.xpF-=n;addXp(q,n)}}}}
 function startDash(p,len,time,kind,dmg,ang){if(G.coop&&kind==='rabbit')p.evadeT=time+.1;const a=ang===undefined?p.face:ang;p.dash={vx:Math.cos(a)*len/time,vy:Math.sin(a)*len/time,t:time,kind,dmg,hit:new Set()};p.bankT=0}
 function rollShot(p){const rg=RANGED.rabbit;let tg=null;if(G.coop){let bd=rg.r*M;for(const m of G.mons){if(m.dead||m.k==='c')continue;const d=dist(p,m);if(d<bd){bd=d;tg=m}}}else tg=nearestEnemy(p,rg.r*M);

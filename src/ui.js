@@ -135,7 +135,7 @@ const keys={};
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.body.classList.add('pc');
 const keyOf=e=>{const c=e.code||'';if(c.startsWith('Key'))return c.slice(3).toLowerCase();if(c==='Space')return ' ';if(c)return c.toLowerCase();return (e.key||'').toLowerCase()};
 addEventListener('keydown',e=>{if(!running)return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;const k=keyOf(e);if(e.repeat&&k!=='k'){keys[k]=true;return}keys[k]=true;
- if(k==='k'){inp.atk=true;e.preventDefault()}if(k==='j')act('ab');if(k==='l')act('bank');if(k==='escape'){const d=$('setdlg');if(d&&!d.hidden)$('setclose')?.click();else $('hset')?.click()}if(k==='enter'&&typeof chRender==='function'){chRender();$('emop').hidden=!$('emop').hidden}
+ if(k==='k'){inp.atk=true;e.preventDefault()}if(k==='j')act('ab');if(k==='l')act('bank');if(k==='escape'){const d=$('setdlg');if(d&&!d.hidden)$('setclose').click();else $('hset').click()}if(k==='enter'&&typeof chRender==='function'){chRender();$('emop').hidden=!$('emop').hidden}
  const ci={i:0,o:1,p:2}[k];if(ci!==undefined)act('card',ci);updKeys()});
 addEventListener('keyup',e=>{const k=keyOf(e);keys[k]=false;if(k==='k')inp.atk=false;updKeys()});
 function updKeys(){inp.kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);inp.ky=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)}

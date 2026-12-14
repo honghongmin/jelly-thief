@@ -70,7 +70,8 @@ function myLook(){return lookOf(eqItems())}
 async function accBoot(){
  const uid=LS.get('jelly_uid');
  if(uid){try{ACC=accFix(JSON.parse(LS.get('jelly_acc_'+uid)||'null'))}catch(e){ACC=null}
-  try{await netReady();const r=await Net.get(`users/${uid}`);if(r&&(!ACC||(r.u||0)>(ACC.u||0))){ACC=accFix(r);LS.set('jelly_acc_'+uid,JSON.stringify(ACC))}else if(ACC&&!r)accSave(true)}catch(e){}
+  const TO=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
+  try{await TO(netReady(),8000);const r=await TO(Net.get(`users/${uid}`),6000);if(r&&(!ACC||(r.u||0)>(ACC.u||0))){ACC=accFix(r);LS.set('jelly_acc_'+uid,JSON.stringify(ACC))}else if(ACC&&!r)accSave(true)}catch(e){}
   if(ACC){afterLogin();return}}
  if(!LANG){showScreen('langsel');return}
  showScreen('start');
