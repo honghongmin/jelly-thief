@@ -55,7 +55,7 @@ function applySnap(str){
   p.ax=p.x;p.ay=p.y;p.sx=a[1];p.sy=a[2];p.sface=a[3];p.hp=a[4];p.mh=a[5];p.carry=a[6];p.bank=a[7];p.lv=a[8];p.xp=a[9];
   p.dead=!!(f&1);p.invisT=f&2?1:0;p.protT=f&4?1:0;p.stunT=f&8?1:0;p.shield=!!(f&16);p.hitFlash=f&64?.1:0;p.smove=!!(f&128);p.slowT=f&256?1:0;p.confT=f&512?1:0;p.uT=f&1024?1:0;p.evadeT=f&2048?1:0;p.forced=!!(f&4096);p.sfz=a[32]||0;
   if(a[11]!=null){p.ch=a[11];p.name=a[12];p.pid=a[13];p.kills=a[14];p.steals=a[15];p.sk={};for(const k of a[16]||[])p.sk[k[0]]={lv:k[1],g:k[2]};p.cardRec=a[18];p.look=a[28]||''}
-  p.cardsRaw=a[17];p.cardT=a[19];p.items=a[20]||[];p.abCd=a[21];p.ultCd=a[22];p.bankT=a[23];p.bankMax=a[24];p.respT=a[25];p.spd=a[26];p.swingT=a[27];p.dmgB=a[29]||0;p.revT=a[30]||0;p.life=a[31]||0;
+  p.cardsRaw=a[17];p.cardT=a[19];p.items=a[20]||[];p.abCd=a[21];p.ultCd=a[22];p.bankT=a[23];p.bankMax=a[24];p.respT=a[25];p.spd=a[26];if(!(p===G.me&&CL.predT>0))p.swingT=a[27];p.dmgB=a[29]||0;p.revT=a[30]||0;p.life=a[31]||0;
  }
  G.players=G.players.filter(p=>seen.has(p));
  if(!G.me){G.me=G.players.find(p=>p.pid===PID)||null;if(G.me){G.me.x=G.me.sx;G.me.y=G.me.sy;G.cam.x=G.me.x;G.cam.y=G.me.y;G.feedDirty=true}}
@@ -109,11 +109,13 @@ function clientTick(dt){
   let mx=inp.x+inp.kx,my=inp.y+inp.ky;const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
   const can=!me.dead&&!me.stunT&&!(me.bankT>0)&&!me.forced,mv=can&&l>.12;
   if(me.confT>0){mx=-mx;my=-my}
-  if(mv){me.face=Math.atan2(my,mx);const sp=(me.spd||5*M)*dt;moveEnt(me,mx*sp,my*sp)}else me.face=me.sface;
+  if(mv){me.face=Math.atan2(my,mx);const sp=(me.spd||5*M)*dt;moveEnt(me,mx*sp,my*sp)}else if(!(CL.predT>.4))me.face=me.sface;
   const d=Math.hypot(me.sx-me.x,me.sy-me.y);
   if(me.dead||me.forced){if(d>2.5*M){me.x=me.sx;me.y=me.sy}else{me.x+=(me.sx-me.x)*.35;me.y+=(me.sy-me.y)*.35}CL.fz=me.sfz}
   else if(CL.fz!==me.sfz){me.x=me.sx;me.y=me.sy;CL.fz=me.sfz}else if(d>6*M){me.x=me.sx;me.y=me.sy}
-  me.moving=mv;me.swingT-=dt;me.hitFlash-=dt;me.abCd-=dt;me.ultCd-=dt;me.cardT-=dt;me.respT-=dt;if(me.bankT>0)me.bankT-=dt;
+  me.moving=mv;me.swingT-=dt;CL.atkCd=(CL.atkCd||0)-dt;CL.predT=(CL.predT||0)-dt;
+  if(inp.atk&&!me.dead&&!me.stunT&&!(me.bankT>0)&&!me.forced&&CL.atkCd<=0){const rng=atkRange(me);let tg=null,bd=1e9;for(const q of enemiesOf(me)){if(q.protT>0||q.invisT>0)continue;const dd=dist(me,q);if(dd<rng&&dd<bd){bd=dd;tg=q}}for(const m of G.mons){if(m.dead||m.air>0)continue;const dd=dist(me,m);if(dd<rng+(m.k==='e'?.4*M:isBoss(m)?1*M:0)&&dd<bd){bd=dd;tg=m}}
+   if(tg){CL.atkCd=atkCdOf(me);CL.predT=.7;me.swingT=.22;me.face=Math.atan2(tg.y-me.y,tg.x-me.x)}}me.hitFlash-=dt;me.abCd-=dt;me.ultCd-=dt;me.cardT-=dt;me.respT-=dt;if(me.bankT>0)me.bankT-=dt;
  }
  for(const f of G.fx){f.t-=dt;if(!f.ring){f.x+=f.vx*dt;f.y+=f.vy*dt}}G.fx=G.fx.filter(f=>f.t>0);
  for(const t of G.txt){t.t-=dt;t.y-=40*dt}G.txt=G.txt.filter(t=>t.t>0);
@@ -251,7 +253,7 @@ function startHost(){
 }
 function checkDrops(){for(const p of G.players)if(p.remote){const pl=NET.players[p.pid];if(!pl||pl.on===false){p.remote=false;p.bot=true;feed(`${p.name} 연결 끊김 · 봇이 대신 해요`)}}}
 function startClient(gid){
- MODE='client';G=clientG();Object.assign(CL,{acts:{},card:{s:0,i:0},picked:0,cardSig:0,lastSend:0,lastIn:'',gid,snapAt:0,lastObj:null,fullAt:0,fz:undefined,iv:110});
+ MODE='client';G=clientG();Object.assign(CL,{acts:{},card:{s:0,i:0},picked:0,cardSig:0,lastSend:0,lastIn:'',gid,snapAt:0,lastObj:null,fullAt:0,fz:undefined,iv:110,atkCd:0,predT:0});
  showScreen('hud');$('cards').hidden=true;G.feedDirty=true;running=true;last=performance.now();
  Net.get(`rooms/${NET.code}/st`).then(s=>{if(MODE==='client'&&s)applySnap(s)}).catch(()=>{});
  bgmStart();requestAnimationFrame(mkClientLoop(G));
