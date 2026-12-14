@@ -21,34 +21,35 @@ const CHARS={
  duck:{name:'힐러',role:'회복',col:'#7dffb0',ab:'회복의 샘',abCd:12,ult:'',desc:'공격력 -15% · 회복의 샘으로 버팀 (협동에선 동료도 회복)'}
 };
 const CH_IDS=Object.keys(CHARS);
-const GRADES=[{n:'일반',m:1,c:'#9a9aa8',p:.4},{n:'레어',m:1.2,c:'#3d8fe6',p:.33},{n:'에픽',m:1.4,c:'#9b55e8',p:.2},{n:'유니크',m:1.7,c:'#e8a400',p:.05},{n:'레전드',m:2,c:'#ff4d2e',p:.02}];
+const GRADES=[{n:'일반',m:1,c:'#9a9aa8',p:.4},{n:'레어',m:1.3,c:'#3d8fe6',p:.33},{n:'에픽',m:1.7,c:'#9b55e8',p:.2},{n:'유니크',m:2.3,c:'#e8a400',p:.05},{n:'레전드',m:3,c:'#ff4d2e',p:.02}];
+const CBON={atk:[8,v=>`공격력 +${v}%`],hp:[15,v=>`체력 +${v}`],cd:[8,v=>`쿨타임 -${v}%`]},SKCAP={bankt:.5,droprd:60,tpouch:90,osuck:90};
 const SK={
- spd:{n:'날쌘 발',b:6,d:v=>`이동속도 +${r1(v)}%`},
- atkcd:{n:'연타',b:8,d:v=>`공격 쿨타임 -${r1(v)}%`},
- hp:{n:'튼튼한 몸',b:12,d:v=>`최대 체력 +${Math.round(v)}`},
- leech:{n:'흡혈',b:2,d:v=>`때릴 때마다 체력 +${r1(v)}`},
- mag:{n:'젤리 자석',b:25,d:v=>`젤리 줍는 범위 +${Math.round(v)}%`},
- bankt:{m:'vs',n:'빠른 보관',b:.12,d:v=>`금고 보관 시간 -${r1(Math.min(.5,v))}초`},
- droprd:{m:'vs',n:'단단한 주머니',b:10,d:v=>`맞을 때 흘리는 젤리 -${Math.round(Math.min(60,v))}%`},
+ spd:{n:'날쌘 발',b:5,d:v=>`이동속도 +${r1(v)}%`},
+ atkcd:{n:'연타',b:6,d:v=>`공격 쿨타임 -${r1(v)}%`},
+ hp:{n:'튼튼한 몸',b:10,d:v=>`최대 체력 +${Math.round(v)}`},
+ leech:{n:'흡혈',b:2.4,d:v=>`때릴 때마다 체력 +${r1(v)}`},
+ mag:{n:'젤리 자석',b:30,d:v=>`젤리 줍는 범위 +${Math.round(v)}%`},
+ bankt:{m:'vs',n:'빠른 보관',b:0.12,d:v=>`금고 보관 시간 -${r1(Math.min(.5,v))}초`},
+ droprd:{m:'vs',n:'단단한 주머니',b:12,d:v=>`맞을 때 흘리는 젤리 -${Math.round(Math.min(60,v))}%`},
  loot:{m:'vs',n:'약탈 본능',b:1,d:v=>`때린 상대가 젤리 +${Math.round(v)}개 더 흘림`},
- killspd:{n:'승리의 질주',b:15,d:v=>`처치하면 3초간 이속 +${Math.round(v)}%`},
- mhunt:{n:'몬스터 사냥꾼',b:25,d:v=>`몬스터 피해·경험치 +${Math.round(v)}%`},
- cboss:{m:'co',n:'보스 사냥꾼',b:12,d:v=>`보스 피해 +${Math.round(v)}%`},
+ killspd:{n:'승리의 질주',b:20,d:v=>`처치하면 3초간 이속 +${Math.round(v)}%`},
+ mhunt:{n:'몬스터 사냥꾼',b:20,d:v=>`몬스터 피해·경험치 +${Math.round(v)}%`},
+ cboss:{m:'co',n:'보스 사냥꾼',b:10,d:v=>`보스 피해 +${Math.round(v)}%`},
  crev:{m:'co',n:'구조 전문가',b:40,d:v=>`친구 살리는 속도 +${Math.round(v)}%`},
  caura:{m:'co',n:'응원가',b:6,d:v=>`3m 안 동료 공격력 +${Math.round(v)}%`},
  fsteal:{m:'vs',n:'도둑의 손',b:1,c:'fox',d:v=>`훔치는 젤리 +${Math.round(v)}개`},
- fhide:{n:'그림자 발걸음',b:.5,c:'fox',d:v=>`연막 은신 +${r1(v)}초`},
- fquick:{m:'vs',n:'잽싼 손',b:1,c:'fox',d:v=>`같은 상대 다시 훔치기 -${r1(v)}초`},
+ fhide:{n:'그림자 발걸음',b:0.5,c:'fox',d:v=>`연막 은신 +${r1(v)}초`},
+ fambush:{n:'기습',b:30,c:'fox',d:v=>`은신 중 첫 공격 피해 +${Math.round(v)}%`},
  tfront:{n:'철갑',b:8,c:'turtle',d:v=>`정면 피해 감소 +${Math.round(v)}%`},
  treflect:{n:'반사 갑옷',b:10,c:'turtle',d:v=>`받은 피해 ${Math.round(v)}% 반사`},
  tpouch:{m:'vs',n:'철벽 주머니',b:30,c:'turtle',d:v=>`정면으로 맞으면 흘리는 젤리 -${Math.round(Math.min(90,v))}%`},
- revade:{n:'잔상',b:.6,c:'rabbit',d:v=>`구르기 후 ${r1(v)}초 무적`},
+ revade:{n:'잔상',b:0.4,c:'rabbit',d:v=>`구르기 후 ${r1(v)}초 무적`},
  rkick:{n:'구르기 발차기',b:15,c:'rabbit',d:v=>`구르다 부딪히면 ${Math.round(v)} 피해`},
- rsense:{n:'보물 감각',b:1,c:'rabbit',d:()=>`황금 젤리 방향 표시`},
+ rsharp:{n:'명사수',b:10,c:'rabbit',d:v=>`화살 피해 +${Math.round(v)}%`},
  prage:{n:'분노',b:20,c:'pig',d:v=>`체력 40% 이하 공격력 +${Math.round(v)}%`},
- pheal:{n:'전투 식량',b:.5,c:'pig',d:v=>`젤리 먹을 때 체력 +${r1(v)}`},
- pnose:{n:'약탈자',b:.3,c:'pig',d:v=>`젤리 자동 흡입 범위 +${r1(v)}m`},
- oslow:{n:'끈적한 장판',b:.8,c:'octo',d:v=>`둔화 장판 지속 +${r1(v)}초`},
+ pheal:{n:'전투 식량',b:0.5,c:'pig',d:v=>`젤리 먹을 때 체력 +${r1(v)}`},
+ pram:{n:'박치기',b:20,c:'pig',d:v=>`돌격 피해 +${Math.round(v)}%`},
+ oslow:{n:'끈적한 장판',b:0.8,c:'octo',d:v=>`둔화 장판 지속 +${r1(v)}초`},
  orange:{n:'먼 도약',b:1,c:'octo',d:v=>`순간이동 거리 +${r1(v)}m`},
  osuck:{m:'vs',n:'젤리 흡수',b:30,c:'octo',d:v=>`때리면 ${Math.round(Math.min(90,v))}% 확률로 젤리 1개`},
  hwide:{n:'넓은 샘',b:15,c:'duck',d:v=>`회복의 샘 크기 +${Math.round(v)}%`},
@@ -84,15 +85,16 @@ const CL={acts:{},card:{s:0,i:0},picked:0,cardSig:0,lastSend:0,lastIn:'',gid:'',
 
 /* ===== 수치 ===== */
 const CB=1.5;
-function sv(p,id){const s=p.sk[id];return s?CB*SK[id].b*GRADES[s.g].m*s.lv:0}
+function sv(p,id){const s=p.sk[id];if(!s||!SK[id])return 0;return CB*SK[id].b*(s.m!=null?s.m:GRADES[s.g].m*s.lv)}
+const cbon=(p,k)=>p.cbon&&p.cbon[k]||0;
 function st(p,k){return (p.st&&p.st[k])||0}
 function prl(p,id){return st(p,'pr_'+id)}
 function procAtk(p){if(!prl(p,'p5x'))return 1;p.hitN=(p.hitN||0)+1;if(p.hitN%(prl(p,'p5x')>1?4:5))return 1;ftxt(p.x,p.y-2.4*M,'강타!','#ffb347',true);return G.coop?1.5:1.3}
 function procKill(att,isMon){if(!att||att.isMon)return;if(prl(att,'pks')&&(G.coop?isMon:!isMon))att.pkT=prl(att,'pks')>1?3:2;const h=prl(att,'phl');if(h)att.hp=Math.min(maxHp(att),att.hp+(h>1?15:10))}
 const RANGED={rabbit:{r:6.5,sp:18,vs:.9,co:.95,k:0},octo:{r:5.5,sp:13,vs:.95,co:.95,k:1,aoe:1.1}};
-function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'?.9:1))}
-function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='rabbit'?8:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot)b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
-function atkDmg(p,mon){let m=((p.ch==='duck'?.95:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0);if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
+function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp')+cbon(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'?.9:1))}
+function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='rabbit'?8:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot&&(G.coop||G.diff==='easy'))b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
+function atkDmg(p,mon){let m=((p.ch==='duck'?.95:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0)+cbon(p,'atk')/100;if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
 function atkCdOf(p){return Math.max(.45,1.2*(p.ch==='rabbit'?.8:1)*(p.tbuff&&p.tbuff.k==='spd'?.8:1)*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){const rg=RANGED[p.ch];if(rg)return rg.r*M+st(p,'range')*M;return 1.5*M+R+st(p,'range')*M}
 function cdMul(p,ult){return 1-Math.min(40,st(p,'cd')+(ult?st(p,'ultcd'):0))/100}
@@ -113,7 +115,8 @@ function newGame(humans){
  G.bombs=[];G.wells=[];G.slowz=[];G.shots=[];G.events=[{t:cfg.dur*.28,k:'storm'},{t:cfg.dur*.5,k:Math.random()<.5?'rain':'chest'},{t:cfg.dur*.72,k:'storm'}];
  humans.forEach((h,i)=>{const p=mkPlayer(i,h.name,h.ch,false);p.pid=h.pid;p.st=h.st||{};p.look=h.look||'';if(!h.local){p.remote=true;p.rin={x:0,y:0,atk:0}}G.players.push(p);if(h.local)G.me=p});
  const used=new Set(humans.map(h=>h.name)),names=NAMES.filter(x=>!used.has(x)).sort(()=>Math.random()-.5);
- for(let i=humans.length;i<n;i++){const b=mkPlayer(i,names[i-humans.length]||('봇'+i),pick(CH_IDS),true);const bl=botLoadout();b.st=bl.st;b.look=bl.look;G.players.push(b)}
+ G.diff=cfg.diff||'normal';const bpw=cfg.mode==='coop'?1:(VSD[G.diff]||VSD.normal).pw,bts=myGearScore()*bpw;
+ for(let i=humans.length;i<n;i++){const b=mkPlayer(i,names[i-humans.length]||('봇'+i),pick(CH_IDS),true);if(cfg.mode!=='coop'&&G.diff==='hard'){b.aggr=rnd(.45,.8);b.bankThresh*=.7}const bl=botLoadout(bts);b.st=bl.st;b.look=bl.look;G.players.push(b)}
  G.players.forEach((p,i)=>{p.hp=maxHp(p);const a=i/n*Math.PI*2+.4;p.x=WW/2+Math.cos(a)*13*M;p.y=WH/2+Math.sin(a)*10*M;if(!freeAt(p.x,p.y,R)){const f=randFree();p.x=f.x;p.y=f.y}p.face=Math.atan2(WH/2-p.y,WW/2-p.x)});
  const nm=Math.round(22*mult);for(let i=0;i<nm;i++){const f=randFree();G.mons.push(mkMon('n',f.x,f.y))}
  G.mons.push(mkMon('e',WW/2,WH/2));if(n>=4)G.mons.push(mkMon('e',10*M,15*M));if(n>=7)G.mons.push(mkMon('e',30*M,15*M));
@@ -192,7 +195,7 @@ function hurt(att,v,dmg,loot=true){if(G.coop&&att&&att.isMon&&v.ch==='turtle')v.
   let rd=sv(v,'droprd')+st(v,'drop');if(front)rd+=sv(v,'tpouch');n=Math.max(0,Math.round(n*(1-Math.min(90,rd)/100)));
   if(isP&&att.ch==='fox'&&!(att.stealCd[v.id]>0)){
    let s=1+Math.round(sv(att,'fsteal'));if(att.uT>0)s*=2;s=Math.min(s,6,Math.max(1,Math.floor(v.carry*.25)),v.carry,100-att.carry);
-   if(s>0){v.carry-=s;att.carry+=s;att.steals+=s;att.stealCd[v.id]=Math.max(1.5,5-sv(att,'fquick'));sfxFor(att,'steal');sfxFor(v,'steal');ftxt(att.x,att.y-2.2*M,`+${s} 훔침!`,'#ffb347',true);feedFor(v,`${att.name}에게 젤리 ${s}개를 털렸어요!`);feedFor(att,`${v.name}의 젤리 ${s}개를 훔쳤어요!`)}}
+   if(s>0){v.carry-=s;att.carry+=s;att.steals+=s;att.stealCd[v.id]=5;sfxFor(att,'steal');sfxFor(v,'steal');ftxt(att.x,att.y-2.2*M,`+${s} 훔침!`,'#ffb347',true);feedFor(v,`${att.name}에게 젤리 ${s}개를 털렸어요!`);feedFor(att,`${v.name}의 젤리 ${s}개를 훔쳤어요!`)}}
   if(isP&&att.ch==='octo'&&sv(att,'osuck')&&Math.random()*100<Math.min(90,sv(att,'osuck'))&&v.carry>0&&att.carry<100){v.carry--;att.carry++;att.steals++}
   if(isP&&!G.coop&&v===leader()&&v.bank>0)n*=2;
   n=Math.min(n,v.carry);if(n>0){v.carry-=n;const j0=G.jel.length;scatter(v.x,v.y,n,'n',v.id);if(isP&&RNGHIT&&!G.coop)for(let i=j0;i<G.jel.length;i++){G.jel[i].kl=att.id;G.jel[i].kt=1.5}}
@@ -228,12 +231,13 @@ function doAttack(p){
   if(tg.k&&r<.08){ftxt(tg.x,tg.y-1.9*M,'MISS','#9a9aa6');sfxAt('dash',tg.x,tg.y)}
   else{const cr=r>.85;let k=1;if(cr){k=1.6;HITC='#ff3b3b';ftxt(tg.x,tg.y-2.7*M,'크리티컬!','#ff3b3b',true);skfx('crit',tg.x,tg.y);shake(p,.12)}
    if(p.assn&&p.assnT>0){p.assn=false;k*=2;skfx('assn',tg.x,tg.y);HITC='#ff3b3b';ftxt(tg.x,tg.y-2.7*M,'암살!','#ff3b3b',true)}
+   if(p.invisT>0&&sv(p,'fambush'))k*=1+sv(p,'fambush')/100;
    k*=procAtk(p);if(tg.k)hitMon(p,tg,atkDmg(p,true)*k);else hurt(p,tg,atkDmg(p)*k);HITC=null}}
  if(p.invisT>0)p.invisT=Math.min(p.invisT,.05);
 }
 function shotBlocked(x,y){if(x<0||y<0||x>WW||y>WH)return true;for(const k of ROCKS)if(!k.w2&&x>k.x&&x<k.x+k.w&&y>k.y&&y<k.y+k.h)return true;return false}
 function shotHit(o,s,tgt){
- const rg=RANGED[o.ch]||{vs:.7,co:.95},mul=(G.coop?rg.co:rg.vs)*(s.cr?1.6:1)*(s.pm||1);if(s.cr){HITC='#ff3b3b';ftxt(s.x,s.y-2.5*M,'크리티컬!','#ff3b3b',true);skfx('crit',s.x,s.y);shake(o,.1)}RNGHIT=true;
+ const rg=RANGED[o.ch]||{vs:.7,co:.95},mul=(G.coop?rg.co:rg.vs)*(s.cr?1.6:1)*(s.pm||1)*(o.ch==='rabbit'?1+sv(o,'rsharp')/100:1);if(s.cr){HITC='#ff3b3b';ftxt(s.x,s.y-2.5*M,'크리티컬!','#ff3b3b',true);skfx('crit',s.x,s.y);shake(o,.1)}RNGHIT=true;
  const hitOne=t=>{if(t.k){if(Math.random()<.08){ftxt(t.x,t.y-1.9*M,'MISS','#9a9aa6');return}hitMon(o,t,atkDmg(o,true)*mul)}else hurt(o,t,atkDmg(o)*mul)};
  if(s.aoe){const R2=s.aoe*M;ring(s.x,s.y,R2);sparks(s.x,s.y,'#c98bff',12);for(const q of enemiesOf(o))if(q.protT<=0&&dist(q,s)<R2+.3*M)hitOne(q);for(const m of G.mons)if(!m.dead&&!(m.air>0)&&dist(m,s)<R2+(m.k==='b'?1.5*M:.4*M))hitOne(m)}
  else{hitOne(tgt);if(s.mk)tgt.vulnT=2;sparks(s.x,s.y,'#fff6c8',6)}
@@ -279,14 +283,14 @@ function useAbility(p){
  if(ch==='fox'){skfx('smoke',p.x,p.y);p.invisT=1.5*pw+sv(p,'fhide');p.buffs.push({v:20*pw,t:p.invisT});sparks(p.x,p.y,'#ddd',10);if(G.coop){p.assn=true;p.assnT=p.invisT+1.5;ftxt(p.x,p.y-2.4*M,'암살 준비','#d9b3ff',true)}}
  else if(ch==='turtle'){startDash(p,3*M*(1+L*.03),.22,'tcharge',12*pw);skfx('shield',p.x,p.y,p.face);if(G.coop){p.tauntT=3;p.supT=G.t;skfx('taunt',p.x,p.y);ring(p.x,p.y,5*M,true);ftxt(p.x,p.y-2.4*M,'도발!','#ffd166',true)}}
  else if(ch==='rabbit'){startDash(p,3*M*(1+L*.04),.18,'rabbit',sv(p,'rkick'));rollShot(p)}
- else if(ch==='pig'){startDash(p,2.5*M*(1+L*.03),.2,'pbutt',22*pw);skfx('dash',p.x,p.y,p.face)}
+ else if(ch==='pig'){startDash(p,2.5*M*(1+L*.03),.2,'pbutt',22*pw*(1+sv(p,'pram')/100));skfx('dash',p.x,p.y,p.face)}
  else if(ch==='octo'&&G.coop){const k=pick(['atk','def','spd']),r=6*M,t=5+L*.1,TB={atk:['공격력 UP!','#ff9d3a'],def:['방어 UP!','#6fb7ff'],spd:['공격 속도 UP!','#ffe066']}[k];for(const q of G.players){if(q.dead||dist(p,q)>r)continue;q.tbuff={k,t};skfx('buff',q.x,q.y,0,['atk','def','spd'].indexOf(k));ftxt(q.x,q.y-2.4*M,TB[0],TB[1],true);sparks(q.x,q.y,TB[1],10)}ring(p.x,p.y,r,true);bannerFor(p,'팀 버프: '+TB[0])}
  else if(ch==='octo'){const q=nearestEnemy(p,8*M),a=q?Math.atan2(p.y-q.y,p.x-q.x):p.face,D=(4+L*.1+sv(p,'orange'))*M,ox=p.x,oy=p.y;let nx=ox,ny=oy;
   for(let d=D;d>=.5*M;d-=.25*M){const tx=ox+Math.cos(a)*d,ty=oy+Math.sin(a)*d;if(freeAt(tx,ty,R)){nx=tx;ny=ty;break}}
   p.x=nx;p.y=ny;p.dash=null;p.kb=null;if(q)p.face=a+Math.PI;const zt=2+sv(p,'oslow');G.slowz.push({x:ox,y:oy,r:2*M,t:zt,o:p.id});
   skfx('blink',ox,oy,a,Math.hypot(nx-ox,ny-oy)/M);skfx('slowz',ox,oy,0,zt);sparks(nx,ny,'#c77dff',14);sparks(ox,oy,'#c77dff',10)}
  else if(ch==='duck'){const r=(2.5+L*.08)*M*(1+sv(p,'hwide')/100);G.wells.push({x:p.x,y:p.y,r,t:4+L*.1,o:p.id});skfx('heal',p.x,p.y,0,r/M);ring(p.x,p.y,r,true);sparks(p.x,p.y,'#7dffb0',16);sfxAt('heal',p.x,p.y)}
- p.abCd=Math.max(CHARS[ch].abCd*.5,cd*cdMul(p));sfxAt('dash',p.x,p.y);
+ p.abCd=Math.max(CHARS[ch].abCd*.5,cd*cdMul(p)*(1-cbon(p,'cd')/100));sfxAt('dash',p.x,p.y);
  if(prl(p,'pdash'))p.buffs.push({v:20,t:prl(p,'pdash')>1?1.5:1});
  if(prl(p,'pcd')&&Math.random()<(prl(p,'pcd')>1?.2:.12)){p.abCd*=.5;ftxt(p.x,p.y-2.4*M,'재충전!','#7fd8ff',true)}
 }
@@ -327,26 +331,29 @@ function addXp(p,n){n=Math.round(n*(1+st(p,'xp')/100)*(p.xpT>0?2:1)*(+LIVE.xp||1
   ftxtFor(p,p.x,p.y-3*M,`${CHARS[p.ch].ab} 강화!`,'#6fb7ff')}}
 function rollGrade(){let r=Math.random(),a=0;for(let i=0;i<GRADES.length;i++){a+=GRADES[i].p;if(r<a)return i}return 0}
 function genCards(p){
- const md=G.coop?'co':'vs',ok=id=>(!SK[id].c||SK[id].c===p.ch)&&(!SK[id].m||SK[id].m===md)&&(!p.sk[id]||p.sk[id].lv<3);
+ const md=G.coop?'co':'vs',ok=id=>(!SK[id].c||SK[id].c===p.ch)&&(!SK[id].m||SK[id].m===md)&&(!p.sk[id]||p.sk[id].lv<3)&&!(SKCAP[id]&&sv(p,id)>=SKCAP[id]);
  const own=Object.keys(SK).filter(id=>SK[id].c===p.ch&&ok(id)).sort(()=>Math.random()-.5);
  const com=Object.keys(SK).filter(id=>!SK[id].c&&ok(id)).sort(()=>Math.random()-.5);
  const k=Math.min(own.length,Math.random()<.5?1:2);const ids=own.slice(0,k).concat(com.slice(0,3-k));
  if(!ids.length)return;
- p.cardN++;p.cards=ids.sort(()=>Math.random()-.5).map(id=>({id,g:rollGrade()}));
+ p.cardN++;p.cards=ids.sort(()=>Math.random()-.5).map(id=>{const g=rollGrade(),c={id,g};if(g>=3)c.b=Object.keys(CBON).sort(()=>Math.random()-.5).slice(0,g>=4?2:1);return c});
  let ri=0;p.cards.forEach((c,i)=>{const s=p.cards[ri];if(c.g>s.g||(c.g===s.g&&SK[c.id].c&&!SK[s.id].c))ri=i});p.cardRec=ri;
- p.cardT=p.bot?rnd(.6,2.5):6;
+ p.cardT=p.bot?rnd(.6,2.5):12;
  if(p===G.me)renderCards();
 }
 function pickCard(p,i){
  const c=p.cards&&p.cards[i];if(!c)return;const s=p.sk[c.id];
- if(s){s.lv=Math.min(3,s.lv+1);s.g=Math.max(s.g,c.g)}else p.sk[c.id]={lv:1,g:c.g};
- if(c.id==='hp')p.hp+=SK.hp.b*GRADES[c.g].m;
+ const gm=GRADES[c.g].m;if(s){if(s.m==null)s.m=GRADES[s.g].m*s.lv;s.lv=Math.min(3,s.lv+1);s.g=Math.max(s.g,c.g);s.m+=gm}else p.sk[c.id]={lv:1,g:c.g,m:gm};
+ if(c.b){p.cbon=p.cbon||{};for(const k of c.b){p.cbon[k]=(p.cbon[k]||0)+CBON[k][0];if(k==='hp')p.hp+=CBON[k][0]}}
+ if(c.id==='hp')p.hp+=CB*SK.hp.b*gm;
  ftxtFor(p,p.x,p.y-2.4*M,SK[c.id].n,GRADES[c.g].c,true);
  p.cards=null;if(p.cardQ>0){p.cardQ--;genCards(p)}
  if(p===G.me)renderCards();
 }
 
 /* ===== 봇 ===== */
+function botSkill(p,q,d){if(p.abCd>0||p.stunT>0||Math.random()<(G.diff==='hard'?.3:.6))return;const ch=p.ch;
+ if((ch==='pig'||ch==='turtle')&&d<3*M&&d>1.2*M){p.face=Math.atan2(q.y-p.y,q.x-p.x);useAbility(p)}else if(ch==='rabbit'&&d<6*M){useAbility(p)}else if(ch==='fox'&&d<2.5*M&&p.carry<5){useAbility(p)}else if(ch==='duck'&&p.hp<maxHp(p)*.7){useAbility(p)}else if(ch==='octo'&&d<2.5*M){useAbility(p)}}
 function botThink(p){
  if(G.coop){coopBotThink(p);return}
  const rem=G.dur-G.t;p.flee=false;p.atkT=null;p.mode='';
@@ -360,7 +367,8 @@ function botThink(p){
   if(ne&&nd<2.5*M){const sh=p.items.indexOf('shoes');if(sh>=0)useItem(p,sh);if(p.ch==='rabbit'||p.ch==='fox')useAbility(p)}return}
  if(p.hp<maxHp(p)*.6){let bh=null,bhd=9*M;for(const h of G.heals){const d=dist(p,h);if(d<bhd){bhd=d;bh=h}}if(bh&&!(ne&&nd<2*M&&p.hp>maxHp(p)*.3)){p.tgt=bh;return}}
  if(p.hp<maxHp(p)*.3&&ne&&nd<3.5*M){p.flee=true;p.tgt=ne;const sh=p.items.indexOf('shoes');if(sh>=0)useItem(p,sh);return}
- if(ne&&nd<(4+p.aggr*3)*M&&(((ne.carry||0)>=12-p.aggr*8&&!(p.peaceT>0))||ne.isDecoy||(p.fightT>0&&ne===p.lastFoe))){p.tgt=ne;p.atkT=ne;if(p.fightT<=0)p.fightT=rnd(2,4)+p.aggr*4;p.lastFoe=ne;return}
+ if(G.diff==='hard'){let ld=null,lb=-1;for(const q of enemiesOf(p))if(!q.dead&&q.invisT<=0&&q.bank+q.carry>lb){lb=q.bank+q.carry;ld=q}if(ld&&!ld.bot&&ld.carry>3&&dist(p,ld)<7*M&&p.hp>maxHp(p)*.45){p.tgt=ld;p.atkT=ld;botSkill(p,ld,dist(p,ld));return}}
+ if(ne&&nd<(4+p.aggr*3)*M&&(((ne.carry||0)>=12-p.aggr*8&&!(p.peaceT>0))||ne.isDecoy||(p.fightT>0&&ne===p.lastFoe))){if(G.diff!=='easy')botSkill(p,ne,nd);p.tgt=ne;p.atkT=ne;if(p.fightT<=0)p.fightT=rnd(2,4)+p.aggr*4;p.lastFoe=ne;return}
  if(p.fightT>0)p.peaceT=rnd(4,9);p.fightT=0;
  let bm=null,bmd=5*M;for(const m of G.mons){if(m.dead)continue;const d=dist(p,m);if(d<bmd&&(m.k!=='e'||p.lv>=4||G.players.length<4)){bmd=d;bm=m}}
  if(bm&&Math.random()<.9){p.tgt=bm;p.atkT=bm;return}
@@ -393,7 +401,7 @@ function updPlayer(p,dt){
  for(const k in p.stealCd)p.stealCd[k]-=dt;
  p.powT-=dt;p.xpT-=dt;p.pkT=(p.pkT||0)-dt;p.tauntT=(p.tauntT||0)-dt;if(p.tbuff){p.tbuff.t-=dt;if(p.tbuff.t<=0)p.tbuff=null}p.assnT=(p.assnT||0)-dt;p.vulnT=(p.vulnT||0)-dt;p.pshCd=(p.pshCd||0)-dt;p.atkCd-=dt;p.abCd-=dt;p.ultCd-=dt;p.protT-=dt;p.evadeT-=dt;p.invisT-=dt;p.ccImm-=dt;p.swingT-=dt;p.hitFlash-=dt;p.portCd-=dt;p.magT-=dt;p.uT-=dt;p.fullMsg-=dt;p.slowT-=dt;p.confT-=dt;
  if(p.cards)p.cardT-=dt;
- if(p.cards&&!p.bot&&p.cardT<=0)pickCard(p,p.cardRec);
+ if(p.cards&&!p.bot&&p.cardT<=0)pickCard(p,Math.floor(Math.random()*p.cards.length));
  p.buffs=p.buffs.filter(b=>(b.t-=dt)>0);
  if(p.dead){if(G.coop){coopDead(p,dt);return}p.respT-=dt;if(p.respT<=0)respawn(p);return}
  p.moving=false;
@@ -427,7 +435,7 @@ function updJellies(dt){
   if(j.vx||j.vy){const ox=j.x,oy=j.y;j.x+=j.vx*dt;j.y+=j.vy*dt;const f=Math.pow(.02,dt);j.vx*=f;j.vy*=f;if(Math.abs(j.vx)+Math.abs(j.vy)<5){j.vx=0;j.vy=0}if(!freeAt(j.x,j.y,6)){j.x=ox;j.y=oy;j.vx=-j.vx*.5;j.vy=-j.vy*.5}}
   let taken=false;
   for(const p of ps){if(j.owner===p.id&&j.np>0)continue;if(j.kt>0&&j.kl!==p.id)continue;const d=dist(p,j);
-   let pr=0;if(p.ch==='pig')pr=sv(p,'pnose')*M;if(p.ch==='pig'&&p.uT>0)pr=4*M;if(p.magT>0)pr=Math.max(pr,4*M);
+   let pr=0;if(p.ch==='pig'&&p.uT>0)pr=4*M;if(p.magT>0)pr=Math.max(pr,4*M);
    if(d<pr&&d>1&&!j.fake){const s=9*M*dt/d;j.x+=(p.x-j.x)*Math.min(1,s);j.y+=(p.y-j.y)*Math.min(1,s)}
    if(d<.6*M*(1+(sv(p,'mag')+st(p,'mag'))/100)+(j.type==='b'?.2*M:0)){
     if(j.fake){if(j.owner===p.id)continue;p.slowT=Math.max(p.slowT,.6);ftxtFor(p,p.x,p.y-2*M,'가짜 젤리!','#ff9db5',true);taken=true;break}

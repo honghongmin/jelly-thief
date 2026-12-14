@@ -1,5 +1,6 @@
 /* ===== 협동 보스전 (킹 슬라임) ===== */
-const DIFF={easy:{n:'쉬움',hp:.7,dmg:.8,slam:7,warn:1.4,gold:400,items:1,tab:[.62,.28,.09,.009,.001],rw:'골드 400 · 장비 1개 (일반 뽑기와 같은 확률)'},normal:{n:'보통',hp:1,dmg:1,slam:6,warn:1.2,gold:900,items:1,tab:[0,.65,.32,.025,.005],rw:'골드 900 · 장비 1개 (레어 이상 확정)'},hard:{n:'어려움',hp:1.5,dmg:1.3,slam:4.8,warn:1,gold:2000,items:2,tab:[0,.5,.43,.06,.01],rw:'골드 2,000 · 장비 2개 (레어 이상, 에픽 43%)'}};
+const DIFF={easy:{n:'쉬움',hp:.7,dmg:.8,slam:7,warn:1.4,gold:300,items:1,tab:[.62,.28,.09,.009,.001],rw:'골드 300 · 장비 1개 (일반 뽑기와 같은 확률)'},normal:{n:'보통',hp:1,dmg:1,slam:6,warn:1.2,gold:600,items:1,tab:[0,.65,.32,.025,.005],rw:'골드 600 · 장비 1개 (레어 이상 확정)'},hard:{n:'어려움',hp:1.5,dmg:1.3,slam:4.8,warn:1,gold:1000,items:2,tab:[0,.5,.43,.06,.01],rw:'골드 1,000 · 장비 2개 (레어 이상, 에픽 43%)'}};
+const COOP_FULL=5;
 const CO_T={elite:75,boss:120};
 let COOPRES=null;
 function coopSetup(){
@@ -13,6 +14,7 @@ function coopUpdate(dt){
   const hp=Math.round(2500*D.hp*(1+.8*(hn-1)+.15*bn));const b=mkMon('b',WW/2,WH/2);b.hp=b.max=hp;b.st=3;b.air=0;b.stagT=0;b.split=false;b.rage=false;G.mons.push(b);G.boss=b;{const ns=G.mons.filter(m=>m.k==='n'&&!m.mini&&!m.gone);ns.sort(()=>Math.random()-.5).slice(0,Math.floor(ns.length/2)).forEach(m=>{if(!m.dead)sparks(m.x,m.y,'#7be07b',8);m.dead=true;m.gone=true})}
   bannerAll('킹 슬라임 등장!','빨간 원이 뜨면 피하세요');shakeAll(.4)}
  for(const w of G.warns){w.t-=dt}
+ G.bwaves=G.bwaves||[];for(const w of G.bwaves){w.t+=dt;if(w.t<0)continue;w.r=w.t*w.spd;for(const p of G.players){if(p.dead||w.hit.has(p.id)||p.protT>0)continue;const d=dist(p,w);if(Math.abs(d-w.r)<.55*M){w.hit.add(p.id);hurt({isMon:true,x:w.x,y:w.y},p,w.dmg);if(!p.dead){const a=Math.atan2(p.y-w.y,p.x-w.x);p.kb={vx:Math.cos(a)*5*M,vy:Math.sin(a)*5*M,t:.15}}}}}G.bwaves=G.bwaves.filter(w=>w.r<11*M);
  const done=G.warns.filter(w=>w.t<=0);G.warns=G.warns.filter(w=>w.t>0);
  for(const w of done)slamHit(w);
  // 부활
@@ -33,23 +35,29 @@ function coopRevive(p,auto){
  p.noLife=0;p.revT=0;p.deadT=0;
 }
 function slamHit(w){
- const b=G.boss;ring(w.x,w.y,w.r);sparks(w.x,w.y,'#7be07b',22);sfxAt('boom',w.x,w.y);shakeAll(.25);
- if(b&&!b.dead){b.x=w.x;b.y=w.y;b.air=0}
+ const b=G.boss;
+ if(w.k==='rain'){sparks(w.x,w.y,'#7be07b',10);skfx('crit',w.x,w.y);sfxAt('hit',w.x,w.y);for(const p of G.players)if(!p.dead&&dist(p,w)<w.r){hurt({isMon:true,x:w.x,y:w.y},p,w.dmg);shake(p,.2)}return}
+ ring(w.x,w.y,w.r);sparks(w.x,w.y,'#7be07b',22);sfxAt('boom',w.x,w.y);shakeAll(.25);skfx('taunt',w.x,w.y);
+ if(b&&!b.dead){b.x=w.x;b.y=w.y;b.air=0;b.airT=0;if(b.chain>0){b.chain--;b.st=.45}else if(b.st>50)b.st=DIFF[G.diff].slam*(b.rage?.7:1)}
  for(const p of G.players)if(!p.dead&&dist(p,w)<w.r){const was=p.hp;hurt({isMon:true,x:w.x,y:w.y},p,w.dmg);if(!p.dead){const a=Math.atan2(p.y-w.y,p.x-w.x);p.kb={vx:Math.cos(a)*7*M,vy:Math.sin(a)*7*M,t:.2}}shake(p,.45)}
 }
 function bossUpd(m,dt){
  const D=DIFF[G.diff];m.cd-=dt;m.hitT-=dt;m.anim-=dt;m.stagT-=dt;
  if(!m.split&&m.hp<m.max*.5){m.split=true;for(let i=0;i<4;i++){const a=i/4*Math.PI*2,s=mkMon('n',m.x+Math.cos(a)*2*M,m.y+Math.sin(a)*2*M);s.hp=s.max=60;s.col=1;s.mini=1;G.mons.push(s)}bannerAll('킹 슬라임 분열!','작은 슬라임을 먼저 정리해요');sparks(m.x,m.y,'#7be07b',30)}
- if(!m.rage&&m.hp<m.max*.25){m.rage=true;bannerAll('킹 슬라임이 화났다!','더 빨라져요')}
+ if(!m.rage&&m.hp<m.max*.25){m.rage=true;bannerAll('킹 슬라임이 화났다!','더 빨라지고 패턴이 잦아져요')}
  m.slowT=(m.slowT||0)-dt;m.vulnT=(m.vulnT||0)-dt;
- if(m.air>0){m.air-=dt;return}
+ if(m.air>0){m.air-=dt;if(m.airT){const u=clamp(1-m.air/m.airT,0,1),e=u<.15?0:(u-.15)/.85,k=e*e*(3-2*e);m.x=m.jx+(m.tx-m.jx)*k;m.y=m.jy+(m.ty-m.jy)*k}return}
  if(m.stagT>0)return;
  let tg=tauntOf(m,1e9),bd=1e9;if(!tg)for(const p of G.players){if(p.dead||p.invisT>0)continue;const d=dist(m,p);if(d<bd){bd=d;tg=p}}
  if(!tg)return;
  m.face=Math.atan2(tg.y-m.y,tg.x-m.x);
  m.st-=dt;
- if(m.st<=0){m.st=D.slam*(m.rage?.7:1)+rnd(-.5,.5);const wt=D.warn*(m.rage?.85:1);
-  G.warns.push({x:tg.x,y:tg.y,r:2.6*M,t:wt,T:wt,dmg:Math.round(30*D.dmg)});m.air=wt;sfxAt('dash',m.x,m.y);return}
+ if(m.st<=0){const chaining=m.chain>0;m.st=chaining?99:D.slam*(m.rage?.7:1)+rnd(-.5,.5);
+  let pat='jump';if(!chaining){const opts=[['jump',3],['multi',G.diff==='easy'?1:2],['rain',2],['wave',2]].filter(o=>o[0]!==m.lastPat);let sum=opts.reduce((a,o)=>a+o[1],0),r=Math.random()*sum;for(const o of opts){r-=o[1];if(r<=0){pat=o[0];break}}m.lastPat=pat}
+  if(pat==='multi'){m.chain=2;m.st=99;pat='jump';bannerAll('연속 점프!','계속 따라와요')}
+  if(pat==='jump'){const wt=(chaining?.85:1)*D.warn*(m.rage?.85:1)+.35;G.warns.push({x:tg.x,y:tg.y,r:2.6*M,t:wt,T:wt,dmg:Math.round(30*D.dmg)});m.air=wt;m.airT=wt;m.jx=m.x;m.jy=m.y;m.tx=tg.x;m.ty=tg.y;m.anim=.35;sfxAt('dash',m.x,m.y);return}
+  if(pat==='rain'){const n=G.diff==='hard'?10:G.diff==='easy'?6:8;for(let i=0;i<n;i++){const q=G.players.filter(p=>!p.dead);const c=i<q.length?q[i]:null;const a=Math.random()*6.28,d=c?rnd(0,1.5)*M:rnd(1,8)*M,bx=c?c.x:m.x,by=c?c.y:m.y;const x=clamp(bx+Math.cos(a)*d,M,WW-M),y=clamp(by+Math.sin(a)*d,M,WH-M),wt=D.warn+.3+i*.08;G.warns.push({x,y,r:1.3*M,t:wt,T:wt,dmg:Math.round(16*D.dmg),k:'rain'})}m.anim=.4;bannerAll('젤리 비!','작은 빨간 원을 피하세요');sfxAt('dash',m.x,m.y);return}
+  if(pat==='wave'){const n=m.rage||G.diff==='hard'?3:2;for(let i=0;i<n;i++)G.bwaves.push({x:m.x,y:m.y,r:0,t:-i*.7,spd:5.5*M,hit:new Set(),dmg:Math.round(14*D.dmg)});m.anim=.5;m.stagT=.6+n*.7;skfx('taunt',m.x,m.y);sfxAt('boom',m.x,m.y);bannerAll('충격파!','링이 지나갈 때 피하세요');for(let i=0;i<n;i++)skfx('bwave',m.x,m.y,i*.7,5.5);return}}
  const sp=(m.rage?2:1.5)*M*(G.diff==='hard'?1.15:1)*(m.slowT>0?.6:1);
  if(bd>1.9*M)moveEnt(m,Math.cos(m.face)*sp*dt,Math.sin(m.face)*sp*dt,1.1*M);
  else if(m.cd<=0){m.cd=1.3;m.anim=.25;hurt({isMon:true,x:m.x,y:m.y},tg,Math.round(14*D.dmg))}
@@ -77,8 +85,9 @@ function coopRewards(rows){
  const D=DIFF[G.diff],team=G.players.reduce((a,p)=>a+p.bank,0);let gold,it=null;
  const its=[];if(G.win){gold=D.gold;for(let k=0;k<D.items;k++){if(invList().length<INV_MAX){const x=rollItem(D.tab);ACC.inv[x.id]=x;its.push(x);if(x.g>=3)rareAnn(x)}else gold+=200}it=its[0]||null}
  else gold=Math.round(D.gold*.2);
+ let cut=false;if(G.win){const dk=dayKey();if(!ACC.coopDay||ACC.coopDay.d!==dk)ACC.coopDay={d:dk,n:0};ACC.coopDay.n++;if(ACC.coopDay.n>COOP_FULL){gold=Math.round(gold*.5);cut=true}}
  gold=Math.round(gold*(1+(st(G.me,'gold')||0)/100)*(+LIVE.gold||1));ACC.gold+=gold;
  const R=ACC.rec;R.coop=R.coop||{};const c=R.coop[G.diff]=R.coop[G.diff]||{p:0,c:0,best:0};c.p++;if(G.win){c.c++;const t=Math.round(G.clearT||0);if(!c.best||t<c.best)c.best=t}
- return{gold,it,its};
+ return{gold,it,its,cut,dayN:ACC.coopDay?ACC.coopDay.n:0};
 }
 const fmtT=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;

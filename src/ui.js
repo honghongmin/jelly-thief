@@ -1,6 +1,6 @@
 /* ===== 화면 ===== */
 const SCREENS=['start','menu','prep','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
-function showScreen(id){$('loading').hidden=true;for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}
+function showScreen(id){$('loading').hidden=true;if(id!=='game'&&!running&&SND.unlocked&&SND.bgm)bgmStart('menu');for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}
 
 /* ===== HUD ===== */
 let mmT=0;function drawMini(){const n=performance.now();if(n-mmT<100)return;mmT=n;const c=$('mm');if(!c||!G)return;const x=c.getContext('2d'),W=c.width,H=c.height,sx=W/WW,sy=H/WH,me=G.me;x.clearRect(0,0,W,H);
@@ -28,8 +28,8 @@ function renderCards(){
  me.cards.forEach((c,i)=>{const gr=GRADES[c.g],s=SK[c.id],cur=me.sk[c.id];const b=document.createElement('button');b.className='card'+(i===me.cardRec?' rec':'');b.style.borderColor=gr.c;
   const g=document.createElement('span');g.className='g';g.style.background=gr.c;g.textContent=gr.n+(s.c?' · 전용':'');
   const n=document.createElement('b');n.textContent=s.n+(cur?` ${cur.lv+1}단계`:'');
-  const d=document.createElement('small');d.textContent=s.d(CB*s.b*Math.max(gr.m,cur?GRADES[cur.g].m:0)*(cur?cur.lv+1:1));
-  b.append(g,n,d);{const kk=document.createElement('span');kk.className='kk';kk.textContent='IOP'[i]||'';b.append(kk)}if(cur){const u=document.createElement('span');u.className='lvup';u.textContent='겹치기 (최대 3단계)';b.append(u)}
+  const d=document.createElement('small');d.textContent=s.d(CB*s.b*((cur?(cur.m!=null?cur.m:GRADES[cur.g].m*cur.lv):0)+gr.m));
+  b.append(g,n,d);if(c.b){const x=document.createElement('small');x.className='cbon';x.textContent='+ '+c.b.map(k=>CBON[k][1](CBON[k][0])).join(' · ');b.append(x)}{const kk=document.createElement('span');kk.className='kk';kk.textContent='IOP'[i]||'';b.append(kk)}if(cur){const u=document.createElement('span');u.className='lvup';u.textContent='겹치기 (최대 3단계)';b.append(u)}
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('card',i)});box.append(b)});
  const t=document.createElement('div');t.id='ctime';t.append(document.createElement('i'));box.append(t);
 }
@@ -51,7 +51,7 @@ function updHud(){
  const C=CHARS[me.ch],abName=G.coop&&ABCO[me.ch]?ABCO[me.ch]:C.ab;if(hudEls.abn.textContent!==abName){setTxt(hudEls.abn,abName);const en=LANG==='en',L=Math.max(...(en?tr(abName):abName).split(' ').map(w=>w.length));hudEls.abn.className=en?(L>=9?'l2':L>=7?'l1':''):(L>=5?'l2':L>=4?'l1':'')}
  hudEls.abcd.hidden=!(me.abCd>0);if(me.abCd>0)setTxt(hudEls.abcd,Math.ceil(me.abCd)+'');
  setTxt($('abl'),'Lv'+me.lv);
- if(me.cards){const ct=$('ctime');if(ct)ct.firstChild.style.width=clamp(me.cardT/6,0,1)*100+'%'}
+ if(me.cards){const ct=$('ctime');if(ct)ct.firstChild.style.width=clamp(me.cardT/12,0,1)*100+'%'}
  {const bf=[];if(me.powT>0)bf.push(`공격력 UP ${Math.ceil(me.powT)}초`);if(me.xpT>0)bf.push(`경험치 2배 ${Math.ceil(me.xpT)}초`);const el=$('buffs');setTxt(el,bf.join(' · '));el.hidden=!bf.length}
  hudEls.bankbar.hidden=!(me.bankT>0);if(me.bankT>0)hudEls.bankbar.firstChild.style.width=(1-me.bankT/me.bankMax)*100+'%';
 }
@@ -165,9 +165,10 @@ opt('modesel',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');op
 opt('cnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');
 opt('dur',[270,150],'dur',v=>v===270?'4분 30초':'2분 30초');
 opt('emsolo',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 한도)');
+const VSDT={easy:'봇이 약해요 (내 전투력의 70%) · 골드 50%',normal:'봇이 내 전투력과 비슷해요 · 골드 100%',hard:'봇이 더 강하고(130%) 1등을 노려요 · 골드 150% · 1등 장비 등급 UP'};
 function optSync(){if(cfg.mode==='coop'&&cfg.n>4)cfg.n=4;if(cfg.mode!=='coop'&&cfg.n<2)cfg.n=2;if(ACC){ACC.mode=cfg.mode;ACC.diff=cfg.diff}
  [['cnt','n'],['dur','dur'],['emsolo','em'],['modesel','mode'],['diffsel','diff']].forEach(([b,k])=>$(b).querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',String(cfg[k])===x.dataset.v)));
- $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=cfg.mode!=='coop';$('diffinfo').textContent='클리어 보상: '+DIFF[cfg.diff||'normal'].rw+' · 실패해도 골드 20% · 시간 제한 없음';$('durinfo').textContent=+cfg.dur===150?'짧은 판: 골드 50% · 장비 40% 확률 (1등은 확정)':'긴 판: 골드 100% · 장비 확정 · 1등은 레어 이상';$('emw').hidden=cfg.mode==='coop';$('durw').hidden=cfg.mode==='coop';
+ $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=false;$('diffinfo').textContent=cfg.mode==='coop'?'클리어 보상: '+DIFF[cfg.diff||'normal'].rw+' · 실패해도 골드 20% · 시간 제한 없음':VSDT[cfg.diff||'normal'];$('durinfo').textContent=+cfg.dur===150?'짧은 판: 골드 50% · 장비 40% 확률 (1등은 확정)':'긴 판: 골드 100% · 장비 확정 · 1등은 레어 이상';$('emw').hidden=cfg.mode==='coop';$('durw').hidden=cfg.mode==='coop';
  $('bsolo').querySelector('small').textContent=cfg.mode==='coop'?'봇 동료와 보스 사냥':'봇이랑 연습'}
 optSync();
 $('bsolo').addEventListener('click',()=>{sfx('click');menuRefresh();showScreen('prep');$('prep').scrollTop=0});
@@ -187,7 +188,7 @@ $('mfr').addEventListener('click',()=>{sfx('click');openFriends()});
 $('mms').addEventListener('click',()=>{sfx('click');openMissions()});
 $('mtut').addEventListener('click',()=>{sfx('click');showTut()});
 $('sfxb').addEventListener('click',()=>{SND.sfx=!SND.sfx;LS.set('jelly_sfx',SND.sfx?'1':'0');sndBtns();sfx('click')});
-$('bgmb').addEventListener('click',()=>{SND.bgm=!SND.bgm;LS.set('jelly_bgm',SND.bgm?'1':'0');sndBtns();if(!SND.bgm)bgmStop();else if(running)bgmStart()});
+$('bgmb').addEventListener('click',()=>{SND.bgm=!SND.bgm;LS.set('jelly_bgm',SND.bgm?'1':'0');sndBtns();if(!SND.bgm)bgmStop();else bgmStart(running?'game':'menu')});
 $('gfxb').addEventListener('click',()=>{setLite(!R3.lite);LS.set('jelly_lite_user','1');sndBtns();sfx('click')});
 function sndBtns(){$('gfxb').textContent=R3.lite?'그래픽 가볍게':'그래픽 보통';$('gfxb').setAttribute('aria-pressed',!!R3.lite);$('sfxb').textContent=SND.sfx?'효과음 켜짐':'효과음 꺼짐';$('bgmb').textContent=SND.bgm?'배경음 켜짐':'배경음 꺼짐';$('sfxb').setAttribute('aria-pressed',SND.sfx);$('bgmb').setAttribute('aria-pressed',SND.bgm)}
 sndBtns();

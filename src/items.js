@@ -42,9 +42,13 @@ function gearScore(items){let s=0;for(const it of items){if(it)s+=[10,20,35,55,8
 function fmtStat(k,v){const n=STN[k]||[k,''];if(['knock','inv2','bank5','lvheal'].includes(k))return n[0];const sign=v<0?'':'+';return `${n[0]} ${sign}${r1(v)}${n[1]}`}
 function itemName(it){return `${ITYPES[it.t].n}${it.lv?' +'+it.lv:''}`}
 function sellPrice(it){return [50,120,300,800,2000][it.g]+it.lv*it.lv*20}
-function enhCost(it){if(ACC&&gs()===2)return 0;return Math.round(100*(it.lv+1)*(1+it.g*.5))}
+function enhCost(it){if(ACC&&gs()===2)return 0;const t=it.lv+1;return Math.round(100*t*(1+it.g*.5)*(t>=13?3:t>=10?2:1))}
 function lookOf(eq){return 'whags'.split('').map(k=>{const it=eq[k];return it?`${it.t}.${it.g}`:'-'}).join('|')}
-function botLoadout(){const eq={};for(const P of PARTS){const ts=Object.keys(ITYPES).filter(t=>ITYPES[t].p===P.k);const it=makeItem(pick(ts),Math.random()<.8?0:1);it.lv=Math.floor(rnd(0,3));eq[P.k]=it}return{st:modeStats(rawStats(Object.values(eq)),cfg.em),look:lookOf(eq)}}
+const VSD={easy:{gold:.5,pw:.7},normal:{gold:1,pw:1},hard:{gold:1.5,pw:1.3}};
+function myGearScore(){try{return ACC?gearScore(Object.values(eqItems())):50}catch(e){return 50}}
+function botLoadout(target){const eq={},B=[10,20,35,55,80],per=target?target/5:0;for(const P of PARTS){const ts=Object.keys(ITYPES).filter(t=>ITYPES[t].p===P.k);let g,lv;
+ if(!per){g=Math.random()<.8?0:1;lv=Math.floor(rnd(0,3))}else{const t=per*rnd(.8,1.2);g=0;for(let i=4;i>=0;i--)if(B[i]<=t){g=i;break}lv=Math.max(0,Math.min(15,Math.round((t/B[g]-1)/.12)))}
+ const it=makeItem(pick(ts),g);it.lv=lv;eq[P.k]=it}return{st:modeStats(rawStats(Object.values(eq)),cfg.em),look:lookOf(eq)}}
 
 /* ===== 계정 ===== */
 let ACC=null,accTimer=null;
@@ -268,13 +272,14 @@ function grantRewards(rows){
  if(!G||G.rewarded||!G.me||!ACC)return;G.rewarded=true;
  const mp=G.me.pid,i=rows.findIndex(r=>r[6]===mp);if(i<0)return;
  const me=G.me,stt={play:1,loot:(me.loot||0)+(me.steals||0),mk:me.mk||0,kills:me.kills||0,bank:G.coop?0:me.bank,win:!G.coop&&i===0?1:0,boss:G.coop&&G.win?1:0};trackGame(stt);
- if(G.coop){const{gold,its}=coopRewards(rows);accSave(true);codeRemind();sfx(G.win?'win':'lose');
+ if(G.coop){const{gold,its,cut,dayN}=coopRewards(rows);accSave(true);codeRemind();sfx(G.win?'win':'lose');
   const g=document.createElement('div');g.className='rwg';g.textContent=`골드 +${gnum(gold)}`;box.append(g);
+  if(G.win){const q=document.createElement('small');q.style.cssText='display:block;opacity:.8;margin-top:2px';q.textContent=cut?`오늘 ${COOP_FULL}판을 넘겨서 골드가 절반이에요 (장비는 그대로)`:`오늘 골드 전부 받는 판 ${Math.min(dayN,COOP_FULL)}/${COOP_FULL}`;box.append(q)}
   for(const it of its||[]){const b=document.createElement('button');b.className='chestb';b.textContent='보상 상자 열기';
    b.addEventListener('click',()=>{const card=document.createElement('div');card.className='rwc';card.style.borderColor=IG[it.g].c;card.append(itemCell(it));const n=document.createElement('b');n.textContent=ITYPES[it.t].n;const s=document.createElement('small');s.textContent=`${IG[it.g].n} · 가방에 들어갔어요`;card.append(n,s);b.replaceWith(card);sfx('chest')},{once:true});box.append(b)}
   box.hidden=false;return}
- const rank=i+1,row=rows[i],short=G.dur<200;let gold=150+(rank===1?300:rank<=3?150:0);gold=Math.round(gold*(short?.5:1)*(1+(st(G.me,'gold')||0)/100)*(+LIVE.gold||1));ACC.gold+=gold;
- let it=null,ref=0,miss=false;if(short&&rank>1&&Math.random()>.4)miss=true;else if(invList().length<INV_MAX){it=rollItem(!short&&rank===1?RANK1_TAB:DRAW.n.p);ACC.inv[it.id]=it;if(it.g>=3)rareAnn(it)}else{ref=200;ACC.gold+=ref}
+ const rank=i+1,row=rows[i],short=G.dur<200;let gold=200+(rank===1?300:rank<=3?150:0);gold=Math.round(gold*(short?.5:1)*((VSD[G.diff]||VSD.normal).gold)*(1+(st(G.me,'gold')||0)/100)*(+LIVE.gold||1));ACC.gold+=gold;
+ let it=null,ref=0,miss=false;if(short&&rank>1&&Math.random()>.4)miss=true;else if(invList().length<INV_MAX){it=rollItem(!short&&rank===1?(G.diff==='hard'?[0,.55,.38,.06,.01]:RANK1_TAB):DRAW.n.p);ACC.inv[it.id]=it;if(it.g>=3)rareAnn(it)}else{ref=200;ACC.gold+=ref}
  const R=ACC.rec;R.g++;if(rank===1)R.w++;R.best=Math.max(R.best,row[2]);R.steal+=row[4];R.kill+=row[3];
  const c=G.me.ch;R.ch[c]=R.ch[c]||[0,0];R.ch[c][0]++;if(rank===1)R.ch[c][1]++;
  rows.forEach((r,k)=>{if(k===i||!r[7])return;const f=R.fr[r[8]]=R.fr[r[8]]||[0,0];f[0]++;if(i<k)f[1]++});

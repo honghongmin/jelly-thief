@@ -29,11 +29,11 @@ function snap(){
  const P=G.players.map(p=>[p.id,r(p.x),r(p.y),Math.round(p.face*100)/100,Math.max(0,r(p.hp)),r(maxHp(p)),p.carry,p.bank,p.lv,p.xp,
   (p.dead?1:0)|(p.invisT>0?2:0)|(p.protT>0?4:0)|(p.stunT>0?8:0)|(p.shield?16:0)|(p.hitFlash>0?64:0)|((p.moving||p.dash)?128:0)|(p.slowT>0?256:0)|(p.confT>0?512:0)|(p.uT>0?1024:0)|(p.evadeT>0?2048:0),
   S(p.ch),S(p.name),S(p.pid||''),S(p.kills),S(p.steals),S(Object.keys(p.sk).map(k=>[k,p.sk[k].lv,p.sk[k].g])),
-  p.cards&&p.remote?[p.cardN,p.cards.map(c=>[c.id,c.g])]:0,S(p.cardRec||0),f1(p.cardT),p.items,f1(p.abCd),f1(p.ultCd),f1(p.bankT),f1(p.bankMax||1),f1(p.respT),r(speed(p)),f1(p.swingT),S(p.look||''),Math.round(p.dmgB||0),f1(p.revT||0),p.life||0]);
+  p.cards&&p.remote?[p.cardN,p.cards.map(c=>[c.id,c.g,c.b||0])]:0,S(p.cardRec||0),f1(p.cardT),p.items,f1(p.abCd),f1(p.ultCd),f1(p.bankT),f1(p.bankMax||1),f1(p.respT),r(speed(p)),f1(p.swingT),S(p.look||''),Math.round(p.dmgB||0),f1(p.revT||0),p.life||0]);
  const J=G.jel.map(j=>[j.type==='n'?0:j.type==='g'?1:2,r(j.x),r(j.y)]),Js=JSON.stringify(J),jch=full||Js!==G.lastJ;G.lastJ=Js;
  return JSON.stringify({t:f1(G.t),d:G.dur,P,
   J:jch?J:undefined,
-  Mo:G.mons.map(m=>[m.k,r(m.x),r(m.y),r(Math.max(0,m.hp)),m.max,(m.dead?1:0)|(m.hitT>0?2:0)|(m.anim>0?4:0),r(m.hx),f1(m.air||0),m.mini?1:0,m.col||0]),CO:G.coop?[G.phase,f1(G.wipeT||0),G.diff]:0,Mp:full?G.mapId:undefined,Va:full?G.vaults.map(v=>[r(v.x),r(v.y)]):undefined,W:(G.warns||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t),f1(w.T)]),
+  Mo:G.mons.map(m=>[m.k,r(m.x),r(m.y),r(Math.max(0,m.hp)),m.max,(m.dead?1:0)|(m.hitT>0?2:0)|(m.anim>0?4:0),r(m.hx),f1(m.air||0),m.mini?1:0,m.col||0,f1(m.airT||0)]),CO:G.coop?[G.phase,f1(G.wipeT||0),G.diff]:0,Mp:full?G.mapId:undefined,Va:full?G.vaults.map(v=>[r(v.x),r(v.y)]):undefined,W:(G.warns||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t),f1(w.T)]),
   Hl:G.heals.map(h=>[r(h.x),r(h.y),f1(h.t)]),Wl:(G.wells||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t)]),Sh:(G.shots||[]).map(s=>[r(s.x),r(s.y),r(s.vx),r(s.vy),s.k]),Bx:G.boxes.map(b=>b.on?1:0),
   Dc:G.decoys.map(q=>[r(q.x),r(q.y),Math.round(q.face*100)/100,q.owner.name]),
   St:G.storm?[r(G.storm.x),r(G.storm.y),G.storm.r,G.storm.warn>0?1:0]:0,Bm:G.bombs.map(b=>[r(b.x),r(b.y),f1(b.t)]),Pw:G.players.filter(p=>p.powT>0||p.xpT>0).map(p=>[p.id,f1(p.powT),f1(p.xpT)]),L:G.leaderT>0?1:0,V:G.vaults.length,ev:G.ev});
@@ -63,12 +63,12 @@ function applySnap(str){
  if(me){
   const raw=me.cardsRaw;
   if(!raw){if(me.cards){me.cards=null;renderCards()}CL.cardSig=0}
-  else if(raw[0]!==CL.picked&&raw[0]!==CL.cardSig){me.cards=raw[1].map(c=>({id:c[0],g:c[1]}));CL.cardSig=raw[0];renderCards()}
+  else if(raw[0]!==CL.picked&&raw[0]!==CL.cardSig){me.cards=raw[1].map(c=>({id:c[0],g:c[1],b:c[2]||null}));CL.cardSig=raw[0];renderCards()}
  }
  if(s.J)G.jel=s.J.map(a=>({type:a[0]===0?'n':a[0]===1?'g':'b',x:a[1],y:a[2],t:((a[1]*13+a[2]*7)%60)/10,col:JCOL[(a[1]+a[2])%5]}));
  const om=G.mons;
  G.mons=(s.Mo||[]).map((a,i)=>{const o=om[i]&&om[i].k===a[0]&&om[i].hx===a[6]?om[i]:{x:a[1],y:a[2]};
-  return Object.assign(o,{k:a[0],sx:a[1],sy:a[2],hp:a[3],max:a[4],dead:!!(a[5]&1),hitT:a[5]&2?.1:0,anim:a[5]&4?.1:0,hx:a[6],air:a[7]||0,mini:a[8]||0,col:a[9]||0})});
+  return Object.assign(o,{k:a[0],sx:a[1],sy:a[2],hp:a[3],max:a[4],dead:!!(a[5]&1),hitT:a[5]&2?.1:0,anim:a[5]&4?.1:0,hx:a[6],air:a[7]||0,mini:a[8]||0,col:a[9]||0,airT:a[10]||0})});
  if(s.Mp!==undefined&&s.Mp!==MAPID){setMap(s.Mp);G.boxes=BOXPOS.map(b=>({x:b[0]*M,y:b[1]*M,on:true}))}G.mapId=MAPID;if(s.Va)G.vaults=s.Va.map(a=>({x:a[0],y:a[1]}));
  G.wells=(s.Wl||[]).map(a=>({x:a[0],y:a[1],r:a[2],t:a[3]}));G.shots=(s.Sh||[]).map(a=>({x:a[0],y:a[1],vx:a[2],vy:a[3],k:a[4]}));
  G.coop=!!s.CO;if(s.CO){G.phase=s.CO[0];G.wipeT=s.CO[1];G.diff=s.CO[2];G.vaults=[]}G.warns=(s.W||[]).map(a=>({x:a[0],y:a[1],r:a[2],t:a[3],T:a[4]}));
@@ -218,7 +218,7 @@ function renderLobby(){
  const total=Math.max(m?m.n:cfg.n,hs.length),bots=total-hs.length;
  const mmode=(m&&m.mode)||cfg.mode,mdiff=(m&&m.diff)||cfg.diff;
  $('linfo').textContent=mmode==='coop'?`${hs.length}명 접속 · 전체 ${total}명 · 협동 보스전 · ${DIFF[mdiff].n} (보상: ${DIFF[mdiff].rw}) · 장비 ${((m&&m.em)||cfg.em)==='unl'?'무제한':'기본'}`:`${hs.length}명 접속 · 전체 ${total}명 · ${(m?m.dur:cfg.dur)===150?'2분 30초':'4분 30초'} · 장비 ${((m&&m.em)||cfg.em)==='unl'?'무제한':'기본'}`;
- $('ldurw').hidden=mmode==='coop';$('lemw').hidden=mmode==='coop';$('ldiffw').hidden=mmode!=='coop';
+ $('ldurw').hidden=mmode==='coop';$('lemw').hidden=mmode==='coop';$('ldiffw').hidden=false;
  $('lmode').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.mode));$('ldiff').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.diff));
  $('lbots').textContent=bots>0?`빈자리 ${bots}개는 봇이 채워요`:'봇 없이 사람끼리!';
  $('lhost').hidden=!NET.host;$('lwait').hidden=NET.host;

@@ -1,12 +1,16 @@
 
 /* ---------- 소리 (Web Audio로 직접 만듦) ---------- */
-const SND={ctx:null,sfx:LS.get('jelly_sfx')!=='0',bgm:LS.get('jelly_bgm')!=='0',out:null,mus:null,timer:null,step:0,next:0,last:{}};
+const SND={kind:'',unlocked:false,ctx:null,sfx:LS.get('jelly_sfx')!=='0',bgm:LS.get('jelly_bgm')!=='0',out:null,mus:null,timer:null,step:0,next:0,last:{}};
 function sndInit(){
  if(SND.ctx)return;
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;SND.ctx=new C();SND.out=SND.ctx.createGain();SND.out.gain.value=.45;SND.out.connect(SND.ctx.destination);SND.mus=SND.ctx.createGain();SND.mus.gain.value=.1;SND.mus.connect(SND.out)}catch(e){SND.ctx=null}
 }
-addEventListener('pointerdown',()=>{sndInit();if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume()},{passive:true,capture:true});
-addEventListener('keydown',()=>{sndInit();if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume()},{capture:true});
+function sndUnlock(){sndInit();const c=SND.ctx;if(!c)return;if(c.state!=='running'){try{c.resume()}catch(e){}}
+ if(!SND.unlocked){try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}SND.unlocked=true}
+ if(!SND.timer&&SND.bgm&&!running)bgmStart('menu')}
+for(const ev of ['pointerdown','touchend','click','keydown'])addEventListener(ev,sndUnlock,{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{const c=SND.ctx;if(!c)return;if(document.hidden){try{c.suspend()}catch(e){}}else{try{c.resume()}catch(e){}}});
 function tone(f,d,type,v,slide,at,dest){
  const c=SND.ctx;if(!c)return;const t=(at||c.currentTime),o=c.createOscillator(),g=c.createGain();
  o.type=type||'square';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.linearRampToValueAtTime(Math.max(40,f+slide),t+d);
@@ -41,15 +45,16 @@ const SFX={
 function sfx(n){if(!SND.sfx||!SND.ctx||SND.ctx.state!=='running')return;const now=performance.now();if(SND.last[n]&&now-SND.last[n]<45)return;SND.last[n]=now;try{SFX[n]&&SFX[n]()}catch(e){}}
 function sfxAt(n,x,y){if(G&&G.me&&Math.hypot(G.me.x-x,G.me.y-y)<11*M)sfx(n);if(EMIT())G.ev.push(['S',n,Math.round(x),Math.round(y)])}
 function sfxFor(p,n){if(p===G.me)sfx(n);else if(EMIT()&&p.remote)G.ev.push(['Z',p.id,n])}
+const BGMM={bass:[0,0,5,5,7,7,5,5,3,3,5,5,7,7,0,0],mel:[7,-1,12,-1,10,-1,7,-1,5,-1,7,-1,3,-1,-1,-1,7,-1,12,-1,15,-1,14,-1,12,-1,10,-1,7,-1,-1,-1]};
 const BGM={bass:[0,0,7,7,5,5,3,3,0,0,7,7,10,10,7,5],mel:[12,-1,15,17,19,-1,17,15,12,-1,10,12,15,-1,12,-1,19,-1,22,19,17,-1,15,17,19,-1,17,15,12,-1,-1,-1]};
-function bgmStart(){
- if(SND.timer||!SND.bgm)return;sndInit();if(!SND.ctx)return;SND.step=0;SND.next=SND.ctx.currentTime+.1;
- SND.timer=setInterval(()=>{const c=SND.ctx;if(!c||c.state!=='running')return;const sp=60/138/2;
-  while(SND.next<c.currentTime+.25){const s=SND.step,root=220;
-   if(s%2===0){const b=BGM.bass[(s/2)%16];tone(root/2*Math.pow(2,b/12),sp*1.8,'triangle',.5,0,SND.next,SND.mus)}
-   const m=BGM.mel[s%32];if(m>=0)tone(root*Math.pow(2,m/12),sp*.9,'square',.18,0,SND.next,SND.mus);
-   if(s%4===2){tone(1800,.03,'square',.08,0,SND.next,SND.mus)}
+function bgmStart(kind='game'){
+ if(!SND.bgm)return;if(SND.timer&&SND.kind===kind)return;bgmStop();SND.kind=kind;sndInit();if(!SND.ctx)return;SND.step=0;SND.next=SND.ctx.currentTime+.1;const menu=kind==='menu',T=menu?BGMM:BGM;
+ SND.timer=setInterval(()=>{const c=SND.ctx;if(!c||c.state!=='running'){if(c)SND.next=c.currentTime+.1;return}const sp=60/(menu?100:138)/2;
+  while(SND.next<c.currentTime+.25){const s=SND.step,root=menu?196:220;
+   if(s%2===0){const b=T.bass[(s/2)%16];tone(root/2*Math.pow(2,b/12),sp*1.8,'triangle',.5,0,SND.next,SND.mus)}
+   const m=T.mel[s%32];if(m>=0)tone(root*Math.pow(2,m/12),sp*(menu?1.6:.9),menu?'triangle':'square',menu?.28:.18,0,SND.next,SND.mus);
+   if(!menu&&s%4===2){tone(1800,.03,'square',.08,0,SND.next,SND.mus)}
    SND.step++;SND.next+=sp}},90);
 }
-function bgmStop(){if(SND.timer){clearInterval(SND.timer);SND.timer=null}}
+function bgmStop(){if(SND.timer){clearInterval(SND.timer);SND.timer=null}SND.kind=''}
 function sndBtns(){const a=$('sfxb'),b=$('bgmb');if(a)a.textContent=SND.sfx?'효과음 켜짐':'효과음 꺼짐';if(b)b.textContent=SND.bgm?'배경음 켜짐':'배경음 꺼짐'}
