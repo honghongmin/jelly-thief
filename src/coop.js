@@ -77,7 +77,7 @@ function coopBotThink(p){
  for(const w of G.warns)if(dist(p,w)<w.r+.5*M&&Math.random()<.35){p.flee=true;p.tgt={x:w.x,y:w.y};return}
  const down=G.players.find(q=>q.dead&&dist(p,q)<8*M);if(down&&Math.random()<.4){p.rescue=down;p.tgt=down;return}
  if(p.hp<maxHp(p)*.35){let bh=null,bhd=10*M;for(const h of G.heals){const d=dist(p,h);if(d<bhd){bhd=d;bh=h}}if(bh){p.tgt=bh;return}}
- let bm=null,bmd=1e9;for(const m of G.mons){if(m.dead)continue;let d=dist(p,m);if(m.k==='b')d*=.7;if(d<bmd){bmd=d;bm=m}}
+ let bm=null,bmd=1e9;for(const m of G.mons){if(m.dead)continue;let d=dist(p,m);if(isBoss(m))d*=.7;if(d<bmd){bmd=d;bm=m}}
  if(bm){p.tgt=bm;p.atkT=bm;return}
  let bj=null,bs=0;for(const j of G.jel){const d=dist(p,j);const s=1/(d/M+2);if(s>bs){bs=s;bj=j}}p.tgt=bj;
 }

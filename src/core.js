@@ -125,7 +125,7 @@ function newGame(humans){
  if(cfg.mode==='coop')coopSetup();
  G.cam.x=G.me.x;G.cam.y=G.me.y;
 }
-function mkMon(k,x,y){const e=k==='e';return{k,x,y,hx:x,hy:y,hp:e?140:30,max:e?140:30,dead:false,respT:0,cd:1,hitT:0,wx:x,wy:y,wT:0,anim:0,col:k==='n'?pick([0,0,1,2]):0}}
+function mkMon(k,x,y){const e=k==='e';return{k,boss:k==='b',x,y,hx:x,hy:y,hp:e?140:30,max:e?140:30,dead:false,respT:0,cd:1,hitT:0,wx:x,wy:y,wT:0,anim:0,col:k==='n'?pick([0,0,1,2]):0}}
 function spawnJelly(type,x,y,vx=0,vy=0,owner=-1,fake){G.jel.push({type,x,y,vx,vy,owner,np:owner>=0?1:0,nx:owner>=0,t:rnd(0,6),col:pick(JCOL),fake:!!fake})}
 function spawnRandJelly(){const f=randFree(.3*M);if(Math.hypot(f.x-WW/2,f.y-WH/2)<4*M&&Math.random()<.6)return;spawnJelly('n',f.x,f.y)}
 function scatter(x,y,n,type,owner,fake){for(let i=0;i<n;i++){const a=rnd(0,7),s=rnd(2,6)*M;spawnJelly(type,x,y,Math.cos(a)*s,Math.sin(a)*s,owner,fake)}}
@@ -226,7 +226,7 @@ function doAttack(p){
  const rng=atkRange(p);let tg=null,bd=1e9;
  for(const q of enemiesOf(p)){if(q.protT>0)continue;const d=dist(p,q);if(d<rng&&d<bd){bd=d;tg=q}}
  for(const q of G.decoys){if(q.dead||q.owner===p)continue;const d=dist(p,q);if(d<rng&&d<bd){bd=d;tg=q}}
- for(const m of G.mons){if(m.dead||m.air>0)continue;const d=dist(p,m);if(d<rng+(m.k==='e'?.4*M:m.k==='b'?1*M:0)&&d<bd){bd=d;tg=m}}
+ for(const m of G.mons){if(m.dead||m.air>0)continue;const d=dist(p,m);if(d<rng+(m.k==='e'?.4*M:isBoss(m)?1*M:0)&&d<bd){bd=d;tg=m}}
  const rg=RANGED[p.ch];
  if(tg&&rg){p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const cr=Math.random()<critP(p);const sp=rg.sp*M;let ax=tg.x,ay=tg.y;if(tg.moving&&!tg.k){const tt=dist(p,tg)/sp*.8,vs=speed(tg);ax+=Math.cos(tg.face)*vs*tt;ay+=Math.sin(tg.face)*vs*tt}const a=Math.atan2(ay-p.y,ax-p.x);p.face=a;G.shots.push({x:p.x+Math.cos(a)*.6*M,y:p.y+Math.sin(a)*.6*M,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rng/sp+.25,o:p.id,cr,k:rg.k,aoe:rg.aoe||0,pm:procAtk(p)});sfxAt('dash',p.x,p.y);tg=null}
  if(tg){p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const r=Math.random();
@@ -241,7 +241,7 @@ function shotBlocked(x,y){if(x<0||y<0||x>WW||y>WH)return true;for(const k of ROC
 function shotHit(o,s,tgt){
  const rg=RANGED[o.ch]||{vs:.7,co:.95},mul=(G.coop?rg.co:rg.vs)*(s.cr?1.6:1)*(s.pm||1)*(o.ch==='rabbit'?1+sv(o,'rsharp')/100:1);if(s.cr){HITC='#ff3b3b';ftxt(s.x,s.y-2.5*M,'크리티컬!','#ff3b3b',true);skfx('crit',s.x,s.y);shake(o,.1)}RNGHIT=true;
  const hitOne=t=>{if(t.k){if(Math.random()<.08){ftxt(t.x,t.y-1.9*M,'MISS','#9a9aa6');return}hitMon(o,t,atkDmg(o,true)*mul)}else hurt(o,t,atkDmg(o)*mul)};
- if(s.aoe){const R2=s.aoe*M;ring(s.x,s.y,R2);sparks(s.x,s.y,'#c98bff',12);for(const q of enemiesOf(o))if(q.protT<=0&&dist(q,s)<R2+.3*M)hitOne(q);for(const m of G.mons)if(!m.dead&&!(m.air>0)&&dist(m,s)<R2+(m.k==='b'?1.5*M:.4*M))hitOne(m)}
+ if(s.aoe){const R2=s.aoe*M;ring(s.x,s.y,R2);sparks(s.x,s.y,'#c98bff',12);for(const q of enemiesOf(o))if(q.protT<=0&&dist(q,s)<R2+.3*M)hitOne(q);for(const m of G.mons)if(!m.dead&&!(m.air>0)&&dist(m,s)<R2+(isBoss(m)?1.5*M:.4*M))hitOne(m)}
  else{hitOne(tgt);if(s.mk)tgt.vulnT=2;sparks(s.x,s.y,'#fff6c8',6)}
  HITC=null;RNGHIT=false;
 }
@@ -250,18 +250,19 @@ function updShots(dt){
   if(shotBlocked(s.x,s.y)){s.t=0;sparks(s.x,s.y,'#ddd',4);break}
   const o=G.players.find(q=>q.id===s.o);if(!o){s.t=0;break}
   let hit=null;for(const q of enemiesOf(o))if(q.protT<=0&&!q.dead&&!(s.g&&s.g.has(q))&&dist(q,s)<.6*M){hit=q;break}
-  if(!hit)for(const m of G.mons)if(!m.dead&&!(m.air>0)&&!(s.g&&s.g.has(m))&&dist(m,s)<(m.k==='b'?2*M:m.k==='e'?1*M:.7*M)){hit=m;break}
+  if(!hit)for(const m of G.mons)if(!m.dead&&!(m.air>0)&&!(s.g&&s.g.has(m))&&dist(m,s)<(isBoss(m)?2*M:m.k==='e'?1*M:.7*M)){hit=m;break}
   if(hit){if(s.g)s.g.add(hit);shotHit(o,s,hit);s.t=0;break}}
   if(s.t<=0&&s.aoe&&!s.done){}}
  G.shots=G.shots.filter(s=>s.t>0);
 }
-function hitMon(p,m,dmg){if(m.k==='b'&&p&&p.st&&st(p,'bossdmg'))dmg*=1+st(p,'bossdmg')/100;
+function isBoss(m){return !!(m&&(m.boss||m.k==='b'))}
+function hitMon(p,m,dmg){if(isBoss(m)&&p&&p.st&&st(p,'bossdmg'))dmg*=1+st(p,'bossdmg')/100;
  if(m.vulnT>0)dmg*=1.1;
- if(m.k==='b'){if(p.dash&&p.dash.kind==='pbutt')dmg*=1.5;dmg*=1+sv(p,'cboss')/100;p.dmgB=(p.dmgB||0)+dmg}
+ if(isBoss(m)){if(p.dash&&p.dash.kind==='pbutt')dmg*=1.5;dmg*=1+sv(p,'cboss')/100;p.dmgB=(p.dmgB||0)+dmg}
  if(G.coop&&m.k!=='b'&&m.k!=='c'){m.dmgBy=m.dmgBy||{};m.dmgBy[p.id]=(m.dmgBy[p.id]||0)+Math.max(0,Math.min(dmg,m.hp))}
  m.hp-=dmg;m.hitT=.12;m.anim=.15;ftxt(m.x,m.y-1.6*M,Math.round(dmg),HITC||'#ff9d3a',!!HITC);sparks(m.x,m.y-.3*M,HITC?'#ffb02e':'#fff6c8',HITC?12:6);shake(p,HITC?.3:.08);if(m.k!=='c'){const a=Math.atan2(m.y-p.y,m.x-p.x);moveEnt(m,Math.cos(a)*.25*M,Math.sin(a)*.25*M,m.k==='e'?.7*M:.45*M)}sfxAt('hit',m.x,m.y);
  const lh=sv(p,'leech')+st(p,'leech');if(lh>0)p.hp=Math.min(maxHp(p),p.hp+lh);
- if(m.k==='b'){if(m.hp<=0&&!m.dead)bossDie(m,p);return}
+ if(isBoss(m)){if(m.hp<=0&&!m.dead)bossDie(m,p);return}
  if(m.hp<=0){m.dead=true;procKill(p,true);
   if(m.mini){m.gone=true;scatter(m.x,m.y,3,'n',-1);monXp(p,m,8);return}
   if(m.k==='c'){scatter(m.x,m.y,8,'g',-1);sparks(m.x,m.y,'#ffc83a',20);feed(`${p.name}이(가) 황금 상자를 열었다!`);m.gone=true;return}
@@ -313,7 +314,7 @@ function dashHits(p){
   if(d.kind==='rabbit'){if(d.dmg>0)hurt(p,q,d.dmg)}
   else if(d.kind==='tcharge'){hurt(p,q,d.dmg,false);applyCC(q,'kb',.25,Math.cos(a)*8*M,Math.sin(a)*8*M)}
   else if(d.kind==='pbutt'){hurt(p,q,d.dmg)}}
- for(const m of G.mons){if(m.dead||d.hit.has(m)||dist(p,m)>R*(m.k==='b'?3.6:2.4))continue;d.hit.add(m);if(d.dmg>0)hitMon(p,m,d.dmg);if(m.k==='b'&&d.kind==='tcharge'&&!m.air){m.stagT=.5;ftxt(m.x,m.y-3*M,'멈칫!','#ffe066',true)}}
+ for(const m of G.mons){if(m.dead||d.hit.has(m)||dist(p,m)>R*(isBoss(m)?3.6:2.4))continue;d.hit.add(m);if(d.dmg>0)hitMon(p,m,d.dmg);if(isBoss(m)&&d.kind==='tcharge'&&!m.air){m.stagT=.5;ftxt(m.x,m.y-3*M,'멈칫!','#ffe066',true)}}
  for(const q of G.decoys)if(!q.dead&&q.owner!==p&&dist(p,q)<R*2.2)q.dead=true;
 }
 function useItem(p,i){
@@ -449,7 +450,7 @@ function updJellies(dt){
   if(taken)G.jel.splice(i,1)}
 }
 function updMon(m,dt){
- if(m.k==='b'){if(!m.dead)bossUpd(m,dt);return}
+ if(isBoss(m)){if(!m.dead)bossUpd(m,dt);return}
  if(m.dead){if(m.gone)return;m.respT-=dt;if(m.respT<=0){m.dead=false;m.hp=m.max;if(m.k==='n'){const f=randFree();m.x=m.hx=f.x;m.y=m.hy=f.y}else{m.x=m.hx;m.y=m.hy}}return}
  m.cd-=dt;m.hitT-=dt;m.anim-=dt;m.slowT=(m.slowT||0)-dt;m.vulnT=(m.vulnT||0)-dt;if(m.k==='c')return;
  const el=m.k==='e';let tg=tauntOf(m,(el?6:5)*M),bd=tg?dist(m,tg):(el?4:3)*M;
