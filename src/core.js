@@ -89,7 +89,7 @@ function st(p,k){return (p.st&&p.st[k])||0}
 const RANGED={rabbit:{r:6.5,sp:18,vs:.9,co:.95,k:0},octo:{r:5.5,sp:13,vs:.85,co:.95,k:1,aoe:1.1}};
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'?.9:1))}
 function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='rabbit'?8:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot)b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
-function atkDmg(p,mon){let m=(p.ch==='duck'?.85:1)+st(p,'atk')/100+(p.powT>0?.3:0);if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
+function atkDmg(p,mon){let m=((p.ch==='duck'?.85:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+(p.powT>0?.3:0);if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
 function atkCdOf(p){return Math.max(.55,1.2*(p.ch==='rabbit'?.8:1)*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){const rg=RANGED[p.ch];if(rg)return rg.r*M+st(p,'range')*M;return 1.5*M+R+st(p,'range')*M}
 function cdMul(p,ult){return 1-Math.min(40,st(p,'cd')+(ult?st(p,'ultcd'):0))/100}
@@ -293,7 +293,7 @@ function useItem(p,i){
 }
 
 /* ===== 성장 ===== */
-function addXp(p,n){n=Math.round(n*(1+st(p,'xp')/100)*(p.xpT>0?2:1));p.xp+=n;
+function addXp(p,n){n=Math.round(n*(1+st(p,'xp')/100)*(p.xpT>0?2:1)*(+LIVE.xp||1));p.xp+=n;
  while(p.lv<10&&p.xp>=TH[p.lv]){p.lv++;sparks(p.x,p.y,'#5fd3a0',14);ftxt(p.x,p.y-2.4*M,'레벨 업!','#5fd3a0',true);sfxFor(p,'lvl');
   if(st(p,'lvheal'))p.hp=maxHp(p);
   if(p.lv%2===0){if(p.cards)p.cardQ++;else genCards(p)}

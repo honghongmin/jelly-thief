@@ -26,7 +26,7 @@ function makeItem(type,g){
  if(g===4)it.sp=pick(SPECIALS);
  return it;
 }
-function rollItem(tab){const r=Math.random();let a=0,g=0;for(let i=0;i<5;i++){a+=tab[i];if(r<a){g=i;break}}return makeItem(pick(Object.keys(ITYPES)),g)}
+function rollItem(tab){tab=liveTab(tab);const r=Math.random();let a=0,g=0;for(let i=0;i<5;i++){a+=tab[i];if(r<a){g=i;break}}return makeItem(pick(Object.keys(ITYPES)),g)}
 function mainVal(it){return r1(MAINB[it.g]*(1+it.lv*.1))}
 function itemRaw(it){const o={},add=(k,v)=>o[k]=r1((o[k]||0)+v);const P=PART[ITYPES[it.t].p];add(P.main,mainVal(it));for(const k in ITYPES[it.t].sig)add(k,ITYPES[it.t].sig[k]);for(const[k,v]of it.o)add(k,v);if(it.sp)o[it.sp]=1;return o}
 function rawStats(items){const o={};for(const it of items){if(!it)continue;const r=itemRaw(it);for(const k in r)o[k]=r1((o[k]||0)+r[k])}return o}
@@ -69,7 +69,7 @@ async function accBoot(){
  if(!LANG){showScreen('langsel');return}
  showScreen('start');
 }
-function afterLogin(){cfg.em=ACC.em||'basic';cfg.ch=ACC.ch||'fox';cfg.mode=ACC.mode||'vs';cfg.diff=ACC.diff||'normal';optSync();NICK=ACC.name;myPub();menuRefresh();showScreen('menu');socialBoot();if(!ACC.tut)showTut(guideShow)}
+function afterLogin(){setTimeout(liveBoot,0);cfg.em=ACC.em||'basic';cfg.ch=ACC.ch||'fox';cfg.mode=ACC.mode||'vs';cfg.diff=ACC.diff||'normal';optSync();NICK=ACC.name;myPub();menuRefresh();showScreen('menu');socialBoot();if(!ACC.tut)showTut(guideShow)}
 $('stgo').addEventListener('click',()=>{
  const n=$('stname').value.trim().slice(0,8);if(n.length<2){$('stmsg').textContent='닉네임은 2~8글자로 정해 주세요';return}
  const uid=genUid();LS.set('jelly_uid',uid);ACC=newAcc(n);accSave(true);sfx('lvl');afterLogin();showCode(true);
@@ -236,7 +236,7 @@ function grantRewards(rows){
   if(it){const b=document.createElement('button');b.className='chestb';b.textContent='보상 상자 열기';
    b.addEventListener('click',()=>{const card=document.createElement('div');card.className='rwc';card.style.borderColor=IG[it.g].c;card.append(itemCell(it));const n=document.createElement('b');n.textContent=ITYPES[it.t].n;const s=document.createElement('small');s.textContent=`${IG[it.g].n} · 가방에 들어갔어요`;card.append(n,s);b.replaceWith(card);sfx('chest')},{once:true});box.append(b)}
   box.hidden=false;return}
- const rank=i+1,row=rows[i];let gold=150+(rank===1?300:rank<=3?150:0);gold=Math.round(gold*(1+(st(G.me,'gold')||0)/100));ACC.gold+=gold;
+ const rank=i+1,row=rows[i];let gold=150+(rank===1?300:rank<=3?150:0);gold=Math.round(gold*(1+(st(G.me,'gold')||0)/100)*(+LIVE.gold||1));ACC.gold+=gold;
  let it=null,ref=0;if(invList().length<INV_MAX){it=rollItem(DRAW.n.p);ACC.inv[it.id]=it}else{ref=200;ACC.gold+=ref}
  const R=ACC.rec;R.g++;if(rank===1)R.w++;R.best=Math.max(R.best,row[2]);R.steal+=row[4];R.kill+=row[3];
  const c=G.me.ch;R.ch[c]=R.ch[c]||[0,0];R.ch[c][0]++;if(rank===1)R.ch[c][1]++;

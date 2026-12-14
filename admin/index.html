@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>홍알 관리자</title>
+<style>
+:root{--bg:#1e1533;--card:#2d1f4d;--line:#4a3878;--gold:#ffc83a;--pink:#ff5d8f;--mint:#5fd3a0;--txt:#f2ecff;--sub:#b9a9e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px}
+header{position:sticky;top:0;z-index:5;background:#150e26;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+header b{font-size:18px;color:var(--gold)}
+header span{flex:1;font-size:13px;color:var(--sub);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{display:flex;gap:6px;padding:10px 14px;overflow-x:auto;background:#1a122d;position:sticky;top:46px;z-index:4}
+nav button{white-space:nowrap}
+main{padding:14px;max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+section{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:18px;color:var(--gold)}
+h3{margin:4px 0 0;font-size:15px;color:var(--sub);font-weight:600}
+button{font:inherit;border:0;border-radius:10px;padding:9px 14px;background:#4a3878;color:#fff;cursor:pointer}
+button.p{background:var(--pink)}button.g{background:var(--gold);color:#3a2400}button.m{background:var(--mint);color:#0c2a1c}
+button.on{outline:2px solid var(--gold)}
+button:disabled{opacity:.5}
+input,select,textarea{font:inherit;background:#150e26;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+textarea{width:100%;min-height:80px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.stat{background:#150e26;border-radius:12px;padding:12px}
+.stat small{color:var(--sub);display:block}.stat b{font-size:26px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--sub);font-weight:600}
+tr.u{cursor:pointer}tr.u:hover{background:#3a2a62}
+.ban{color:var(--pink)}
+.msg{color:var(--mint);min-height:20px}
+.err{color:var(--pink)}
+#gate{max-width:420px;margin:60px auto;text-align:center;display:flex;flex-direction:column;gap:14px;padding:0 16px}
+.lbl{font-size:13px;color:var(--sub)}
+.f{display:flex;flex-direction:column;gap:4px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv span:nth-child(odd){color:var(--sub)}
+</style>
+</head>
+<body>
+<header><b>🛠 홍알 관리자</b><span id="who"></span><button id="out" class="hide">로그아웃</button></header>
+<div id="gate">
+  <p style="font-size:20px;margin:0">관리자만 들어올 수 있어요</p>
+  <p class="lbl" id="gmsg">관리자 구글 계정으로 로그인해 주세요.</p>
+  <button class="g" id="login">구글로 로그인</button>
+</div>
+<div id="app" class="hide">
+<nav><button data-t="dash" class="on">현황</button><button data-t="users">유저 관리</button><button data-t="mail">공지·우편</button><button data-t="live">이벤트·밸런스</button></nav>
+<main>
+<section id="t-dash">
+  <div class="row"><h2 style="flex:1">현황</h2><button id="dref">새로고침</button></div>
+  <div class="grid" id="stats"></div>
+  <h3>열린 방</h3>
+  <table><thead><tr><th>방 코드</th><th>방장</th><th>모드</th><th>인원</th><th>상태</th><th></th></tr></thead><tbody id="rooms"></tbody></table>
+</section>
+
+<section id="t-users" class="hide">
+  <h2>유저 관리</h2>
+  <div class="row"><input id="q" placeholder="닉네임 또는 계정 코드" style="flex:1"><button id="qgo" class="g">검색</button><button id="qall">전체 보기</button></div>
+  <div class="lbl" id="ucount"></div>
+  <table><thead><tr><th>닉네임</th><th>코드</th><th>골드</th><th>장비</th><th>최근 접속</th></tr></thead><tbody id="ulist"></tbody></table>
+  <div id="udet" class="hide" style="display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--line);padding-top:12px">
+    <h2 id="uname"></h2>
+    <div class="kv" id="uinfo"></div>
+    <h3>골드·방지권 지급 / 회수 (빼려면 - 숫자)</h3>
+    <div class="row"><input id="ugold" type="number" placeholder="골드 (예: 1000, -500)" style="width:180px"><input id="uprot" type="number" placeholder="방지권" style="width:110px"><button id="ugive" class="m">보내기</button></div>
+    <h3>장비 지급</h3>
+    <div class="row"><select id="uitem"></select><select id="ugrade"></select><input id="ucnt" type="number" value="1" min="1" max="10" style="width:70px"><button id="uitemgo" class="m">보내기</button></div>
+    <h3>메시지 (선물과 같이 보여요)</h3>
+    <input id="umsg" placeholder="운영자 선물이 도착했어요">
+    <h3>닉네임 강제 변경</h3>
+    <div class="row"><input id="unick" maxlength="8" placeholder="새 닉네임 (2~8글자)"><button id="unickgo">변경</button></div>
+    <h3>이용 정지</h3>
+    <div class="row"><input id="ubanwhy" placeholder="정지 사유" style="flex:1"><button id="uban" class="p">정지</button><button id="uunban">정지 풀기</button></div>
+    <div class="msg" id="umsgout"></div>
+  </div>
+</section>
+
+<section id="t-mail" class="hide">
+  <h2>공지</h2>
+  <div class="f"><span class="lbl">제목</span><input id="ntitle" placeholder="공지"></div>
+  <div class="f"><span class="lbl">내용 (게임을 켜면 한 번 팝업으로 떠요)</span><textarea id="ntext"></textarea></div>
+  <div class="row"><button id="nsave" class="g">공지 올리기</button><button id="nclear">공지 내리기</button></div>
+  <div class="msg" id="nmsg"></div>
+  <h2 style="margin-top:10px">전체 우편</h2>
+  <p class="lbl" style="margin:0">모든 유저가 게임을 켤 때 한 번씩 받아요 (보낸 뒤에 만든 계정은 받지 않아요).</p>
+  <div class="row"><input id="agold" type="number" placeholder="골드" style="width:120px"><input id="aprot" type="number" placeholder="방지권" style="width:100px"><select id="aitem"><option value="">장비 없음</option></select><select id="agrade"></select></div>
+  <input id="amsg" placeholder="메시지 (예: 오픈 기념 선물이에요!)">
+  <button id="asend" class="m">전체에게 보내기</button>
+  <div class="msg" id="amsgout"></div>
+  <h3>보낸 전체 우편</h3>
+  <table><thead><tr><th>보낸 날</th><th>내용</th><th></th></tr></thead><tbody id="alist"></tbody></table>
+</section>
+
+<section id="t-live" class="hide">
+  <h2>이벤트·밸런스 (배포 없이 바로 적용)</h2>
+  <div class="grid">
+    <div class="f"><span class="lbl">골드 보상 배율</span><input id="lgold" type="number" step="0.1" min="0.5" max="5"></div>
+    <div class="f"><span class="lbl">경험치 배율</span><input id="lxp" type="number" step="0.1" min="0.5" max="3"></div>
+    <div class="f"><span class="lbl">뽑기 에픽 이상 확률 증가 (0=없음, 1=2배)</span><input id="ldraw" type="number" step="0.1" min="0" max="3"></div>
+  </div>
+  <h3>직업별 공격력 배율 (1 = 그대로)</h3>
+  <div class="grid" id="ldmg"></div>
+  <div class="f"><span class="lbl">메뉴에 띄울 이벤트 문구 (비우면 안 보임)</span><input id="lmsg" placeholder="예: 주말 골드 2배 이벤트!"></div>
+  <div class="row"><button id="lsave" class="g">적용하기</button><button id="lreset">기본값으로</button></div>
+  <div class="msg" id="lmsgout"></div>
+</section>
+</main>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){
+const ADMIN='guguoil2@naver.com';
+const IT={"hammer":["w","젤리 망치"],"pan":["w","프라이팬"],"fish":["w","생선 검"],"toy":["w","뿅망치"],"candy":["w","사탕 지팡이"],"beanie":["h","털모자"],"capb":["h","야구모자"],"wizard":["h","마법사 모자"],"crown":["h","왕관"],"helmet":["h","헬멧"],"vest":["a","조끼"],"hoodie":["a","후드티"],"plate":["a","판금 갑옷"],"cape":["a","망토"],"life":["a","구명조끼"],"mitten":["g","벙어리장갑"],"boxing":["g","권투장갑"],"spiky":["g","가시장갑"],"rubber":["g","고무장갑"],"sneaker":["s","운동화"],"boots":["s","장화"],"wing":["s","날개 신발"],"roller":["s","롤러스케이트"]};
+const GR=['일반','레어','에픽','유니크','레전드'];
+const CH={fox:'도적',turtle:'기사',rabbit:'레인저',pig:'야만전사',octo:'마법사',duck:'힐러'};
+const $=id=>document.getElementById(id);
+firebase.initializeApp({apiKey:"AIzaSyAc5jGj-q_uJxJgrnA4R2tLhFNxK_Xyy68",authDomain:"jelly-thief.firebaseapp.com",databaseURL:"https://jelly-thief-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"jelly-thief",appId:"1:183247009150:web:5e22ef6fccd3e483a1ef2f"});
+const auth=firebase.auth(),db=firebase.database();
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=t=>{if(!t)return'-';const s=(Date.now()-t)/1000;if(s<60)return'방금';if(s<3600)return Math.floor(s/60)+'분 전';if(s<86400)return Math.floor(s/3600)+'시간 전';return Math.floor(s/86400)+'일 전'};
+const day=t=>t?new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'-';
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function fillItems(sel,empty){for(const k in IT){const o=document.createElement('option');o.value=k;o.textContent=IT[k][1];sel.append(o)}}
+function fillGrades(sel){GR.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;sel.append(o)})}
+fillItems($('uitem'));fillItems($('aitem'));fillGrades($('ugrade'));fillGrades($('agrade'));
+for(const k in CH){const d=document.createElement('div');d.className='f';d.innerHTML=`<span class="lbl">${CH[k]}</span><input data-ch="${k}" type="number" step="0.05" min="0.5" max="2">`;$('ldmg').append(d)}
+
+$('login').onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});auth.signInWithPopup(p).catch(e=>{$('gmsg').textContent='로그인 실패: '+e.message;$('gmsg').className='err'})};
+$('out').onclick=()=>auth.signOut();
+auth.onAuthStateChanged(u=>{
+ const ok=u&&!u.isAnonymous&&u.email&&u.email.toLowerCase()===ADMIN;
+ $('who').textContent=u&&!u.isAnonymous?(u.email||'')+(ok?'':' (관리자 아님)'):'';$('out').classList.toggle('hide',!u||u.isAnonymous);
+ $('gate').classList.toggle('hide',!!ok);$('app').classList.toggle('hide',!ok);
+ if(u&&!u.isAnonymous&&!ok){$('gmsg').textContent='이 계정은 관리자가 아니에요.';$('gmsg').className='err'}
+ if(ok){loadDash();loadLive();loadMail()}
+});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));for(const t of['dash','users','mail','live'])$('t-'+t).classList.toggle('hide',t!==b.dataset.t);if(b.dataset.t==='users'&&!USERS)loadUsers()});
+
+/* ---- 현황 ---- */
+let USERS=null;
+async function getUsers(){const v=(await db.ref('users').once('value')).val()||{};const acc=[],pres={};for(const k in v){if(/^[A-Z0-9]{10}$/.test(k)&&v[k]&&v[k].name)acc.push(Object.assign({code:k},v[k]));else if(k.startsWith('P_'))pres[k.slice(2)]=v[k]}return{acc,pres}}
+async function loadDash(){
+ $('stats').innerHTML='<div class="lbl">불러오는 중…</div>';
+ try{
+  const [{acc,pres},lobby,bans]=await Promise.all([getUsers(),db.ref('lobby').once('value').then(s=>s.val()||{}),db.ref('bans').once('value').then(s=>s.val()||{})]);
+  USERS=acc;USERS.pres=pres;
+  const now=Date.now(),D=86400000;
+  const online=Object.values(pres).filter(p=>p&&p.on&&(!p.at||now-p.at<15*60000)).length;
+  const rooms=Object.entries(lobby);
+  const st=[['전체 계정',acc.length],['지금 접속',online],['오늘 접속',acc.filter(a=>now-(a.u||0)<D).length],['이번 주 신규',acc.filter(a=>now-(a.created||0)<7*D).length],['열린 방',rooms.length],['게임 중인 방',rooms.filter(([k,r])=>r&&r.st==='play').length],['정지 계정',Object.keys(bans).length],['총 골드',acc.reduce((s,a)=>s+(a.gold||0),0).toLocaleString()]];
+  $('stats').innerHTML=st.map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('');
+  $('rooms').innerHTML=rooms.length?rooms.map(([k,r])=>`<tr><td>${esc(k)}</td><td>${esc(r.host)}</td><td>${r.mode==='coop'?'협동':'대결'}</td><td>${r.cnt||1}/${r.n||'-'}</td><td>${r.st==='play'?'게임 중':'대기'}</td><td><button data-close="${esc(k)}">닫기</button></td></tr>`).join(''):'<tr><td colspan="6" class="lbl">열린 방이 없어요</td></tr>';
+  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=async()=>{if(!confirm(`${b.dataset.close} 방을 닫을까요?`))return;const c=b.dataset.close;await db.ref('rooms/'+c+'/meta').update({status:'closed'});await db.ref('lobby/'+c).remove();loadDash()});
+ }catch(e){$('stats').innerHTML=`<div class="err">불러오기 실패: ${esc(e.message)}</div>`}
+}
+$('dref').onclick=loadDash;
+
+/* ---- 유저 ---- */
+let BANS={},CUR=null;
+async function loadUsers(){$('ucount').textContent='불러오는 중…';try{const r=await getUsers();USERS=r.acc;USERS.pres=r.pres;BANS=(await db.ref('bans').once('value')).val()||{};showUsers('')}catch(e){$('ucount').textContent='불러오기 실패: '+e.message}}
+function showUsers(q){
+ q=q.trim().toUpperCase().replace(/-/g,'');
+ const list=USERS.filter(a=>!q||a.code.includes(q)||String(a.name).toUpperCase().includes(q)).sort((a,b)=>(b.u||0)-(a.u||0));
+ $('ucount').textContent=`${list.length}명`;
+ $('ulist').innerHTML=list.slice(0,200).map(a=>`<tr class="u" data-c="${a.code}"><td class="${BANS[a.code]?'ban':''}">${esc(a.name)}${BANS[a.code]?' (정지)':''}</td><td>${a.code.slice(0,5)}…</td><td>${(a.gold||0).toLocaleString()}</td><td>${Object.keys(a.inv||{}).length}</td><td>${ago(a.u)}</td></tr>`).join('');
+ document.querySelectorAll('tr.u').forEach(tr=>tr.onclick=()=>openUser(tr.dataset.c));
+}
+$('qgo').onclick=()=>{if(!USERS)loadUsers().then(()=>showUsers($('q').value));else showUsers($('q').value)};
+$('q').onkeydown=e=>{if(e.key==='Enter')$('qgo').click()};
+$('qall').onclick=()=>{$('q').value='';loadUsers()};
+function openUser(code){
+ const a=USERS.find(x=>x.code===code);if(!a)return;CUR=a;$('udet').classList.remove('hide');$('uname').textContent=a.name;$('umsgout').textContent='';
+ const R=a.rec||{},eq=a.eq||{},inv=a.inv||{};
+ const gear=Object.values(eq).map(id=>inv[id]).filter(Boolean).map(it=>`${GR[it.g]} ${IT[it.t]?IT[it.t][1]:it.t}${it.lv?' +'+it.lv:''}`).join(', ')||'-';
+ const rows=[['계정 코드',code.slice(0,5)+'-'+code.slice(5)],['친구 코드',a.pub||'-'],['골드',(a.gold||0).toLocaleString()],['방지권',a.prot||0],['장비 수',Object.keys(inv).length],['착용 장비',gear],['주 캐릭터',CH[a.ch]||a.ch||'-'],['경기·승리',`${R.g||0}판 · ${R.w||0}승`],['가입',day(a.created)],['최근 접속',ago(a.u)],['상태',BANS[code]?`정지 (${BANS[code].why||'사유 없음'})`:'정상']];
+ $('uinfo').innerHTML=rows.map(([k,v])=>`<span>${k}</span><span>${esc(v)}</span>`).join('');
+ $('udet').scrollIntoView({behavior:'smooth'});
+}
+async function sendMail(code,m){m.at=Date.now();m.msg=m.msg||$('umsg').value.trim()||'운영자 선물이 도착했어요';await db.ref(`mail/${code}/${nid()}`).set(m)}
+const uout=(t,err)=>{$('umsgout').textContent=t;$('umsgout').className=err?'err':'msg'};
+$('ugive').onclick=async()=>{if(!CUR)return;const g=Math.round(+$('ugold').value||0),p=Math.round(+$('uprot').value||0);if(!g&&!p)return uout('골드나 방지권을 입력해 주세요',1);if(!confirm(`${CUR.name}에게 골드 ${g}, 방지권 ${p}을(를) 보낼까요?`))return;try{await sendMail(CUR.code,{gold:g||null,prot:p||null});uout('보냈어요. 다음에 게임을 켜면 받아요.');$('ugold').value=$('uprot').value=''}catch(e){uout('실패: '+e.message,1)}};
+$('uitemgo').onclick=async()=>{if(!CUR)return;const n=Math.max(1,Math.min(10,+$('ucnt').value||1)),t=$('uitem').value,g=+$('ugrade').value;if(!confirm(`${CUR.name}에게 ${GR[g]} ${IT[t][1]} ${n}개를 보낼까요?`))return;try{await sendMail(CUR.code,{items:Array.from({length:n},()=>({t,g}))});uout('보냈어요.')}catch(e){uout('실패: '+e.message,1)}};
+$('unickgo').onclick=async()=>{if(!CUR)return;const n=$('unick').value.trim();if(n.length<2||n.length>8)return uout('닉네임은 2~8글자',1);if(!confirm(`'${CUR.name}' → '${n}' 으로 바꿀까요?`))return;try{await sendMail(CUR.code,{name:n,msg:'운영자가 닉네임을 바꿨어요'});uout('보냈어요. 다음 접속 때 바뀌어요.')}catch(e){uout('실패: '+e.message,1)}};
+$('uban').onclick=async()=>{if(!CUR)return;if(!confirm(`${CUR.name} 계정을 정지할까요?`))return;try{await db.ref('bans/'+CUR.code).set({why:$('ubanwhy').value.trim()||'',at:Date.now(),name:CUR.name});BANS[CUR.code]=1;uout('정지했어요.');openUser(CUR.code)}catch(e){uout('실패: '+e.message,1)}};
+$('uunban').onclick=async()=>{if(!CUR)return;try{await db.ref('bans/'+CUR.code).remove();delete BANS[CUR.code];uout('정지를 풀었어요.');openUser(CUR.code)}catch(e){uout('실패: '+e.message,1)}};
+
+/* ---- 공지·우편 ---- */
+async function loadMail(){
+ const n=(await db.ref('config/notice').once('value')).val();$('ntitle').value=n&&n.title||'';$('ntext').value=n&&n.text||'';
+ const a=(await db.ref('mail/_all').once('value')).val()||{};
+ const ls=Object.entries(a).sort((x,y)=>(y[1].at||0)-(x[1].at||0));
+ $('alist').innerHTML=ls.length?ls.map(([k,m])=>`<tr><td>${day(m.at)}</td><td>${esc([m.gold?'골드 '+m.gold:'',m.prot?'방지권 '+m.prot:'',m.items?m.items.map(x=>GR[x.g]+' '+(IT[x.t]?IT[x.t][1]:x.t)).join(','):'',m.msg].filter(Boolean).join(' · '))}</td><td><button data-del="${k}">삭제</button></td></tr>`).join(''):'<tr><td colspan="3" class="lbl">없어요</td></tr>';
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('이 우편을 지울까요? (아직 안 받은 유저는 못 받아요)'))return;await db.ref('mail/_all/'+b.dataset.del).remove();loadMail()});
+}
+$('nsave').onclick=async()=>{const t=$('ntext').value.trim();if(!t)return;try{await db.ref('config/notice').set({title:$('ntitle').value.trim()||'공지',text:t,at:Date.now()});$('nmsg').textContent='공지를 올렸어요.'}catch(e){$('nmsg').textContent='실패: '+e.message}};
+$('nclear').onclick=async()=>{await db.ref('config/notice').remove();$('ntext').value='';$('nmsg').textContent='공지를 내렸어요.'};
+$('asend').onclick=async()=>{const g=Math.round(+$('agold').value||0),p=Math.round(+$('aprot').value||0),t=$('aitem').value,gr=+$('agrade').value;if(!g&&!p&&!t){$('amsgout').textContent='보낼 것을 정해 주세요';return}
+ if(!confirm('모든 유저에게 보낼까요?'))return;
+ try{await db.ref('mail/_all/'+nid()).set({gold:g||null,prot:p||null,items:t?[{t,g:gr}]:null,msg:$('amsg').value.trim()||'운영자 선물이 도착했어요',at:Date.now()});$('amsgout').textContent='보냈어요.';loadMail()}catch(e){$('amsgout').textContent='실패: '+e.message}};
+
+/* ---- 이벤트·밸런스 ---- */
+async function loadLive(){const v=(await db.ref('config/live').once('value')).val()||{};$('lgold').value=v.gold||1;$('lxp').value=v.xp||1;$('ldraw').value=v.draw||0;$('lmsg').value=v.msg||'';document.querySelectorAll('#ldmg input').forEach(i=>i.value=(v.dmg&&v.dmg[i.dataset.ch])||1)}
+$('lsave').onclick=async()=>{const cl=(x,a,b,d)=>{x=+x;return isFinite(x)&&x>0?Math.min(b,Math.max(a,x)):d};const dmg={};document.querySelectorAll('#ldmg input').forEach(i=>{const v=cl(i.value,.5,2,1);if(v!==1)dmg[i.dataset.ch]=v});
+ const v={gold:cl($('lgold').value,.5,5,1),xp:cl($('lxp').value,.5,3,1),draw:Math.min(3,Math.max(0,+$('ldraw').value||0)),dmg,msg:$('lmsg').value.trim().slice(0,40)};
+ try{await db.ref('config/live').set(v);$('lmsgout').textContent='적용했어요. 게임 중인 사람도 바로 반영돼요.';loadLive()}catch(e){$('lmsgout').textContent='실패: '+e.message}};
+$('lreset').onclick=async()=>{if(!confirm('모두 기본값으로 되돌릴까요?'))return;await db.ref('config/live').remove();loadLive();$('lmsgout').textContent='기본값으로 돌렸어요.'};
+})();
+</script>
+</body>
+</html>

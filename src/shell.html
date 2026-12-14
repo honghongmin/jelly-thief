@@ -269,6 +269,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 .tb{position:relative;width:48px;height:48px;border-radius:50%;background:rgba(30,20,55,.72);font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.25)}
 .tb .bdg,#mfrb{position:absolute;top:-4px;right:-4px;background:var(--berry);border-radius:999px;font-size:12px;min-width:20px;padding:0 5px}
 #mlogo{width:min(78vw,360px)}
+#mevent{background:linear-gradient(#ff8fb4,#ff4f86);color:#fff;border:3px solid #ffd6e4;border-radius:999px;padding:6px 16px;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.25);margin-top:-6px;max-width:90%;text-align:center}
 #mhero>*,#menu>*{flex-shrink:0}
 @media (orientation:landscape) and (max-height:500px){#mlogo{width:min(40vw,240px)}#mside{top:56%}#mbig{width:min(60vw,380px)}}
 #mside{position:absolute;right:10px;top:52%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
@@ -332,6 +333,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <div id="mtop"><button id="mme"><img id="mmeimg" alt=""><span class="mmt"><b id="mname">나</b><span id="mgold">골드 0</span></span></button>
    <div id="mtr"><button id="mfr" class="tb" aria-label="친구">👫<span id="mfrb" hidden>0</span></button><button id="mms" class="tb" aria-label="미션">📋<span id="mmsb" class="bdg" hidden>0</span></button><button id="mset" class="tb" aria-label="설정">⚙️</button></div></div>
   <img class="logo" id="mlogo" src="assets/logo.png" alt="홍알 HONG-R">
+  <div id="mevent" hidden></div>
   <div id="mside"><button id="mbag"><i>🎒</i>가방</button><button id="mshop"><i>🛒</i>상점</button><button id="mrec"><i>🏆</i>기록</button><button id="mtut"><i>❓</i>방법</button></div>
   <div id="mbig"><button id="bsolo">▶ 혼자 하기<small>봇이랑 연습</small></button><button id="bmulti">친구랑 하기<small>방 목록 · 방 만들기</small></button></div>
  </div>
@@ -523,6 +525,9 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
 </div></div>
+<div id="ndlg" class="dlg" hidden style="z-index:47"><div class="dbox" style="max-width:380px;display:flex;flex-direction:column;gap:10px"><p id="ntitle" style="font-size:22px;margin:0;text-align:center;color:#c8264f">공지</p><p id="ntxt" style="white-space:pre-wrap;margin:0;color:var(--ink);font-size:16px;line-height:1.5"></p><button class="go gold" id="nok">확인</button></div></div>
+<div id="mdlg" class="dlg" hidden style="z-index:47"><div class="dbox" style="max-width:360px;display:flex;flex-direction:column;gap:10px;text-align:center"><p style="font-size:24px;margin:0;color:#c8264f">📮 우편 도착</p><p id="mtxt" style="margin:0;color:var(--ink);font-size:16px"></p><p id="mgot" style="margin:0;color:#7a3d00;font-size:17px"></p><button class="go gold" id="mok">받기</button></div></div>
+<div id="bandlg" class="dlg" hidden style="z-index:60"><div class="dbox" style="max-width:340px;text-align:center"><p style="font-size:24px;margin:0;color:#c8264f">이용이 정지된 계정이에요</p><p id="banmsg" style="color:var(--ink)"></p></div></div>
 <div id="codedlg" class="dlg" hidden style="z-index:50"><div class="dbox"><p style="font-size:22px;margin:0;text-align:center;color:#c8264f">내 계정 코드</p><div id="cdcode" style="font-size:30px;letter-spacing:3px;text-align:center;color:#2b1d14"></div><p id="cdmsg" style="margin:0;color:#4a3a2c;text-align:center;line-height:1.5"></p><p class="small" style="margin:0;text-align:center;color:#9a8a7a">코드는 다른 사람에게 알려 주지 마세요 · 내 정보에서 다시 볼 수 있어요</p><div class="row"><button class="go gold" id="cdcopy">복사</button><button class="go mint" id="cdok">저장했어요</button></div><button class="sm" id="cdlater" style="background:#eee2d0;color:#5b4a3c">나중에</button></div></div>
 <div id="coach" hidden><p id="coacht"></p><div class="row"><button class="sm" id="coachskip" style="background:#eee2d0;color:#5b4a3c">안내 그만 보기</button><button class="go" id="coachb" hidden></button></div></div>
 <div id="tut" class="dlg" hidden><div class="dbox" id="tutbox"><img id="tuti" alt=""><h3 id="tutt"></h3><p id="tutd"></p><span id="tutn"></span><div class="row"><button class="sm" id="tutskip" style="color:#5b4a3c;background:#eee2d0">건너뛰기</button><button class="go" id="tutnext">다음</button></div></div></div>

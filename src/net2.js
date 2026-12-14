@@ -149,7 +149,7 @@ function netReady(){
  if(Net.db)return Promise.resolve();
  if(window.__FAKE_NET){Net.db=window.__FAKE_NET;return Promise.resolve()}
  const c=getFb();if(!c)return Promise.reject(new Error('nocfg'));
- if(!netP)netP=loadScript(FBV+'firebase-app-compat.js').then(()=>loadScript(FBV+'firebase-database-compat.js')).then(()=>{if(!firebase.apps.length)firebase.initializeApp(c);Net.db=firebase.database()});
+ if(!netP)netP=loadScript(FBV+'firebase-app-compat.js').then(()=>Promise.all([loadScript(FBV+'firebase-database-compat.js'),loadScript(FBV+'firebase-auth-compat.js').catch(()=>{})])).then(()=>{if(!firebase.apps.length)firebase.initializeApp(c);Net.db=firebase.database();if(!firebase.auth)return;const a=firebase.auth();if(a.currentUser)return;return Promise.race([new Promise(r=>{const u=a.onAuthStateChanged(x=>{if(x){u();r()}})}).then(()=>{}),a.signInAnonymously().then(()=>{}),new Promise(r=>setTimeout(r,5000))]).catch(e=>console.warn('auth',e))});
  return netP.catch(e=>{netP=null;throw e});
 }
 function shareLink(code){return location.origin+location.pathname+(code?'#r='+code:'')}

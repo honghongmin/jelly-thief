@@ -1,5 +1,5 @@
 import subprocess
-order=['i18n.js','core.js','models.js','chars.js','items.js','social.js','coop.js','snd.js','r3d.js','net2.js','ui.js']
+order=['i18n.js','core.js','models.js','chars.js','live.js','items.js','social.js','coop.js','snd.js','r3d.js','net2.js','ui.js']
 js='\n'.join(open(f,encoding='utf-8').read() for f in order)
 js='{\n'+js+'\n}'
 open('/tmp/all.js','w',encoding='utf-8').write(js)
