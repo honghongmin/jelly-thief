@@ -109,7 +109,7 @@ $('meback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
 let bagFilter='all',bagSort='g',sellMode=false,sellSel=new Set(),detId=null,synMode=false,synSel=[];
 function itemCell(it,opts={}){
  const b=document.createElement('button');b.className='cell';b.style.setProperty('--gc',IG[it.g].c);
- const src=iconOf(it.t,it.g);if(src){const im=document.createElement('img');im.src=src;im.alt='';b.append(im)}else{const sp=document.createElement('span');sp.className='ab';sp.textContent=ITYPES[it.t].n.slice(0,2);b.append(sp)}
+ const src=iconOf(it.t,it.g);if(src){const im=document.createElement('img');im.src=src;im.alt='';b.append(im)}else{const sp=document.createElement('span');sp.className='ab';sp.textContent=LANG==='en'?tr(ITYPES[it.t].n).split(' ')[0].slice(0,6):ITYPES[it.t].n.slice(0,2);b.append(sp)}
  {const pt=document.createElement('i');pt.className='pt';pt.textContent=PART_EMO[ITYPES[it.t].p];pt.title=PART[ITYPES[it.t].p].n;b.append(pt)}
  if(it.lv){const l=document.createElement('i');l.className='lv';l.textContent='+'+it.lv;b.append(l)}
  if(opts.eq){const e=document.createElement('i');e.className='eqm';e.textContent='E';b.append(e)}
