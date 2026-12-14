@@ -205,6 +205,8 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #joy{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.45);transform:translate(-50%,-50%)}
 #joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.85)}
 #btns{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:180px;height:190px}
+.kk{display:none}body.pc .kk{display:block;position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:10px;line-height:1;padding:2px 5px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;font-family:system-ui,sans-serif;font-weight:700;pointer-events:none}body.pc #bAb .kk{position:static;transform:none;margin-top:2px;font-size:9px;padding:1px 4px}body.pc .card{position:relative}body.pc .card .kk{top:auto;bottom:6px;font-size:12px}
+#pchint{display:none}body.pc #pchint{display:block;position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));font-size:12px;line-height:1.5;color:rgba(255,255,255,.85);background:rgba(30,16,56,.6);padding:6px 10px;border-radius:10px;pointer-events:none;font-family:system-ui,sans-serif}
 .rb{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.1;box-shadow:0 4px 0 rgba(0,0,0,.3);overflow:hidden}
 .rb .cd{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:20px}
 .rb.off{filter:grayscale(.85);opacity:.6}
@@ -541,12 +543,13 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <div id="joy" hidden><i></i></div>
   <div id="items" hidden><button class="it empty" id="i0">빈칸</button><button class="it empty" id="i1">빈칸</button></div>
   <div id="btns">
-    <button class="rb" id="bAtk">공격</button>
-    <button class="rb" id="bAb"><span id="abn">능력</span><span id="abl" style="font-size:11px">Lv1</span><span class="cd" id="abcd" hidden></span></button>
-    <button class="rb off" id="bBank"><span>🏦 보관</span><span id="bankl" style="font-size:11px"></span></button>
+    <button class="rb" id="bAtk">공격<span class="kk">Space</span></button>
+    <button class="rb" id="bAb"><span id="abn">능력</span><span id="abl" style="font-size:11px">Lv1</span><span class="cd" id="abcd" hidden></span><span class="kk">K</span></button>
+    <button class="rb off" id="bBank"><span>🏦 보관</span><span id="bankl" style="font-size:11px"></span><span class="kk">E</span></button>
   </div>
   <button id="quit" hidden>나가기</button>
   <button id="hset" aria-label="설정">⚙️</button>
+  <div id="pchint">WASD·방향키 이동 · Space 공격 · K 스킬 · E 보관<br>Z X C 카드 선택 · Enter 채팅 · Esc 설정</div>
   <button id="emob" aria-label="채팅">💬</button>
   <div id="emop" hidden><div id="emoe"><button>😂</button><button>😡</button><button>👍</button><button>🫵</button></div><div id="chlist"></div></div>
 </div>
@@ -665,10 +668,10 @@ addEventListener('resize',resize);resize();
 
 /* ===== 캐릭터·스킬 ===== */
 const CHARS={
- fox:{name:'도적',role:'약탈',col:'#f5893a',ab:'연막',abCd:10,ult:'대도둑',desc:'때리면 젤리를 바로 훔쳐요'},
+ fox:{name:'도적',role:'약탈',col:'#f5893a',ab:'연막',abCd:8,ult:'대도둑',desc:'때리면 젤리를 바로 훔쳐요'},
  turtle:{name:'기사',role:'탱커',col:'#86d46e',ab:'방패 돌진',abCd:8,ult:'요새',desc:'정면 피해 20% 감소'},
- rabbit:{name:'레인저',role:'원거리',col:'#fff3e8',ab:'구르기 사격',abCd:6,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 이동속도 +8%'},
- pig:{name:'야만전사',role:'파이터',col:'#ffa6bb',ab:'돌격',abCd:9,ult:'폭식왕',desc:'돌격하며 큰 피해'},
+ rabbit:{name:'레인저',role:'원거리',col:'#fff3e8',ab:'구르기 사격',abCd:8,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 이동속도 +8%'},
+ pig:{name:'야만전사',role:'파이터',col:'#ffa6bb',ab:'돌격',abCd:8,ult:'폭식왕',desc:'돌격하며 큰 피해'},
  octo:{name:'마법사',role:'원거리 견제',col:'#c77dff',ab:'순간이동',abCd:8,ult:'소용돌이',desc:'마법 구슬로 범위 공격 (5.5m) · 체력 -10%'},
  duck:{name:'힐러',role:'회복',col:'#7dffb0',ab:'회복의 샘',abCd:12,ult:'',desc:'공격력 -15% · 회복의 샘으로 버팀 (협동에선 동료도 회복)'}
 };
@@ -2784,7 +2787,7 @@ function renderCards(){
   const g=document.createElement('span');g.className='g';g.style.background=gr.c;g.textContent=gr.n+(s.c?' · 전용':'');
   const n=document.createElement('b');n.textContent=s.n+(cur?` ${cur.lv+1}단계`:'');
   const d=document.createElement('small');d.textContent=s.d(CB*s.b*Math.max(gr.m,cur?GRADES[cur.g].m:0)*(cur?cur.lv+1:1));
-  b.append(g,n,d);if(cur){const u=document.createElement('span');u.className='lvup';u.textContent='겹치기 (최대 3단계)';b.append(u)}
+  b.append(g,n,d);{const kk=document.createElement('span');kk.className='kk';kk.textContent='ZXC'[i]||'';b.append(kk)}if(cur){const u=document.createElement('span');u.className='lvup';u.textContent='겹치기 (최대 3단계)';b.append(u)}
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('card',i)});box.append(b)});
  const t=document.createElement('div');t.id='ctime';t.append(document.createElement('i'));box.append(t);
 }
@@ -2887,8 +2890,9 @@ let chMode='';function chRender(){const md=G&&G.coop?'coop':'vs';if(chMode===md)
  for(const s of CHATS[md]){const b=document.createElement('button');b.textContent=s;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('q'+CHATF.indexOf(s));$('emop').hidden=true});l.append(b)}}
 $('quit').addEventListener('click',()=>{if(NET)leaveRoom('');else{running=false;bgmStop();menuRefresh();showScreen('menu')}});
 const keys={};
-addEventListener('keydown',e=>{if(!running)return;const k=e.key.toLowerCase();keys[k]=true;
- if(k===' '){inp.atk=true;e.preventDefault()}if(k==='k')act('ab');if(k==='e')act('bank');if(k==='1')act('i0');if(k==='2')act('i1');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.body.classList.add('pc');
+addEventListener('keydown',e=>{if(!running)return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;const k=e.key.toLowerCase();keys[k]=true;
+ if(k===' '){inp.atk=true;e.preventDefault()}if(k==='k')act('ab');if(k==='e')act('bank');if(k==='escape'){const d=$('setdlg');if(d&&!d.hidden)$('setclose')?.click();else $('hset')?.click()}if(k==='enter'&&typeof chRender==='function'){chRender();$('emop').hidden=!$('emop').hidden}
  const ci={z:0,x:1,c:2}[k];if(ci!==undefined)act('card',ci);updKeys()});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;if(k===' ')inp.atk=false;updKeys()});
 function updKeys(){inp.kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);inp.ky=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)}

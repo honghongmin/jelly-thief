@@ -29,7 +29,7 @@ function renderCards(){
   const g=document.createElement('span');g.className='g';g.style.background=gr.c;g.textContent=gr.n+(s.c?' · 전용':'');
   const n=document.createElement('b');n.textContent=s.n+(cur?` ${cur.lv+1}단계`:'');
   const d=document.createElement('small');d.textContent=s.d(CB*s.b*Math.max(gr.m,cur?GRADES[cur.g].m:0)*(cur?cur.lv+1:1));
-  b.append(g,n,d);if(cur){const u=document.createElement('span');u.className='lvup';u.textContent='겹치기 (최대 3단계)';b.append(u)}
+  b.append(g,n,d);{const kk=document.createElement('span');kk.className='kk';kk.textContent='ZXC'[i]||'';b.append(kk)}if(cur){const u=document.createElement('span');u.className='lvup';u.textContent='겹치기 (최대 3단계)';b.append(u)}
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('card',i)});box.append(b)});
  const t=document.createElement('div');t.id='ctime';t.append(document.createElement('i'));box.append(t);
 }
@@ -132,8 +132,9 @@ let chMode='';function chRender(){const md=G&&G.coop?'coop':'vs';if(chMode===md)
  for(const s of CHATS[md]){const b=document.createElement('button');b.textContent=s;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('q'+CHATF.indexOf(s));$('emop').hidden=true});l.append(b)}}
 $('quit').addEventListener('click',()=>{if(NET)leaveRoom('');else{running=false;bgmStop();menuRefresh();showScreen('menu')}});
 const keys={};
-addEventListener('keydown',e=>{if(!running)return;const k=e.key.toLowerCase();keys[k]=true;
- if(k===' '){inp.atk=true;e.preventDefault()}if(k==='k')act('ab');if(k==='e')act('bank');if(k==='1')act('i0');if(k==='2')act('i1');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.body.classList.add('pc');
+addEventListener('keydown',e=>{if(!running)return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;const k=e.key.toLowerCase();keys[k]=true;
+ if(k===' '){inp.atk=true;e.preventDefault()}if(k==='k')act('ab');if(k==='e')act('bank');if(k==='escape'){const d=$('setdlg');if(d&&!d.hidden)$('setclose')?.click();else $('hset')?.click()}if(k==='enter'&&typeof chRender==='function'){chRender();$('emop').hidden=!$('emop').hidden}
  const ci={z:0,x:1,c:2}[k];if(ci!==undefined)act('card',ci);updKeys()});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;if(k===' ')inp.atk=false;updKeys()});
 function updKeys(){inp.kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);inp.ky=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)}
