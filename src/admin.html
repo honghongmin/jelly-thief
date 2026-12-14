@@ -134,7 +134,8 @@ function fillGrades(sel){GR.forEach((n,i)=>{const o=document.createElement('opti
 fillItems($('uitem'));fillItems($('aitem'));fillGrades($('ugrade'));fillGrades($('agrade'));
 for(const k in CH){const d=document.createElement('div');d.className='f';d.innerHTML=`<span class="lbl">${CH[k]}</span><input data-ch="${k}" type="number" step="0.05" min="0.5" max="2">`;$('ldmg').append(d)}
 
-$('login').onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});auth.signInWithPopup(p).catch(e=>{$('gmsg').textContent='로그인 실패: '+e.message;$('gmsg').className='err'})};
+$('login').onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});auth.signInWithPopup(p).catch(e=>{if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(p);if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')return;$('gmsg').textContent='로그인 실패: '+e.message;$('gmsg').className='err'})};
+auth.getRedirectResult().catch(e=>{$('gmsg').textContent='로그인 실패: '+e.message;$('gmsg').className='err'});
 $('out').onclick=()=>auth.signOut();
 auth.onAuthStateChanged(u=>{
  const ok=u&&!u.isAnonymous&&u.email&&u.email.toLowerCase()===ADMIN;
