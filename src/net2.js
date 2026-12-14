@@ -36,7 +36,7 @@ function snap(){
   Mo:G.mons.map(m=>[m.k,r(m.x),r(m.y),r(Math.max(0,m.hp)),m.max,(m.dead?1:0)|(m.hitT>0?2:0)|(m.anim>0?4:0),r(m.hx),f1(m.air||0),m.mini?1:0,m.col||0,f1(m.airT||0)]),CO:G.coop?[G.phase,f1(G.wipeT||0),G.diff]:0,Mp:full?G.mapId:undefined,Va:full?G.vaults.map(v=>[r(v.x),r(v.y)]):undefined,W:(G.warns||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t),f1(w.T)]),
   Hl:G.heals.map(h=>[r(h.x),r(h.y),f1(h.t)]),Wl:(G.wells||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t)]),Sh:(G.shots||[]).map(s=>[r(s.x),r(s.y),r(s.vx),r(s.vy),s.k]),Bx:G.boxes.map(b=>b.on?1:0),
   Dc:G.decoys.map(q=>[r(q.x),r(q.y),Math.round(q.face*100)/100,q.owner.name]),
-  St:G.storm?[r(G.storm.x),r(G.storm.y),G.storm.r,G.storm.warn>0?1:0]:0,Bm:G.bombs.map(b=>[r(b.x),r(b.y),f1(b.t)]),Pw:G.players.filter(p=>p.powT>0||p.xpT>0).map(p=>[p.id,f1(p.powT),f1(p.xpT)]),L:G.leaderT>0?1:0,V:G.vaults.length,E:Object.fromEntries(G.players.filter(p=>p.remote&&p.rin&&p.rin.pt).map(p=>[p.pid,p.rin.pt])),ev:G.ev});
+  St:G.storm?[r(G.storm.x),r(G.storm.y),G.storm.r,G.storm.warn>0?1:0]:0,Bm:G.bombs.map(b=>[r(b.x),r(b.y),f1(b.t)]),Pw:G.players.filter(p=>p.powT>0||p.xpT>0).map(p=>[p.id,f1(p.powT),f1(p.xpT)]),L:G.leaderT>0?1:0,V:G.vaults.length,ev:G.ev});
 }
 function sendSnap(){if(!NET)return;Net.set(`rooms/${NET.code}/st`,snap());G.ev=[]}
 
@@ -45,7 +45,7 @@ function clientG(){return{t:0,dur:270,mult:1,players:[],jel:[],mons:[],decoys:[]
  boxes:BOXPOS.map(b=>({x:b[0]*M,y:b[1]*M,on:true})),vaults:[],storm:null,bombs:[],wells:[],shots:[],heals:[],leaderT:0,hudT:0,cam:{x:WW/2,y:WH/2},me:null}}
 function applySnap(str){
  if(!str||MODE!=='client'||!G)return;let s;try{s=JSON.parse(str)}catch(e){return}
- {const n0=performance.now();if(CL.snapAt){const di=n0-CL.snapAt;CL.iv=(CL.iv||110)*.8+Math.max(50,Math.min(400,di))*.2}CL.snapAt=n0;if(s.E&&s.E[PID]&&s.E[PID]!==CL.lastPt){CL.lastPt=s.E[PID];const rt=n0-CL.lastPt;if(rt>0&&rt<5000)CL.ping=CL.ping?CL.ping*.7+rt*.3:rt}}G.t=s.t;G.dur=s.d;G.leaderT=s.L?1:0;
+ {const n0=performance.now();if(CL.snapAt){const di=n0-CL.snapAt;CL.iv=(CL.iv||110)*.8+Math.max(50,Math.min(400,di))*.2}CL.snapAt=n0}G.t=s.t;G.dur=s.d;G.leaderT=s.L?1:0;
  if(s.V>=3&&G.vaults.length<3)G.vaults.push({x:20*M,y:4*M});
  const seen=new Set();
  for(const a of s.P||[]){
@@ -120,16 +120,16 @@ function clientTick(dt){
  for(const f of G.feed)f.t-=dt;const fl=G.feed.length;G.feed=G.feed.filter(f=>f.t>0);if(fl!==G.feed.length)G.feedDirty=true;
  if(me){let tx=me.x,ty=me.y;const hw=VW/2/S,hh=VH/2/S;tx=WW>2*hw?clamp(tx,hw-M,WW-hw+M):WW/2;ty=WH>2*hh?clamp(ty,hh-M,WH-hh+M):WH/2;G.cam.x+=(tx-G.cam.x)*Math.min(1,dt*8);G.cam.y+=(ty-G.cam.y)*Math.min(1,dt*8)}
  if(bannerT>0){bannerT-=dt;if(bannerT<=0)$('banner').style.opacity=0}
- {const pe=$('ping');if(pe){pe.hidden=!CL.ping;if(CL.ping){const v=Math.round(CL.ping);setTxt(pe,'핑 '+v+'ms');pe.style.color=v<150?'#7dff9a':v<300?'#ffd84a':'#ff6b6b'}}}
  if(CL.snapAt&&performance.now()-CL.snapAt>5000&&bannerT<=0)banner('방장 연결 기다리는 중…','방장 화면이 꺼져 있으면 멈춰요');
  sendInput(false);
 }
 function sendInput(force){
  if(!NET)return;const now=performance.now(),q=v=>Math.round(v*10)/10;
  let mx=inp.x+inp.kx,my=inp.y+inp.ky;const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
- const me=G&&G.me,o={g:CL.gid,x:q(mx),y:q(my),atk:inp.atk?1:0,a:CL.acts,c:CL.card};if(me&&CL.fz!==undefined){o.px=Math.round(me.x);o.py=Math.round(me.y);o.fz=CL.fz}const str=JSON.stringify(o);
- if(!force&&(now-CL.lastSend<50||(str===CL.lastIn&&now-CL.lastSend<1000)))return;
- o.pt=Math.round(now);CL.lastSend=now;CL.lastIn=str;Net.set(`rooms/${NET.code}/in/${PID}`,o);
+ const me=G&&G.me,o={g:CL.gid,x:q(mx),y:q(my),atk:inp.atk?1:0,a:CL.acts,c:CL.card};if(me&&CL.fz!==undefined){o.px=Math.round(me.x);o.py=Math.round(me.y);o.fz=CL.fz}if(!force&&now-CL.lastSend<80)return;
+ const L=CL.lastObj,full=force||!L||L.g!==o.g||now-(CL.fullAt||0)>3000,df={};if(!full)for(const k in o){if(JSON.stringify(o[k])!==JSON.stringify(L[k]))df[k]=o[k]}
+ if(!full&&!Object.keys(df).length)return;
+ CL.lastSend=now;CL.lastObj=JSON.parse(JSON.stringify(o));const path=`rooms/${NET.code}/in/${PID}`;if(full){CL.fullAt=now;Net.set(path,o)}else Net.update(path,df);
 }
 function mkClientLoop(lg){const f=ts=>{
  if(!running||G!==lg||MODE!=='client')return;
@@ -251,7 +251,7 @@ function startHost(){
 }
 function checkDrops(){for(const p of G.players)if(p.remote){const pl=NET.players[p.pid];if(!pl||pl.on===false){p.remote=false;p.bot=true;feed(`${p.name} 연결 끊김 · 봇이 대신 해요`)}}}
 function startClient(gid){
- MODE='client';G=clientG();Object.assign(CL,{acts:{},card:{s:0,i:0},picked:0,cardSig:0,lastSend:0,lastIn:'',gid,snapAt:0});
+ MODE='client';G=clientG();Object.assign(CL,{acts:{},card:{s:0,i:0},picked:0,cardSig:0,lastSend:0,lastIn:'',gid,snapAt:0,lastObj:null,fullAt:0,fz:undefined,iv:110});
  showScreen('hud');$('cards').hidden=true;G.feedDirty=true;running=true;last=performance.now();
  Net.get(`rooms/${NET.code}/st`).then(s=>{if(MODE==='client'&&s)applySnap(s)}).catch(()=>{});
  bgmStart();requestAnimationFrame(mkClientLoop(G));

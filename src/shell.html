@@ -226,7 +226,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #bossbar{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(8px,env(safe-area-inset-top)) + 44px);width:min(420px,70vw);text-align:center;font-size:15px}
 #bossbar b{font-weight:400;color:#c6ffb8;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 .bbar{position:relative;height:22px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden;border:2px solid #fff;margin-top:2px}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#5fd36e,#b6ff7a);width:100%;transition:width .15s}
-#bossbar small{font-size:12px}#ping{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 4px);font-size:12px;padding:2px 8px;border-radius:8px;background:rgba(0,0,0,.4);pointer-events:none;z-index:5}#bossp{position:absolute;left:0;right:0;top:0;bottom:0;font-size:14px;line-height:18px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000,0 0 3px #000,0 0 3px #000;white-space:nowrap}
+#bossbar small{font-size:12px}#bossp{position:absolute;left:0;right:0;top:0;bottom:0;font-size:14px;line-height:18px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000,0 0 3px #000,0 0 3px #000;white-space:nowrap}
 @media(max-width:560px){#bossbar{top:calc(max(8px,env(safe-area-inset-top)) + 150px);left:max(8px,env(safe-area-inset-left));transform:none;width:calc(100vw - 150px)}}
 @media (orientation:landscape) and (max-height:520px){#mm{top:max(8px,env(safe-area-inset-top));right:calc(max(8px,env(safe-area-inset-right)) + 142px);width:96px;height:72px}#party{top:calc(max(8px,env(safe-area-inset-top)) + 96px)}#bossbar{width:min(320px,40vw)}}
 #emob{position:absolute;right:calc(max(12px,env(safe-area-inset-right)) + 106px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 96px);width:44px;height:44px;border-radius:50%;background:rgba(45,27,78,.8);font-size:24px}
@@ -530,7 +530,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="lvrow"><span id="lv">Lv.1</span><div class="bar"><i id="xpb"></i></div></div>
     <div id="tlc">들고 있는 젤리 <b id="carryv">0</b><span>/100</span></div>
     <div><span id="bankl2">금고 점수</span> <b id="bankv">0</b></div>
-    <div id="lives" hidden></div><div id="ping" hidden></div>
+    <div id="lives" hidden></div>
     <div id="buffs" hidden style="color:#ffd166;font-size:13px"></div>
   </div>
   <canvas id="mm" width="240" height="180" aria-label="미니맵"></canvas>

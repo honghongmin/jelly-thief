@@ -27,7 +27,7 @@ async def main():
       return 'traj '+a.filter((_,i)=>i%15==0).map(Math.round).join(',')+' | x0 '+Math.round(a[0])+' xmax '+Math.round(Math.max(...a))+' frames '+a.length+' meBackSteps '+back+' meBigJumps '+bigback+' | other: avgStep '+avg.toFixed(2)+' sd '+sd.toFixed(2)+' spikes '+jump})()""")
     print(PAGE,LAG,r)
     hc=await H.evaluate("(()=>{const p=__t.G.players.find(q=>q.remote);return [Math.round(p.x),Math.round(p.y),p.fz||0]})()");cc=await C.evaluate("[Math.round(__t.G.me.x),Math.round(__t.G.me.y)]")
-    print('host sees',hc,'client',cc, 'pingtxt',await C.evaluate("(document.getElementById('ping')||{}).textContent"))
+    print('host sees',hc,'client',cc)
     print("FZ",await H.evaluate("JSON.stringify((window.__fzl||[]).slice(0,20))"));print('ERRS',errs[:3])
     await b.close()
 asyncio.run(main())
