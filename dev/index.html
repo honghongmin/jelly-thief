@@ -609,12 +609,12 @@ const P=[ // [정규식, 영어 ($1.. 자리)]
 [/^(\d+)개 획득$/,'Got $1'],[/^\+(\d+) 회복$/,'+$1 HP'],[/^(\d+)위$/,'#$1'],[/^\+(\d+) 훔침!$/,'+$1 stolen!'],[/^\+(\d+) 보관!$/,'+$1 banked!'],[/^\+(\d+)점 보관!$/,'+$1 points banked!'],
 [/^친구 코드 (.+)$/,'Friend code $1'],[/^(.+) 쓰러짐$/,'$1 is down'],[/^성공! \+(\d+)$/,'Success! +$1'],[/^ (\d+)단계$/,' Lv$1'],[/^(.+) (\d+)단계$/,'@1 Lv$2'],
 [/^이동속도 \+(.+)%$/,'Move speed +$1%'],[/^연막 은신 \+(.+)초$/,'Smoke stealth +$1s'],[/^흡입 범위 \+(.+)m$/,'Vacuum range +$1m'],[/^방 (.+)에 있어요$/,'In room $1'],[/^친구 (\d+)명$/,'$1 friends'],
-[/^촉수 사거리 \+(.+)m$/,'Tentacle range +$1m'],[/^질주 후 (.+)초 무적$/,'Invincible $1s after dash'],[/^공격 쿨타임 -(.+)%$/,'Attack cooldown -$1%'],[/^(.+) 등장!$/,'@1 drop!'],[/^(.+)의 방$/,'@1’s room'],
+[/^촉수 사거리 \+(.+)m$/,'Tentacle range +$1m'],[/^구르기 후 (.+)초 무적$/,'Invincible $1s after roll'],[/^공격 쿨타임 -(.+)%$/,'Attack cooldown -$1%'],[/^(.+) 등장!$/,'@1 drop!'],[/^(.+)의 방$/,'@1’s room'],
 [/^끌려온 적 (.+)초 둔화$/,'Pulled foe slowed $1s'],[/^바꿔치기 사거리 \+(.+)m$/,'Swap range +$1m'],[/^때릴 때마다 체력 \+(.+)$/,'+$1 HP per hit'],[/^젤리 먹을 때 체력 \+(.+)$/,'+$1 HP per jelly'],[/^초대받은 방 (.+)에 들어가는 중…$/,'Joining invited room $1…'],
 [/^바꾼 적 (.+)초 조작 반전$/,'Swapped foe’s controls reversed $1s'],[/^빈자리 (\d+)개는 봇이 채워요$/,'Bots fill $1 empty slots'],[/^강화하기 · (.+)골드$/,'Upgrade · $1 gold'],[/^최대 체력 \+(.+)$/,'Max HP +$1'],[/^같은 상대 다시 훔치기 -(.+)초$/,'Re-steal from same foe -$1s'],
 [/^(.+)에게 친구 신청을 보냈어요$/,'Friend request sent to $1'],[/^(.+) · 가방에 들어갔어요$/,'@1 · added to bag'],[/^훔치는 젤리 \+(.+)개$/,'Steal +$1 jelly'],[/^(.+)이\(가\) 황금 상자를 열었다!$/,'$1 opened the golden chest!'],
 [/^(.+)의 젤리 (\d+)개를 훔쳤어요!$/,'Stole $2 jelly from $1!'],[/^받은 피해 (.+)% 반사$/,'Reflect $1% of damage'],[/^(.+) ▸ (.+) 처치$/,'$1 ▸ KO’d $2'],[/^(.+) 연결 끊김 · 봇이 대신 해요$/,'$1 disconnected · a bot takes over'],[/^정면 피해 감소 \+(.+)%$/,'Front damage -$1% more'],
-[/^(.+)초 후 부활$/,'Respawn in $1s'],[/^젤리 줍는 범위 \+(.+)%$/,'Pickup range +$1%'],[/^질주로 부딪히면 (.+) 피해$/,'Dash hits deal $1 damage'],[/^몬스터 피해·경험치 \+(.+)%$/,'Monster damage & XP +$1%'],[/^(.+)에게 젤리 (\d+)개를 털렸어요!$/,'$1 stole $2 of your jelly!'],
+[/^(.+)초 후 부활$/,'Respawn in $1s'],[/^젤리 줍는 범위 \+(.+)%$/,'Pickup range +$1%'],[/^구르다 부딪히면 (.+) 피해$/,'Roll hits deal $1 damage'],[/^몬스터 피해·경험치 \+(.+)%$/,'Monster damage & XP +$1%'],[/^(.+)에게 젤리 (\d+)개를 털렸어요!$/,'$1 stole $2 of your jelly!'],
 [/^처치하면 3초간 이속 \+(.+)%$/,'+$1% speed for 3s after a KO'],[/^바꾼 자리에 가짜 젤리 (.+)개$/,'Leaves $1 fake jelly when swapping'],[/^(.+)와 친구가 됐어요!$/,'You and $1 are now friends!'],[/^금고 보관 시간 -(.+)초$/,'Banking time -$1s'],
 [/^(\d+)명 \/ (\d+)명$/,'$1 / $2 players'],[/^체력 40% 이하 공격력 \+(.+)%$/,'+$1% attack below 40% HP'],[/^때린 상대가 젤리 \+(.+)개 더 흘림$/,'Hit foes drop +$1 jelly'],[/^가방 (.+)$/,'Bag $1'],[/^(\d+)개 선택 · (.+)골드$/,'$1 selected · $2 gold'],
 [/^부활까지 (.+)초$/,'Respawn in $1s'],[/^닉네임은 (\d+)일 뒤에 바꿀 수 있어요$/,'You can change it in $1 days'],[/^맞을 때 흘리는 젤리 -(.+)%$/,'Drop -$1% jelly when hit'],[/^때리면 (.+)% 확률로 젤리 1개$/,'$1% chance to grab 1 jelly on hit'],[/^정면으로 맞으면 흘리는 젤리 -(.+)%$/,'-$1% jelly dropped from front hits'],
@@ -694,8 +694,8 @@ const SK={
  tfront:{n:'철갑',b:8,c:'turtle',d:v=>`정면 피해 감소 +${Math.round(v)}%`},
  treflect:{n:'반사 갑옷',b:10,c:'turtle',d:v=>`받은 피해 ${Math.round(v)}% 반사`},
  tpouch:{m:'vs',n:'철벽 주머니',b:30,c:'turtle',d:v=>`정면으로 맞으면 흘리는 젤리 -${Math.round(Math.min(90,v))}%`},
- revade:{n:'잔상',b:.6,c:'rabbit',d:v=>`질주 후 ${r1(v)}초 무적`},
- rkick:{n:'돌진 발차기',b:15,c:'rabbit',d:v=>`질주로 부딪히면 ${Math.round(v)} 피해`},
+ revade:{n:'잔상',b:.6,c:'rabbit',d:v=>`구르기 후 ${r1(v)}초 무적`},
+ rkick:{n:'구르기 발차기',b:15,c:'rabbit',d:v=>`구르다 부딪히면 ${Math.round(v)} 피해`},
  rsense:{n:'보물 감각',b:1,c:'rabbit',d:()=>`황금 젤리 방향 표시`},
  prage:{n:'분노',b:20,c:'pig',d:v=>`체력 40% 이하 공격력 +${Math.round(v)}%`},
  pheal:{n:'전투 식량',b:.5,c:'pig',d:v=>`젤리 먹을 때 체력 +${r1(v)}`},
@@ -741,7 +741,7 @@ function st(p,k){return (p.st&&p.st[k])||0}
 function prl(p,id){return st(p,'pr_'+id)}
 function procAtk(p){if(!prl(p,'p5x'))return 1;p.hitN=(p.hitN||0)+1;if(p.hitN%(prl(p,'p5x')>1?4:5))return 1;ftxt(p.x,p.y-2.4*M,'강타!','#ffb347',true);return G.coop?1.5:1.3}
 function procKill(att,isMon){if(!att||att.isMon)return;if(prl(att,'pks')&&(G.coop?isMon:!isMon))att.pkT=prl(att,'pks')>1?3:2;const h=prl(att,'phl');if(h)att.hp=Math.min(maxHp(att),att.hp+(h>1?15:10))}
-const RANGED={rabbit:{r:6.5,sp:18,vs:1,co:.95,k:0},octo:{r:5.5,sp:13,vs:.95,co:.95,k:1,aoe:1.1}};
+const RANGED={rabbit:{r:6.5,sp:18,vs:.9,co:.95,k:0},octo:{r:5.5,sp:13,vs:.95,co:.95,k:1,aoe:1.1}};
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'?.9:1))}
 function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='rabbit'?8:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot)b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
 function atkDmg(p,mon){let m=((p.ch==='duck'?.95:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0);if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
@@ -922,7 +922,7 @@ function monXp(k,m,X){const by=m.dmgBy;m.dmgBy=null;if(!G.coop||!by){addXp(k,Mat
  for(const q of G.players){const v=got[q.id];if(v>0){q.xpF=(q.xpF||0)+v;const n=Math.floor(q.xpF);if(n>0){q.xpF-=n;addXp(q,n)}}}}
 function startDash(p,len,time,kind,dmg,ang){if(G.coop&&kind==='rabbit')p.evadeT=time+.1;const a=ang===undefined?p.face:ang;p.dash={vx:Math.cos(a)*len/time,vy:Math.sin(a)*len/time,t:time,kind,dmg,hit:new Set()};p.bankT=0}
 function rollShot(p){const rg=RANGED.rabbit;let tg=null;if(G.coop){let bd=rg.r*M;for(const m of G.mons){if(m.dead||m.k==='c')continue;const d=dist(p,m);if(d<bd){bd=d;tg=m}}}else tg=nearestEnemy(p,rg.r*M);
- const a0=tg?Math.atan2(tg.y-p.y,tg.x-p.x):p.face,sp=rg.sp*M;skfx('roll',p.x,p.y,a0);const g=new Set();for(const da of[-.35,0,.35]){const a=a0+da;G.shots.push({x:p.x+Math.cos(a)*.6*M,y:p.y+Math.sin(a)*.6*M,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rg.r*M/sp+.25,o:p.id,cr:false,k:0,aoe:0,pm:.8,mk:1,g})}}
+ const a0=tg?Math.atan2(tg.y-p.y,tg.x-p.x):p.face,sp=rg.sp*M;skfx('roll',p.x,p.y,a0);const g=new Set();for(const da of[-.35,0,.35]){const a=a0+da;G.shots.push({x:p.x+Math.cos(a)*.6*M,y:p.y+Math.sin(a)*.6*M,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rg.r*M/sp+.25,o:p.id,cr:false,k:0,aoe:0,pm:.6,mk:1,g})}}
 function tauntOf(m,range){let b=null,bd=range;for(const p of G.players){if(p.dead||!(p.tauntT>0))continue;const d=dist(m,p);if(d<bd){bd=d;b=p}}return b}
 function nearestEnemy(p,range){let b=null,bd=range;for(const q of enemiesOf(p)){if(q.protT>0||q.invisT>0)continue;const d=dist(p,q);if(d<bd){bd=d;b=q}}return b}
 function useAbility(p){
@@ -2889,7 +2889,7 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;inp.atk=false;upd
 /* ===== 메뉴 ===== */
 const ABCO={fox:'암살',turtle:'도발',octo:'팀 버프'};
 const ABD={fox:'연막: 1.5초 투명 + 빨라짐 · 협동: 암살 (투명 후 첫 공격 2배)',turtle:'방패 돌진: 부딪힌 적 밀쳐냄 · 협동: 도발 (3초간 적이 나만 공격, 받는 피해 -30%)',rabbit:'구르기 사격: 구르며 화살 3발 (발당 기본 공격의 45%) · 맞은 적 2초간 받는 피해 +10%',pig:'돌격: 돌진하며 22 피해 (기본 공격보다 강함) · 보스에겐 1.5배',octo:'끌어당기기: 4m 안의 적을 끌어옴 · 협동: 팀 버프 (주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP)',duck:'회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)'};
-const ULTD={fox:'훔치는 젤리 2배 (5초)',turtle:'받는 피해 -50%, 밀리지 않음',rabbit:'질주 쿨 1초 (5초)',pig:'4m 젤리 흡입 (6초)',octo:'주변 적을 모두 끌어와 기절',duck:'근처 모두의 자리를 섞음'};
+const ULTD={fox:'훔치는 젤리 2배 (5초)',turtle:'받는 피해 -50%, 밀리지 않음',rabbit:'구르기 사격 쿨타임 즉시 초기화',pig:'4m 젤리 흡입 (6초)',octo:'주변 적을 모두 끌어와 기절',duck:'근처 모두의 자리를 섞음'};
 const chBox=$('chars');
 CH_IDS.forEach(id=>{const C=CHARS[id],b=document.createElement('button');b.className='ch';b.dataset.ch=id;
  const im=document.createElement('img');im.alt='';const n=document.createElement('b');n.textContent=C.name;const s=document.createElement('small');s.textContent=C.role;b.append(im,n,s);
