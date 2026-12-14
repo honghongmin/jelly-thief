@@ -41,7 +41,7 @@ function updHud(){
  setTxt(hudEls.lv,me.lv<10?`Lv.${me.lv}`:'Lv.10 MAX');hudEls.xpb.style.width=(me.lv<10?clamp((me.xp-(TH[me.lv-1]||0))/(TH[me.lv]-(TH[me.lv-1]||0)),0,1)*100:100)+'%';
  const co=!!G.coop;$('tlc').hidden=co;$('lives').hidden=!co;partyHud(co);drawMini();
  $('bankl2').parentElement.hidden=co;if(co){setTxt($('lives'),'내 목숨 '+((me.life||0)>0?'❤️'.repeat(me.life):'없음'));rvPanel(me);
-  const b=G.mons.find(m=>isBoss(m));$('bossbar').hidden=!b;if(b){$('bossf').style.width=Math.max(0,b.hp/b.max*100)+'%';setTxt($('bossp'),`${Math.max(0,Math.ceil(b.hp)).toLocaleString()} / ${b.max.toLocaleString()}`)}
+  const b=G.mons.find(m=>isBoss(m));$('bossbar').hidden=!b;if(b){$('bossf').style.width=Math.max(0,b.hp/b.max*100)+'%';setTxt($('bossp'),`${Math.max(0,Math.ceil(b.hp)).toLocaleString()} / ${b.max.toLocaleString()} (${Math.max(0,Math.ceil(b.hp/b.max*100))}%)`)}
   else if(G.phase&&G.phase!=='boss'){}}
  else{setTxt($('bankl2'),'금고 점수');setTxt(hudEls.carryv,String(me.carry));setTxt(hudEls.bankv,String(me.bank));$('bossbar').hidden=true}
  const tv=G.coop?Math.max(0,CO_T.boss-G.t):rem;const bph=G.coop&&G.phase==='boss',bl=bph?bossLeft():0;hudEls.timer.hidden=false;hudEls.timer.classList.toggle('bers',bph&&bl<=15);if(bph)setTxt(hudEls.timer,bl>0?`광폭화까지 ${Math.floor(bl/60)}:${String(Math.floor(bl%60)).padStart(2,'0')}`:'🔥 광폭화!');else setTxt(hudEls.timer,(G.coop?'보스까지 ':'')+`${Math.floor(tv/60)}:${String(Math.floor(tv%60)).padStart(2,'0')}`);if(!G.coop)$('rvp').hidden=true;if(!G.coop){const sc=Math.ceil(rem);if(rem<=10&&rem>0&&sc!==G.lastSec){G.lastSec=sc;sfx('tick')}}hudEls.timer.classList.toggle('hot',!G.coop&&rem<=30);hudEls.timer.classList.toggle('co',!!G.coop);

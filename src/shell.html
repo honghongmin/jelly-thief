@@ -225,8 +225,8 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #rvp{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:30;background:rgba(30,16,56,.9);border-radius:18px;padding:12px 14px;text-align:center;width:min(330px,86vw);box-shadow:0 6px 0 rgba(0,0,0,.25)}#rvt{font-size:15px;line-height:1.35;margin-bottom:10px;word-break:keep-all}.rvbs{display:flex;gap:8px;justify-content:center}.rvbs button{flex:1;border:0;border-radius:14px;padding:11px 6px;font:inherit;font-size:15px;color:#fff;background:#ff5d7a;box-shadow:0 4px 0 #b8304b}#rvwait{background:#5b6bd6;box-shadow:0 4px 0 #3a479c}.rvbs button:disabled{background:#77708a;box-shadow:none;opacity:.7}#rvp.min{top:auto;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 100px);transform:translateX(-50%);padding:8px 12px;width:auto;white-space:nowrap}#rvp.min #rvt{font-size:13px;margin-bottom:6px}#rvp.min #rvwait{display:none}
 #bossbar{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(8px,env(safe-area-inset-top)) + 44px);width:min(420px,70vw);text-align:center;font-size:15px}
 #bossbar b{font-weight:400;color:#c6ffb8;text-shadow:0 2px 0 rgba(0,0,0,.4)}
-.bbar{height:14px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden;border:2px solid #fff;margin-top:2px}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#5fd36e,#b6ff7a);width:100%;transition:width .15s}
-#bossbar small{font-size:12px}
+.bbar{position:relative;height:22px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden;border:2px solid #fff;margin-top:2px}.bbar i{display:block;height:100%;background:linear-gradient(90deg,#5fd36e,#b6ff7a);width:100%;transition:width .15s}
+#bossbar small{font-size:12px}#bossp{position:absolute;left:0;right:0;top:0;bottom:0;font-size:14px;line-height:18px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000,0 0 3px #000,0 0 3px #000;white-space:nowrap}
 @media(max-width:560px){#bossbar{top:calc(max(8px,env(safe-area-inset-top)) + 150px);left:max(8px,env(safe-area-inset-left));transform:none;width:calc(100vw - 150px)}}
 @media (orientation:landscape) and (max-height:520px){#mm{top:max(8px,env(safe-area-inset-top));right:calc(max(8px,env(safe-area-inset-right)) + 142px);width:96px;height:72px}#party{top:calc(max(8px,env(safe-area-inset-top)) + 96px)}#bossbar{width:min(320px,40vw)}}
 #emob{position:absolute;right:calc(max(12px,env(safe-area-inset-right)) + 106px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 96px);width:44px;height:44px;border-radius:50%;background:rgba(45,27,78,.8);font-size:24px}
@@ -538,7 +538,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <div id="timer">4:30</div>
   <div id="rank" class="panel"></div>
   <div id="rvp" hidden><div id="rvt"></div><div class="rvbs"><button id="rvuse">❤️ 목숨 쓰고 부활</button><button id="rvwait">🙏 친구 기다리기</button></div></div>
-  <div id="bossbar" hidden><b id="bossn">킹 슬라임</b><div class="bbar"><i id="bossf"></i></div><small id="bossp"></small></div>
+  <div id="bossbar" hidden><b id="bossn">킹 슬라임</b><div class="bbar"><i id="bossf"></i><span id="bossp"></span></div></div>
   <div id="feed"></div>
   <div id="banner"></div>
   <div id="cards" hidden></div>
