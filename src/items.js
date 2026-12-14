@@ -167,6 +167,10 @@ function sellWarn(its){const hi=its.filter(it=>it.g>=2).length,en=its.filter(it=
 $('dsell').addEventListener('click',()=>{const it=ACC.inv[detId];if(!it||Object.values(ACC.eq).includes(detId))return;const id=detId;
  confirmBox('판매할까요?',`${itemName(it)} → ${gnum(sellPrice(it))}골드`,sellWarn([it]),'판매',()=>{const x=ACC.inv[id];if(!x||Object.values(ACC.eq).includes(id))return;ACC.gold+=sellPrice(x);delete ACC.inv[id];accSave();sfx('gold');$('det').hidden=true;renderBag()})});
 $('dclose').addEventListener('click',()=>{$('det').hidden=true});
+function showToast(t){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';d.style.cssText='position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:rgba(30,16,56,.92);color:#fff;padding:10px 16px;border-radius:14px;font-size:15px;z-index:90;pointer-events:none;white-space:nowrap;transition:opacity .3s';document.body.append(d)}d.textContent=t;d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(()=>d.style.opacity='0',1800)}
+function itemPow(it){return [10,20,35,55,80][it.g]*(1+it.lv*.12)+(it.o?it.o.length:0)*.5+(it.pr?1:0)}
+$('bauto').addEventListener('click',()=>{if(sellMode||synMode)return;let n=0;for(const P of PARTS){let best=null;for(const it of invList()){if(ITYPES[it.t].p!==P.k)continue;if(!best||itemPow(it)>itemPow(best))best=it}if(best&&ACC.eq[P.k]!==best.id){ACC.eq[P.k]=best.id;n++}}
+ if(gs()===1)ACC.gs=2;if(n){accSave();presence();sfx('card')}renderBag();showToast(n?`${n}개 부위를 가장 좋은 장비로 바꿨어요`:'이미 가장 좋은 장비를 끼고 있어요')});
 $('bsell').addEventListener('click',()=>{sellMode=!sellMode;sellSel.clear();synMode=false;synSel=[];renderBag()});
 $('sellgo').addEventListener('click',()=>{const its=[...sellSel].map(id=>ACC.inv[id]).filter(Boolean);if(!its.length)return;const tot=its.reduce((a,it)=>a+sellPrice(it),0);confirmBox('판매할까요?',`${its.length}개 → ${gnum(tot)}골드`,sellWarn(its),'판매',sellDo)});
 function sellDo(){let g=0;sellSel.forEach(id=>{const it=ACC.inv[id];if(it&&!Object.values(ACC.eq).includes(id)){g+=sellPrice(it);delete ACC.inv[id]}});ACC.gold+=g;sellSel.clear();sellMode=false;accSave();sfx('gold');renderBag()}
