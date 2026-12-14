@@ -139,8 +139,10 @@ function bannerFor(p,s,sub=''){if(p===G.me)banner(s,sub);else if(EMIT()&&p.remot
 function bannerAll(s,sub=''){banner(s,sub);if(EMIT())G.ev.push(['b',-1,s,sub])}
 function sparks(x,y,c,n=8,em=true){for(let i=0;i<n;i++){const a=rnd(0,7),s=rnd(1,4)*M;G.fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rnd(.3,.6),c})}if(em&&EMIT())G.ev.push(['s',Math.round(x),Math.round(y),c,n])}
 const EMO=['😂','😡','👍','🫵'];
-const CHAT=[['인사',['안녕! 👋','잘 부탁해!','한 판 더?','수고했어!','GG! 잘했어']],['작전',['여기로 와!','나 따라와!','같이 잡자!','금고 지켜!','흩어지자!']],['협동',['보스 온다!','살려줘! 🆘','내가 살릴게!','힐 줄게! 💚','조심해!']],['도발',['덤벼봐! 😤','내 젤리 내놔!','거기 서!','한 번만 봐줘~','복수한다!']],['반응',['고마워! 🙏','미안! 😅','ㅋㅋㅋㅋ','굿! 👍','아깝다! 😭']]];
-const CHATF=CHAT.flatMap(c=>c[1]);
+const CHATS={lobby:['안녕하세요!','다들 왔어?','준비 완료!','잠깐만 기다려줘!','빨리 시작하자!','협동전 하자!','개인전 하자!','쉬움!','보통!','어려움!','ㅋㅋㅋㅋㅋㅋㅋ'],
+ coop:['모여!','잡몹부터 잡자!','내가 어그로 끌게!','살려줘! 🆘','내가 살릴게!','힐 줄게! 💚','힐 필요해!','고마워! 🙏','나이스! 👍'],
+ vs:['덤벼! 😤','1등 잡자! 👑','살려주세요~','아깝다! 😭','ㅋㅋㅋㅋ']};
+const CHATF=[...CHATS.lobby,...CHATS.coop,...CHATS.vs];
 function emote(p,i){const n=performance.now()/1000;if(p.emoCd>n)return;p.emoCd=n+(i>=100?2:1);p.emo={e:i,until:n+(i>=100?3:2.2)};if(i>=100&&CHATF[i-100])chatFeed(p,i);if(EMIT())G.ev.push(['E',p.id,i])}
 function chatFeed(p,i){G.feed.unshift({s:`💬 ${p.name}: ${CHATF[i-100]}`,t:6});if(G.feed.length>5)G.feed.pop();G.feedDirty=true}
 function shake(p,a){if(!p)return;if(p===G.me)SHAKE=Math.max(SHAKE,a);else if(EMIT()&&p.remote)G.ev.push(['K',p.id,a])}

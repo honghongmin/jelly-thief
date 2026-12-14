@@ -176,7 +176,8 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #rank{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));font-size:14px;min-width:126px;line-height:1.45}
 #rank div{display:flex;justify-content:space-between;gap:10px}
 #rank .me{color:var(--gold)}
-#party{position:absolute;right:max(8px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 112px);width:150px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+#mm{position:absolute;right:max(8px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 104px);width:120px;height:90px;border-radius:10px;border:2px solid rgba(255,255,255,.55);background:rgba(45,27,78,.7);pointer-events:none}
+#party{position:absolute;right:max(8px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 202px);width:150px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
 #party div{background:rgba(45,27,78,.82);border-radius:10px;padding:3px 8px;font-size:12px;line-height:1.2}
 #party .hb{height:6px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin-top:2px}
 #party .hb i{display:block;height:100%;background:#5fe08a}
@@ -195,7 +196,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #ctime{position:absolute;left:0;right:0;bottom:-8px;height:5px;background:rgba(255,255,255,.4);border-radius:5px;overflow:hidden}
 #ctime i{display:block;height:100%;background:var(--gold)}
 @media(max-width:400px){.card{width:104px}}
-@media(max-width:560px){#party{top:calc(max(8px,env(safe-area-inset-top)) + 160px);width:140px}#tl,#rank{top:calc(max(8px,env(safe-area-inset-top)) + 48px)}#tl{width:156px}#cards{top:calc(max(8px,env(safe-area-inset-top)) + 150px)}#feed{top:300px}}
+@media(max-width:560px){#mm{top:calc(max(8px,env(safe-area-inset-top)) + 150px);width:108px;height:81px}#party{top:calc(max(8px,env(safe-area-inset-top)) + 238px);width:140px}#tl,#rank{top:calc(max(8px,env(safe-area-inset-top)) + 48px)}#tl{width:156px}#cards{top:calc(max(8px,env(safe-area-inset-top)) + 150px)}#feed{top:300px}}
 #joy{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.45);transform:translate(-50%,-50%)}
 #joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.85)}
 #btns{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:180px;height:190px}
@@ -463,7 +464,8 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="shop" class="scr" hidden>
   <div class="top"><button class="sm back" id="sback">← 메뉴</button><h2>상점</h2><span class="goldtag">골드 <span id="sgold">0</span></span></div>
   <p id="sinv" class="small"></p>
-  <button id="sfree" hidden>🎁 무료 뽑기 10회 받기</button>
+  <button id="sfree" hidden>🎁 무료 뽑기 10회 받기<small style="display:block;font-size:13px">에픽 1개 확정!</small></button>
+  <p id="sfreenote" class="small" hidden style="color:#ffd166">무료 뽑기는 에픽까지만 나와요 (유니크·레전드 없음). 받은 장비는 🔒귀속이라 선물할 수 없어요.</p>
   <div class="shopbox">
     <div class="shopc"><h3>일반 뽑기</h3><p>일반 62 · 레어 28 · 에픽 9 · 유니크 0.9 · 레전드 0.1 (%)</p>
       <button class="go" data-draw="n" data-n="1">1번 뽑기<small></small></button><button class="go" data-draw="n" data-n="11">10+1 뽑기<small></small></button></div>
@@ -510,6 +512,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="lives" hidden></div>
     <div id="buffs" hidden style="color:#ffd166;font-size:13px"></div>
   </div>
+  <canvas id="mm" width="240" height="180" aria-label="미니맵"></canvas>
   <div id="party" hidden></div>
   <div id="timer">4:30</div>
   <div id="rank" class="panel"></div>
@@ -528,7 +531,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <button id="quit" hidden>나가기</button>
   <button id="hset" aria-label="설정">⚙️</button>
   <button id="emob" aria-label="채팅">💬</button>
-  <div id="emop" hidden><div id="emoe"><button>😂</button><button>😡</button><button>👍</button><button>🫵</button></div><div id="chtab"></div><div id="chlist"></div></div>
+  <div id="emop" hidden><div id="emoe"><button>😂</button><button>😡</button><button>👍</button><button>🫵</button></div><div id="chlist"></div></div>
 </div>
 
 <div id="end" class="scr" hidden>

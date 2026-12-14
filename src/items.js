@@ -219,7 +219,7 @@ function showDraw(got,n){
  const box=$('sres');box.textContent='';got.sort((a,b)=>b.g-a.g).forEach((it,i)=>{const w=document.createElement('div');w.className='dr';const c=itemCell(it);c.style.animationDelay=(i*.06)+'s';c.classList.add('pop');const s=document.createElement('small');s.textContent=ITYPES[it.t].n;s.style.color=IG[it.g].c;w.append(c,s);box.append(w)});
  const best=got[0].g;$('sresmsg').textContent=best>=3?`${IG[best].n} 등장!`:`${n}개 획득`;$('sresmsg').style.color=IG[best].c;$('sresbox').hidden=false;sfx(best>=3?'win':'chest');
 }
-function renderShop(){$('sfree').hidden=!!ACC.gfree;$('sgold').textContent=gnum(ACC.gold);$('sprot').textContent=ACC.prot||0;$('sinv').textContent=`가방 ${invList().length}/${INV_MAX}`;
+function renderShop(){$('sfree').hidden=!!ACC.gfree;$('sfreenote').hidden=!!ACC.gfree;$('sgold').textContent=gnum(ACC.gold);$('sprot').textContent=ACC.prot||0;$('sinv').textContent=`가방 ${invList().length}/${INV_MAX}`;
  document.querySelectorAll('[data-draw]').forEach(b=>{const D=DRAW[b.dataset.draw],n=+b.dataset.n,c=D.c*(n===11?10:1);b.disabled=ACC.gold<c;b.querySelector('small').textContent=`${gnum(c)}골드`});const P=ACC.pity||{u:0,l:0};$('pity').textContent=`천장: 유니크 이상 확정까지 ${PITY_U-P.u}회 · 레전드 확정까지 ${PITY_L-P.l}회`}
 document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>{
  const D=DRAW[b.dataset.draw],n=+b.dataset.n,c=D.c*(n===11?10:1);

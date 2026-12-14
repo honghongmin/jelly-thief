@@ -92,7 +92,7 @@ function guideNext(n){ACC.gs=n;accSave();guideShow()}
 function guideShow(){
  const s=gs(),scr=SCREENS.find(k=>!$(k).hidden);
  if(s>=3){coachOff();return}
- if(s===0){if(scr==='shop')coach('처음 오신 기념 선물! 무료로 장비 10개를 뽑아 보세요.',null,null,'sfree');else coach('처음 오신 기념으로 장비 뽑기 10회가 무료예요!','무료 뽑기 받으러 가기',()=>openShop())}
+ if(s===0){if(scr==='shop')coach('처음 오신 기념 선물! 무료로 장비 10개를 뽑아 보세요. 에픽 1개는 확정이에요. (무료 장비는 🔒귀속이라 선물은 안 돼요)',null,null,'sfree');else coach('처음 오신 기념으로 장비 뽑기 10회가 무료예요!','무료 뽑기 받으러 가기',()=>openShop())}
  else if(s===1){if(scr==='bag')coach('좋아 보이는 장비를 누르고 [장착]을 눌러 보세요. 캐릭터 모습이 바뀌어요!',null,null,'grid');else coach('뽑은 장비를 껴 봐요.','가방 열기',()=>openBag())}
  else if(s===2){if(scr==='enh')coach('[강화하기]를 눌러 보세요. 이번 한 번은 무료예요!',null,null,'enhgo');else if(scr==='bag')coach('이제 강화를 해 봐요! 장비를 누르고 [강화]를 누르세요.',null,null,'grid');else coach('장비 강화를 한 번 해 봐요.','가방 열기',()=>openBag())}
 }
