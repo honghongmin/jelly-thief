@@ -31,7 +31,7 @@ textarea{width:100%;min-height:80px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--sub);font-weight:600}
-tr.u{cursor:pointer}tr.u:hover{background:#3a2a62}
+tr.u{cursor:pointer}tr.u:hover{background:#3a2a62}.cp{border:0;border-radius:8px;padding:2px 8px;margin-left:6px;font:inherit;font-size:12px;background:#5b6bd6;color:#fff;cursor:pointer;vertical-align:middle}.cp.ok{background:#3aa66a}
 .ban{color:var(--pink)}
 .msg{color:var(--mint);min-height:20px}
 .err{color:var(--pink)}
@@ -172,7 +172,7 @@ function showUsers(q){
  q=q.trim().toUpperCase().replace(/-/g,'');
  const list=USERS.filter(a=>!q||a.code.includes(q)||String(a.name).toUpperCase().includes(q)).sort((a,b)=>(b.u||0)-(a.u||0));
  $('ucount').textContent=`${list.length}명`;
- $('ulist').innerHTML=list.slice(0,200).map(a=>`<tr class="u" data-c="${a.code}"><td class="${BANS[a.code]?'ban':''}">${esc(a.name)}${BANS[a.code]?' (정지)':''}</td><td>${a.code.slice(0,5)}…</td><td>${(a.gold||0).toLocaleString()}</td><td>${Object.keys(a.inv||{}).length}</td><td>${ago(a.u)}</td></tr>`).join('');
+ $('ulist').innerHTML=list.slice(0,200).map(a=>`<tr class="u" data-c="${a.code}"><td class="${BANS[a.code]?'ban':''}">${esc(a.name)}${BANS[a.code]?' (정지)':''}</td><td>${a.code.slice(0,5)}… <button class="cp" data-cp="${a.code.slice(0,5)}-${a.code.slice(5)}">복사</button></td><td>${(a.gold||0).toLocaleString()}</td><td>${Object.keys(a.inv||{}).length}</td><td>${ago(a.u)}</td></tr>`).join('');
  document.querySelectorAll('tr.u').forEach(tr=>tr.onclick=()=>openUser(tr.dataset.c));
 }
 $('qgo').onclick=()=>{if(!USERS)loadUsers().then(()=>showUsers($('q').value));else showUsers($('q').value)};
@@ -183,7 +183,7 @@ function openUser(code){
  const R=a.rec||{},eq=a.eq||{},inv=a.inv||{};
  const gear=Object.values(eq).map(id=>inv[id]).filter(Boolean).map(it=>`${GR[it.g]} ${IT[it.t]?IT[it.t][1]:it.t}${it.lv?' +'+it.lv:''}`).join(', ')||'-';
  const rows=[['계정 코드',code.slice(0,5)+'-'+code.slice(5)],['친구 코드',a.pub||'-'],['골드',(a.gold||0).toLocaleString()],['방지권',a.prot||0],['장비 수',Object.keys(inv).length],['착용 장비',gear],['주 캐릭터',CH[a.ch]||a.ch||'-'],['경기·승리',`${R.g||0}판 · ${R.w||0}승`],['가입',day(a.created)],['최근 접속',ago(a.u)],['상태',BANS[code]?`정지 (${BANS[code].why||'사유 없음'})`:'정상']];
- $('uinfo').innerHTML=rows.map(([k,v])=>`<span>${k}</span><span>${esc(v)}</span>`).join('');
+ $('uinfo').innerHTML=rows.map(([k,v])=>`<span>${k}</span><span>${esc(v)}${(k==='계정 코드'||k==='친구 코드')&&v!=='-'?` <button class="cp" data-cp="${esc(v)}">복사</button>`:''}</span>`).join('');
  $('udet').scrollIntoView({behavior:'smooth'});
 }
 async function sendMail(code,m){m.at=Date.now();m.msg=m.msg||$('umsg').value.trim()||'운영자 선물이 도착했어요';await db.ref(`mail/${code}/${nid()}`).set(m)}
@@ -215,6 +215,7 @@ $('lsave').onclick=async()=>{const cl=(x,a,b,d)=>{x=+x;return isFinite(x)&&x>0?M
  try{await db.ref('config/live').set(v);$('lmsgout').textContent='적용했어요. 게임 중인 사람도 바로 반영돼요.';loadLive()}catch(e){$('lmsgout').textContent='실패: '+e.message}};
 $('lreset').onclick=async()=>{if(!confirm('모두 기본값으로 되돌릴까요?'))return;await db.ref('config/live').remove();loadLive();$('lmsgout').textContent='기본값으로 돌렸어요.'};
 })();
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;e.stopPropagation();e.preventDefault();const t=b.dataset.cp;try{await navigator.clipboard.writeText(t)}catch(_){const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove()}const o=b.textContent;b.textContent='복사됨!';b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1200)},true);
 </script>
 </body>
 </html>
