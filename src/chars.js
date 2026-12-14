@@ -72,6 +72,8 @@ function kcPlay(o,n,fade,once){
 function poseKChar(o,t,moving,swing,st){
  const dt=o.lt===null?0:Math.max(0,Math.min(.1,t-o.lt));o.lt=t;
  st=st||{};
+ if(o.dead){if(o.cur!=='Death_A'){kcPlay(o,'Death_A',.1,true);o.onceT=99}o.mix.update(dt);return}
+ if(o.cur==='Death_A'){o.once=false}
  if(st.ab&&!o.abPrev){const n=KABIL[o.ch];if(n){kcPlay(o,n,.08,true);o.onceT=Math.min(o.onceT,.7)}}
  o.abPrev=st.ab;
  if(swing>0&&o.sw<=0){kcPlay(o,o.C.atk,.06,true);const a=o.act(o.C.atk);if(a){const d=a.getClip().duration;a.setEffectiveTimeScale(Math.max(1,d/.42));o.onceT=d/Math.max(1,d/.42)}}

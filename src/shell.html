@@ -176,6 +176,11 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #rank{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));font-size:14px;min-width:126px;line-height:1.45}
 #rank div{display:flex;justify-content:space-between;gap:10px}
 #rank .me{color:var(--gold)}
+#party{position:absolute;right:max(8px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 112px);width:150px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+#party div{background:rgba(45,27,78,.82);border-radius:10px;padding:3px 8px;font-size:12px;line-height:1.2}
+#party .hb{height:6px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin-top:2px}
+#party .hb i{display:block;height:100%;background:#5fe08a}
+#party .dn{color:#ff8a8a}
 #feed{position:absolute;left:max(8px,env(safe-area-inset-left));top:150px;font-size:13px;display:flex;flex-direction:column;gap:4px;max-width:230px}
 #feed div{background:rgba(0,0,0,.35);border-radius:10px;padding:3px 8px}
 #banner{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);text-align:center;font-size:34px;color:var(--gold);text-shadow:0 3px 0 #7a3d00,0 0 14px rgba(0,0,0,.5);white-space:nowrap;transition:opacity .3s;opacity:0}
@@ -190,7 +195,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #ctime{position:absolute;left:0;right:0;bottom:-8px;height:5px;background:rgba(255,255,255,.4);border-radius:5px;overflow:hidden}
 #ctime i{display:block;height:100%;background:var(--gold)}
 @media(max-width:400px){.card{width:104px}}
-@media(max-width:560px){#tl,#rank{top:calc(max(8px,env(safe-area-inset-top)) + 48px)}#tl{width:156px}#cards{top:calc(max(8px,env(safe-area-inset-top)) + 150px)}#feed{top:300px}}
+@media(max-width:560px){#party{top:calc(max(8px,env(safe-area-inset-top)) + 160px);width:140px}#tl,#rank{top:calc(max(8px,env(safe-area-inset-top)) + 48px)}#tl{width:156px}#cards{top:calc(max(8px,env(safe-area-inset-top)) + 150px)}#feed{top:300px}}
 #joy{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.45);transform:translate(-50%,-50%)}
 #joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.85)}
 #btns{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:180px;height:190px}
@@ -215,7 +220,11 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 @media(max-width:560px){#bossbar{top:calc(max(8px,env(safe-area-inset-top)) + 150px)}}
 #emob{position:absolute;right:calc(max(12px,env(safe-area-inset-right)) + 106px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 96px);width:44px;height:44px;border-radius:50%;background:rgba(45,27,78,.8);font-size:24px}
 #emop{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 196px);display:flex;gap:6px;background:rgba(45,27,78,.85);padding:6px;border-radius:16px}
-#emop button{font-size:28px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.1)}
+#emop{flex-direction:column;width:min(300px,80vw)}#emop:not([hidden]){display:flex}
+#emoe{display:flex;gap:6px;justify-content:center}
+#emoe button{font-size:28px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.1)}
+#chtab{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}#chtab button{font-size:13px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.12)}#chtab button[aria-pressed=true]{background:var(--gold);color:#4a2a00}
+#chlist{display:flex;flex-direction:column;gap:4px}#chlist button{font-size:15px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.92);color:#2b1d14;text-align:left}
 #bankbar{position:absolute;left:50%;top:60%;transform:translateX(-50%);width:140px;height:12px;background:rgba(0,0,0,.4);border-radius:8px;overflow:hidden}
 #bankbar i{display:block;height:100%;background:var(--gold)}
 /* 결과 */
@@ -295,14 +304,24 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #pstart{width:min(86vw,380px);border-radius:999px;padding:14px 10px;font-size:26px;background:linear-gradient(#ffe066,#ffb21e);color:#5a3200;border:4px solid #fff3c4;box-shadow:0 6px 0 #c77a00,0 10px 16px rgba(0,0,0,.35)}
 #hset{position:absolute;left:calc(50% + 62px);top:max(8px,env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;background:rgba(45,27,78,.85);font-size:20px}
 .go.berry{background:var(--berry);box-shadow:0 5px 0 #a8305a}
+#gflist button{background:#efe4ff;color:var(--ink);border-radius:12px;padding:10px;text-align:left;font-size:16px}
+.cell .bound{position:absolute;right:2px;bottom:1px;font-size:11px;font-style:normal}
 #setdlg .dbox{display:flex;flex-direction:column;gap:12px}
 #setdlg .pill{white-space:nowrap;font-size:15px;padding:9px 12px}
+#synbar{display:flex;flex-direction:column;gap:6px;background:var(--grape2);border-radius:14px;padding:8px 10px;position:sticky;bottom:0}
+#synbar span{font-size:14px;line-height:1.4}
+.cell .base{position:absolute;left:0;right:0;top:0;background:#ffc61a;color:#4a2a00;font-size:10px;font-style:normal;border-radius:6px 6px 0 0}
+#lchat{width:100%;max-width:520px;gap:8px}#llog{display:flex;flex-direction:column;gap:3px;min-height:60px;max-height:120px;overflow-y:auto;font-size:14px}#llog div{background:rgba(255,255,255,.08);border-radius:8px;padding:3px 8px}#lsel{flex:1;min-width:0;font:inherit;padding:8px;border-radius:10px;border:0}
+#annbar{position:fixed;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 90px);transform:translateX(-50%);z-index:44;background:rgba(30,20,55,.92);color:#fff;border:3px solid #ffc61a;border-radius:999px;padding:8px 18px;font-size:15px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#annbar.on{animation:annin .4s}
+@keyframes annin{from{transform:translate(-50%,-20px);opacity:0}}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold);z-index:60;background:var(--grape)}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <canvas id="cv"></canvas>
+<div id="annbar" hidden></div>
 <div id="loading">젤리 굽는 중…</div>
 
 <div id="langsel" class="scr" hidden style="justify-content:center">
@@ -393,6 +412,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="lobby" class="scr" hidden>
   <p>방 코드</p>
   <div id="lcode">----</div>
+  <div id="lchat" class="card2"><div id="llog"></div><div class="row"><select id="lsel" aria-label="보낼 말"></select><button class="go gold" id="lsend">말하기</button></div></div>
   <div class="row cen"><button class="sm" id="linvite">초대 링크 복사</button><button class="sm" id="lleave">나가기</button></div>
   <p id="linfo"></p>
   <div id="lplayers"></div>
@@ -421,9 +441,10 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="estats"></div>
   </div>
   <div class="row" style="justify-content:space-between"><div id="bfilt"><button data-f="all">전체</button><button data-f="w">무기</button><button data-f="h">모자</button><button data-f="a">갑옷</button><button data-f="g">장갑</button><button data-f="s">신발</button></div></div>
-  <div class="row" style="justify-content:space-between"><span id="bcount" class="small">0 / 80</span><div class="row"><select id="bsort" aria-label="정렬"><option value="g">등급순</option><option value="lv">강화순</option><option value="new">최근순</option></select><button class="sm" id="bsell">판매하기</button></div></div>
+  <div class="row" style="justify-content:space-between"><span id="bcount" class="small">0 / 80</span><div class="row"><select id="bsort" aria-label="정렬"><option value="g">등급순</option><option value="lv">강화순</option><option value="new">최근순</option></select><button class="sm" id="bsyn">합성</button><button class="sm" id="bsell">판매하기</button></div></div>
   <div id="grid"></div>
-  <div id="sellbar" hidden><span id="sellinfo"></span><div class="row"><button class="sm" id="sellall0">일반 전부 선택</button><button class="go gold" id="sellgo">판매</button></div></div>
+  <div id="synbar" hidden><span id="syninfo"></span><div class="row"><button class="sm" id="synauto">재료 자동 채우기</button><button class="sm" id="synnone">선택 해제</button><button class="go gold" id="syngo">합성</button></div></div>
+  <div id="sellbar" hidden><span id="sellinfo"></span><div class="row"><button class="sm" id="sellall0">일반 전부</button><button class="sm" id="sellall1">레어 전부</button><button class="sm" id="sellnone">선택 해제</button><button class="go gold" id="sellgo">판매</button></div></div>
 </div>
 
 <div id="enh" class="scr" hidden>
@@ -444,9 +465,9 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <p id="sinv" class="small"></p>
   <button id="sfree" hidden>🎁 무료 뽑기 10회 받기</button>
   <div class="shopbox">
-    <div class="shopc"><h3>일반 뽑기</h3><p>일반 55 · 레어 28 · 에픽 13 · 유니크 3 · 레전드 1 (%)</p>
+    <div class="shopc"><h3>일반 뽑기</h3><p>일반 62 · 레어 28 · 에픽 9 · 유니크 0.9 · 레전드 0.1 (%)</p>
       <button class="go" data-draw="n" data-n="1">1번 뽑기<small></small></button><button class="go" data-draw="n" data-n="11">10+1 뽑기<small></small></button></div>
-    <div class="shopc"><h3>고급 뽑기</h3><p>레어 55 · 에픽 37 · 유니크 6 · 레전드 2 (%)</p>
+    <div class="shopc"><h3>고급 뽑기</h3><p>레어 55 · 에픽 39 · 유니크 5 · 레전드 1 (%)</p><p class="small" id="pity" style="color:#ffd166"></p>
       <button class="go gold" data-draw="p" data-n="1">1번 뽑기<small></small></button><button class="go gold" data-draw="p" data-n="11">10+1 뽑기<small></small></button></div>
   </div>
   <div class="shopc"><h3>파괴 방지권</h3><p>강화하다 파괴될 때 장비를 지켜 줘요 · 보유 <span id="sprot">0</span>장</p><button class="go blue" id="sbuyprot" style="width:auto">3,000골드에 사기</button></div>
@@ -489,6 +510,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="lives" hidden></div>
     <div id="buffs" hidden style="color:#ffd166;font-size:13px"></div>
   </div>
+  <div id="party" hidden></div>
   <div id="timer">4:30</div>
   <div id="rank" class="panel"></div>
   <div id="bossbar" hidden><b id="bossn">킹 슬라임</b><div class="bbar"><i id="bossf"></i></div><small id="bossp"></small></div>
@@ -505,8 +527,8 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   </div>
   <button id="quit" hidden>나가기</button>
   <button id="hset" aria-label="설정">⚙️</button>
-  <button id="emob" aria-label="이모티콘">😀</button>
-  <div id="emop" hidden><button>😂</button><button>😡</button><button>👍</button><button>🫵</button></div>
+  <button id="emob" aria-label="채팅">💬</button>
+  <div id="emop" hidden><div id="emoe"><button>😂</button><button>😡</button><button>👍</button><button>🫵</button></div><div id="chtab"></div><div id="chlist"></div></div>
 </div>
 
 <div id="end" class="scr" hidden>
@@ -517,7 +539,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <button id="again">다시 하기</button>
 </div>
 
-<div id="det" class="dlg" hidden><div class="dbox"><div id="detbody"></div><div class="row"><button class="go mint" id="deq">장착</button><button class="go gold" id="denh">강화</button></div><div class="row"><button class="go" id="dsell">판매</button><button class="sm" id="dclose" style="background:#eee2d0;color:#5b4a3c">닫기</button></div></div></div>
+<div id="det" class="dlg" hidden><div class="dbox"><div id="detbody"></div><div class="row"><button class="go mint" id="deq">장착</button><button class="go gold" id="denh">강화</button></div><div class="row"><button class="go" id="dsell">판매</button><button class="go blue" id="dgift">🎁 선물</button><button class="sm" id="dclose" style="background:#eee2d0;color:#5b4a3c">닫기</button></div></div></div>
 <div id="sresbox" class="dlg" hidden><div class="dbox" style="max-width:420px"><p id="sresmsg" style="text-align:center;font-size:24px;margin:0"></p><div id="sres"></div><button class="go gold" id="sresok">확인</button></div></div>
 <div id="setdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:360px">
   <p style="font-size:24px;margin:0;text-align:center;color:var(--gold)">설정</p>
@@ -525,6 +547,8 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
 </div></div>
+<div id="gfdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:380px;display:flex;flex-direction:column;gap:10px"><p style="font-size:21px;margin:0;text-align:center;color:#c8264f">누구에게 선물할까요?</p><p id="gfinfo" class="small" style="color:var(--ink);text-align:center;margin:0"></p><div id="gflist" style="display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto"></div><button class="sm" id="gfclose" style="align-self:center">닫기</button></div></div>
+<div id="cfdlg" class="dlg" hidden style="z-index:49"><div class="dbox" style="max-width:360px;display:flex;flex-direction:column;gap:10px;text-align:center"><p id="cft" style="font-size:21px;margin:0;color:#c8264f"></p><p id="cfm" style="margin:0;color:var(--ink);font-size:16px;white-space:pre-wrap"></p><p id="cfw" style="margin:0;color:#c8264f;font-size:14px"></p><div class="row" style="justify-content:center"><button class="sm" id="cfno">취소</button><button class="go gold" id="cfok">확인</button></div></div></div>
 <div id="ndlg" class="dlg" hidden style="z-index:47"><div class="dbox" style="max-width:380px;display:flex;flex-direction:column;gap:10px"><p id="ntitle" style="font-size:22px;margin:0;text-align:center;color:#c8264f">공지</p><p id="ntxt" style="white-space:pre-wrap;margin:0;color:var(--ink);font-size:16px;line-height:1.5"></p><button class="go gold" id="nok">확인</button></div></div>
 <div id="mdlg" class="dlg" hidden style="z-index:47"><div class="dbox" style="max-width:360px;display:flex;flex-direction:column;gap:10px;text-align:center"><p style="font-size:24px;margin:0;color:#c8264f">📮 우편 도착</p><p id="mtxt" style="margin:0;color:var(--ink);font-size:16px"></p><p id="mgot" style="margin:0;color:#7a3d00;font-size:17px"></p><button class="go gold" id="mok">받기</button></div></div>
 <div id="bandlg" class="dlg" hidden style="z-index:60"><div class="dbox" style="max-width:340px;text-align:center"><p style="font-size:24px;margin:0;color:#c8264f">이용이 정지된 계정이에요</p><p id="banmsg" style="color:var(--ink)"></p></div></div>

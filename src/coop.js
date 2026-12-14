@@ -1,5 +1,5 @@
 /* ===== 협동 보스전 (킹 슬라임) ===== */
-const DIFF={easy:{n:'쉬움',hp:.7,dmg:.8,slam:7,warn:1.4,gold:300,tab:[.55,.28,.13,.03,.01]},normal:{n:'보통',hp:1,dmg:1,slam:6,warn:1.2,gold:600,tab:[0,.6,.3,.08,.02]},hard:{n:'어려움',hp:1.5,dmg:1.3,slam:4.8,warn:1,gold:1200,tab:[0,0,.85,.1,.05]}};
+const DIFF={easy:{n:'쉬움',hp:.7,dmg:.8,slam:7,warn:1.4,gold:300,tab:[.62,.28,.09,.009,.001]},normal:{n:'보통',hp:1,dmg:1,slam:6,warn:1.2,gold:600,tab:[0,.65,.32,.025,.005]},hard:{n:'어려움',hp:1.5,dmg:1.3,slam:4.8,warn:1,gold:1200,tab:[0,.5,.43,.06,.01]}};
 const CO_T={elite:75,boss:120};
 let COOPRES=null;
 function coopSetup(){
@@ -72,7 +72,7 @@ function coopBotThink(p){
 }
 function coopRewards(rows){
  const D=DIFF[G.diff],team=G.players.reduce((a,p)=>a+p.bank,0);let gold,it=null;
- if(G.win){gold=D.gold+Math.round(team/2);if(invList().length<INV_MAX){it=rollItem(D.tab);ACC.inv[it.id]=it}else gold+=200}
+ if(G.win){gold=D.gold+Math.round(team/2);if(invList().length<INV_MAX){it=rollItem(D.tab);ACC.inv[it.id]=it;if(it.g>=3)rareAnn(it)}else gold+=200}
  else gold=100+Math.round(team/4);
  gold=Math.round(gold*(1+(st(G.me,'gold')||0)/100)*(+LIVE.gold||1));ACC.gold+=gold;
  const R=ACC.rec;R.coop=R.coop||{};const c=R.coop[G.diff]=R.coop[G.diff]||{p:0,c:0,best:0};c.p++;if(G.win){c.c++;const t=Math.round(G.clearT||0);if(!c.best||t<c.best)c.best=t}

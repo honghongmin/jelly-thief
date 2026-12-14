@@ -135,8 +135,10 @@ function render(){
    o.mats=[];o.root.traverse(x=>{if(x.isMesh&&x.material&&x.material.isMeshLambertMaterial||x.isMesh&&x.material&&x.material.isMeshPhongMaterial){x.material=x.material.clone();x.material.transparent=true;o.mats.push(x.material)}});
    R3.scene.add(o.root);R3.pm.set(p,o)}
   seenP.add(p);
-  const vis=!p.dead&&!(p.invisT>0&&p!==me);o.root.visible=vis;if(!vis)continue;
+  const corpse=p.dead&&G.coop;const vis=(!p.dead||corpse)&&!(p.invisT>0&&p!==me);o.root.visible=vis;if(!vis)continue;
+  if(o.kk)o.dead=corpse;else o.body.rotation.x=corpse?-Math.PI/2:0;if(o.body&&!o.kk)o.body.position.z=corpse?-.5:0;
   o.root.position.set(wx(p.x),0,wz(p.y));o.root.rotation.y=Math.PI/2-p.face;
+  if(o.ring)o.ring.visible=!corpse;
   if(o.kk){const ab=p.abCd>(o.lcd||0)+.5;o.lcd=p.abCd;o.st={ab,hit:p.hitFlash>0}}
   poseChar(o,now+p.id,p.moving||!!p.dash,p.swingT);
   const op=p.invisT>0?.45:p.protT>0?.55+.3*Math.sin(now*20):1,fl=p.hitFlash>0;
@@ -175,7 +177,7 @@ function overlay(){
   hpBar(x,y-6*S,p.hp/maxHp(p),isMe?'#5fd3a0':'#ff5d5d');
   if(p.carry>0){const s=`${p.carry}`,w=ctx.measureText(s).width+14*S;ctx.fillStyle='#ff5d8f';ctx.beginPath();ctx.roundRect(x+22*S,y-19*S,w,16*S,8*S);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(s,x+22*S+w/2,y-6.5*S)}
   ctx.fillStyle='#2d1b4e';ctx.beginPath();ctx.arc(x-28*S,y-8*S,8*S,0,7);ctx.fill();ctx.fillStyle='#ffc83a';ctx.font=`${Math.max(9,10*S)}px Jua,sans-serif`;ctx.fillText(p.lv,x-28*S,y-4.5*S);
-  if(p.emo&&p.emo.until>performance.now()/1000){const k=p.emo.until-performance.now()/1000;ctx.font=`${34*S*(k>1.9?1+(k-1.9)*2:1)}px sans-serif`;ctx.fillText(EMO[p.emo.e],x+(ldOk&&ld===p?30*S:0),y-34*S)}
+  if(p.emo&&p.emo.until>performance.now()/1000){const k=p.emo.until-performance.now()/1000;if(p.emo.e>=100){const t=CHATF[p.emo.e-100]||'';ctx.font=`${15*S}px Jua,sans-serif`;const w=ctx.measureText(t).width+18*S,bx=x-w/2,by=y-58*S,bh=26*S;ctx.fillStyle='rgba(255,250,240,.95)';ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,w,bh,12*S):ctx.rect(bx,by,w,bh);ctx.fill();ctx.beginPath();ctx.moveTo(x-6*S,by+bh);ctx.lineTo(x,by+bh+8*S);ctx.lineTo(x+6*S,by+bh);ctx.fill();ctx.fillStyle='#2b1d14';ctx.fillText(t,x,by+bh*.72)}else{ctx.font=`${34*S*(k>1.9?1+(k-1.9)*2:1)}px sans-serif`;ctx.fillText(EMO[p.emo.e],x+(ldOk&&ld===p?30*S:0),y-34*S)}}
   if(ldOk&&ld===p){ctx.font=`${22*S}px sans-serif`;ctx.fillText('👑',x,y-28*S)}}
  for(const t of G.txt){const[x,y,ok]=proj(t.x,t.y,1.6);if(!ok)continue;ctx.globalAlpha=clamp(t.t*1.5,0,1);const pop=1+Math.max(0,t.t-.9)*3;ctx.font=`${(t.big?20:15)*S*pop}px Jua,sans-serif`;ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.strokeText(t.s,x,y);ctx.fillStyle=t.c;ctx.fillText(t.s,x,y)}ctx.globalAlpha=1;
  if(me.carry>=20&&G.vaults.length){const v=nearVault(me);arrow(v.x,v.y,'#ffc83a','금고')}

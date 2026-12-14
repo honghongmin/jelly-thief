@@ -10,12 +10,13 @@ function act(k,i){
   else CL.acts[k]=(CL.acts[k]||0)+1;
   sendInput(true);return}
  if(k[0]==='e'&&k.length===2){emote(me,+k[1]);return}
+ if(k[0]==='c'){emote(me,100+(+k.slice(1)));return}
  if(k==='ab')useAbility(me);else if(k==='bank')startBank(me);
  else if(k==='i0')useItem(me,0);else if(k==='i1')useItem(me,1);else if(k==='card'){if(me.cards)sfx('card');pickCard(me,i)}
 }
 function procRemote(p){
  const r=p.rin;if(!r)return;const a=r.a||{},L=p.ra;
- const F={e0:()=>emote(p,0),e1:()=>emote(p,1),e2:()=>emote(p,2),e3:()=>emote(p,3),ab:()=>useAbility(p),bank:()=>startBank(p),i0:()=>useItem(p,0),i1:()=>useItem(p,1)};
+ const F={e0:()=>emote(p,0),e1:()=>emote(p,1),e2:()=>emote(p,2),e3:()=>emote(p,3),...Object.fromEntries(CHATF.map((_,j)=>['c'+j,()=>emote(p,100+j)])),ab:()=>useAbility(p),bank:()=>startBank(p),i0:()=>useItem(p,0),i1:()=>useItem(p,1)};
  for(const k in F){const v=+a[k]||0;if(v>(L[k]||0)){L[k]=v;F[k]()}}
  const c=r.c;if(c&&+c.s>(L.c||0)){L.c=+c.s;if(p.cards)pickCard(p,+c.i||0)}
 }
@@ -26,7 +27,7 @@ function snap(){
  const P=G.players.map(p=>[p.id,r(p.x),r(p.y),Math.round(p.face*100)/100,Math.max(0,r(p.hp)),r(maxHp(p)),p.carry,p.bank,p.lv,p.xp,
   (p.dead?1:0)|(p.invisT>0?2:0)|(p.protT>0?4:0)|(p.stunT>0?8:0)|(p.shield?16:0)|(p.hitFlash>0?64:0)|((p.moving||p.dash)?128:0)|(p.slowT>0?256:0)|(p.confT>0?512:0)|(p.uT>0?1024:0)|(p.evadeT>0?2048:0),
   p.ch,p.name,p.pid||'',p.kills,p.steals,Object.keys(p.sk).map(k=>[k,p.sk[k].lv,p.sk[k].g]),
-  p.cards?[p.cardN,p.cards.map(c=>[c.id,c.g])]:0,p.cardRec||0,f1(p.cardT),p.items,f1(p.abCd),f1(p.ultCd),f1(p.bankT),f1(p.bankMax||1),f1(p.respT),r(speed(p)),f1(p.swingT),p.look||'',Math.round(p.dmgB||0)]);
+  p.cards?[p.cardN,p.cards.map(c=>[c.id,c.g])]:0,p.cardRec||0,f1(p.cardT),p.items,f1(p.abCd),f1(p.ultCd),f1(p.bankT),f1(p.bankMax||1),f1(p.respT),r(speed(p)),f1(p.swingT),p.look||'',Math.round(p.dmgB||0),f1(p.revT||0)]);
  return JSON.stringify({t:f1(G.t),d:G.dur,P,
   J:G.jel.map(j=>[j.type==='n'?0:j.type==='g'?1:2,r(j.x),r(j.y)]),
   Mo:G.mons.map(m=>[m.k,r(m.x),r(m.y),r(Math.max(0,m.hp)),m.max,(m.dead?1:0)|(m.hitT>0?2:0)|(m.anim>0?4:0),r(m.hx),f1(m.air||0),m.mini?1:0,m.col||0]),CO:G.coop?[G.phase,G.lives,G.diff]:0,Mp:G.mapId,Va:G.vaults.map(v=>[r(v.x),r(v.y)]),W:(G.warns||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t),f1(w.T)]),
@@ -52,7 +53,7 @@ function applySnap(str){
   p.dead=!!(f&1);p.invisT=f&2?1:0;p.protT=f&4?1:0;p.stunT=f&8?1:0;p.shield=!!(f&16);p.hitFlash=f&64?.1:0;p.smove=!!(f&128);p.slowT=f&256?1:0;p.confT=f&512?1:0;p.uT=f&1024?1:0;p.evadeT=f&2048?1:0;
   p.ch=a[11];p.name=a[12];p.pid=a[13];p.kills=a[14];p.steals=a[15];
   p.sk={};for(const k of a[16]||[])p.sk[k[0]]={lv:k[1],g:k[2]};
-  p.cardsRaw=a[17];p.cardRec=a[18];p.cardT=a[19];p.items=a[20]||[];p.abCd=a[21];p.ultCd=a[22];p.bankT=a[23];p.bankMax=a[24];p.respT=a[25];p.spd=a[26];p.swingT=a[27];p.look=a[28]||'';p.dmgB=a[29]||0;
+  p.cardsRaw=a[17];p.cardRec=a[18];p.cardT=a[19];p.items=a[20]||[];p.abCd=a[21];p.ultCd=a[22];p.bankT=a[23];p.bankMax=a[24];p.respT=a[25];p.spd=a[26];p.swingT=a[27];p.look=a[28]||'';p.dmgB=a[29]||0;p.revT=a[30]||0;
  }
  G.players=G.players.filter(p=>seen.has(p));
  if(!G.me){G.me=G.players.find(p=>p.pid===PID)||null;if(G.me){G.me.x=G.me.sx;G.me.y=G.me.sy;G.cam.x=G.me.x;G.cam.y=G.me.y;G.feedDirty=true}}
@@ -88,7 +89,7 @@ function playEv(e){
   case'F':if(e[1]===mid)feed(e[2],false);break;
   case'S':if(G.me&&Math.hypot(G.me.x-e[2],G.me.y-e[3])<11*M)sfx(e[1]);break;
   case'Z':if(e[1]===mid)sfx(e[2]);break;
-  case'E':{const p=G.players.find(q=>q.id===e[1]);if(p)p.emo={e:e[2],until:performance.now()/1000+2.2}}break;
+  case'E':{const p=G.players.find(q=>q.id===e[1]);if(p){p.emo={e:e[2],until:performance.now()/1000+(e[2]>=100?3:2.2)};if(e[2]>=100&&p!==G.me)chatFeed(p,e[2])}}break;
   case'K':if(e[1]===mid)SHAKE=Math.max(SHAKE,e[2]);break;
  }
 }
@@ -195,6 +196,7 @@ function enterLobby(code,host){
  NET={code,host,unsubs:[],players:{},meta:null,inputs:{}};
  netOn(`rooms/${code}/players`,v=>{if(!NET)return;NET.players=v||{};renderLobby();if(MODE==='host'&&G&&running)checkDrops()});
  netOn(`rooms/${code}/meta`,onMeta);
+ $('llog').textContent='';netOn(`rooms/${code}/chat`,v=>{const box=$('llog');box.textContent='';const ls=Object.values(v||{}).sort((a,b)=>a.at-b.at).slice(-8);for(const m of ls){if(!CHATF[m.i])continue;const d=document.createElement('div');d.textContent=`${m.n}: ${CHATF[m.i]}`;box.append(d)}box.scrollTop=1e6;if(ls.length&&ls[ls.length-1].at>Date.now()-3000&&ls[ls.length-1].p!==PID)sfx('card')});
  if(host)netOn(`rooms/${code}/in`,v=>{if(!NET)return;NET.inputs=v||{};if(MODE==='host'&&G)for(const p of G.players)if(p.remote){const r=NET.inputs[p.pid];if(r&&r.g===G.gid)p.rin=r}});
  else netOn(`rooms/${code}/st`,s=>{if(MODE==='client')applySnap(s)});
  showLobby();presence();
@@ -307,3 +309,8 @@ function renderRooms(v){
 $('rback').addEventListener('click',()=>{stopRoomList();mmsg('');menuRefresh();showScreen('menu')});
 $('rrefresh').addEventListener('click',()=>{stopRoomList();openRooms()});
 $('code').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase()});
+
+(function(){const sel=$('lsel');for(const[c,ps]of CHAT){const g=document.createElement('optgroup');g.label=c;for(const s of ps){const o=document.createElement('option');o.value=CHATF.indexOf(s);o.textContent=s;g.append(o)}sel.append(g)}})();
+let lchatT=0;$('lsend').addEventListener('click',()=>{if(!NET)return;const n=Date.now();if(n-lchatT<1500)return;lchatT=n;const i=+$('lsel').value;
+ Net.r(`rooms/${NET.code}/chat/${n.toString(36)+PID.slice(0,3)}`).set({n:myName(),i,p:PID,at:n}).catch(()=>{});
+ Net.get(`rooms/${NET.code}/chat`).then(v=>{const ks=Object.keys(v||{}).sort();if(ks.length>20)ks.slice(0,ks.length-20).forEach(k=>Net.r(`rooms/${NET.code}/chat/${k}`).remove().catch(()=>{}))}).catch(()=>{})});
