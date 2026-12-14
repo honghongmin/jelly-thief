@@ -118,7 +118,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 /* 대화상자 */
 .dlg{position:fixed;inset:0;background:rgba(20,10,40,.72);z-index:45;display:flex;align-items:center;justify-content:center;padding:16px}
 .dbox{background:var(--paper);color:var(--ink);border-radius:22px;padding:16px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:10px;max-height:90vh;overflow-y:auto}
-.dtop{display:flex;gap:12px;align-items:center}
+.dtop{display:flex;gap:12px;align-items:center}.dcmp{margin-top:10px;padding:10px;border-radius:14px;background:rgba(45,27,78,.07)}.dcmph{display:flex;gap:10px;align-items:center}.dcmph .cell{width:48px;height:48px;flex:none}.dcmph small{display:block;font-size:12px;opacity:.7}.dcmph b{display:block;font-size:16px}.dcmps{margin:6px 0 0!important;gap:0!important;font-size:12.5px!important;line-height:1.45;opacity:.8}.dbox .dcmps li,.dbox .dcmpl li{background:none;padding:0;border-radius:0}.dcmpc{display:block;margin-top:8px;font-size:12px;opacity:.7}.dcmpl{margin:2px 0 0!important;flex-direction:row!important;flex-wrap:wrap;gap:2px 12px!important;font-size:14px!important;font-weight:700}.dcmpl .up{color:#2a9d55}.dcmpl .dn{color:#d9484f}
 .dtop .cell{width:74px;flex:none}
 .dtop b{display:block;font-weight:400;font-size:22px}
 .gtag{display:inline-block;color:#fff;border-radius:8px;padding:1px 8px;font-size:13px;margin-top:2px}
@@ -452,7 +452,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="eqwrap">
       <div class="col"><div class="eslot"><div id="es_h"></div>모자</div><div class="eslot"><div id="es_a"></div>갑옷</div><div class="eslot"><div id="es_g"></div>장갑</div></div>
       <canvas id="eqcv"></canvas>
-      <div class="col"><div class="eslot"><div id="es_w"></div>무기</div><div class="eslot"><div id="es_s"></div>신발</div><div class="eslot" style="font-size:11px">방지권<b id="bprot" style="font-weight:400;font-size:20px;color:#fff">0</b></div></div>
+      <div class="col"><div class="eslot"><div id="es_w"></div>무기</div><div class="eslot"><div id="es_s"></div>신발</div><div class="eslot" style="font-size:11px">파괴방지권<b id="bprot" style="font-weight:400;font-size:20px;color:#fff">0</b></div></div>
     </div>
     <div id="esum"></div>
     <details id="estd"><summary>능력치 자세히</summary><div id="estats"></div></details>
@@ -471,7 +471,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="enhcard"></div>
     <p id="enhinfo"></p>
     <div id="enhrates"></div>
-    <label class="chk"><input type="checkbox" id="eprot"> 방지권 사용 (보유 <span id="eprotn">0</span>장)</label>
+    <label class="chk"><input type="checkbox" id="eprot"> 파괴방지권 사용 (보유 <span id="eprotn">0</span>장)</label>
     <div id="enhres"></div>
     <button class="go gold" id="enhgo">강화하기</button>
   </div>
@@ -649,6 +649,8 @@ P.push([/^(.+) 포함! 되돌릴 수 없어요$/,'Includes @1! This cannot be un
 [/^서버 오류: (.+)$/,'Server error: $1'],[/^연결 실패: (.+)$/,'Connection failed: $1'],[/^팀 버프: (.+)$/,'Team buff: @1'],[/^발동 효과: (.+)$/,'Proc: @1'],[/^발동 (.+)$/,'Proc @1'],[/^특수 (.+)$/,'Special @1']);
 Object.assign(EN,{"일반 뽑기와 같은 확률": "same odds as a normal draw", "레어 이상 확정": "Rare+ guaranteed"});
 P.unshift([/^(.+) 목숨 사용, 부활!$/,'$1 used a life, revived!'],[/^장비 (\d+)개? \((.+)\)$/,'$1 gear (@2)'],[/^레어 이상, 에픽 (\d+)%$/,'Rare+, $1% Epic']);
+Object.assign(EN,{"파괴방지권":"Protection","파괴방지권이 지켜 줬어요!":"Protection saved your gear!","지금 착용 중":"Equipped now","이 장비로 바꾸면":"If you swap to this","능력치 변화 없음":"No stat change"});
+P.unshift([/^파괴방지권 (\d+)(?:개|장)?$/,'Protection ×$1'],[/^파괴방지권 \+?(-?\d+)$/,'Protection $1']);
 const TRC=new Map();
 function tr(s){
  if(LANG!=='en'||typeof s!=='string'||!/[가-힣]/.test(s))return s;
@@ -1540,7 +1542,7 @@ function liveClaim(id,m,path){
  ACC.mailSeen=ACC.mailSeen||{};if(ACC.mailSeen[id]){if(path)Net.r(path).remove().catch(()=>{});return}
  ACC.mailSeen[id]=Date.now();const got=[];
  if(m.gold){ACC.gold=Math.max(0,ACC.gold+Math.round(+m.gold||0));got.push(`골드 ${m.gold>0?'+':''}${gnum(+m.gold)}`)}
- if(m.prot){ACC.prot=Math.max(0,(ACC.prot||0)+(+m.prot||0));got.push(`방지권 ${m.prot>0?'+':''}${m.prot}`)}
+ if(m.prot){ACC.prot=Math.max(0,(ACC.prot||0)+(+m.prot||0));got.push(`파괴방지권 ${m.prot>0?'+':''}${m.prot}`)}
  if(Array.isArray(m.items))for(const x of m.items){if(!ITYPES[x.t])continue;if(invList().length>=INV_MAX){ACC.gold+=200;continue}const it=makeItem(x.t,Math.max(0,Math.min(4,x.g|0)));ACC.inv[it.id]=it;got.push(`${IG[it.g].n} ${ITYPES[x.t].n}`)}
  if(m.name&&String(m.name).length>=2){ACC.name=String(m.name).slice(0,8);NICK=ACC.name;got.push(`닉네임이 '${ACC.name}'(으)로 바뀌었어요`)}
  const ks=Object.keys(ACC.mailSeen);if(ks.length>200){ks.sort((a,b)=>ACC.mailSeen[a]-ACC.mailSeen[b]).slice(0,ks.length-200).forEach(k=>delete ACC.mailSeen[k])}
@@ -1718,6 +1720,17 @@ function openDet(id){
  box.append(ul);
  const note=document.createElement('p');note.className='small';note.textContent=`판매가 ${gnum(sellPrice(it))}골드 · 기본 모드에서는 효과가 줄어 적용돼요`;box.append(note);
  if(it.b){const nb=document.createElement('p');nb.className='small';nb.style.color='#c8264f';nb.textContent='🔒 귀속 장비 · 선물할 수 없어요';box.append(nb)}
+ {const pk=ITYPES[it.t].p,cur=ACC.eq[pk]&&ACC.inv[ACC.eq[pk]];
+  if(cur&&cur.id!==id){const cw=document.createElement('div');cw.className='dcmp';const h=document.createElement('div');h.className='dcmph';h.append(itemCell(cur,{eq:true}));
+   const hn=document.createElement('div');const t1=document.createElement('small');t1.textContent='지금 착용 중';const t2=document.createElement('b');t2.textContent=itemName(cur);t2.style.color=IG[cur.g].c;const t3=document.createElement('span');t3.className='gtag';t3.style.background=IG[cur.g].c;t3.textContent=IG[cur.g].n;hn.append(t1,t2,t3);h.append(hn);cw.append(h);
+   const cl=document.createElement('ul');cl.className='dcmps';const cli=t=>{const l=document.createElement('li');l.textContent=t;cl.append(l)};
+   cli('주 옵션 · '+fmtStat(PART[pk].main,mainVal(cur)));{const S=sigOf(cur);for(const k in S)cli('고유 · '+fmtStat(k,S[k]))}for(const[k,v]of cur.o)cli('추가 · '+fmtStat(k,v));if(cur.pr&&PRN[cur.pr])cli('발동 · '+PRN[cur.pr][0]);cw.append(cl);
+   const eq=eqItems(),a=rawStats(Object.values(eq));eq[pk]=it;const b=rawStats(Object.values(eq));
+   const dl=document.createElement('ul');dl.className='dcmpl';let n=0;
+   for(const k of new Set([...Object.keys(a),...Object.keys(b)])){if(k.startsWith('pr_')||!STN[k])continue;const d=r1((b[k]||0)-(a[k]||0));if(!d)continue;const l=document.createElement('li');l.textContent=`${STN[k][0]} ${d>0?'+':''}${d}${STN[k][1]} ${d>0?'▲':'▼'}`;l.className=d>0?'up':'dn';dl.append(l);n++}
+   const prl2=(x,t,c)=>{const l=document.createElement('li');l.textContent=t;l.className=c;dl.append(l);n++};if(cur.pr!==it.pr){if(cur.pr&&PRN[cur.pr])prl2(0,`${PRN[cur.pr][0]} 사라짐 ▼`,'dn');if(it.pr&&PRN[it.pr])prl2(0,`${PRN[it.pr][0]} 생김 ▲`,'up')}
+   if(!n){const l=document.createElement('li');l.textContent='능력치 변화 없음';dl.append(l)}
+   const cap=document.createElement('small');cap.className='dcmpc';cap.textContent='이 장비로 바꾸면';cw.append(cap,dl);box.append(cw)}}
  const eqd=ACC.eq[ITYPES[it.t].p]===id;$('deq').textContent=eqd?'장착 해제':'장착';$('dsell').disabled=eqd;$('dgift').disabled=eqd||!!it.b;
  $('det').hidden=false;
 }
@@ -1779,9 +1792,9 @@ $('enhgo').addEventListener('click',()=>{
   if(out==='bad'){const eqk=Object.keys(ACC.eq).find(k=>ACC.eq[k]===it.id);if(eqk)delete ACC.eq[eqk];delete ACC.inv[it.id]}
   accSave();enhBusy=false;renderEnh();
   res.className=out==='ok'?'rok':out==='bad'||out==='drop'?'rbad':'rno';
-  res.textContent=out==='ok'?`성공! +${it.lv}`:out==='no'?'실패… 단계는 그대로예요':out==='saved'?'방지권이 지켜 줬어요!':out==='drop'?`실패… 1단계 내려갔어요 (+${it.lv})`:'파괴… 장비가 사라졌어요';
+  res.textContent=out==='ok'?`성공! +${it.lv}`:out==='no'?'실패… 단계는 그대로예요':out==='saved'?'파괴방지권이 지켜 줬어요!':out==='drop'?`실패… 1단계 내려갔어요 (+${it.lv})`:'파괴… 장비가 사라졌어요';
   sfx(out==='ok'?'lvl':out==='bad'?'die':'lose');
-  if(gs()===2){ACC.gs=3;accSave();setTimeout(()=>coach('강화 성공! +4부터는 실패, +7부터는 단계가 내려가고, +13부터는 파괴될 수도 있어요. 상점의 방지권으로 장비를 지킬 수 있어요.','튜토리얼 끝!',()=>{coachOff();menuRefresh();showScreen('menu')}),900)}
+  if(gs()===2){ACC.gs=3;accSave();setTimeout(()=>coach('강화 성공! +4부터는 실패, +7부터는 단계가 내려가고, +13부터는 파괴될 수도 있어요. 상점의 파괴방지권으로 장비를 지킬 수 있어요.','튜토리얼 끝!',()=>{coachOff();menuRefresh();showScreen('menu')}),900)}
   if(out==='bad'){$('enhgo').disabled=true;$('enhcard').textContent=''}}},280);
 });
 $('enhback').addEventListener('click',()=>openBag());
@@ -2050,7 +2063,7 @@ function trackGame(st){
  const W=ACC.wk;W.g++;if(st.win)W.w++;W.l+=st.loot||0;msBadge();presence({wk:W});
 }
 function msBadge(){if(!ACC)return;const L=missions();let n=L.filter(m=>!m.c&&m.p>=MS[m.id].t).length+ACC.wq.l.filter(m=>!m.c&&WQ[m.id]&&m.p>=WQ[m.id].t).length;if(!ACC.ms.b&&L.every(m=>m.c))n++;const b=$('mmsb');b.textContent=n;b.hidden=!n}
-function rwTxt(r){return [r.gold?`${gnum(r.gold)}골드`:'',r.prot?`방지권 ${r.prot}장`:''].filter(Boolean).join(' + ')}
+function rwTxt(r){return [r.gold?`${gnum(r.gold)}골드`:'',r.prot?`파괴방지권 ${r.prot}장`:''].filter(Boolean).join(' + ')}
 function msRow(box,name,p,t,rw,done,ok,fn){const d=document.createElement('div');d.className='msr';
  const tt=document.createElement('div');tt.className='frt';const b=document.createElement('b');b.textContent=name;const s=document.createElement('small');s.textContent=`${p} / ${t} · 보상 ${rw}`;
  const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');i.style.width=Math.min(100,p/t*100)+'%';i.style.background='#5fd3a0';bar.append(i);tt.append(b,s,bar);d.append(tt);

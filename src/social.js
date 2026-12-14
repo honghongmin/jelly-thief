@@ -117,7 +117,7 @@ function trackGame(st){
  const W=ACC.wk;W.g++;if(st.win)W.w++;W.l+=st.loot||0;msBadge();presence({wk:W});
 }
 function msBadge(){if(!ACC)return;const L=missions();let n=L.filter(m=>!m.c&&m.p>=MS[m.id].t).length+ACC.wq.l.filter(m=>!m.c&&WQ[m.id]&&m.p>=WQ[m.id].t).length;if(!ACC.ms.b&&L.every(m=>m.c))n++;const b=$('mmsb');b.textContent=n;b.hidden=!n}
-function rwTxt(r){return [r.gold?`${gnum(r.gold)}골드`:'',r.prot?`방지권 ${r.prot}장`:''].filter(Boolean).join(' + ')}
+function rwTxt(r){return [r.gold?`${gnum(r.gold)}골드`:'',r.prot?`파괴방지권 ${r.prot}장`:''].filter(Boolean).join(' + ')}
 function msRow(box,name,p,t,rw,done,ok,fn){const d=document.createElement('div');d.className='msr';
  const tt=document.createElement('div');tt.className='frt';const b=document.createElement('b');b.textContent=name;const s=document.createElement('small');s.textContent=`${p} / ${t} · 보상 ${rw}`;
  const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');i.style.width=Math.min(100,p/t*100)+'%';i.style.background='#5fd3a0';bar.append(i);tt.append(b,s,bar);d.append(tt);

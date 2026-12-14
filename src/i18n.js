@@ -53,6 +53,8 @@ P.push([/^(.+) 포함! 되돌릴 수 없어요$/,'Includes @1! This cannot be un
 [/^서버 오류: (.+)$/,'Server error: $1'],[/^연결 실패: (.+)$/,'Connection failed: $1'],[/^팀 버프: (.+)$/,'Team buff: @1'],[/^발동 효과: (.+)$/,'Proc: @1'],[/^발동 (.+)$/,'Proc @1'],[/^특수 (.+)$/,'Special @1']);
 Object.assign(EN,{"일반 뽑기와 같은 확률": "same odds as a normal draw", "레어 이상 확정": "Rare+ guaranteed"});
 P.unshift([/^(.+) 목숨 사용, 부활!$/,'$1 used a life, revived!'],[/^장비 (\d+)개? \((.+)\)$/,'$1 gear (@2)'],[/^레어 이상, 에픽 (\d+)%$/,'Rare+, $1% Epic']);
+Object.assign(EN,{"파괴방지권":"Protection","파괴방지권이 지켜 줬어요!":"Protection saved your gear!","지금 착용 중":"Equipped now","이 장비로 바꾸면":"If you swap to this","능력치 변화 없음":"No stat change"});
+P.unshift([/^파괴방지권 (\d+)(?:개|장)?$/,'Protection ×$1'],[/^파괴방지권 \+?(-?\d+)$/,'Protection $1']);
 const TRC=new Map();
 function tr(s){
  if(LANG!=='en'||typeof s!=='string'||!/[가-힣]/.test(s))return s;

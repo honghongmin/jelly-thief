@@ -118,7 +118,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 /* 대화상자 */
 .dlg{position:fixed;inset:0;background:rgba(20,10,40,.72);z-index:45;display:flex;align-items:center;justify-content:center;padding:16px}
 .dbox{background:var(--paper);color:var(--ink);border-radius:22px;padding:16px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:10px;max-height:90vh;overflow-y:auto}
-.dtop{display:flex;gap:12px;align-items:center}
+.dtop{display:flex;gap:12px;align-items:center}.dcmp{margin-top:10px;padding:10px;border-radius:14px;background:rgba(45,27,78,.07)}.dcmph{display:flex;gap:10px;align-items:center}.dcmph .cell{width:48px;height:48px;flex:none}.dcmph small{display:block;font-size:12px;opacity:.7}.dcmph b{display:block;font-size:16px}.dcmps{margin:6px 0 0!important;gap:0!important;font-size:12.5px!important;line-height:1.45;opacity:.8}.dbox .dcmps li,.dbox .dcmpl li{background:none;padding:0;border-radius:0}.dcmpc{display:block;margin-top:8px;font-size:12px;opacity:.7}.dcmpl{margin:2px 0 0!important;flex-direction:row!important;flex-wrap:wrap;gap:2px 12px!important;font-size:14px!important;font-weight:700}.dcmpl .up{color:#2a9d55}.dcmpl .dn{color:#d9484f}
 .dtop .cell{width:74px;flex:none}
 .dtop b{display:block;font-weight:400;font-size:22px}
 .gtag{display:inline-block;color:#fff;border-radius:8px;padding:1px 8px;font-size:13px;margin-top:2px}
@@ -452,7 +452,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="eqwrap">
       <div class="col"><div class="eslot"><div id="es_h"></div>모자</div><div class="eslot"><div id="es_a"></div>갑옷</div><div class="eslot"><div id="es_g"></div>장갑</div></div>
       <canvas id="eqcv"></canvas>
-      <div class="col"><div class="eslot"><div id="es_w"></div>무기</div><div class="eslot"><div id="es_s"></div>신발</div><div class="eslot" style="font-size:11px">방지권<b id="bprot" style="font-weight:400;font-size:20px;color:#fff">0</b></div></div>
+      <div class="col"><div class="eslot"><div id="es_w"></div>무기</div><div class="eslot"><div id="es_s"></div>신발</div><div class="eslot" style="font-size:11px">파괴방지권<b id="bprot" style="font-weight:400;font-size:20px;color:#fff">0</b></div></div>
     </div>
     <div id="esum"></div>
     <details id="estd"><summary>능력치 자세히</summary><div id="estats"></div></details>
@@ -471,7 +471,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="enhcard"></div>
     <p id="enhinfo"></p>
     <div id="enhrates"></div>
-    <label class="chk"><input type="checkbox" id="eprot"> 방지권 사용 (보유 <span id="eprotn">0</span>장)</label>
+    <label class="chk"><input type="checkbox" id="eprot"> 파괴방지권 사용 (보유 <span id="eprotn">0</span>장)</label>
     <div id="enhres"></div>
     <button class="go gold" id="enhgo">강화하기</button>
   </div>
