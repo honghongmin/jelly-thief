@@ -338,6 +338,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <canvas id="cv"></canvas>
 <div id="annbar" hidden></div>
 <div id="loading">젤리 굽는 중…</div>
+<script>setTimeout(function(){var l=document.getElementById('loading');if(l&&!l.hidden){l.style.flexDirection='column';l.style.gap='14px';l.style.textAlign='center';l.style.padding='20px';l.innerHTML='<div>불러오기가 오래 걸리고 있어요</div><div style="font-size:15px;color:#fff;opacity:.85;line-height:1.5">카카오톡 안에서 열었다면 오른쪽 아래 ⋮ 메뉴에서<br>“다른 브라우저로 열기”를 눌러 주세요</div><button onclick="location.reload()" style="font:inherit;font-size:18px;padding:10px 22px;border:0;border-radius:14px;background:#ffc83a;color:#2d1b4e">새로고침</button>'}},12000)</script>
 
 <div id="langsel" class="scr" hidden style="justify-content:center">
   <img class="logo" src="assets/logo.png" alt="홍알 HONG-R">
@@ -921,7 +922,7 @@ function hitMon(p,m,dmg){
 }
 function monXp(k,m,X){const by=m.dmgBy;m.dmgBy=null;if(!G.coop||!by){addXp(k,Math.round(X));return}let tot=0;for(const id in by)tot+=by[id];const got={};
  for(const id in by)got[id]=X*by[id]/Math.max(1,tot);got[k.id]=(got[k.id]||0)+X*.1;
- for(const q of G.players)if(!q.dead&&(q.ch==='turtle'||q.ch==='duck')&&G.t-(q.supT??-99)<=5&&dist(q,m)<6*M)got[q.id]=(got[q.id]||0)+X*.3;
+ for(const q of G.players)if(!q.dead&&(q.ch==='turtle'||q.ch==='duck')&&G.t-(q.supT==null?-99:q.supT)<=5&&dist(q,m)<6*M)got[q.id]=(got[q.id]||0)+X*.3;
  for(const q of G.players){const v=got[q.id];if(v>0){q.xpF=(q.xpF||0)+v;const n=Math.floor(q.xpF);if(n>0){q.xpF-=n;addXp(q,n)}}}}
 function startDash(p,len,time,kind,dmg,ang){if(G.coop&&kind==='rabbit')p.evadeT=time+.1;const a=ang===undefined?p.face:ang;p.dash={vx:Math.cos(a)*len/time,vy:Math.sin(a)*len/time,t:time,kind,dmg,hit:new Set()};p.bankT=0}
 function rollShot(p){const rg=RANGED.rabbit;let tg=null;if(G.coop){let bd=rg.r*M;for(const m of G.mons){if(m.dead||m.k==='c')continue;const d=dist(p,m);if(d<bd){bd=d;tg=m}}}else tg=nearestEnemy(p,rg.r*M);
@@ -1609,7 +1610,8 @@ function myLook(){return lookOf(eqItems())}
 async function accBoot(){
  const uid=LS.get('jelly_uid');
  if(uid){try{ACC=accFix(JSON.parse(LS.get('jelly_acc_'+uid)||'null'))}catch(e){ACC=null}
-  try{await netReady();const r=await Net.get(`users/${uid}`);if(r&&(!ACC||(r.u||0)>(ACC.u||0))){ACC=accFix(r);LS.set('jelly_acc_'+uid,JSON.stringify(ACC))}else if(ACC&&!r)accSave(true)}catch(e){}
+  const TO=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
+  try{await TO(netReady(),8000);const r=await TO(Net.get(`users/${uid}`),6000);if(r&&(!ACC||(r.u||0)>(ACC.u||0))){ACC=accFix(r);LS.set('jelly_acc_'+uid,JSON.stringify(ACC))}else if(ACC&&!r)accSave(true)}catch(e){}
   if(ACC){afterLogin();return}}
  if(!LANG){showScreen('langsel');return}
  showScreen('start');
@@ -2897,7 +2899,7 @@ const keys={};
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.body.classList.add('pc');
 const keyOf=e=>{const c=e.code||'';if(c.startsWith('Key'))return c.slice(3).toLowerCase();if(c==='Space')return ' ';if(c)return c.toLowerCase();return (e.key||'').toLowerCase()};
 addEventListener('keydown',e=>{if(!running)return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;const k=keyOf(e);if(e.repeat&&k!=='k'){keys[k]=true;return}keys[k]=true;
- if(k==='k'){inp.atk=true;e.preventDefault()}if(k==='j')act('ab');if(k==='l')act('bank');if(k==='escape'){const d=$('setdlg');if(d&&!d.hidden)$('setclose')?.click();else $('hset')?.click()}if(k==='enter'&&typeof chRender==='function'){chRender();$('emop').hidden=!$('emop').hidden}
+ if(k==='k'){inp.atk=true;e.preventDefault()}if(k==='j')act('ab');if(k==='l')act('bank');if(k==='escape'){const d=$('setdlg');if(d&&!d.hidden)$('setclose').click();else $('hset').click()}if(k==='enter'&&typeof chRender==='function'){chRender();$('emop').hidden=!$('emop').hidden}
  const ci={i:0,o:1,p:2}[k];if(ci!==undefined)act('card',ci);updKeys()});
 addEventListener('keyup',e=>{const k=keyOf(e);keys[k]=false;if(k==='k')inp.atk=false;updKeys()});
 function updKeys(){inp.kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);inp.ky=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)}
