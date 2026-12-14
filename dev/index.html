@@ -570,7 +570,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="setdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:360px">
   <p style="font-size:24px;margin:0;text-align:center;color:var(--gold)">설정</p>
   <div class="row cen"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
-  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 버전 12.14 21:21</p>
+  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 버전 12.14 21:27</p>
   <button class="go blue" id="a2hs">📲 홈 화면에 추가하기</button>
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
@@ -1387,7 +1387,7 @@ function iconOf(type,g){
 }
 function charIcon(ch,look){
  const key='c_'+ch+'_'+(look||'');if(MDL.icons[key])return MDL.icons[key];if(!MDL.ok)return '';
- try{const T=MDL.T;iconOf('hammer',0);
+ try{const T=MDL.T;if(typeof icRen==='function'&&typeof THREE!=='undefined')icRen();else iconOf('dagger',0);
   const prev=ANIMS;ANIMS=[];const o=makeChar(ch,look||'');const an=ANIMS;ANIMS=prev;for(const f of an)f(1);
   o.root.traverse(x=>{if(x.isSprite)x.visible=false});o.root.rotation.y=-.35;
   MDL.iscene.add(o.root);MDL.icam.position.set(0,1.05,3.1);MDL.icam.lookAt(0,.72,0);
@@ -1459,22 +1459,24 @@ function kcOutfit(m,C,L,sc){
  const part=(k,src,names)=>{if(!src||src===C.m)return;for(const n of names)hide(n);kcGraft(m,src,names.map(n=>KPRE[src]+'_'+n))};
  const H=L.h&&OUTF[L.h.t];if(H){if(H.hat||H.bare||H.crown||H.cap){m.traverse(x=>{if(x.isMesh&&KHATS.includes(x.name))x.visible=false})}
   if(H.hat&&H.hat[0]!==C.m)kcGraft(m,H.hat[0],H.hat[1]);else if(H.hat){for(const n of H.hat[1]){let r=null;m.traverse(x=>{if(!r&&x.name===n)r=x});if(r)r.visible=true}}
-  if(H.cap){const head=kcFind(m,'head');if(head){const T=THREE,g=new T.Group(),mt=new T.MeshLambertMaterial({color:0x3d7bff});const dome=new T.Mesh(new T.SphereGeometry(.42,18,10,0,Math.PI*2,0,Math.PI/2),mt);g.add(dome);const brim=new T.Mesh(new T.CylinderGeometry(.3,.3,.04,18,1,false,-Math.PI/2,Math.PI),new T.MeshLambertMaterial({color:0x2a5ad6}));brim.position.set(0,.02,.28);brim.scale.set(1,1,1.3);g.add(brim);const bt=new T.Mesh(new T.SphereGeometry(.05,8,6),new T.MeshLambertMaterial({color:0xffffff}));bt.position.y=.42;g.add(bt);kcAttach(head,g,sc,m);g.position.y=KSZ.cy2||.72;g.scale.multiplyScalar(1.35)}}
-  if(H.crown){const head=kcFind(m,'head');if(head){const T=THREE,g=new T.Group(),mt=new T.MeshLambertMaterial({color:0xffc83a,emissive:0x6a4a00});const band=new T.Mesh(new T.CylinderGeometry(.3,.33,.16,14,1,true),mt);band.material.side=T.DoubleSide;g.add(band);for(let i=0;i<6;i++){const a=i/6*Math.PI*2,c=new T.Mesh(new T.ConeGeometry(.07,.16,6),mt);c.position.set(Math.cos(a)*.3,.15,Math.sin(a)*.3);g.add(c)}kcAttach(head,g,sc,m);g.position.y=KSZ.cy||1.0;g.scale.multiplyScalar(KSZ.cs||1.3)}}}
+  if(H.cap){const head=kcFind(m,'head');if(head){const T=THREE,g=new T.Group(),mt=new T.MeshLambertMaterial({color:0x3d7bff});const dome=new T.Mesh(new T.SphereGeometry(.42,18,10,0,Math.PI*2,0,Math.PI/2),mt);g.add(dome);const brim=new T.Mesh(new T.CylinderGeometry(.3,.3,.04,18,1,false,-Math.PI/2,Math.PI),new T.MeshLambertMaterial({color:0x2a5ad6}));brim.position.set(0,.02,.28);brim.scale.set(1,1,1.3);g.add(brim);const bt=new T.Mesh(new T.SphereGeometry(.05,8,6),new T.MeshLambertMaterial({color:0xffffff}));bt.position.y=.42;g.add(bt);g.userData.it=1;kcAttach(head,g,sc,m);g.position.y=KSZ.cy2||.72;g.scale.multiplyScalar(1.35)}}
+  if(H.crown){const head=kcFind(m,'head');if(head){const T=THREE,g=new T.Group(),mt=new T.MeshLambertMaterial({color:0xffc83a,emissive:0x6a4a00});const band=new T.Mesh(new T.CylinderGeometry(.3,.33,.16,14,1,true),mt);band.material.side=T.DoubleSide;g.add(band);for(let i=0;i<6;i++){const a=i/6*Math.PI*2,c=new T.Mesh(new T.ConeGeometry(.07,.16,6),mt);c.position.set(Math.cos(a)*.3,.15,Math.sin(a)*.3);g.add(c)}g.userData.it=1;kcAttach(head,g,sc,m);g.position.y=KSZ.cy||1.0;g.scale.multiplyScalar(KSZ.cs||1.3)}}}
  const A=L.a&&OUTF[L.a.t];if(A){if(A.body)part('a',A.body,['Body']);if(A.cape){hide('Cape');if(A.cape!==C.m||!own('Cape'))kcGraft(m,A.cape,[KPRE[A.cape]+'_Cape']);else{const o=own('Cape');if(o)o.visible=true}}if(A.tint)for(const n of A.tint[0]){const o=own(n);if(o)kcTintM(o,A.tint[1])}}
  const G2=L.g&&OUTF[L.g.t];if(G2){if(G2.arms)part('g',G2.arms,['ArmLeft','ArmRight']);if(G2.tint)for(const n of G2.tint[0]){const o=own(n);if(o)kcTintM(o,G2.tint[1])}}
  const S=L.s&&OUTF[L.s.t];if(S&&S.legs)part('s',S.legs,['LegLeft','LegRight']);
 }
 const WICON={dagger:['dagger'],pdagger:['dagger',0x7dff9a],ksword:['sword_1handed'],kshield:['shield_badge_color',0x8fc4ff],hbow:['bow_withString'],rbow:['bow_withString',0xffd36a],gaxe:['axe_2handed'],haxe:['axe_1handed'],staff:['staff'],wand:['wand',0xe0a8ff],book:['spellbook_open'],fstaff:['staff',0xff7ad0]};
+function icRen(){const T=THREE;if(!MDL.iren){MDL.iren=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});MDL.iren.setSize(256,256,false);MDL.iscene=new T.Scene();MDL.iscene.add(new T.HemisphereLight(0xffffff,0x8a78b8,.75));const d=new T.DirectionalLight(0xffffff,.6);d.position.set(2,3,4);MDL.iscene.add(d);MDL.icam=new T.PerspectiveCamera(30,1,.01,50)}}
 function kcIcon(type,g){
  const T=THREE,P=ITYPES[type]&&ITYPES[type].p;if(!P)return '';
- if(!MDL.iren){MDL.iren=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});MDL.iren.setSize(128,128,false);MDL.iscene=new T.Scene();MDL.iscene.add(new T.HemisphereLight(0xffffff,0x8a78b8,.75));const d=new T.DirectionalLight(0xffffff,.6);d.position.set(2,3,4);MDL.iscene.add(d);MDL.icam=new T.PerspectiveCamera(30,1,.01,50)}
+ icRen();
  let o,c,sz;
  if(P==='w'){const W=WICON[type]||['dagger'];o=kcClone(KC.weap[W[0]]);o.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,0);if(W[1])x.material.color.setHex(W[1])}});if(W[0]==='bow_withString')o.rotation.set(Math.PI/2,0,-.7);else o.rotation.set(0,.6,-.75);const g0=new T.Group();g0.add(o);o=g0;MDL.iscene.add(o);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o);c=b.getCenter(new T.Vector3());sz=b.getSize(new T.Vector3()).length()*.62}
- else{const look=['-','-','-','-','-'];look['whags'.indexOf(P)]=type+'.'+g;const k=makeKChar(P==='a'||P==='h'?'fox':'fox',look.join('|'));o=k.root;o.rotation.y=type==='cape'?2.7:P==='g'?.5:.25;if(P!=='h')o.traverse(x=>{if(x.isMesh&&/_Head$|_Mask$/.test(x.name))x.visible=false});MDL.iscene.add(o);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o),H=b.max.y-b.min.y,y0=b.min.y;
-  const F={h:[.8,.34],a:[.36,.32],g:[.38,.4],s:[.12,.24]}[P];c=new T.Vector3((b.min.x+b.max.x)/2,y0+H*(type==='cape'?.45:F[0]),(b.min.z+b.max.z)/2);sz=H*F[1]*(type==='cape'?1.6:1)}
+ else{const look=['-','-','-','-','-'];look['whags'.indexOf(P)]=type+'.'+g;const k=makeKChar(P==='a'||P==='h'?'fox':'fox',look.join('|'));o=k.root;o.rotation.y=type==='cape'?2.9:P==='a'?.35:P==='h'?.3:0;const OF=OUTF[type]||{},RX={h:/^(Knight_Helmet|Knight_HelmetVisor|Mage_Hat|Barbarian_BearHat)$/,a:OF.tint?/_Body$/:OF.body&&OF.cape?/_(Body|Cape)$/:OF.cape?/_Cape$/:/_Body$/,g:/_Arm(Left|Right)$/,s:/_Leg(Left|Right)$/}[P];const vis=[];o.traverse(x=>{if(x.isMesh){let par=x.parent,it=!!x.userData.it;while(par&&!it){it=!!par.userData.it;par=par.parent}const ok=x.visible&&(RX.test(x.name)||(P==='h'&&it));if(!ok&&!(it&&P==='h'))x.visible=false;else vis.push(x)}});
+  MDL.iscene.add(o);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o),H=b.max.y-b.min.y;c=new T.Vector3((b.min.x+b.max.x)/2,b.min.y+H*.5,(b.min.z+b.max.z)/2);sz=H*1.05}
  MDL.icam.position.set(c.x,c.y+sz*.12,c.z+sz*2.1);MDL.icam.lookAt(c);
- MDL.iren.render(MDL.iscene,MDL.icam);const url=MDL.iren.domElement.toDataURL();MDL.iscene.remove(o);return url}
+ MDL.iren.render(MDL.iscene,MDL.icam);MDL.iscene.remove(o);return icCrop(MDL.iren.domElement)}
+function icCrop(cv){const W=cv.width,Hh=cv.height,t=document.createElement('canvas');t.width=W;t.height=Hh;const x=t.getContext('2d');x.drawImage(cv,0,0);const d=x.getImageData(0,0,W,Hh).data;let x0=W,y0=Hh,x1=-1,y1=-1;for(let y=0;y<Hh;y++)for(let i=0;i<W;i++)if(d[(y*W+i)*4+3]>10){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<0)return cv.toDataURL();const sd=Math.max(x1-x0,y1-y0)*1.14+4,cx=(x0+x1)/2,cy=(y0+y1)/2,o=document.createElement('canvas');o.width=o.height=128;o.getContext('2d').drawImage(t,cx-sd/2,cy-sd/2,sd,sd,0,0,128,128);return o.toDataURL()}
 function makeKChar(ch,look){
  const T=THREE,C=KCLS[ch]||KCLS.fox,L=typeof look==='string'?parseLook(look):(look||{});
  const anims=[];const prev=ANIMS;ANIMS=anims;
@@ -2919,7 +2921,7 @@ $('minv').addEventListener('click',async e=>{sfx('click');const url=shareLink(''
 
 /* ===== 화면 ===== */
 const SCREENS=['start','menu','prep','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
-const BUILD='12142121';
+const BUILD='12142127';
 function verCheck(){if(running||!/^\d+$/.test(BUILD))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!running){let tried='';try{tried=sessionStorage.getItem('jt_upd')}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jt_upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}
 setTimeout(verCheck,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(verCheck,800)});
 function showScreen(id){if(id==='menu')setTimeout(verCheck,500);$('loading').hidden=true;if(id!=='game'&&!running&&SND.unlocked&&SND.bgm)bgmStart('menu');for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}
@@ -3090,7 +3092,7 @@ opt('emsolo',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 �
 const VSDT={easy:'봇이 약해요 (내 전투력의 70%) · 골드 50%',normal:'봇이 내 전투력과 비슷해요 · 골드 100%',hard:'봇이 더 강하고(130%) 1등을 노려요 · 골드 150% · 1등 장비 등급 UP'};
 function optSync(){if(cfg.mode==='coop'&&cfg.n>4)cfg.n=4;if(cfg.mode!=='coop'&&cfg.n<2)cfg.n=2;if(ACC){ACC.mode=cfg.mode;ACC.diff=cfg.diff}
  [['cnt','n'],['dur','dur'],['emsolo','em'],['modesel','mode'],['diffsel','diff']].forEach(([b,k])=>$(b).querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',String(cfg[k])===x.dataset.v)));
- $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=false;$('diffinfo').textContent=cfg.mode==='coop'?'클리어 보상: '+DIFF[cfg.diff||'normal'].rw+' · 실패해도 골드 20% · 시간 제한 없음':VSDT[cfg.diff||'normal'];$('durinfo').textContent=+cfg.dur===150?'짧은 판: 골드 50% · 장비 40% 확률 (1등은 확정)':'긴 판: 골드 100% · 장비 확정 · 1등은 레어 이상';$('emw').hidden=cfg.mode==='coop';$('durw').hidden=cfg.mode==='coop';
+ $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=false;$('diffinfo').textContent=cfg.mode==='coop'?'클리어 보상: '+DIFF[cfg.diff||'normal'].rw+' · 실패해도 골드 20% · 보스 광폭화 '+fmtT(DIFF[cfg.diff||'normal'].enr)+' · 광폭화 전 처치 시 골드 +20%':VSDT[cfg.diff||'normal'];$('durinfo').textContent=+cfg.dur===150?'짧은 판: 골드 50% · 장비 40% 확률 (1등은 확정)':'긴 판: 골드 100% · 장비 확정 · 1등은 레어 이상';$('emw').hidden=cfg.mode==='coop';$('durw').hidden=cfg.mode==='coop';
  $('bsolo').querySelector('small').textContent=cfg.mode==='coop'?'봇 동료와 보스 사냥':'봇이랑 연습'}
 optSync();
 $('bsolo').addEventListener('click',()=>{sfx('click');menuRefresh();showScreen('prep');$('prep').scrollTop=0});

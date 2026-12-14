@@ -198,7 +198,7 @@ function iconOf(type,g){
 }
 function charIcon(ch,look){
  const key='c_'+ch+'_'+(look||'');if(MDL.icons[key])return MDL.icons[key];if(!MDL.ok)return '';
- try{const T=MDL.T;iconOf('hammer',0);
+ try{const T=MDL.T;if(typeof icRen==='function'&&typeof THREE!=='undefined')icRen();else iconOf('dagger',0);
   const prev=ANIMS;ANIMS=[];const o=makeChar(ch,look||'');const an=ANIMS;ANIMS=prev;for(const f of an)f(1);
   o.root.traverse(x=>{if(x.isSprite)x.visible=false});o.root.rotation.y=-.35;
   MDL.iscene.add(o.root);MDL.icam.position.set(0,1.05,3.1);MDL.icam.lookAt(0,.72,0);
