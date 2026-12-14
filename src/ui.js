@@ -34,18 +34,18 @@ function updHud(){
  if(!G.me)return;const me=G.me,rem=Math.max(0,G.dur-G.t);
  setTxt(hudEls.lv,me.lv<10?`Lv.${me.lv}`:'Lv.10 MAX');hudEls.xpb.style.width=(me.lv<10?clamp((me.xp-(TH[me.lv-1]||0))/(TH[me.lv]-(TH[me.lv-1]||0)),0,1)*100:100)+'%';
  const co=!!G.coop;$('tlc').hidden=co;$('lives').hidden=!co;partyHud(co);drawMini();
- if(co){setTxt($('bankl2'),'팀 젤리');setTxt(hudEls.bankv,String(G.players.reduce((a,p)=>a+p.bank,0)));setTxt($('lives'),'목숨 '+'❤️'.repeat(Math.max(0,G.lives||0))+(G.lives>0?'':' 0'));
+ $('bankl2').parentElement.hidden=co;if(co){setTxt($('lives'),'목숨 '+'❤️'.repeat(Math.max(0,G.lives||0))+(G.lives>0?'':' 0'));
   const b=G.mons.find(m=>m.k==='b');$('bossbar').hidden=!b;if(b){$('bossf').style.width=Math.max(0,b.hp/b.max*100)+'%';setTxt($('bossp'),`${Math.max(0,Math.ceil(b.hp)).toLocaleString()} / ${b.max.toLocaleString()}`)}
   else if(G.phase&&G.phase!=='boss'){}}
  else{setTxt($('bankl2'),'금고 점수');setTxt(hudEls.carryv,String(me.carry));setTxt(hudEls.bankv,String(me.bank));$('bossbar').hidden=true}
- setTxt(hudEls.timer,`${Math.floor(rem/60)}:${String(Math.floor(rem%60)).padStart(2,'0')}`);{const sc=Math.ceil(rem);if(rem<=10&&rem>0&&sc!==G.lastSec){G.lastSec=sc;sfx('tick')}}hudEls.timer.classList.toggle('hot',rem<=30);
+ const tv=G.coop?G.t:rem;setTxt(hudEls.timer,`${Math.floor(tv/60)}:${String(Math.floor(tv%60)).padStart(2,'0')}`);if(!G.coop){const sc=Math.ceil(rem);if(rem<=10&&rem>0&&sc!==G.lastSec){G.lastSec=sc;sfx('tick')}}hudEls.timer.classList.toggle('hot',!G.coop&&rem<=30);
  const box=hudEls.rank,rows=[];
  if(co){G.players.slice().sort((a,b)=>(b.dmgB||0)-(a.dmgB||0)).forEach((p,i)=>rows.push([p.dead?'💀':'⚔️',p.name,Math.round(p.dmgB||0),p===me]))}
  else{const rk=G.players.slice().sort((a,b)=>b.bank-a.bank);rk.forEach((p,i)=>{if(i<3||p===me)rows.push([i+1,p.name,p.bank,p===me])})}
  const sig=JSON.stringify(rows);if(box.dataset.s!==sig){box.dataset.s=sig;box.textContent='';for(const r of rows){const d=document.createElement('div');if(r[3])d.className='me';const a=document.createElement('span');a.textContent=typeof r[0]==='number'?`${r[0]}. ${r[1]}`:`${r[0]} ${r[1]}`;const b=document.createElement('span');b.textContent=r[2];d.append(a,b);box.append(d)}}
  if(G.feedDirty){G.feedDirty=false;hudEls.feed.textContent='';for(const f of G.feed){const d=document.createElement('div');d.textContent=f.s;hudEls.feed.append(d)}}
  hudEls.bBank.hidden=false;const cb=canBank(me);hudEls.bBank.classList.toggle('off',!cb);hudEls.bBank.classList.toggle('go2',cb);setTxt($('bankl'),cb?'지금!':me.carry>0?'금고로':'');
- const C=CHARS[me.ch];setTxt(hudEls.abn,C.ab);
+ const C=CHARS[me.ch];setTxt(hudEls.abn,G.coop&&ABCO[me.ch]?ABCO[me.ch]:C.ab);
  hudEls.abcd.hidden=!(me.abCd>0);if(me.abCd>0)setTxt(hudEls.abcd,Math.ceil(me.abCd)+'');
  setTxt($('abl'),'Lv'+me.lv);
  if(me.cards){const ct=$('ctime');if(ct)ct.firstChild.style.width=clamp(me.cardT/6,0,1)*100+'%'}
@@ -90,12 +90,16 @@ function showEnd(rows){
 }
 
 /* ===== 루프 ===== */
+const FPSW={t:0,n:0,done:false};
+function autoLite(dt){if(FPSW.done||!R3.ok||R3.lite||LS.get('jelly_lite_user')==='1')return;FPSW.t+=dt;FPSW.n++;
+ if(FPSW.t>=6){FPSW.done=true;const fps=FPSW.n/FPSW.t;if(fps<35){setLite(true);sndBtns();banner('그래픽을 가볍게 바꿨어요','화면이 끊겨서 자동으로 바꿨어요 · 설정에서 되돌릴 수 있어요')}}}
 function mkLoop(lg){const f=ts=>{
  if(!running||G!==lg)return;
  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
  update(dt);if(!running)return;
  if(MODE==='host'){G.sendT-=dt;if(G.sendT<=0){G.sendT=.125;sendSnap()}}
  render();G.hudT-=dt;if(G.hudT<=0){G.hudT=.08;updHud()}
+ autoLite(dt);
  requestAnimationFrame(f)};return f}
 function beginRun(){
  showScreen('hud');$('cards').hidden=true;G.feedDirty=true;running=true;last=performance.now();
@@ -112,6 +116,9 @@ addEventListener('pointerdown',e=>{if(!running||joyId!==null)return;if(e.target.
 addEventListener('pointermove',e=>{if(e.pointerId!==joyId)return;let dx=e.clientX-jx,dy=e.clientY-jy;const d=Math.hypot(dx,dy),mx=50;if(d>mx){dx=dx/d*mx;dy=dy/d*mx}knob.style.transform=`translate(${dx}px,${dy}px)`;inp.x=dx/mx;inp.y=dy/mx;const l=Math.hypot(inp.x,inp.y);if(l>1){inp.x/=l;inp.y/=l}if(l<.15){inp.x=inp.y=0}});
 const endJoy=e=>{if(e.pointerId!==joyId)return;joyId=null;joy.hidden=true;inp.x=inp.y=0};
 addEventListener('pointerup',endJoy);addEventListener('pointercancel',endJoy);
+function reflow(){joyId=null;joy.hidden=true;inp.x=inp.y=0;try{scrollTo(0,0)}catch(e){}resize()}
+addEventListener('orientationchange',()=>{reflow();setTimeout(reflow,250);setTimeout(reflow,700)});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(reflow,50));
 const btn=(id,down,up)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(running)down()});if(up){b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up)}};
 btn('bAtk',()=>{inp.atk=true},()=>{inp.atk=false});
 btn('bAb',()=>act('ab'));btn('bBank',()=>act('bank'));
@@ -119,7 +126,7 @@ btn('i0',()=>act('i0'));btn('i1',()=>act('i1'));
 $('emob').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();chRender();$('emop').hidden=!$('emop').hidden});
 $('emoe').querySelectorAll('button').forEach((b,i)=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('e'+i);$('emop').hidden=true}));
 let chMode='';function chRender(){const md=G&&G.coop?'coop':'vs';if(chMode===md)return;chMode=md;const l=$('chlist');l.textContent='';
- for(const s of CHATS[md]){const b=document.createElement('button');b.textContent=s;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('c'+CHATF.indexOf(s));$('emop').hidden=true});l.append(b)}}
+ for(const s of CHATS[md]){const b=document.createElement('button');b.textContent=s;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('q'+CHATF.indexOf(s));$('emop').hidden=true});l.append(b)}}
 $('quit').addEventListener('click',()=>{if(NET)leaveRoom('');else{running=false;bgmStop();menuRefresh();showScreen('menu')}});
 const keys={};
 addEventListener('keydown',e=>{if(!running)return;const k=e.key.toLowerCase();keys[k]=true;
@@ -130,7 +137,8 @@ function updKeys(){inp.kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;inp.atk=false;updKeys()});
 
 /* ===== 메뉴 ===== */
-const ABD={fox:'연막: 1.5초 투명 + 빨라짐',turtle:'방패 돌진: 부딪힌 적 밀쳐냄',rabbit:'질주: 앞으로 슝 (5초)',pig:'돌격: 앞으로 돌진하며 12 피해',octo:'끌어당기기: 4m 안의 적을 끌어옴',duck:'회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)'};
+const ABCO={fox:'암살',turtle:'도발',octo:'마력 폭발'};
+const ABD={fox:'연막: 1.5초 투명 + 빨라짐 · 협동: 암살 (투명 후 첫 공격 2배)',turtle:'방패 돌진: 부딪힌 적 밀쳐냄 · 협동: 도발 (3초간 적이 나만 공격, 받는 피해 -30%)',rabbit:'구르기 사격: 구르며 화살 3발 · 맞은 적 2초간 받는 피해 +10%',pig:'돌격: 돌진하며 22 피해 (기본 공격보다 강함) · 보스에겐 1.5배',octo:'끌어당기기: 4m 안의 적을 끌어옴 · 협동: 마력 폭발 (주변 범위 피해 + 둔화)',duck:'회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)'};
 const ULTD={fox:'훔치는 젤리 2배 (5초)',turtle:'받는 피해 -50%, 밀리지 않음',rabbit:'질주 쿨 1초 (5초)',pig:'4m 젤리 흡입 (6초)',octo:'주변 적을 모두 끌어와 기절',duck:'근처 모두의 자리를 섞음'};
 const chBox=$('chars');
 CH_IDS.forEach(id=>{const C=CHARS[id],b=document.createElement('button');b.className='ch';b.dataset.ch=id;
@@ -154,7 +162,7 @@ opt('dur',[270,150],'dur',v=>v===270?'4분 30초':'2분 30초');
 opt('emsolo',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 한도)');
 function optSync(){if(cfg.mode==='coop'&&cfg.n>4)cfg.n=4;if(cfg.mode!=='coop'&&cfg.n<2)cfg.n=2;if(ACC){ACC.mode=cfg.mode;ACC.diff=cfg.diff}
  [['cnt','n'],['dur','dur'],['emsolo','em'],['modesel','mode'],['diffsel','diff']].forEach(([b,k])=>$(b).querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',String(cfg[k])===x.dataset.v)));
- $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=cfg.mode!=='coop';$('emw').hidden=cfg.mode==='coop';$('durw').hidden=cfg.mode==='coop';
+ $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=cfg.mode!=='coop';$('diffinfo').textContent='클리어 보상: '+DIFF[cfg.diff||'normal'].rw+' · 실패해도 골드 20% · 시간 제한 없음';$('durinfo').textContent=+cfg.dur===150?'짧은 판: 골드 50% · 장비 40% 확률 (1등은 확정)':'긴 판: 골드 100% · 장비 확정 · 1등은 레어 이상';$('emw').hidden=cfg.mode==='coop';$('durw').hidden=cfg.mode==='coop';
  $('bsolo').querySelector('small').textContent=cfg.mode==='coop'?'봇 동료와 보스 사냥':'봇이랑 연습'}
 optSync();
 $('bsolo').addEventListener('click',()=>{sfx('click');menuRefresh();showScreen('prep');$('prep').scrollTop=0});
@@ -175,7 +183,7 @@ $('mms').addEventListener('click',()=>{sfx('click');openMissions()});
 $('mtut').addEventListener('click',()=>{sfx('click');showTut()});
 $('sfxb').addEventListener('click',()=>{SND.sfx=!SND.sfx;LS.set('jelly_sfx',SND.sfx?'1':'0');sndBtns();sfx('click')});
 $('bgmb').addEventListener('click',()=>{SND.bgm=!SND.bgm;LS.set('jelly_bgm',SND.bgm?'1':'0');sndBtns();if(!SND.bgm)bgmStop();else if(running)bgmStart()});
-$('gfxb').addEventListener('click',()=>{setLite(!R3.lite);sndBtns();sfx('click')});
+$('gfxb').addEventListener('click',()=>{setLite(!R3.lite);LS.set('jelly_lite_user','1');sndBtns();sfx('click')});
 function sndBtns(){$('gfxb').textContent=R3.lite?'그래픽 가볍게':'그래픽 보통';$('gfxb').setAttribute('aria-pressed',!!R3.lite);$('sfxb').textContent=SND.sfx?'효과음 켜짐':'효과음 꺼짐';$('bgmb').textContent=SND.bgm?'배경음 켜짐':'배경음 꺼짐';$('sfxb').setAttribute('aria-pressed',SND.sfx);$('bgmb').setAttribute('aria-pressed',SND.bgm)}
 sndBtns();
 
@@ -209,3 +217,8 @@ $('mlko').setAttribute('aria-pressed',LANG!=='en');$('mlen').setAttribute('aria-
 mdlInit();initR3();sndBtns();kcLoad();
 if(location.search.includes('dbg'))window.__t={get G(){return G},addXp};
 accBoot();
+
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
+$('a2hs').addEventListener('click',()=>{sfx('click');$('setdlg').hidden=true;$('hsinst').hidden=!instEv;$('hsdlg').hidden=false});
+$('hsinst').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('hsdlg').hidden=true});
+$('hsclose').addEventListener('click',()=>{$('hsdlg').hidden=true});

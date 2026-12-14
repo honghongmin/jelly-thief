@@ -27,7 +27,15 @@ function liveClaim(id,m,path){
  if(m.name&&String(m.name).length>=2){ACC.name=String(m.name).slice(0,8);NICK=ACC.name;got.push(`닉네임이 '${ACC.name}'(으)로 바뀌었어요`)}
  const ks=Object.keys(ACC.mailSeen);if(ks.length>200){ks.sort((a,b)=>ACC.mailSeen[a]-ACC.mailSeen[b]).slice(0,ks.length-200).forEach(k=>delete ACC.mailSeen[k])}
  accSave(true);if(path)Net.r(path).remove().catch(()=>{});
- MAILQ.push({msg:m.msg||'운영자 선물이 도착했어요',got});liveMailShow();try{menuRefresh()}catch(e){}
+ MAILQ.push({msg:m.msg||'운영자 선물이 도착했어요',got});mailLog(m.msg||'운영자 선물',got);liveMailShow();try{menuRefresh()}catch(e){}
 }
 function liveMailShow(){if(!$('mdlg').hidden||!MAILQ.length)return;const q=MAILQ.shift();$('mtxt').textContent=q.msg;$('mgot').textContent=q.got.join(' · ');$('mdlg').hidden=false;sfx('card');
  $('mok').onclick=()=>{$('mdlg').hidden=true;liveMailShow()}}
+
+function mailLog(msg,got){ACC.mailLog=ACC.mailLog||[];ACC.mailLog.unshift({m:msg,g:got,at:Date.now()});ACC.mailLog=ACC.mailLog.slice(0,30);ACC.mailNew=(ACC.mailNew||0)+1;accSave();mailBadge()}
+function mailBadge(){const b=$('mmailb');if(!b)return;const n=ACC&&ACC.mailNew||0;b.hidden=!n;b.textContent=n}
+$('mmail').addEventListener('click',()=>{sfx('click');const l=$('mblist');l.textContent='';const L=(ACC&&ACC.mailLog)||[];
+ if(!L.length){const d=document.createElement('div');d.textContent='아직 받은 우편이 없어요';l.append(d)}
+ for(const x of L){const d=document.createElement('div');d.innerHTML='<b style="font-weight:400"></b><br><span></span><br><small></small>';d.children[0].textContent=x.m;d.children[2].textContent=(x.g||[]).join(' · ')||'-';d.children[4].textContent=new Date(x.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});l.append(d)}
+ ACC.mailNew=0;accSave();mailBadge();$('mbdlg').hidden=false});
+$('mbclose').addEventListener('click',()=>{$('mbdlg').hidden=true});

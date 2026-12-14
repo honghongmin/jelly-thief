@@ -8,7 +8,7 @@ function initR3(){
  if(!MDL.ok)return false;
  try{
   const T=MDL.T,ren=new T.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});
-  const lite=LS.get('jelly_lite')==='1';ren.setPixelRatio(lite?1:Math.min(2,devicePixelRatio||1));ren.setSize(VW,VH,false);ren.shadowMap.enabled=!lite;ren.shadowMap.type=T.PCFSoftShadowMap;
+  const lite=LS.get('jelly_lite')==='1';ren.setPixelRatio(lite?1:Math.min(1.5,devicePixelRatio||1));ren.setSize(VW,VH,false);ren.shadowMap.enabled=!lite;ren.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene();scene.background=new T.Color('#5ea845');
   const cam=new T.PerspectiveCamera(38,VW/VH,.5,200);
   scene.add(new T.HemisphereLight(0xffffff,0xa8b880,.5));
@@ -195,6 +195,6 @@ function arrow(tx,ty,col,label){
 }
 
 function setLite(on){
- LS.set('jelly_lite',on?'1':'0');R3.lite=on;if(!R3.ok)return;R3.ren.setPixelRatio(on?1:Math.min(2,devicePixelRatio||1));R3.ren.setSize(VW,VH,false);R3.ren.shadowMap.enabled=!on;
+ LS.set('jelly_lite',on?'1':'0');R3.lite=on;if(!R3.ok)return;R3.ren.setPixelRatio(on?1:Math.min(1.5,devicePixelRatio||1));R3.ren.setSize(VW,VH,false);R3.ren.shadowMap.enabled=!on;
  R3.scene.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)}});
 }

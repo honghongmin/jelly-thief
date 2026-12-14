@@ -15,7 +15,7 @@ addEventListener('resize',resize);resize();
 const CHARS={
  fox:{name:'도적',role:'약탈',col:'#f5893a',ab:'연막',abCd:10,ult:'대도둑',desc:'때리면 젤리를 바로 훔쳐요'},
  turtle:{name:'기사',role:'탱커',col:'#86d46e',ab:'방패 돌진',abCd:8,ult:'요새',desc:'정면 피해 20% 감소'},
- rabbit:{name:'레인저',role:'원거리',col:'#fff3e8',ab:'질주',abCd:5,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 이동속도 +8%'},
+ rabbit:{name:'레인저',role:'원거리',col:'#fff3e8',ab:'구르기 사격',abCd:6,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 이동속도 +8%'},
  pig:{name:'야만전사',role:'파이터',col:'#ffa6bb',ab:'돌격',abCd:9,ult:'폭식왕',desc:'돌격하며 큰 피해'},
  octo:{name:'마법사',role:'원거리 견제',col:'#c77dff',ab:'끌어당기기',abCd:8,ult:'소용돌이',desc:'마법 구슬로 범위 공격 (5.5m) · 체력 -10%'},
  duck:{name:'힐러',role:'회복',col:'#7dffb0',ab:'회복의 샘',abCd:12,ult:'',desc:'공격력 -15% · 회복의 샘으로 버팀 (협동에선 동료도 회복)'}
@@ -170,7 +170,8 @@ function hurt(att,v,dmg,loot=true){
  if(v.isDecoy){v.dead=true;sparks(v.x,v.y,'#ccc',10);return true}
  if(v.shield){v.shield=false;ftxt(v.x,v.y-1.6*M,'막음!','#6fb7ff');return true}
  if(prl(v,'psh')&&!(v.pshCd>0)&&Math.random()<.1){v.pshCd=prl(v,'psh')>1?5:8;ftxt(v.x,v.y-1.6*M,'젤리 방패!','#6fb7ff');sparks(v.x,v.y,'#6fb7ff',10);return true}
- let red=Math.min(30,st(v,'dmgred')+(prl(v,'plow')&&v.hp<maxHp(v)*.3?(prl(v,'plow')>1?25:20):0))+(v.inWell?20:0),front=false;
+ if(v.vulnT>0)dmg*=1.1;
+ let red=Math.min(30,st(v,'dmgred')+(prl(v,'plow')&&v.hp<maxHp(v)*.3?(prl(v,'plow')>1?25:20):0))+(v.inWell?20:0)+(G.coop&&v.tauntT>0?30:0),front=false;
  if(v.uT>0&&v.ch==='turtle')red+=50;
  if(att&&v.ch==='turtle'){let a=Math.atan2(att.y-v.y,att.x-v.x)-v.face;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<1.1){front=true;red+=20+sv(v,'tfront')}}
  dmg*=1-Math.min(60,red)/100;
@@ -225,6 +226,7 @@ function doAttack(p){
  if(tg){p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const r=Math.random();
   if(tg.k&&r<.08){ftxt(tg.x,tg.y-1.9*M,'MISS','#9a9aa6');sfxAt('dash',tg.x,tg.y)}
   else{const cr=r>.85;let k=1;if(cr){k=1.6;HITC='#ff3b3b';ftxt(tg.x,tg.y-2.7*M,'크리티컬!','#ff3b3b',true)}
+   if(p.assn&&p.assnT>0){p.assn=false;k*=2;HITC='#ff3b3b';ftxt(tg.x,tg.y-2.7*M,'암살!','#ff3b3b',true)}
    k*=procAtk(p);if(tg.k)hitMon(p,tg,atkDmg(p,true)*k);else hurt(p,tg,atkDmg(p)*k);HITC=null}}
  if(p.invisT>0)p.invisT=Math.min(p.invisT,.05);
 }
@@ -233,7 +235,7 @@ function shotHit(o,s,tgt){
  const rg=RANGED[o.ch]||{vs:.7,co:.95},mul=(G.coop?rg.co:rg.vs)*(s.cr?1.6:1)*(s.pm||1);if(s.cr){HITC='#ff3b3b';ftxt(s.x,s.y-2.5*M,'크리티컬!','#ff3b3b',true)}RNGHIT=true;
  const hitOne=t=>{if(t.k){if(Math.random()<.08){ftxt(t.x,t.y-1.9*M,'MISS','#9a9aa6');return}hitMon(o,t,atkDmg(o,true)*mul)}else hurt(o,t,atkDmg(o)*mul)};
  if(s.aoe){const R2=s.aoe*M;ring(s.x,s.y,R2);sparks(s.x,s.y,'#c98bff',12);for(const q of enemiesOf(o))if(q.protT<=0&&dist(q,s)<R2+.3*M)hitOne(q);for(const m of G.mons)if(!m.dead&&!(m.air>0)&&dist(m,s)<R2+(m.k==='b'?1.5*M:.4*M))hitOne(m)}
- else{hitOne(tgt);sparks(s.x,s.y,'#fff6c8',6)}
+ else{hitOne(tgt);if(s.mk)tgt.vulnT=2;sparks(s.x,s.y,'#fff6c8',6)}
  HITC=null;RNGHIT=false;
 }
 function updShots(dt){
@@ -247,6 +249,7 @@ function updShots(dt){
  G.shots=G.shots.filter(s=>s.t>0);
 }
 function hitMon(p,m,dmg){
+ if(m.vulnT>0)dmg*=1.1;
  if(m.k==='b'){if(p.dash&&p.dash.kind==='pbutt')dmg*=1.5;dmg*=1+sv(p,'cboss')/100;p.dmgB=(p.dmgB||0)+dmg}
  m.hp-=dmg;m.hitT=.12;m.anim=.15;ftxt(m.x,m.y-1.6*M,Math.round(dmg),HITC||'#ff9d3a',!!HITC);sparks(m.x,m.y-.3*M,HITC?'#ffb02e':'#fff6c8',HITC?12:6);shake(p,HITC?.3:.08);if(m.k!=='c'){const a=Math.atan2(m.y-p.y,m.x-p.x);moveEnt(m,Math.cos(a)*.25*M,Math.sin(a)*.25*M,m.k==='e'?.7*M:.45*M)}sfxAt('hit',m.x,m.y);
  const lh=sv(p,'leech')+st(p,'leech');if(lh>0)p.hp=Math.min(maxHp(p),p.hp+lh);
@@ -260,15 +263,18 @@ function hitMon(p,m,dmg){
  }
 }
 function startDash(p,len,time,kind,dmg,ang){if(G.coop&&kind==='rabbit')p.evadeT=time+.1;const a=ang===undefined?p.face:ang;p.dash={vx:Math.cos(a)*len/time,vy:Math.sin(a)*len/time,t:time,kind,dmg,hit:new Set()};p.bankT=0}
+function rollShot(p){const rg=RANGED.rabbit;let tg=null;if(G.coop){let bd=rg.r*M;for(const m of G.mons){if(m.dead||m.k==='c')continue;const d=dist(p,m);if(d<bd){bd=d;tg=m}}}else tg=nearestEnemy(p,rg.r*M);
+ const a0=tg?Math.atan2(tg.y-p.y,tg.x-p.x):p.face,sp=rg.sp*M;for(const da of[-.18,0,.18]){const a=a0+da;G.shots.push({x:p.x+Math.cos(a)*.6*M,y:p.y+Math.sin(a)*.6*M,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rg.r*M/sp+.25,o:p.id,cr:false,k:0,aoe:0,pm:.7,mk:1})}}
+function tauntOf(m,range){let b=null,bd=range;for(const p of G.players){if(p.dead||!(p.tauntT>0))continue;const d=dist(m,p);if(d<bd){bd=d;b=p}}return b}
 function nearestEnemy(p,range){let b=null,bd=range;for(const q of enemiesOf(p)){if(q.protT>0||q.invisT>0)continue;const d=dist(p,q);if(d<bd){bd=d;b=q}}return b}
 function useAbility(p){
  if(p.abCd>0||p.dead||p.stunT>0||p.bankT>0||p.dash||p.kb)return;
  const ch=p.ch,L=p.lv-1,pw=1+L*.05;let cd=CHARS[ch].abCd*(1-L*.03);
- if(ch==='fox'){p.invisT=1.5*pw+sv(p,'fhide');p.buffs.push({v:20*pw,t:p.invisT});sparks(p.x,p.y,'#ddd',10)}
- else if(ch==='turtle'){startDash(p,3*M*(1+L*.03),.22,'tcharge',12*pw)}
- else if(ch==='rabbit'){startDash(p,3*M*(1+L*.04),.18,'rabbit',sv(p,'rkick'))}
- else if(ch==='pig'){startDash(p,2.5*M*(1+L*.03),.2,'pbutt',12*pw)}
- else if(ch==='octo'&&G.coop){let q=null,bd=(4+L*.15+sv(p,'orange'))*M;for(const m of G.mons)if(!m.dead&&m.k!=='b'&&m.k!=='c'){const d=dist(p,m);if(d<bd){bd=d;q=m}}if(!q)return;const a=Math.atan2(p.y-q.y,p.x-q.x),d=dist(p,q)-1.2*M;moveEnt(q,Math.cos(a)*d,Math.sin(a)*d,.45*M);q.cd=Math.max(q.cd,1);ring(q.x,q.y,1*M)}
+ if(ch==='fox'){p.invisT=1.5*pw+sv(p,'fhide');p.buffs.push({v:20*pw,t:p.invisT});sparks(p.x,p.y,'#ddd',10);if(G.coop){p.assn=true;p.assnT=p.invisT+1.5;ftxt(p.x,p.y-2.4*M,'암살 준비','#d9b3ff',true)}}
+ else if(ch==='turtle'){startDash(p,3*M*(1+L*.03),.22,'tcharge',12*pw);if(G.coop){p.tauntT=3;ring(p.x,p.y,5*M,true);ftxt(p.x,p.y-2.4*M,'도발!','#ffd166',true)}}
+ else if(ch==='rabbit'){startDash(p,3*M*(1+L*.04),.18,'rabbit',sv(p,'rkick'));rollShot(p)}
+ else if(ch==='pig'){startDash(p,2.5*M*(1+L*.03),.2,'pbutt',22*pw)}
+ else if(ch==='octo'&&G.coop){const r=(3+L*.1+sv(p,'orange')*.5)*M;let n=0;for(const m of G.mons){if(m.dead||m.k==='c'||(m.air>0))continue;if(dist(p,m)<r+(m.k==='b'?1.5*M:0)){hitMon(p,m,atkDmg(p,true)*1.2);m.slowT=2;n++}}ring(p.x,p.y,r,true);sparks(p.x,p.y,'#c98bff',24);ftxt(p.x,p.y-2.4*M,'마력 폭발!','#d9b3ff',true)}
  else if(ch==='octo'){const q=nearestEnemy(p,(4+L*.15+sv(p,'orange'))*M);if(!q)return;const a=Math.atan2(p.y-q.y,p.x-q.x),d=dist(p,q)-1.2*M;if(applyCC(q,'kb',.35,Math.cos(a)*d/.35,Math.sin(a)*d/.35)){if(sv(p,'oslow'))q.slowT=sv(p,'oslow')}p.face=a+Math.PI;ring(q.x,q.y,1*M)}
  else if(ch==='duck'){const r=(2.5+L*.08)*M*(1+sv(p,'hwide')/100);G.wells.push({x:p.x,y:p.y,r,t:4+L*.1,o:p.id});ring(p.x,p.y,r,true);sparks(p.x,p.y,'#7dffb0',16);sfxAt('heal',p.x,p.y)}
  p.abCd=cd*cdMul(p);sfxAt('dash',p.x,p.y);
@@ -376,7 +382,7 @@ function botMove(p,dt){
 /* ===== 업데이트 ===== */
 function updPlayer(p,dt){
  for(const k in p.stealCd)p.stealCd[k]-=dt;
- p.powT-=dt;p.xpT-=dt;p.pkT=(p.pkT||0)-dt;p.pshCd=(p.pshCd||0)-dt;p.atkCd-=dt;p.abCd-=dt;p.ultCd-=dt;p.protT-=dt;p.evadeT-=dt;p.invisT-=dt;p.ccImm-=dt;p.swingT-=dt;p.hitFlash-=dt;p.portCd-=dt;p.magT-=dt;p.uT-=dt;p.fullMsg-=dt;p.slowT-=dt;p.confT-=dt;
+ p.powT-=dt;p.xpT-=dt;p.pkT=(p.pkT||0)-dt;p.tauntT=(p.tauntT||0)-dt;p.assnT=(p.assnT||0)-dt;p.vulnT=(p.vulnT||0)-dt;p.pshCd=(p.pshCd||0)-dt;p.atkCd-=dt;p.abCd-=dt;p.ultCd-=dt;p.protT-=dt;p.evadeT-=dt;p.invisT-=dt;p.ccImm-=dt;p.swingT-=dt;p.hitFlash-=dt;p.portCd-=dt;p.magT-=dt;p.uT-=dt;p.fullMsg-=dt;p.slowT-=dt;p.confT-=dt;
  if(p.cards)p.cardT-=dt;
  if(p.cards&&!p.bot&&p.cardT<=0)pickCard(p,p.cardRec);
  p.buffs=p.buffs.filter(b=>(b.t-=dt)>0);
@@ -426,11 +432,11 @@ function updJellies(dt){
 function updMon(m,dt){
  if(m.k==='b'){if(!m.dead)bossUpd(m,dt);return}
  if(m.dead){if(m.gone)return;m.respT-=dt;if(m.respT<=0){m.dead=false;m.hp=m.max;if(m.k==='n'){const f=randFree();m.x=m.hx=f.x;m.y=m.hy=f.y}else{m.x=m.hx;m.y=m.hy}}return}
- m.cd-=dt;m.hitT-=dt;m.anim-=dt;if(m.k==='c')return;
- const el=m.k==='e';let tg=null,bd=(el?4:3)*M;
- for(const p of G.players){if(p.dead||p.invisT>0||p.protT>0)continue;const d=dist(m,p);if(d<bd&&Math.hypot(p.x-m.hx,p.y-m.hy)<7*M){bd=d;tg=p}}
+ m.cd-=dt;m.hitT-=dt;m.anim-=dt;m.slowT=(m.slowT||0)-dt;m.vulnT=(m.vulnT||0)-dt;if(m.k==='c')return;
+ const el=m.k==='e';let tg=tauntOf(m,(el?6:5)*M),bd=tg?dist(m,tg):(el?4:3)*M;
+ if(!tg)for(const p of G.players){if(p.dead||p.invisT>0||p.protT>0)continue;const d=dist(m,p);if(d<bd&&Math.hypot(p.x-m.hx,p.y-m.hy)<7*M){bd=d;tg=p}}
  let tx,ty,sp;
- if(tg){tx=tg.x;ty=tg.y;sp=(el?2.3:2.1)*M;m.face=Math.atan2(ty-m.y,tx-m.x);if(bd<(el?1.5:1.15)*M&&m.cd<=0){m.cd=el?1.6:1.5;m.anim=.25;hurt({isMon:true,x:m.x,y:m.y},tg,el?12:6)}}
+ if(tg){tx=tg.x;ty=tg.y;sp=(el?2.3:2.1)*M*(m.slowT>0?.5:1);m.face=Math.atan2(ty-m.y,tx-m.x);if(bd<(el?1.5:1.15)*M&&m.cd<=0){m.cd=el?1.6:1.5;m.anim=.25;hurt({isMon:true,x:m.x,y:m.y},tg,el?12:6)}}
  else{m.wT-=dt;if(m.wT<=0){m.wT=rnd(1.5,3.5);m.wx=m.hx+rnd(-2,2)*M;m.wy=m.hy+rnd(-2,2)*M}tx=m.wx;ty=m.wy;sp=.9*M}
  const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy);if(d>(tg?.9*M:.2*M)){moveEnt(m,dx/d*sp*dt,dy/d*sp*dt,el?.7*M:.45*M);if(!tg)m.face=Math.atan2(dy,dx)}
 }

@@ -99,26 +99,35 @@ function guideShow(){
 $('coachskip').addEventListener('click',()=>{ACC.gs=3;accSave();coachOff()});
 
 /* ===== 일일 미션 · 주간 기록 ===== */
-const MS={play:{n:'판 3번 하기',t:3,g:300},win:{n:'대결에서 1위 하기',t:1,g:300},loot:{n:'남의 젤리 30개 챙기기',t:30,g:300},mk:{n:'슬라임 40마리 잡기',t:40,g:300},bank:{n:'금고에 젤리 150개 보관',t:150,g:300},boss:{n:'킹 슬라임 잡기',t:1,g:500},kills:{n:'상대 5명 쓰러뜨리기',t:5,g:300}};
+const MS={play:{n:'판 3번 하기',t:3,g:300},mk:{n:'슬라임 30마리 잡기',t:30,g:300},win:{n:'대결에서 1위 하기',t:1,g:300},loot:{n:'남의 젤리 20개 챙기기',t:20,g:300},bank:{n:'금고에 젤리 100개 보관',t:100,g:300},kills:{n:'상대 3명 쓰러뜨리기',t:3,g:300},boss:{n:'킹 슬라임 잡기',t:1,g:400}};
+const DAILY_BONUS=500;
+const WQ={wplay:{n:'판 20번 하기',t:20,k:'play',r:{gold:3000}},wwin:{n:'대결 1위 5번',t:5,k:'win',r:{gold:3000}},wboss:{n:'킹 슬라임 3번 잡기',t:3,k:'boss',r:{prot:1}},wmk:{n:'슬라임 300마리 잡기',t:300,k:'mk',r:{gold:2000}},wdaily:{n:'일일 미션 15개 완료',t:15,k:'daily',r:{gold:5000}}};
 function dayKey(d=new Date()){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return dayKey(d)}
 function missions(){
- const k=dayKey();if(!ACC.ms||ACC.ms.d!==k){const ids=Object.keys(MS).sort(()=>Math.random()-.5).slice(0,3);ACC.ms={d:k,l:ids.map(id=>({id,p:0,c:0}))};accSave()}
+ const k=dayKey();if(!ACC.ms||ACC.ms.d!==k||ACC.ms.l.length!==5){const rest=Object.keys(MS).filter(x=>x!=='play'&&x!=='mk').sort(()=>Math.random()-.5).slice(0,3);ACC.ms={d:k,l:['play','mk',...rest].map(id=>({id,p:0,c:0})),b:0};accSave()}
  if(!ACC.wk||ACC.wk.k!==weekKey())ACC.wk={k:weekKey(),w:0,g:0,l:0};
+ if(!ACC.wq||ACC.wq.k!==weekKey())ACC.wq={k:weekKey(),l:Object.keys(WQ).map(id=>({id,p:0,c:0}))};
  return ACC.ms.l;
 }
+function wqAdd(key,v){if(!v)return;for(const m of ACC.wq.l){const W=WQ[m.id];if(!W||m.c||W.k!==key)continue;m.p=Math.min(W.t,m.p+v)}}
 function trackGame(st){
  const L=missions();for(const m of L){if(m.c)continue;const v=st[m.id]||0;m.p=Math.min(MS[m.id].t,m.p+v)}
+ for(const k of['play','win','boss','mk'])wqAdd(k,st[k]||0);
  const W=ACC.wk;W.g++;if(st.win)W.w++;W.l+=st.loot||0;msBadge();presence({wk:W});
 }
-function msBadge(){if(!ACC)return;const n=missions().filter(m=>!m.c&&m.p>=MS[m.id].t).length;const b=$('mmsb');b.textContent=n;b.hidden=!n}
+function msBadge(){if(!ACC)return;const L=missions();let n=L.filter(m=>!m.c&&m.p>=MS[m.id].t).length+ACC.wq.l.filter(m=>!m.c&&WQ[m.id]&&m.p>=WQ[m.id].t).length;if(!ACC.ms.b&&L.every(m=>m.c))n++;const b=$('mmsb');b.textContent=n;b.hidden=!n}
+function rwTxt(r){return [r.gold?`${gnum(r.gold)}골드`:'',r.prot?`방지권 ${r.prot}장`:''].filter(Boolean).join(' + ')}
+function msRow(box,name,p,t,rw,done,ok,fn){const d=document.createElement('div');d.className='msr';
+ const tt=document.createElement('div');tt.className='frt';const b=document.createElement('b');b.textContent=name;const s=document.createElement('small');s.textContent=`${p} / ${t} · 보상 ${rw}`;
+ const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');i.style.width=Math.min(100,p/t*100)+'%';i.style.background='#5fd3a0';bar.append(i);tt.append(b,s,bar);d.append(tt);
+ const btn=document.createElement('button');btn.className='go gold small2';btn.textContent=done?'완료':'받기';btn.disabled=done||!ok;btn.addEventListener('click',fn);d.append(btn);box.append(d)}
 function openMissions(){
- const box=$('mslist');box.textContent='';
- for(const m of missions()){const M=MS[m.id],d=document.createElement('div');d.className='msr';
-  const t=document.createElement('div');t.className='frt';const b=document.createElement('b');b.textContent=M.n;const s=document.createElement('small');s.textContent=`${m.p} / ${M.t} · 보상 ${M.g}골드`;
-  const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');i.style.width=Math.min(100,m.p/M.t*100)+'%';i.style.background='#5fd3a0';bar.append(i);t.append(b,s,bar);d.append(t);
-  const btn=document.createElement('button');btn.className='go gold small2';btn.textContent=m.c?'완료':'받기';btn.disabled=m.c||m.p<M.t;
-  btn.addEventListener('click',()=>{if(m.c||m.p<M.t)return;m.c=1;ACC.gold+=M.g;accSave(true);sfx('gold');openMissions();msBadge()});d.append(btn);box.append(d)}
+ const box=$('mslist');box.textContent='';const L=missions();
+ for(const m of L){const M=MS[m.id];msRow(box,M.n,m.p,M.t,`${M.g}골드`,m.c,m.p>=M.t,()=>{if(m.c||m.p<M.t)return;m.c=1;ACC.gold+=M.g;wqAdd('daily',1);accSave(true);sfx('gold');openMissions();msBadge()})}
+ const all=L.every(m=>m.c);msRow(box,'⭐ 오늘 미션 모두 완료',L.filter(m=>m.c).length,5,`${DAILY_BONUS}골드`,!!ACC.ms.b,all,()=>{if(ACC.ms.b||!all)return;ACC.ms.b=1;ACC.gold+=DAILY_BONUS;accSave(true);sfx('gold');openMissions();msBadge()});
+ const wb=$('wqlist');wb.textContent='';
+ for(const m of ACC.wq.l){const W=WQ[m.id];if(!W)continue;msRow(wb,W.n,m.p,W.t,rwTxt(W.r),m.c,m.p>=W.t,()=>{if(m.c||m.p<W.t)return;m.c=1;ACC.gold+=W.r.gold||0;ACC.prot=(ACC.prot||0)+(W.r.prot||0);accSave(true);sfx('gold');openMissions();msBadge()})}
  showScreen('missions');
 }
 function renderWeek(){

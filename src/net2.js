@@ -10,13 +10,13 @@ function act(k,i){
   else CL.acts[k]=(CL.acts[k]||0)+1;
   sendInput(true);return}
  if(k[0]==='e'&&k.length===2){emote(me,+k[1]);return}
- if(k[0]==='c'){emote(me,100+(+k.slice(1)));return}
+ if(k[0]==='q'){emote(me,100+(+k.slice(1)));return}
  if(k==='ab')useAbility(me);else if(k==='bank')startBank(me);
  else if(k==='i0')useItem(me,0);else if(k==='i1')useItem(me,1);else if(k==='card'){if(me.cards)sfx('card');pickCard(me,i)}
 }
 function procRemote(p){
  const r=p.rin;if(!r)return;const a=r.a||{},L=p.ra;
- const F={e0:()=>emote(p,0),e1:()=>emote(p,1),e2:()=>emote(p,2),e3:()=>emote(p,3),...Object.fromEntries(CHATF.map((_,j)=>['c'+j,()=>emote(p,100+j)])),ab:()=>useAbility(p),bank:()=>startBank(p),i0:()=>useItem(p,0),i1:()=>useItem(p,1)};
+ const F={e0:()=>emote(p,0),e1:()=>emote(p,1),e2:()=>emote(p,2),e3:()=>emote(p,3),...Object.fromEntries(CHATF.map((_,j)=>['q'+j,()=>emote(p,100+j)])),ab:()=>useAbility(p),bank:()=>startBank(p),i0:()=>useItem(p,0),i1:()=>useItem(p,1)};
  for(const k in F){const v=+a[k]||0;if(v>(L[k]||0)){L[k]=v;F[k]()}}
  const c=r.c;if(c&&+c.s>(L.c||0)){L.c=+c.s;if(p.cards)pickCard(p,+c.i||0)}
 }
@@ -124,7 +124,7 @@ function sendInput(force){
  if(!NET)return;const now=performance.now(),q=v=>Math.round(v*10)/10;
  let mx=inp.x+inp.kx,my=inp.y+inp.ky;const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
  const o={g:CL.gid,x:q(mx),y:q(my),atk:inp.atk?1:0,a:CL.acts,c:CL.card},str=JSON.stringify(o);
- if(!force&&(now-CL.lastSend<80||(str===CL.lastIn&&now-CL.lastSend<1000)))return;
+ if(!force&&(now-CL.lastSend<100||(str===CL.lastIn&&now-CL.lastSend<1000)))return;
  CL.lastSend=now;CL.lastIn=str;Net.set(`rooms/${NET.code}/in/${PID}`,o);
 }
 function mkClientLoop(lg){const f=ts=>{
@@ -215,7 +215,7 @@ function renderLobby(){
  if(NET.host&&NET.lcnt!==hs.length+'/'+cfg.n){NET.lcnt=hs.length+'/'+cfg.n;Net.update(`lobby/${NET.code}`,{cnt:hs.length,n:Math.max(cfg.n,hs.length)})}
  const total=Math.max(m?m.n:cfg.n,hs.length),bots=total-hs.length;
  const mmode=(m&&m.mode)||cfg.mode,mdiff=(m&&m.diff)||cfg.diff;
- $('linfo').textContent=mmode==='coop'?`${hs.length}명 접속 · 전체 ${total}명 · 협동 보스전 · ${DIFF[mdiff].n} · 장비 ${((m&&m.em)||cfg.em)==='unl'?'무제한':'기본'}`:`${hs.length}명 접속 · 전체 ${total}명 · ${(m?m.dur:cfg.dur)===150?'2분 30초':'4분 30초'} · 장비 ${((m&&m.em)||cfg.em)==='unl'?'무제한':'기본'}`;
+ $('linfo').textContent=mmode==='coop'?`${hs.length}명 접속 · 전체 ${total}명 · 협동 보스전 · ${DIFF[mdiff].n} (보상: ${DIFF[mdiff].rw}) · 장비 ${((m&&m.em)||cfg.em)==='unl'?'무제한':'기본'}`:`${hs.length}명 접속 · 전체 ${total}명 · ${(m?m.dur:cfg.dur)===150?'2분 30초':'4분 30초'} · 장비 ${((m&&m.em)||cfg.em)==='unl'?'무제한':'기본'}`;
  $('ldurw').hidden=mmode==='coop';$('lemw').hidden=mmode==='coop';$('ldiffw').hidden=mmode!=='coop';
  $('lmode').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.mode));$('ldiff').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.diff));
  $('lbots').textContent=bots>0?`빈자리 ${bots}개는 봇이 채워요`:'봇 없이 사람끼리!';
@@ -315,3 +315,8 @@ $('code').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase
 let lchatT=0;$('lsend').addEventListener('click',()=>{if(!NET)return;const n=Date.now();if(n-lchatT<1500)return;lchatT=n;const i=+$('lsel').value;
  Net.r(`rooms/${NET.code}/chat/${n.toString(36)+PID.slice(0,3)}`).set({n:myName(),i,p:PID,at:n}).catch(()=>{});
  Net.get(`rooms/${NET.code}/chat`).then(v=>{const ks=Object.keys(v||{}).sort();if(ks.length>20)ks.slice(0,ks.length-20).forEach(k=>Net.r(`rooms/${NET.code}/chat/${k}`).remove().catch(()=>{}))}).catch(()=>{})});
+
+$('minv').addEventListener('click',async e=>{sfx('click');const url=shareLink(''),t=`🎮 홍알 같이 하자! 젤리 뺏고 보스 잡는 게임이야\n${url}`,b=e.currentTarget;
+ if(navigator.share){try{await navigator.share({title:'홍알 HONG-R',text:'🎮 홍알 같이 하자! 젤리 뺏고 보스 잡는 게임이야',url});return}catch(err){if(err&&err.name==='AbortError')return}}
+ const lbl=b.lastChild;const o=lbl.textContent;const done=()=>{lbl.textContent='복사됨!';setTimeout(()=>lbl.textContent=o,1500)};
+ try{await navigator.clipboard.writeText(t);done()}catch(err){const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();try{document.execCommand('copy');done()}catch(e2){}ta.remove()}});
