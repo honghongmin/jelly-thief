@@ -95,7 +95,7 @@ function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='rabbit'?8:0);for(const 
 function atkDmg(p,mon){let m=((p.ch==='duck'?.95:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0);if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
 function atkCdOf(p){return Math.max(.45,1.2*(p.ch==='rabbit'?.8:1)*(p.tbuff&&p.tbuff.k==='spd'?.8:1)*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){const rg=RANGED[p.ch];if(rg)return rg.r*M+st(p,'range')*M;return 1.5*M+R+st(p,'range')*M}
-function cdMul(p,ult){return 1-Math.min(25,st(p,'cd')+(ult?st(p,'ultcd'):0))/100}
+function cdMul(p,ult){return 1-Math.min(40,st(p,'cd')+(ult?st(p,'ultcd'):0))/100}
 function ccMul(p){return 1-Math.min(60,st(p,'ccres'))/100}
 
 function freeAt(x,y,r){if(x<r||y<r||x>WW-r||y>WH-r)return false;for(const k of ROCKS)if(x>k.x-r&&x<k.x+k.w+r&&y>k.y-r&&y<k.y+k.h+r)return false;return true}
@@ -278,7 +278,7 @@ function useAbility(p){
  else if(ch==='octo'&&G.coop){const k=pick(['atk','def','spd']),r=6*M,t=5+L*.1,TB={atk:['공격력 UP!','#ff9d3a'],def:['방어 UP!','#6fb7ff'],spd:['공격 속도 UP!','#ffe066']}[k];for(const q of G.players){if(q.dead||dist(p,q)>r)continue;q.tbuff={k,t};skfx('buff',q.x,q.y,0,['atk','def','spd'].indexOf(k));ftxt(q.x,q.y-2.4*M,TB[0],TB[1],true);sparks(q.x,q.y,TB[1],10)}ring(p.x,p.y,r,true);bannerFor(p,'팀 버프: '+TB[0])}
  else if(ch==='octo'){const q=nearestEnemy(p,(4+L*.15+sv(p,'orange'))*M);if(!q)return;const a=Math.atan2(p.y-q.y,p.x-q.x),d=dist(p,q)-1.2*M;if(applyCC(q,'kb',.35,Math.cos(a)*d/.35,Math.sin(a)*d/.35)){if(sv(p,'oslow'))q.slowT=sv(p,'oslow')}p.face=a+Math.PI;skfx('pull',q.x,q.y,a,(d+1.2*M)/M);ring(q.x,q.y,1*M)}
  else if(ch==='duck'){const r=(2.5+L*.08)*M*(1+sv(p,'hwide')/100);G.wells.push({x:p.x,y:p.y,r,t:4+L*.1,o:p.id});skfx('heal',p.x,p.y,0,r/M);ring(p.x,p.y,r,true);sparks(p.x,p.y,'#7dffb0',16);sfxAt('heal',p.x,p.y)}
- p.abCd=Math.max(CHARS[ch].abCd*.6,cd*cdMul(p));sfxAt('dash',p.x,p.y);
+ p.abCd=Math.max(CHARS[ch].abCd*.5,cd*cdMul(p));sfxAt('dash',p.x,p.y);
  if(prl(p,'pdash'))p.buffs.push({v:20,t:prl(p,'pdash')>1?1.5:1});
  if(prl(p,'pcd')&&Math.random()<(prl(p,'pcd')>1?.2:.12)){p.abCd*=.5;ftxt(p.x,p.y-2.4*M,'재충전!','#7fd8ff',true)}
 }
