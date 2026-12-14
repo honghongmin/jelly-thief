@@ -16,7 +16,7 @@ const STN={atk:['공격력','%'],spd:['이동속도','%'],hp:['최대 체력','%
 const OPTR={atk:[2,4],spd:[2,4],hp:[3,6],cd:[2,4],atkcd:[2,4],drop:[3,6],mag:[5,10],bank:[5,10],mons:[5,10],xp:[3,6],leech:[1,2],killheal:[5,10]};
 const GMUL=[1,1.25,1.5,1.8,2.2],MAINB=[3,5,8,11,15],SPDB=[3,4,5.5,7,9],NOPT=[0,1,2,3,4],SIGM=[1,1.2,1.4,1.7,2],SPECIALS=['inv2','bank5','lvheal'],SIGFLAG=['knock','loot1'];
 const PROCS={w:['p5x','pks'],a:['psh','plow'],s:['pdash','pbank'],h:['pcd','phl'],g:['pslow','pjl']};
-const PRN={p5x:['연타 강타',l=>`${l>1?4:5}번째 공격마다 피해 1.5배 (대결 1.3배)`],pks:['승리의 기세',l=>`처치하면 ${l>1?3:2}초간 공격력 +20% (협동 +10%, 대결은 상대 처치만)`],psh:['젤리 방패',l=>`맞을 때 10% 확률로 보호막 (재사용 ${l>1?5:8}초)`],plow:['버티기',l=>`체력 30% 이하일 때 받는 피해 -${l>1?25:20}%`],pdash:['날쌘 발',l=>`능력을 쓰면 ${l>1?1.5:1}초간 이속 +20%`],pbank:['도망자',l=>`금고에 넣으면 ${l>1?4:3}초간 이속 +20%`],pcd:['영감',l=>`능력 사용 시 ${l>1?25:15}% 확률로 쿨타임 즉시 초기화`],phl:['흡수',l=>`처치하면 체력 ${l>1?15:10} 회복`],pslow:['끈적이',l=>`때리면 ${l>1?15:10}% 확률로 상대 1초 둔화`],pjl:['털이범',l=>`상대를 때리면 젤리 ${l>1?2:1}개 더 흘림 (대결)`]};
+const PRN={p5x:['연타 강타',l=>`${l>1?4:5}번째 공격마다 피해 1.5배 (대결 1.3배)`],pks:['승리의 기세',l=>`처치하면 ${l>1?3:2}초간 공격력 +20% (협동 +10%, 대결은 상대 처치만)`],psh:['젤리 방패',l=>`맞을 때 10% 확률로 보호막 (재사용 ${l>1?5:8}초)`],plow:['버티기',l=>`체력 30% 이하일 때 받는 피해 -${l>1?25:20}%`],pdash:['날쌘 발',l=>`능력을 쓰면 ${l>1?1.5:1}초간 이속 +20%`],pbank:['도망자',l=>`금고에 넣으면 ${l>1?4:3}초간 이속 +20%`],pcd:['영감',l=>`능력 사용 시 ${l>1?20:12}% 확률로 쿨타임 절반`],phl:['흡수',l=>`처치하면 체력 ${l>1?15:10} 회복`],pslow:['끈적이',l=>`때리면 ${l>1?15:10}% 확률로 상대 1초 둔화`],pjl:['털이범',l=>`상대를 때리면 젤리 ${l>1?2:1}개 더 흘림 (대결)`]};
 const PCT=['atk','spd','hp','cd','atkcd','drop','mag','bank','mons','xp','gold','ultcd','ccres','heal','dmgred','reflect','killspd','flee'];
 const ENH=[null,[100,0,0],[100,0,0],[100,0,0],[80,20,0],[80,20,0],[80,20,0],[60,35,5],[60,35,5],[60,35,5],[40,50,10],[40,50,10],[40,50,10],[25,60,15],[25,60,15],[25,60,15]];
 const FREE_TAB=[.6,.3,.1,0,0],RANK1_TAB=[0,.7,.27,.025,.005],PITY_U=50,PITY_L=200,GIFT_DAYS=3,GIFT_GAMES=10,INV_MAX=80,DRAW={n:{c:500,p:[.62,.28,.09,.009,.001],n:'일반 뽑기'},p:{c:2000,p:[0,.6,.365,.03,.005],n:'고급 뽑기'}},PROT_COST=3000;
@@ -122,7 +122,7 @@ function renderBag(){
  const tot=modeStats(myRaw(),emEff()),sl=$('estats');sl.textContent='';
  {const ch=ACC.ch||'fox',g=k=>tot[k]||0,box=$('esum');box.textContent='';
   const hp=Math.round(100*(1+g('hp')/100)*(ch==='octo'||ch==='rabbit'?.9:1)),atk=Math.round(18*((ch==='duck'?.85:1)+g('atk')/100)*10)/10;
-  const T=[['❤️','체력',hp,g('hp')],['⚔️','공격력',atk,g('atk')],['👟','이동속도',`+${r1(g('spd'))}%`,0],['⏱️','스킬 쿨타임',`-${r1(g('cd'))}%`,0],['⚡','공격 속도',`+${r1(g('atkcd'))}%`,0],['🧲','젤리 자석',`+${r1(g('mag'))}%`,0]];
+  const T=[['❤️','체력',hp,g('hp')],['⚔️','공격력',atk,g('atk')],['👟','이동속도',`+${r1(g('spd'))}%`,0],['⏱️','스킬 쿨타임',`-${r1(Math.min(25,g('cd')))}%${g('cd')>25?' (최대)':''}`,0],['⚡','공격 속도',`+${r1(g('atkcd'))}%`,0],['🧲','젤리 자석',`+${r1(g('mag'))}%`,0]];
   for(const[i,n,v,pc]of T){const d=document.createElement('div');d.innerHTML=`<i>${i}</i><small>${n}</small><b>${v}</b>`;if(pc)d.title=`+${r1(pc)}%`;box.append(d)}
   const ps=Object.keys(tot).filter(k=>k.startsWith('pr_'));if(ps.length){const d=document.createElement('p');d.className='small';d.style.cssText='grid-column:1/-1;margin:0;color:#ffd166';d.textContent='발동 효과: '+ps.map(k=>PRN[k.slice(3)]?PRN[k.slice(3)][0]:'').join(' · ');box.append(d)}}
  Object.keys(tot).filter(k=>tot[k]).forEach(k=>{const s=document.createElement('span');s.textContent=fmtStat(k,tot[k]);sl.append(s)});

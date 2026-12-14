@@ -3,7 +3,7 @@ const DIFF={easy:{n:'쉬움',hp:.7,dmg:.8,slam:7,warn:1.4,gold:400,items:1,tab:[
 const CO_T={elite:75,boss:120};
 let COOPRES=null;
 function coopSetup(){
- G.coop=true;G.diff=cfg.diff||'normal';G.dur=1e7;G.vaults=[];G.events=[];G.lives=3;G.phase='hunt';G.warns=[];G.goldNext=1e9;
+ G.coop=true;G.diff=cfg.diff||'normal';G.dur=1e7;G.vaults=[];G.events=[];G.wipeT=0;G.players.forEach(p=>{p.life=1;p.deadT=0});G.phase='hunt';G.warns=[];G.goldNext=1e9;
  G.mons=G.mons.filter(m=>m.k!=='e');
  bannerAll('협동 보스전!','슬라임을 잡고 레벨을 올려 두세요');
 }
@@ -20,15 +20,17 @@ function coopUpdate(dt){
   let near=false;for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M&&(!q.bot||q.rescue===p))near=true;
   let rate=1;for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M)rate=Math.max(rate,(q.ch==='duck'?2:1)*(1+sv(q,'crev')/100));
   if(near){p.revT=(p.revT||0)+dt*rate;if(p.revT>=3){p.revT=0;coopRevive(p,false);for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M)q.revs=(q.revs||0)+1}}else p.revT=Math.max(0,(p.revT||0)-dt)}
- if(G.players.every(p=>p.dead)&&G.lives<=0){coopEnd(false);return}
+ if(G.players.every(p=>p.dead)){if(!G.players.some(p=>p.life>0)){coopEnd(false);return}if(!(G.wipeT>0)){G.wipeT=10;bannerAll('전멸 위기!','10초 안에 목숨을 쓰면 다시 싸울 수 있어요')}G.wipeT-=dt;if(G.wipeT<=0){coopEnd(false);return}}else G.wipeT=0;
 }
 function shakeAll(a){for(const p of G.players)shake(p,a)}
 function coopDead(p,dt){
- if(p.respT>0){p.respT-=dt;if(p.respT<=0){if(G.lives>0){G.lives--;coopRevive(p,true)}else{p.respT=0;if(!p.noLife){p.noLife=1;feedFor(p,'목숨이 없어요. 친구가 살려 줘야 해요')}}}}
+ p.deadT=(p.deadT||0)+dt;p.respT=0;
+ if(p.bot&&p.life>0){const alive=G.players.some(q=>!q.dead);if(!alive||p.deadT>12)coopUseLife(p)}
 }
+function coopUseLife(p){if(!G||!G.coop||!p.dead||!(p.life>0))return;p.life--;p.dead=false;p.hp=maxHp(p);p.protT=2.5;p.revT=0;p.deadT=0;sparks(p.x,p.y,'#ff5d7a',22);ring(p.x,p.y,2*M,true);sfxAt('heal',p.x,p.y);feed(`${p.name} 목숨 사용, 부활!`)}
 function coopRevive(p,auto){
  if(auto){respawn(p)}else{p.dead=false;p.hp=Math.round(maxHp(p)*.5);p.protT=2;sparks(p.x,p.y,'#7dffb0',16);feed(`${p.name} 부활!`)}
- p.noLife=0;p.revT=0;
+ p.noLife=0;p.revT=0;p.deadT=0;
 }
 function slamHit(w){
  const b=G.boss;ring(w.x,w.y,w.r);sparks(w.x,w.y,'#7be07b',22);sfxAt('boom',w.x,w.y);shakeAll(.25);

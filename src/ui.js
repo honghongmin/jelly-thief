@@ -12,9 +12,12 @@ let mmT=0;function drawMini(){const n=performance.now();if(n-mmT<100)return;mmT=
   for(const p of G.players)if(p!==me)dot(p,p.dead?'#888':'#5fe08a',4.5)}
  else{const ld=leader();if(ld&&ld!==me&&!ld.dead&&ld.bank>0){dot(ld,'#ffd166',5);x.font='13px sans-serif';x.textAlign='center';x.fillText('👑',ld.x*sx,ld.y*sy-7)}}
  if(me&&!me.dead){x.save();x.translate(me.x*sx,me.y*sy);x.rotate(me.face);x.beginPath();x.moveTo(8,0);x.lineTo(-5,-5);x.lineTo(-5,5);x.closePath();x.fillStyle='#4aa3ff';x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();x.restore()}}
+let RVW=0;
+function rvPanel(me){const P=$('rvp');if(!me.dead){P.hidden=true;RVW=0;return}P.hidden=false;P.classList.toggle('min',!!RVW);const L=me.life||0,u=$('rvuse');u.disabled=L<=0;setTxt(u,L>0?'❤️ 목숨 쓰고 부활':'목숨 없음');
+ const wipe=G.players.every(p=>p.dead);let t;if(wipe)t=L>0?`전멸 위기! ${Math.ceil(G.wipeT||0)}초 안에 목숨을 쓰세요`:`전멸 위기! 다른 친구가 목숨을 쓰길 기다리는 중 ${Math.ceil(G.wipeT||0)}`;else if(me.revT>0)t=`친구가 살리는 중 ${Math.min(100,Math.round(me.revT/3*100))}%`;else t=RVW?'친구를 기다리는 중…':L>0?'친구가 옆에서 3초 있으면 살아나요.\n목숨을 쓰면 바로 부활해요.':'친구가 옆에서 3초 있으면 살아나요.';setTxt($('rvt'),t);$('rvt').style.whiteSpace='pre-line'}
 function partyHud(co){const box=$('party');box.hidden=!co;if(!co)return;const ps=G.players.filter(p=>p!==G.me);
  if(box.childElementCount!==ps.length){box.textContent='';for(const p of ps){const d=document.createElement('div');d.innerHTML='<span></span><div class="hb"><i></i></div>';box.append(d)}}
- ps.forEach((p,i)=>{const d=box.children[i],mh=p.mh||maxHp(p),r=p.dead?0:clamp(p.hp/mh,0,1);const t=p.dead?`💀 ${p.name}${p.revT>0?` · 살리는 중 ${Math.min(100,Math.round(p.revT/3*100))}%`:' · 쓰러짐'}`:`${CHARS[p.ch]?CHARS[p.ch].name:''} ${p.name} ${Math.ceil(p.hp)}`;
+ ps.forEach((p,i)=>{const d=box.children[i],mh=p.mh||maxHp(p),r=p.dead?0:clamp(p.hp/mh,0,1);const t=p.dead?`💀 ${p.name}${(p.life||0)>0?' ❤️':''}${p.revT>0?` · 살리는 중 ${Math.min(100,Math.round(p.revT/3*100))}%`:' · 쓰러짐'}`:`${CHARS[p.ch]?CHARS[p.ch].name:''} ${p.name}${(p.life||0)>0?' ❤️':''} ${Math.ceil(p.hp)}`;
   const s=d.firstChild;if(s.textContent!==t)s.textContent=t;s.className=p.dead?'dn':'';const b=d.querySelector('i');b.style.width=(r*100)+'%';b.style.background=r<.3?'#ff6b6b':r<.6?'#ffd166':'#5fe08a'})}
 const hudEls={};['lv','xpb','carryv','bankv','timer','rank','feed','cards','bBank','bAb','abn','abcd','i0','i1','bankbar'].forEach(k=>hudEls[k]=$(k));
 function setTxt(el,s){if(el.textContent!==s)el.textContent=s}
@@ -34,11 +37,11 @@ function updHud(){
  if(!G.me)return;const me=G.me,rem=Math.max(0,G.dur-G.t);
  setTxt(hudEls.lv,me.lv<10?`Lv.${me.lv}`:'Lv.10 MAX');hudEls.xpb.style.width=(me.lv<10?clamp((me.xp-(TH[me.lv-1]||0))/(TH[me.lv]-(TH[me.lv-1]||0)),0,1)*100:100)+'%';
  const co=!!G.coop;$('tlc').hidden=co;$('lives').hidden=!co;partyHud(co);drawMini();
- $('bankl2').parentElement.hidden=co;if(co){setTxt($('lives'),'목숨 '+'❤️'.repeat(Math.max(0,G.lives||0))+(G.lives>0?'':' 0'));
+ $('bankl2').parentElement.hidden=co;if(co){setTxt($('lives'),'내 목숨 '+((me.life||0)>0?'❤️'.repeat(me.life):'없음'));rvPanel(me);
   const b=G.mons.find(m=>m.k==='b');$('bossbar').hidden=!b;if(b){$('bossf').style.width=Math.max(0,b.hp/b.max*100)+'%';setTxt($('bossp'),`${Math.max(0,Math.ceil(b.hp)).toLocaleString()} / ${b.max.toLocaleString()}`)}
   else if(G.phase&&G.phase!=='boss'){}}
  else{setTxt($('bankl2'),'금고 점수');setTxt(hudEls.carryv,String(me.carry));setTxt(hudEls.bankv,String(me.bank));$('bossbar').hidden=true}
- const tv=G.coop?G.t:rem;setTxt(hudEls.timer,`${Math.floor(tv/60)}:${String(Math.floor(tv%60)).padStart(2,'0')}`);if(!G.coop){const sc=Math.ceil(rem);if(rem<=10&&rem>0&&sc!==G.lastSec){G.lastSec=sc;sfx('tick')}}hudEls.timer.classList.toggle('hot',!G.coop&&rem<=30);
+ const tv=G.coop?Math.max(0,CO_T.boss-G.t):rem;hudEls.timer.hidden=G.coop&&G.phase==='boss';setTxt(hudEls.timer,(G.coop?'보스까지 ':'')+`${Math.floor(tv/60)}:${String(Math.floor(tv%60)).padStart(2,'0')}`);if(!G.coop)$('rvp').hidden=true;if(!G.coop){const sc=Math.ceil(rem);if(rem<=10&&rem>0&&sc!==G.lastSec){G.lastSec=sc;sfx('tick')}}hudEls.timer.classList.toggle('hot',!G.coop&&rem<=30);hudEls.timer.classList.toggle('co',!!G.coop);
  const box=hudEls.rank,rows=[];
  if(co){G.players.slice().sort((a,b)=>(b.dmgB||0)-(a.dmgB||0)).forEach((p,i)=>rows.push([p.dead?'💀':'⚔️',p.name,Math.round(p.dmgB||0),p===me]))}
  else{const rk=G.players.slice().sort((a,b)=>b.bank-a.bank);rk.forEach((p,i)=>{if(i<3||p===me)rows.push([i+1,p.name,p.bank,p===me])})}
@@ -121,7 +124,7 @@ addEventListener('orientationchange',()=>{reflow();setTimeout(reflow,250);setTim
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(reflow,50));
 const btn=(id,down,up)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(running)down()});if(up){b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up)}};
 btn('bAtk',()=>{inp.atk=true},()=>{inp.atk=false});
-btn('bAb',()=>act('ab'));btn('bBank',()=>act('bank'));
+btn('bAb',()=>act('ab'));btn('rvuse',()=>act('rv'));btn('rvwait',()=>{RVW=1});btn('bBank',()=>act('bank'));
 btn('i0',()=>act('i0'));btn('i1',()=>act('i1'));
 $('emob').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();chRender();$('emop').hidden=!$('emop').hidden});
 $('emoe').querySelectorAll('button').forEach((b,i)=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('e'+i);$('emop').hidden=true}));
