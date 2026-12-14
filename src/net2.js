@@ -27,16 +27,16 @@ function snap(){
  G.snapN=(G.snapN||0)+1;const full=G.snapN%10===1,S=v=>full?v:null;
  const r=Math.round,f1=v=>Math.round(Math.max(0,v)*10)/10;
  const P=G.players.map(p=>[p.id,r(p.x),r(p.y),Math.round(p.face*100)/100,Math.max(0,r(p.hp)),r(maxHp(p)),p.carry,p.bank,p.lv,p.xp,
-  (p.dead?1:0)|(p.invisT>0?2:0)|(p.protT>0?4:0)|(p.stunT>0?8:0)|(p.shield?16:0)|(p.hitFlash>0?64:0)|((p.moving||p.dash)?128:0)|(p.slowT>0?256:0)|(p.confT>0?512:0)|(p.uT>0?1024:0)|(p.evadeT>0?2048:0),
+  (p.dead?1:0)|(p.invisT>0?2:0)|(p.protT>0?4:0)|(p.stunT>0?8:0)|(p.shield?16:0)|(p.hitFlash>0?64:0)|((p.moving||p.dash)?128:0)|(p.slowT>0?256:0)|(p.confT>0?512:0)|(p.uT>0?1024:0)|(p.evadeT>0?2048:0)|((p.dash||p.stunT>0||p.bankT>0)?4096:0),
   S(p.ch),S(p.name),S(p.pid||''),S(p.kills),S(p.steals),S(Object.keys(p.sk).map(k=>[k,p.sk[k].lv,p.sk[k].g])),
-  p.cards&&p.remote?[p.cardN,p.cards.map(c=>[c.id,c.g,c.b||0])]:0,S(p.cardRec||0),f1(p.cardT),p.items,f1(p.abCd),f1(p.ultCd),f1(p.bankT),f1(p.bankMax||1),f1(p.respT),r(speed(p)),f1(p.swingT),S(p.look||''),Math.round(p.dmgB||0),f1(p.revT||0),p.life||0]);
+  p.cards&&p.remote?[p.cardN,p.cards.map(c=>[c.id,c.g,c.b||0])]:0,S(p.cardRec||0),f1(p.cardT),p.items,f1(p.abCd),f1(p.ultCd),f1(p.bankT),f1(p.bankMax||1),f1(p.respT),r(speed(p)),f1(p.swingT),S(p.look||''),Math.round(p.dmgB||0),f1(p.revT||0),p.life||0,p.fz||0]);
  const J=G.jel.map(j=>[j.type==='n'?0:j.type==='g'?1:2,r(j.x),r(j.y)]),Js=JSON.stringify(J),jch=full||Js!==G.lastJ;G.lastJ=Js;
  return JSON.stringify({t:f1(G.t),d:G.dur,P,
   J:jch?J:undefined,
   Mo:G.mons.map(m=>[m.k,r(m.x),r(m.y),r(Math.max(0,m.hp)),m.max,(m.dead?1:0)|(m.hitT>0?2:0)|(m.anim>0?4:0),r(m.hx),f1(m.air||0),m.mini?1:0,m.col||0,f1(m.airT||0)]),CO:G.coop?[G.phase,f1(G.wipeT||0),G.diff]:0,Mp:full?G.mapId:undefined,Va:full?G.vaults.map(v=>[r(v.x),r(v.y)]):undefined,W:(G.warns||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t),f1(w.T)]),
   Hl:G.heals.map(h=>[r(h.x),r(h.y),f1(h.t)]),Wl:(G.wells||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t)]),Sh:(G.shots||[]).map(s=>[r(s.x),r(s.y),r(s.vx),r(s.vy),s.k]),Bx:G.boxes.map(b=>b.on?1:0),
   Dc:G.decoys.map(q=>[r(q.x),r(q.y),Math.round(q.face*100)/100,q.owner.name]),
-  St:G.storm?[r(G.storm.x),r(G.storm.y),G.storm.r,G.storm.warn>0?1:0]:0,Bm:G.bombs.map(b=>[r(b.x),r(b.y),f1(b.t)]),Pw:G.players.filter(p=>p.powT>0||p.xpT>0).map(p=>[p.id,f1(p.powT),f1(p.xpT)]),L:G.leaderT>0?1:0,V:G.vaults.length,ev:G.ev});
+  St:G.storm?[r(G.storm.x),r(G.storm.y),G.storm.r,G.storm.warn>0?1:0]:0,Bm:G.bombs.map(b=>[r(b.x),r(b.y),f1(b.t)]),Pw:G.players.filter(p=>p.powT>0||p.xpT>0).map(p=>[p.id,f1(p.powT),f1(p.xpT)]),L:G.leaderT>0?1:0,V:G.vaults.length,E:Object.fromEntries(G.players.filter(p=>p.remote&&p.rin&&p.rin.pt).map(p=>[p.pid,p.rin.pt])),ev:G.ev});
 }
 function sendSnap(){if(!NET)return;Net.set(`rooms/${NET.code}/st`,snap());G.ev=[]}
 
@@ -45,15 +45,15 @@ function clientG(){return{t:0,dur:270,mult:1,players:[],jel:[],mons:[],decoys:[]
  boxes:BOXPOS.map(b=>({x:b[0]*M,y:b[1]*M,on:true})),vaults:[],storm:null,bombs:[],wells:[],shots:[],heals:[],leaderT:0,hudT:0,cam:{x:WW/2,y:WH/2},me:null}}
 function applySnap(str){
  if(!str||MODE!=='client'||!G)return;let s;try{s=JSON.parse(str)}catch(e){return}
- CL.snapAt=performance.now();G.t=s.t;G.dur=s.d;G.leaderT=s.L?1:0;
+ {const n0=performance.now();if(CL.snapAt){const di=n0-CL.snapAt;CL.iv=(CL.iv||110)*.8+Math.max(50,Math.min(400,di))*.2}CL.snapAt=n0;if(s.E&&s.E[PID]&&s.E[PID]!==CL.lastPt){CL.lastPt=s.E[PID];const rt=n0-CL.lastPt;if(rt>0&&rt<5000)CL.ping=CL.ping?CL.ping*.7+rt*.3:rt}}G.t=s.t;G.dur=s.d;G.leaderT=s.L?1:0;
  if(s.V>=3&&G.vaults.length<3)G.vaults.push({x:20*M,y:4*M});
  const seen=new Set();
  for(const a of s.P||[]){
   let p=G.players.find(q=>q.id===a[0]);
   if(!p){if(a[11]==null)continue;p=mkPlayer(a[0],a[12],a[11],true);p.x=a[1];p.y=a[2];G.players.push(p)}
   seen.add(p);const f=a[10];
-  p.sx=a[1];p.sy=a[2];p.sface=a[3];p.hp=a[4];p.mh=a[5];p.carry=a[6];p.bank=a[7];p.lv=a[8];p.xp=a[9];
-  p.dead=!!(f&1);p.invisT=f&2?1:0;p.protT=f&4?1:0;p.stunT=f&8?1:0;p.shield=!!(f&16);p.hitFlash=f&64?.1:0;p.smove=!!(f&128);p.slowT=f&256?1:0;p.confT=f&512?1:0;p.uT=f&1024?1:0;p.evadeT=f&2048?1:0;
+  p.ax=p.x;p.ay=p.y;p.sx=a[1];p.sy=a[2];p.sface=a[3];p.hp=a[4];p.mh=a[5];p.carry=a[6];p.bank=a[7];p.lv=a[8];p.xp=a[9];
+  p.dead=!!(f&1);p.invisT=f&2?1:0;p.protT=f&4?1:0;p.stunT=f&8?1:0;p.shield=!!(f&16);p.hitFlash=f&64?.1:0;p.smove=!!(f&128);p.slowT=f&256?1:0;p.confT=f&512?1:0;p.uT=f&1024?1:0;p.evadeT=f&2048?1:0;p.forced=!!(f&4096);p.sfz=a[32]||0;
   if(a[11]!=null){p.ch=a[11];p.name=a[12];p.pid=a[13];p.kills=a[14];p.steals=a[15];p.sk={};for(const k of a[16]||[])p.sk[k[0]]={lv:k[1],g:k[2]};p.cardRec=a[18];p.look=a[28]||''}
   p.cardsRaw=a[17];p.cardT=a[19];p.items=a[20]||[];p.abCd=a[21];p.ultCd=a[22];p.bankT=a[23];p.bankMax=a[24];p.respT=a[25];p.spd=a[26];p.swingT=a[27];p.dmgB=a[29]||0;p.revT=a[30]||0;p.life=a[31]||0;
  }
@@ -68,7 +68,7 @@ function applySnap(str){
  if(s.J)G.jel=s.J.map(a=>({type:a[0]===0?'n':a[0]===1?'g':'b',x:a[1],y:a[2],t:((a[1]*13+a[2]*7)%60)/10,col:JCOL[(a[1]+a[2])%5]}));
  const om=G.mons;
  G.mons=(s.Mo||[]).map((a,i)=>{const o=om[i]&&om[i].k===a[0]&&om[i].hx===a[6]?om[i]:{x:a[1],y:a[2]};
-  return Object.assign(o,{k:a[0],sx:a[1],sy:a[2],hp:a[3],max:a[4],dead:!!(a[5]&1),hitT:a[5]&2?.1:0,anim:a[5]&4?.1:0,hx:a[6],air:a[7]||0,mini:a[8]||0,col:a[9]||0,airT:a[10]||0})});
+  return Object.assign(o,{ax:o.x,ay:o.y,k:a[0],sx:a[1],sy:a[2],hp:a[3],max:a[4],dead:!!(a[5]&1),hitT:a[5]&2?.1:0,anim:a[5]&4?.1:0,hx:a[6],air:a[7]||0,mini:a[8]||0,col:a[9]||0,airT:a[10]||0})});
  if(s.Mp!==undefined&&s.Mp!==MAPID){setMap(s.Mp);G.boxes=BOXPOS.map(b=>({x:b[0]*M,y:b[1]*M,on:true}))}G.mapId=MAPID;if(s.Va)G.vaults=s.Va.map(a=>({x:a[0],y:a[1]}));
  G.wells=(s.Wl||[]).map(a=>({x:a[0],y:a[1],r:a[2],t:a[3]}));G.shots=(s.Sh||[]).map(a=>({x:a[0],y:a[1],vx:a[2],vy:a[3],k:a[4]}));
  G.coop=!!s.CO;if(s.CO){G.phase=s.CO[0];G.wipeT=s.CO[1];G.diff=s.CO[2];G.vaults=[]}G.warns=(s.W||[]).map(a=>({x:a[0],y:a[1],r:a[2],t:a[3],T:a[4]}));
@@ -97,21 +97,22 @@ function playEv(e){
  }
 }
 function clientTick(dt){
- const me=G.me,k=Math.min(1,dt*12);
+ const me=G.me,u=Math.min(1.25,Math.max(0,(performance.now()-(CL.snapAt||0))/(CL.iv||110)));const ip=e=>{if(e.ax===undefined||Math.hypot(e.sx-e.ax,e.sy-e.ay)>3*M){e.x=e.sx;e.y=e.sy;return}e.x=e.ax+(e.sx-e.ax)*u;e.y=e.ay+(e.sy-e.ay)*u};
  for(const p of G.players){
   if(p===me||p.sx===undefined)continue;
-  if(p.dead||Math.hypot(p.sx-p.x,p.sy-p.y)>3*M){p.x=p.sx;p.y=p.sy}else{p.x+=(p.sx-p.x)*k;p.y+=(p.sy-p.y)*k}
+  if(p.dead)p.x=p.sx,p.y=p.sy;else ip(p);
   p.face=p.sface;p.moving=p.smove;p.swingT-=dt;p.hitFlash-=dt;
  }
- for(const m of G.mons){if(m.sx===undefined)continue;if(m.dead||Math.hypot(m.sx-m.x,m.sy-m.y)>3*M){m.x=m.sx;m.y=m.sy}else{m.x+=(m.sx-m.x)*k;m.y+=(m.sy-m.y)*k}m.hitT-=dt;m.anim-=dt}
+ for(const m of G.mons){if(m.sx===undefined)continue;if(m.dead){m.x=m.sx;m.y=m.sy}else ip(m);m.hitT-=dt;m.anim-=dt}
  for(const h of G.heals)h.t-=dt;for(const b of G.bombs)b.t-=dt;for(const s of G.shots||[]){s.x+=s.vx*dt;s.y+=s.vy*dt}for(const w of G.warns||[])w.t-=dt;if(G.me){G.me.powT-=dt;G.me.xpT-=dt}
  if(me){
   let mx=inp.x+inp.kx,my=inp.y+inp.ky;const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
-  const can=!me.dead&&!me.stunT&&!(me.bankT>0),mv=can&&l>.12;
+  const can=!me.dead&&!me.stunT&&!(me.bankT>0)&&!me.forced,mv=can&&l>.12;
   if(me.confT>0){mx=-mx;my=-my}
   if(mv){me.face=Math.atan2(my,mx);const sp=(me.spd||5*M)*dt;moveEnt(me,mx*sp,my*sp)}else me.face=me.sface;
   const d=Math.hypot(me.sx-me.x,me.sy-me.y);
-  if(me.dead||d>2.5*M){me.x=me.sx;me.y=me.sy}else if(!mv){me.x+=(me.sx-me.x)*.15;me.y+=(me.sy-me.y)*.15}
+  if(me.dead||me.forced){if(d>2.5*M){me.x=me.sx;me.y=me.sy}else{me.x+=(me.sx-me.x)*.35;me.y+=(me.sy-me.y)*.35}CL.fz=me.sfz}
+  else if(CL.fz!==me.sfz){me.x=me.sx;me.y=me.sy;CL.fz=me.sfz}else if(d>6*M){me.x=me.sx;me.y=me.sy}
   me.moving=mv;me.swingT-=dt;me.hitFlash-=dt;me.abCd-=dt;me.ultCd-=dt;me.cardT-=dt;me.respT-=dt;if(me.bankT>0)me.bankT-=dt;
  }
  for(const f of G.fx){f.t-=dt;if(!f.ring){f.x+=f.vx*dt;f.y+=f.vy*dt}}G.fx=G.fx.filter(f=>f.t>0);
@@ -119,15 +120,16 @@ function clientTick(dt){
  for(const f of G.feed)f.t-=dt;const fl=G.feed.length;G.feed=G.feed.filter(f=>f.t>0);if(fl!==G.feed.length)G.feedDirty=true;
  if(me){let tx=me.x,ty=me.y;const hw=VW/2/S,hh=VH/2/S;tx=WW>2*hw?clamp(tx,hw-M,WW-hw+M):WW/2;ty=WH>2*hh?clamp(ty,hh-M,WH-hh+M):WH/2;G.cam.x+=(tx-G.cam.x)*Math.min(1,dt*8);G.cam.y+=(ty-G.cam.y)*Math.min(1,dt*8)}
  if(bannerT>0){bannerT-=dt;if(bannerT<=0)$('banner').style.opacity=0}
+ {const pe=$('ping');if(pe){pe.hidden=!CL.ping;if(CL.ping){const v=Math.round(CL.ping);setTxt(pe,'핑 '+v+'ms');pe.style.color=v<150?'#7dff9a':v<300?'#ffd84a':'#ff6b6b'}}}
  if(CL.snapAt&&performance.now()-CL.snapAt>5000&&bannerT<=0)banner('방장 연결 기다리는 중…','방장 화면이 꺼져 있으면 멈춰요');
  sendInput(false);
 }
 function sendInput(force){
  if(!NET)return;const now=performance.now(),q=v=>Math.round(v*10)/10;
  let mx=inp.x+inp.kx,my=inp.y+inp.ky;const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
- const o={g:CL.gid,x:q(mx),y:q(my),atk:inp.atk?1:0,a:CL.acts,c:CL.card},str=JSON.stringify(o);
- if(!force&&(now-CL.lastSend<100||(str===CL.lastIn&&now-CL.lastSend<1000)))return;
- CL.lastSend=now;CL.lastIn=str;Net.set(`rooms/${NET.code}/in/${PID}`,o);
+ const me=G&&G.me,o={g:CL.gid,x:q(mx),y:q(my),atk:inp.atk?1:0,a:CL.acts,c:CL.card};if(me&&CL.fz!==undefined){o.px=Math.round(me.x);o.py=Math.round(me.y);o.fz=CL.fz}const str=JSON.stringify(o);
+ if(!force&&(now-CL.lastSend<50||(str===CL.lastIn&&now-CL.lastSend<1000)))return;
+ o.pt=Math.round(now);CL.lastSend=now;CL.lastIn=str;Net.set(`rooms/${NET.code}/in/${PID}`,o);
 }
 function mkClientLoop(lg){const f=ts=>{
  if(!running||G!==lg||MODE!=='client')return;

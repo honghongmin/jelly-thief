@@ -103,7 +103,7 @@ function mkLoop(lg){const f=ts=>{
  if(!running||G!==lg)return;
  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
  update(dt);if(!running)return;
- if(MODE==='host'){G.sendT-=dt;if(G.sendT<=0){G.sendT=.125;sendSnap()}}
+ if(MODE==='host'){G.sendT-=dt;if(G.sendT<=0){G.sendT=.1;sendSnap()}}
  render();G.hudT-=dt;if(G.hudT<=0){G.hudT=.08;updHud()}
  autoLite(dt);
  requestAnimationFrame(f)};return f}

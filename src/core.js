@@ -413,14 +413,15 @@ function updPlayer(p,dt){
  if(p.dash){moveEnt(p,p.dash.vx*dt,p.dash.vy*dt);p.moving=true;dashHits(p);if(!p.dash||p.dead)return;p.dash.t-=dt;if(p.dash.t<=0){if(p.dash.kind==='rabbit'&&p.sk.revade)p.evadeT=sv(p,'revade');p.dash=null}return}
  if(p.bankT>0){if(!canBank(p))p.bankT=0;else{p.bankT-=dt;if(p.bankT<=0)finishBank(p)}return}
  let mx,my;
- if(p.bot)[mx,my]=botMove(p,dt);else if(p.remote){const r=p.rin||{};mx=+r.x||0;my=+r.y||0}else{mx=inp.x+inp.kx;my=inp.y+inp.ky}
+ let tgt=null;if(p.bot)[mx,my]=botMove(p,dt);else if(p.remote){const r=p.rin||{};mx=+r.x||0;my=+r.y||0;if(r.px!=null&&(+r.fz||0)===(p.fz||0))tgt=r}else{mx=inp.x+inp.kx;my=inp.y+inp.ky}
  if(p.confT>0){mx=-mx;my=-my}
  const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
  if(l>.12){p.moving=true;p.face=Math.atan2(my,mx)}
- const sp=speed(p)*dt;moveEnt(p,mx*sp,my*sp);
+ const sp=speed(p)*dt;p.walked=true;
+ if(tgt){const dx=tgt.px-p.x,dy=tgt.py-p.y,d=Math.hypot(dx,dy);if(d>4*M)p.fz=(p.fz||0)+1;else if(d>.5){const s=Math.min(d,sp*1.35+1);moveEnt(p,dx/d*s,dy/d*s);if(d>2)p.moving=true}}else moveEnt(p,mx*sp,my*sp);
  if(!p.bot&&(p.remote?(p.rin&&+p.rin.atk):inp.atk))doAttack(p);
  for(const pd of PADS)if(dist(p,pd)<1.2*M&&!p.buffs.some(b=>b.pad)){p.buffs.push({v:30,t:2,pad:true});ftxtFor(p,p.x,p.y-2*M,'가속!','#6fb7ff')}
- if(p.portCd<=0)for(const pt of PORTALS)if(dist(p,pt)<.9*M){const o=PORTALS[pt.to];p.x=o.x+M*1.3;p.y=o.y;p.portCd=3;sparks(o.x,o.y,'#c98bff',14);break}
+ if(p.portCd<=0)for(const pt of PORTALS)if(dist(p,pt)<.9*M){const o=PORTALS[pt.to];p.x=o.x+M*1.3;p.y=o.y;p.portCd=3;p.fz=(p.fz||0)+1;sparks(o.x,o.y,'#c98bff',14);break}
  for(const h of G.heals)if(!h.used&&dist(p,h)<.8*M&&p.hp<maxHp(p)){h.used=true;const v=Math.round(35*(1+st(p,'heal')/100));p.hp=Math.min(maxHp(p),p.hp+v);ftxt(p.x,p.y-2.2*M,`+${v} 회복`,'#5fe08a',true);sfxFor(p,'heal');sparks(p.x,p.y,'#ff8fb1',12)}
  for(const b of G.boxes)if(b.on&&dist(p,b)<1*M){b.on=false;b.t=20;
   const r=Math.random();
@@ -493,7 +494,7 @@ function update(dt){
  for(const b of G.boxes)if(!b.on){b.t-=dt;if(b.t<=0)b.on=true}
  for(const h of G.heals)h.t-=dt;G.heals=G.heals.filter(h=>!h.used&&h.t>0);
  if(G.t>=G.healNext){G.healNext=G.t+20;if(G.heals.length<G.healMax){let f=null;for(let i=0;i<20;i++){const c=randFree();if(Math.hypot(c.x-WW/2,c.y-WH/2)>6*M&&!G.heals.some(h=>dist(h,c)<8*M)){f=c;break}}if(f)G.heals.push({x:f.x,y:f.y,t:30,used:false})}}
- for(const p of G.players){if(p.remote)procRemote(p);updPlayer(p,dt)}
+ for(const p of G.players){if(p.remote){procRemote(p);if(p.lx!=null){const e=Math.hypot(p.x-p.lx,p.y-p.ly);if(e>2)p.fzA=(p.fzA||0)+e}const bx=p.x,by=p.y;p.walked=false;updPlayer(p,dt);if(!p.walked)p.fzA=(p.fzA||0)+Math.hypot(p.x-bx,p.y-by);if(p.fzA>.6*M||p.dead&&p.fzA>2){p.fz=(p.fz||0)+1;p.fzA=0}else if(p.walked&&!p.kb)p.fzA=Math.max(0,(p.fzA||0)-dt*M);p.lx=p.x;p.ly=p.y}else updPlayer(p,dt)}
  const ps=G.players;for(let i=0;i<ps.length;i++)for(let k=i+1;k<ps.length;k++){const a=ps[i],b=ps[k];if(a.dead||b.dead)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<R*1.8&&d>.01){const o=(R*1.8-d)/2;moveEnt(a,-dx/d*o,-dy/d*o);moveEnt(b,dx/d*o,dy/d*o)}}
  for(const m of G.mons)updMon(m,dt);
  G.mons=G.mons.filter(m=>!m.gone);
