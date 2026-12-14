@@ -6,7 +6,7 @@ function envLoad(){
  Promise.all([get('env_forest'),get('env_hex')]).then(gs=>{
   for(const g of gs)for(const n of g.scene.children){n.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(n);n.userData.b=b;ENV.m[n.name]=n;
    n.traverse(x=>{if(x.isMesh){const mp=x.material.map||null;x.material=new THREE.MeshLambertMaterial({map:mp,color:mp?0xffffff:x.material.color});x.castShadow=true;x.receiveShadow=true}})}
-  ENV.ok=true;if(typeof R3!=='undefined'&&R3.ok){envStatic();r3MapDyn()}
+  ENV.ok=true;if(typeof R3!=='undefined'&&R3.ok){envStatic();r3MapDyn();for(const v of R3.vaults)R3.scene.remove(v);R3.vaults=[]}
  }).catch(e=>console.warn('배경 불러오기 실패',e));
 }
 // 모델 복제 + 크기 맞추기: h=높이, 또는 w/d로 바닥 크기 맞추기
@@ -30,7 +30,7 @@ function envStatic(){
  // 경기장 테두리 깃발
  [[-20.4,-15.4,'flag_red'],[20.4,-15.4,'flag_blue'],[-20.4,15.4,'flag_blue'],[20.4,15.4,'flag_red']].forEach(([x,z,n])=>{const o=envObj(n,{x,z,h:2.2});if(o)g.add(o)});
  // 구름 (멀리)
- for(let i=0;i<6;i++){const o=envObj(R()<.5?'cloud_big':'cloud_small',{x:(R()*2-1)*34,z:(R()*2-1)*28,h:1.2+R(),y:7+R()*3});if(o){o.traverse(m=>{if(m.isMesh){m.castShadow=false;m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.85}});g.add(o)}}
+/*구름 제거*/ if(0)for(let i=0;i<6;i++){const o=envObj(R()<.5?'cloud_big':'cloud_small',{x:(R()*2-1)*34,z:(R()*2-1)*28,h:1.2+R(),y:7+R()*3});if(o){o.traverse(m=>{if(m.isMesh){m.castShadow=false;m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.85}});g.add(o)}}
  envSand();
 }
 function envSand(){

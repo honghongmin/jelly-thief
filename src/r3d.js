@@ -70,6 +70,7 @@ function r3Vault(v){
  const T=R3.T,g=new T.Group();g.position.set(wx(v.x),0,wz(v.y));
  const glow=flat(mk(new T.CircleGeometry(1.6,40),bas('#ffc83a',{transparent:true,opacity:.35,depthWrite:false}),0,.014,0));g.add(glow);
  g.add(flat(mk(new T.RingGeometry(1.5,1.62,48),bas('#e8a400'),0,.016,0)));
+ const st=typeof ENV!=='undefined'&&ENV.ok?envObj('building_market_yellow',{x:0,z:-.25,w:1.9,d:1.6,h:1.9}):null;if(st){st.traverse(m=>{if(m.isMesh)m.castShadow=true});g.add(st);const coin=mk(new T.CylinderGeometry(.32,.32,.07,24),new T.MeshLambertMaterial({color:'#ffd23a',emissive:'#8a5a00'}),0,2.35,0);coin.rotation.order='YXZ';coin.rotation.x=Math.PI/2;g.add(coin);g.userData.coin=coin;g.userData.glow=glow;R3.scene.add(g);return g}
  const box=mk(new T.BoxGeometry(.95,.95,.95),new T.MeshLambertMaterial({color:'#ffc83a',emissive:'#5a3a00'}),0,.48,0);box.castShadow=true;g.add(box);
  const door=mk(new T.CylinderGeometry(.22,.22,.06,20),new T.MeshLambertMaterial({color:'#8a5a00'}),0,.5,.49);door.rotation.x=Math.PI/2;g.add(door);
  g.add(mk(new T.BoxGeometry(1.02,.1,1.02),new T.MeshLambertMaterial({color:'#b37a10'}),0,.96,0));
@@ -92,7 +93,7 @@ function render(){
  R3.cam.position.set(R3.tx+sx,H,R3.tz+Dz+sz);R3.cam.lookAt(R3.tx+sx*.5,0,R3.tz-.5+sz*.5);
  R3.sun.position.set(R3.tx+7,17,R3.tz+9);R3.sun.target.position.set(R3.tx,0,R3.tz);
  if(R3.vaults.length!==G.vaults.length){for(const v of R3.vaults)R3.scene.remove(v);R3.vaults=G.vaults.map(r3Vault)}
- const nv=canBank(me)?nearVault(me):null;R3.vaults.forEach((g,i)=>{g.userData.glow.material.opacity=G.vaults[i]===nv?.6+Math.sin(now*8)*.15:.3});
+ const nv=canBank(me)?nearVault(me):null;R3.vaults.forEach((g,i)=>{if(g.userData.coin)g.userData.coin.rotation.y=now*2;g.userData.glow.material.opacity=G.vaults[i]===nv?.6+Math.sin(now*8)*.15:.3});
  R3.pads.forEach(g=>g.userData.ch.forEach((c,k)=>{c.position.z=-(((now*1.2+k*.5)%1)-.5)*.9}));
  R3.portals.forEach(g=>{g.userData.sw.rotation.z=now*3});
  G.boxes.forEach((b,i)=>{const m=R3.boxes[i];if(m){m.visible=b.on;m.rotation.y=Math.sin(now*1.5+i)*.15}});
