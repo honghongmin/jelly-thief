@@ -22,10 +22,10 @@ function initR3(){
 function r3Map(){
  const T=R3.T,s=R3.scene,D=R3.D,lamb=c=>new T.MeshLambertMaterial({color:c});
  const grass=flat(mk(new T.PlaneGeometry(200,200),lamb('#6cb84f')));grass.position.y=-.03;grass.receiveShadow=true;s.add(grass);
- const sand=flat(mk(new T.PlaneGeometry(40,30),lamb('#eecb86')));sand.receiveShadow=true;s.add(sand);
+ const sand=flat(mk(new T.PlaneGeometry(40,30),lamb('#eecb86')));sand.receiveShadow=true;s.add(sand);R3.sand=sand;
  const curb=lamb('#ddb072');[[0,-15.2,40.8,.4],[0,15.2,40.8,.4],[-20.2,0,.4,30],[20.2,0,.4,30]].forEach(([x,z,w,d])=>{const b=mk(new T.BoxGeometry(w,.18,d),curb,x,.09,z);b.receiveShadow=true;b.castShadow=true;s.add(b)});
  const pg=new T.CircleGeometry(1,24),pm=[lamb('#e2bd80'),lamb('#f6e0b2')];
- for(const d of DECOR){if(d.x<M||d.y<M||d.x>WW-M||d.y>WH-M)continue;const m=flat(mk(pg,pm[d.k<.5?0:1],wx(d.x),.004,wz(d.y),d.r/M,d.r/M*.7,1));m.receiveShadow=true;s.add(m)}
+ R3.decor=[];for(const d of DECOR){if(d.x<M||d.y<M||d.x>WW-M||d.y>WH-M)continue;const m=flat(mk(pg,pm[d.k<.5?0:1],wx(d.x),.004,wz(d.y),d.r/M,d.r/M*.7,1));m.receiveShadow=true;s.add(m);R3.decor.push(m)}
  s.add(flat(mk(new T.CircleGeometry(5,48),bas('#d97a50',{transparent:true,opacity:.18,depthWrite:false}),0,.008,0)));
  s.add(flat(mk(new T.RingGeometry(4.85,5.05,64),bas('#c8502f',{transparent:true,opacity:.5,depthWrite:false}),0,.01,0)));
  const fl=new T.InstancedMesh(new T.SphereGeometry(.07,6,5),bas('#ffffff'),FLOW.length*3);let i=0;
@@ -33,8 +33,9 @@ function r3Map(){
  s.add(fl);
  const gc=new T.InstancedMesh(new T.ConeGeometry(.16,.55,5),lamb('#4f9a3a'),260);
  for(let k=0;k<260;k++){let x,z;do{x=rnd(-30,30);z=rnd(-24,22)}while(Math.abs(x)<20.6&&Math.abs(z)<15.6);D.position.set(x,.25,z);D.rotation.set(rnd(-.2,.2),0,rnd(-.2,.2));const q=rnd(.7,1.4);D.scale.set(q,q,q);D.updateMatrix();gc.setMatrixAt(k,D.matrix)}
- gc.castShadow=true;s.add(gc);D.rotation.set(0,0,0);
- const bush=lamb('#58a842');[[-22.5,-12],[22.8,10],[-23,9],[22.5,-13],[-8,-17.2],[9,17.4],[0,-17.4]].forEach(([x,z])=>{for(let k=0;k<3;k++){const b=mk(MDL.SP,bush,x+k*.7-.7,.5,z+(k%2)*.3,.75,.6,.7);b.castShadow=true;s.add(b)}});
+ gc.castShadow=true;s.add(gc);R3.gc=gc;D.rotation.set(0,0,0);R3.bushes=[];
+ const bush=lamb('#58a842');[[-22.5,-12],[22.8,10],[-23,9],[22.5,-13],[-8,-17.2],[9,17.4],[0,-17.4]].forEach(([x,z])=>{for(let k=0;k<3;k++){const b=mk(MDL.SP,bush,x+k*.7-.7,.5,z+(k%2)*.3,.75,.6,.7);b.castShadow=true;s.add(b);R3.bushes.push(b)}});
+ if(ENV.ok)envStatic();
  r3MapDyn();
 }
 function r3MapDyn(){
@@ -43,6 +44,7 @@ function r3MapDyn(){
  const side=lamb('#c9683f'),top=lamb('#f2a26c');
  const wat=new T.MeshPhongMaterial({color:'#5ab8f0',shininess:90,specular:0xffffff,transparent:true,opacity:.9}),bank=lamb('#9be0ff');
  for(const k of ROCKS){const w=k.w/M,d=k.h/M;if(k.w2){const b=mk(new T.BoxGeometry(w,.08,d),wat,wx(k.x)+w/2,.03,wz(k.y)+d/2);b.receiveShadow=true;g0.add(b);g0.add(mk(new T.BoxGeometry(w,.06,.12),bank,wx(k.x)+w/2,.05,wz(k.y)));g0.add(mk(new T.BoxGeometry(w,.06,.12),bank,wx(k.x)+w/2,.05,wz(k.y)+d));continue}
+  if(ENV.ok){envRock(g0,k);continue}
   const b=mk(new T.BoxGeometry(w,.9,d),[side,side,top,side,side,side],wx(k.x)+w/2,.45,wz(k.y)+d/2);b.castShadow=true;b.receiveShadow=true;g0.add(b)}
  if(MAPID===1){const br=lamb('#c98a4a');[[7,10],[18,22],[30,33]].forEach(([a,c])=>{const w=c-a;g0.add(mk(new T.BoxGeometry(w,.12,2.6),br,wx(a*M)+w/2,.06,wz(15*M)));for(const sd of[-1,1])g0.add(mk(new T.BoxGeometry(w,.3,.12),lamb('#8a5a2a'),wx(a*M)+w/2,.2,wz(15*M)+sd*1.3))})}
  R3.pads=PADS.map(p=>{const g=new T.Group();g.position.set(wx(p.x),0,wz(p.y));g.add(flat(mk(new T.CircleGeometry(1.2,32),lamb('#4aa3ff'),0,.012,0)));
@@ -53,7 +55,7 @@ function r3MapDyn(){
   const sw=flat(mk(new T.RingGeometry(.2,.55,24,1,0,4),bas('#e3c6ff',{transparent:true,opacity:.8,side:T.DoubleSide}),0,.03,0));g.add(sw);g.userData.sw=sw;g0.add(g);return g});
  const qc=document.createElement('canvas');qc.width=qc.height=64;const q=qc.getContext('2d');q.fillStyle='#c98a4a';q.fillRect(0,0,64,64);q.strokeStyle='#8a5a2a';q.lineWidth=6;q.strokeRect(3,3,58,58);q.fillStyle='#fff';q.font='bold 40px sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText('?',32,35);
  const qm=new T.MeshLambertMaterial({map:new T.CanvasTexture(qc)});
- R3.boxes=BOXPOS.map(b=>{const m=mk(new T.BoxGeometry(.7,.7,.7),qm,wx(b[0]*M),.35,wz(b[1]*M));m.castShadow=true;g0.add(m);return m});
+ R3.boxes=BOXPOS.map(b=>{const m=mk(new T.BoxGeometry(.7,.7,.7),qm,wx(b[0]*M),.35,wz(b[1]*M));m.castShadow=true;g0.add(m);if(ENV.ok)envCrate(m);return m});
 }
 function r3Pools(){
  const T=R3.T,s=R3.scene;

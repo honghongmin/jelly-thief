@@ -45,7 +45,7 @@ function updHud(){
  const sig=JSON.stringify(rows);if(box.dataset.s!==sig){box.dataset.s=sig;box.textContent='';for(const r of rows){const d=document.createElement('div');if(r[3])d.className='me';const a=document.createElement('span');a.textContent=typeof r[0]==='number'?`${r[0]}. ${r[1]}`:`${r[0]} ${r[1]}`;const b=document.createElement('span');b.textContent=r[2];d.append(a,b);box.append(d)}}
  if(G.feedDirty){G.feedDirty=false;hudEls.feed.textContent='';for(const f of G.feed){const d=document.createElement('div');d.textContent=f.s;hudEls.feed.append(d)}}
  hudEls.bBank.hidden=false;const cb=canBank(me);hudEls.bBank.classList.toggle('off',!cb);hudEls.bBank.classList.toggle('go2',cb);setTxt($('bankl'),cb?'지금!':me.carry>0?'금고로':'');
- const C=CHARS[me.ch];setTxt(hudEls.abn,G.coop&&ABCO[me.ch]?ABCO[me.ch]:C.ab);
+ const C=CHARS[me.ch],abName=G.coop&&ABCO[me.ch]?ABCO[me.ch]:C.ab;if(hudEls.abn.textContent!==abName){setTxt(hudEls.abn,abName);const L=Math.max(...abName.split(' ').map(w=>w.length));hudEls.abn.className=L>=5?'l2':L>=4?'l1':''}
  hudEls.abcd.hidden=!(me.abCd>0);if(me.abCd>0)setTxt(hudEls.abcd,Math.ceil(me.abCd)+'');
  setTxt($('abl'),'Lv'+me.lv);
  if(me.cards){const ct=$('ctime');if(ct)ct.firstChild.style.width=clamp(me.cardT/6,0,1)*100+'%'}
@@ -137,8 +137,8 @@ function updKeys(){inp.kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;inp.atk=false;updKeys()});
 
 /* ===== 메뉴 ===== */
-const ABCO={fox:'암살',turtle:'도발',octo:'마력 폭발'};
-const ABD={fox:'연막: 1.5초 투명 + 빨라짐 · 협동: 암살 (투명 후 첫 공격 2배)',turtle:'방패 돌진: 부딪힌 적 밀쳐냄 · 협동: 도발 (3초간 적이 나만 공격, 받는 피해 -30%)',rabbit:'구르기 사격: 구르며 화살 3발 · 맞은 적 2초간 받는 피해 +10%',pig:'돌격: 돌진하며 22 피해 (기본 공격보다 강함) · 보스에겐 1.5배',octo:'끌어당기기: 4m 안의 적을 끌어옴 · 협동: 마력 폭발 (주변 범위 피해 + 둔화)',duck:'회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)'};
+const ABCO={fox:'암살',turtle:'도발',octo:'팀 버프'};
+const ABD={fox:'연막: 1.5초 투명 + 빨라짐 · 협동: 암살 (투명 후 첫 공격 2배)',turtle:'방패 돌진: 부딪힌 적 밀쳐냄 · 협동: 도발 (3초간 적이 나만 공격, 받는 피해 -30%)',rabbit:'구르기 사격: 구르며 화살 3발 (발당 기본 공격의 45%) · 맞은 적 2초간 받는 피해 +10%',pig:'돌격: 돌진하며 22 피해 (기본 공격보다 강함) · 보스에겐 1.5배',octo:'끌어당기기: 4m 안의 적을 끌어옴 · 협동: 팀 버프 (주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP)',duck:'회복의 샘: 4초 동안 회복 장판 (협동에선 동료도 회복, 부활 2배 빠름)'};
 const ULTD={fox:'훔치는 젤리 2배 (5초)',turtle:'받는 피해 -50%, 밀리지 않음',rabbit:'질주 쿨 1초 (5초)',pig:'4m 젤리 흡입 (6초)',octo:'주변 적을 모두 끌어와 기절',duck:'근처 모두의 자리를 섞음'};
 const chBox=$('chars');
 CH_IDS.forEach(id=>{const C=CHARS[id],b=document.createElement('button');b.className='ch';b.dataset.ch=id;
@@ -214,7 +214,7 @@ $('lgko').addEventListener('click',()=>setLang('ko'));$('lgen').addEventListener
 $('mlko').addEventListener('click',()=>{if(LANG!=='en')return;setLang('ko')});$('mlen').addEventListener('click',()=>{if(LANG==='en')return;setLang('en')});
 $('mlko').setAttribute('aria-pressed',LANG!=='en');$('mlen').setAttribute('aria-pressed',LANG==='en');
 /* ===== 시작 ===== */
-mdlInit();initR3();sndBtns();kcLoad();
+mdlInit();initR3();sndBtns();kcLoad();envLoad();
 if(location.search.includes('dbg'))window.__t={get G(){return G},addXp};
 accBoot();
 
