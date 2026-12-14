@@ -230,6 +230,10 @@ function skSpawn(k,x,y,a,c){
   for(let i=0;i<(lite?8:16);i++){const an=R()*6.3,d=R()*r*.9,s=.07+R()*.07,dl=R()*.4;skAdd('sph','#b6ffd0',1.2,(e,u)=>{const v=Math.max(0,u-dl/1.2);e.o.visible=v>0;e.o.scale.set(s,s,s);e.o.position.set(X+Math.cos(an)*d,.1+v*3,Z+Math.sin(an)*d);skFade(e,u,.5)},.9)}}
  else if(k==='assn'){for(const r0 of[Math.PI/4,-Math.PI/4])skAdd('plane','#ff3b3b',.45,(e,u)=>{const L=2.4*Math.min(1,u*5);e.o.scale.set(L,.18,1);e.o.position.set(X,.9,Z);e.o.rotation.set(-Math.PI/2*.55,0,r0);skFade(e,u,.45)},.95);
   skAdd('sph','#ff6b6b',.3,(e,u)=>{const s=.3+u*1.1;e.o.scale.set(s,s,s);e.o.position.set(X,.8,Z);skFade(e,u,.1)},.5)}
+ else if(k==='blink'){const ex=X+ca*c,ez=Z+sa*c;for(const[px,pz]of[[X,Z],[ex,ez]])skAdd('sph','#c77dff',.4,(e,u)=>{const s=.4+u*1.1;e.o.scale.set(s,s*1.4,s);e.o.position.set(px,.8,pz);skFade(e,u,.1)},.8);
+  skAdd('plane','#e0b8ff',.35,(e,u)=>{e.o.scale.set(Math.max(.05,c),.35,1);e.o.position.set(X+ca*c/2,.7,Z+sa*c/2);e.o.rotation.set(-Math.PI/2,0,-a);skFade(e,u,.2)},.6)}
+ else if(k==='slowz'){const T=c||2;skAdd('disc','#8a3dd6',T,(e,u)=>{skFlat(e);e.o.scale.set(2,2,2);e.o.position.set(X,.03,Z);e.o.material.opacity=.32*(u<.85?1:(1-u)/.15)*(.85+.15*Math.sin(e.t*8))},.32,false);
+  skAdd('ring','#c77dff',T,(e,u)=>{skFlat(e);e.o.scale.set(2,2,2);e.o.position.set(X,.04,Z);e.o.rotation.z=e.t*1.5;skFade(e,u,.85)},.8)}
  else if(k==='crit'){skAdd('sph','#fff3b0',.22,(e,u)=>{const s=.35+u*1.2;e.o.scale.set(s,s,s);e.o.position.set(X,.8,Z);skFade(e,u,.1)},.9);
   skAdd('ring','#ffd166',.3,(e,u)=>{e.o.rotation.set(-Math.PI/2*.6,0,0);const s=.4+u*1.6;e.o.scale.set(s,s,s);e.o.position.set(X,.8,Z);skFade(e,u,.2)},.9)}
 }

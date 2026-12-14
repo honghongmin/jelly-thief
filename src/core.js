@@ -17,7 +17,7 @@ const CHARS={
  turtle:{name:'기사',role:'탱커',col:'#86d46e',ab:'방패 돌진',abCd:8,ult:'요새',desc:'정면 피해 20% 감소'},
  rabbit:{name:'레인저',role:'원거리',col:'#fff3e8',ab:'구르기 사격',abCd:6,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 이동속도 +8%'},
  pig:{name:'야만전사',role:'파이터',col:'#ffa6bb',ab:'돌격',abCd:9,ult:'폭식왕',desc:'돌격하며 큰 피해'},
- octo:{name:'마법사',role:'원거리 견제',col:'#c77dff',ab:'끌어당기기',abCd:8,ult:'소용돌이',desc:'마법 구슬로 범위 공격 (5.5m) · 체력 -10%'},
+ octo:{name:'마법사',role:'원거리 견제',col:'#c77dff',ab:'순간이동',abCd:8,ult:'소용돌이',desc:'마법 구슬로 범위 공격 (5.5m) · 체력 -10%'},
  duck:{name:'힐러',role:'회복',col:'#7dffb0',ab:'회복의 샘',abCd:12,ult:'',desc:'공격력 -15% · 회복의 샘으로 버팀 (협동에선 동료도 회복)'}
 };
 const CH_IDS=Object.keys(CHARS);
@@ -48,8 +48,8 @@ const SK={
  prage:{n:'분노',b:20,c:'pig',d:v=>`체력 40% 이하 공격력 +${Math.round(v)}%`},
  pheal:{n:'전투 식량',b:.5,c:'pig',d:v=>`젤리 먹을 때 체력 +${r1(v)}`},
  pnose:{n:'약탈자',b:.3,c:'pig',d:v=>`젤리 자동 흡입 범위 +${r1(v)}m`},
- oslow:{n:'먹물',b:1.5,c:'octo',d:v=>`끌려온 적 ${r1(v)}초 둔화`},
- orange:{n:'긴 손길',b:1,c:'octo',d:v=>`끌어당기기 사거리 +${r1(v)}m`},
+ oslow:{n:'끈적한 장판',b:.8,c:'octo',d:v=>`둔화 장판 지속 +${r1(v)}초`},
+ orange:{n:'먼 도약',b:1,c:'octo',d:v=>`순간이동 거리 +${r1(v)}m`},
  osuck:{m:'vs',n:'젤리 흡수',b:30,c:'octo',d:v=>`때리면 ${Math.round(Math.min(90,v))}% 확률로 젤리 1개`},
  hwide:{n:'넓은 샘',b:15,c:'duck',d:v=>`회복의 샘 크기 +${Math.round(v)}%`},
  hpow:{n:'맑은 샘물',b:20,c:'duck',d:v=>`샘 회복량 +${Math.round(v)}%`},
@@ -110,7 +110,7 @@ function newGame(humans){
  const n=Math.max(cfg.n,humans.length),mult=n<=3?.6:n<=6?1:1.3;
  G={t:0,dur:cfg.dur,mult,players:[],jel:[],mons:[],decoys:[],fx:[],txt:[],feed:[],boxes:[],vaults:MAPV.map(v=>({x:v.x,y:v.y})),mapId:MAPID,storm:null,rainT:0,acc:0,goldNext:cfg.dur*.39,events:[],evDone:0,leaderT:0,leaderShown:false,over:false,hudT:0,cam:{x:WW/2,y:WH/2},ev:[],sendT:0,gid:'',heals:[],healNext:8,healMax:n<=3?2:n<=6?3:4};
  if(n>=7){const v3=MAPS[MAPID].v3;G.vaults.push({x:v3[0]*M,y:v3[1]*M})}
- G.bombs=[];G.wells=[];G.shots=[];G.events=[{t:cfg.dur*.28,k:'storm'},{t:cfg.dur*.5,k:Math.random()<.5?'rain':'chest'},{t:cfg.dur*.72,k:'storm'}];
+ G.bombs=[];G.wells=[];G.slowz=[];G.shots=[];G.events=[{t:cfg.dur*.28,k:'storm'},{t:cfg.dur*.5,k:Math.random()<.5?'rain':'chest'},{t:cfg.dur*.72,k:'storm'}];
  humans.forEach((h,i)=>{const p=mkPlayer(i,h.name,h.ch,false);p.pid=h.pid;p.st=h.st||{};p.look=h.look||'';if(!h.local){p.remote=true;p.rin={x:0,y:0,atk:0}}G.players.push(p);if(h.local)G.me=p});
  const used=new Set(humans.map(h=>h.name)),names=NAMES.filter(x=>!used.has(x)).sort(()=>Math.random()-.5);
  for(let i=humans.length;i<n;i++){const b=mkPlayer(i,names[i-humans.length]||('봇'+i),pick(CH_IDS),true);const bl=botLoadout();b.st=bl.st;b.look=bl.look;G.players.push(b)}
@@ -281,7 +281,10 @@ function useAbility(p){
  else if(ch==='rabbit'){startDash(p,3*M*(1+L*.04),.18,'rabbit',sv(p,'rkick'));rollShot(p)}
  else if(ch==='pig'){startDash(p,2.5*M*(1+L*.03),.2,'pbutt',22*pw);skfx('dash',p.x,p.y,p.face)}
  else if(ch==='octo'&&G.coop){const k=pick(['atk','def','spd']),r=6*M,t=5+L*.1,TB={atk:['공격력 UP!','#ff9d3a'],def:['방어 UP!','#6fb7ff'],spd:['공격 속도 UP!','#ffe066']}[k];for(const q of G.players){if(q.dead||dist(p,q)>r)continue;q.tbuff={k,t};skfx('buff',q.x,q.y,0,['atk','def','spd'].indexOf(k));ftxt(q.x,q.y-2.4*M,TB[0],TB[1],true);sparks(q.x,q.y,TB[1],10)}ring(p.x,p.y,r,true);bannerFor(p,'팀 버프: '+TB[0])}
- else if(ch==='octo'){const q=nearestEnemy(p,(4+L*.15+sv(p,'orange'))*M);if(!q)return;const a=Math.atan2(p.y-q.y,p.x-q.x),d=dist(p,q)-1.2*M;if(applyCC(q,'kb',.35,Math.cos(a)*d/.35,Math.sin(a)*d/.35)){if(sv(p,'oslow'))q.slowT=sv(p,'oslow')}p.face=a+Math.PI;skfx('pull',q.x,q.y,a,(d+1.2*M)/M);ring(q.x,q.y,1*M)}
+ else if(ch==='octo'){const q=nearestEnemy(p,8*M),a=q?Math.atan2(p.y-q.y,p.x-q.x):p.face,D=(4+L*.1+sv(p,'orange'))*M,ox=p.x,oy=p.y;let nx=ox,ny=oy;
+  for(let d=D;d>=.5*M;d-=.25*M){const tx=ox+Math.cos(a)*d,ty=oy+Math.sin(a)*d;if(freeAt(tx,ty,R)){nx=tx;ny=ty;break}}
+  p.x=nx;p.y=ny;p.dash=null;p.kb=null;if(q)p.face=a+Math.PI;const zt=2+sv(p,'oslow');G.slowz.push({x:ox,y:oy,r:2*M,t:zt,o:p.id});
+  skfx('blink',ox,oy,a,Math.hypot(nx-ox,ny-oy)/M);skfx('slowz',ox,oy,0,zt);sparks(nx,ny,'#c77dff',14);sparks(ox,oy,'#c77dff',10)}
  else if(ch==='duck'){const r=(2.5+L*.08)*M*(1+sv(p,'hwide')/100);G.wells.push({x:p.x,y:p.y,r,t:4+L*.1,o:p.id});skfx('heal',p.x,p.y,0,r/M);ring(p.x,p.y,r,true);sparks(p.x,p.y,'#7dffb0',16);sfxAt('heal',p.x,p.y)}
  p.abCd=Math.max(CHARS[ch].abCd*.5,cd*cdMul(p));sfxAt('dash',p.x,p.y);
  if(prl(p,'pdash'))p.buffs.push({v:20,t:prl(p,'pdash')>1?1.5:1});
@@ -375,7 +378,7 @@ function botMove(p,dt){
  if(p.atkT&&!p.atkT.dead){const rng=atkRange(p)+(p.atkT.k==='e'?.4*M:p.atkT.k==='b'?1*M:0);
   if(d<rng){if(Math.random()<(G.coop?.12:.3))doAttack(p);}
   else if(!p.atkT.k){p.face=Math.atan2(dy,dx);
-   if(((p.ch==='rabbit'&&d<5*M&&d>2.5*M)||((p.ch==='pig'||p.ch==='turtle')&&d<2.8*M)||(p.ch==='octo'&&d<4*M&&d>2*M)||(p.ch==='duck'&&p.hp<maxHp(p)*.6))&&Math.random()<.25)useAbility(p)}}
+   if(((p.ch==='rabbit'&&d<5*M&&d>2.5*M)||((p.ch==='pig'||p.ch==='turtle')&&d<2.8*M)||(p.ch==='octo'&&d<2.5*M)||(p.ch==='duck'&&p.hp<maxHp(p)*.6))&&Math.random()<.25)useAbility(p)}}
  if(p.ch==='fox'&&p.hp<maxHp(p)*.5&&p.lastHit>G.t-.5)useAbility(p);
  if(p.mode==='bank'){if(canBank(p)){startBank(p);return[0,0]}}
  if(p.flee){dx=-dx;dy=-dy}else if(d<.25*M)return[0,0];
@@ -474,6 +477,7 @@ function update(dt){
  for(const w of G.wells){w.t-=dt;const o=G.players.find(q=>q.id===w.o);if(!o)continue;const hp=(G.coop?10:6)*(1+sv(o,'hpow')/100);
   for(const p of G.players){if(p.dead||dist(p,w)>w.r)continue;if(p!==o&&!G.coop)continue;p.inWell=true;const h0=p.hp;p.hp=Math.min(maxHp(p),p.hp+hp*dt);if(G.coop&&p!==o&&p.hp>h0)o.supT=G.t;p.wh=(p.wh||0)+(p.hp-h0);if(p.wh>=4){ftxt(p.x+rnd(-6,6),p.y-2.1*M,'+'+Math.round(p.wh),'#5fe08a');p.wh=0}if(p===o&&sv(o,'hspd')&&!p.buffs.some(b=>b.well))p.buffs.push({v:sv(o,'hspd'),t:.3,well:true})}}
  G.wells=G.wells.filter(w=>w.t>0);
+ for(const z of G.slowz||[]){z.t-=dt;const o=G.players.find(q=>q.id===z.o);if(!o)continue;for(const q of enemiesOf(o))if(!q.dead&&dist(q,z)<z.r)q.slowT=Math.max(q.slowT,.4)}if(G.slowz)G.slowz=G.slowz.filter(z=>z.t>0);
  updShots(dt);
  for(const b of G.boxes)if(!b.on){b.t-=dt;if(b.t<=0)b.on=true}
  for(const h of G.heals)h.t-=dt;G.heals=G.heals.filter(h=>!h.used&&h.t>0);
