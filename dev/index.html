@@ -569,6 +569,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="setdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:360px">
   <p style="font-size:24px;margin:0;text-align:center;color:var(--gold)">설정</p>
   <div class="row cen"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
+  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0)</p>
   <button class="go blue" id="a2hs">📲 홈 화면에 추가하기</button>
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
@@ -2259,7 +2260,7 @@ function sndUnlock(){sndInit();const c=SND.ctx;if(!c)return;if(c.state!=='runnin
  if(!SND.unlocked){try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}SND.unlocked=true}
  if(!SND.timer&&SND.bgm&&!running)bgmStart('menu')}
 for(const ev of ['pointerdown','touchend','click','keydown'])addEventListener(ev,sndUnlock,{passive:true,capture:true});
-document.addEventListener('visibilitychange',()=>{const c=SND.ctx;if(!c)return;if(document.hidden){try{c.suspend()}catch(e){}}else{try{c.resume()}catch(e){}}});
+document.addEventListener('visibilitychange',()=>{const c=SND.ctx;if(!c)return;const a=SND.cur&&SND.cur.a;if(document.hidden){try{c.suspend()}catch(e){}if(a)a.pause()}else{try{c.resume()}catch(e){}if(a){const p=a.play();if(p&&p.catch)p.catch(()=>{})}}});
 function tone(f,d,type,v,slide,at,dest){
  const c=SND.ctx;if(!c)return;const t=(at||c.currentTime),o=c.createOscillator(),g=c.createGain();
  o.type=type||'square';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.linearRampToValueAtTime(Math.max(40,f+slide),t+d);
@@ -2313,14 +2314,19 @@ function bgmBar(bar,t,beat,menu){
  if(sec===0&&bar%2===0||sec===1&&R()<.5){let idx=SND.mi;const rh=menu?[0,1.5,2,3]:[0,.5,1.5,2,3,3.5];for(const r of rh){if(R()<(menu?.3:.25))continue;idx=Math.max(0,Math.min(BGP.scale.length-1,idx+[-2,-1,-1,1,1,2][Math.floor(R()*6)]));let n=BGP.scale[idx];if(r===0){const tones=ch.map(x=>x+12).concat(ch.map(x=>x+24));n=tones.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a)}bKeys(n,t+r*beat,beat*(menu?2:1.3),menu?.09:.085)}SND.mi=idx}
  if(!menu){for(let i=0;i<4;i++){if(i===0||i===2)bKick(t+i*beat,.32);bShaker(t+i*beat+beat/2,.05);if(R()<.5)bShaker(t+i*beat+beat*.75,.025)}}
 }
+const BGMDIR='../assets/bgm/';SND.tr={};
+function trackOf(kind){const c=SND.ctx;if(!c)return null;let t=SND.tr[kind];if(t)return t;try{const a=new Audio();a.src=BGMDIR+(kind==='menu'?'menu':'game')+'.m4a';a.loop=true;a.preload='auto';a.setAttribute('playsinline','');const src=c.createMediaElementSource(a),g=c.createGain();g.gain.value=0;src.connect(g);g.connect(c.destination);t=SND.tr[kind]={a,g,ok:true};a.addEventListener('error',()=>{t.ok=false;if(SND.kind===kind&&!SND.timer)bgmSynth(kind)})}catch(e){return null}return t}
 function bgmStart(kind='game'){
- if(!SND.bgm)return;if(SND.timer&&SND.kind===kind)return;bgmStop();SND.kind=kind;sndInit();if(!SND.ctx)return;
+ if(!SND.bgm)return;if(SND.kind===kind&&(SND.timer||SND.cur))return;bgmStop();SND.kind=kind;sndInit();if(!SND.ctx)return;
+ const t=trackOf(kind);if(t&&t.ok!==false){SND.cur=t;const c=SND.ctx;t.g.gain.cancelScheduledValues(c.currentTime);t.g.gain.setValueAtTime(t.g.gain.value,c.currentTime);t.g.gain.linearRampToValueAtTime(.55,c.currentTime+1.5);const p=t.a.play();if(p&&p.catch)p.catch(()=>{SND.cur=null;bgmSynth(kind)});return}
+ bgmSynth(kind)}
+function bgmSynth(kind){if(SND.timer)return;SND.kind=kind;
  let seed=Date.now()%9973;SND.rng=()=>{seed=(seed*16807)%2147483647;return (seed%10000)/10000};SND.mi=5;
  const menu=kind==='menu',beat=60/(menu?70:86);SND.step=0;SND.next=SND.ctx.currentTime+.15;
  SND.timer=setInterval(()=>{const c=SND.ctx;if(!c||c.state!=='running'){if(c)SND.next=c.currentTime+.15;return}
   while(SND.next<c.currentTime+.5){try{bgmBar(SND.step,SND.next,beat,menu)}catch(e){}SND.step++;SND.next+=beat*4}},200);
 }
-function bgmStop(){if(SND.timer){clearInterval(SND.timer);SND.timer=null}SND.kind=''}
+function bgmStop(){if(SND.timer){clearInterval(SND.timer);SND.timer=null}const t=SND.cur;if(t&&SND.ctx){const c=SND.ctx;t.g.gain.cancelScheduledValues(c.currentTime);t.g.gain.setValueAtTime(t.g.gain.value,c.currentTime);t.g.gain.linearRampToValueAtTime(0,c.currentTime+.7);setTimeout(()=>{if(SND.cur!==t)t.a.pause()},800)}SND.cur=null;SND.kind=''}
 function sndBtns(){const a=$('sfxb'),b=$('bgmb');if(a)a.textContent=SND.sfx?'효과음 켜짐':'효과음 꺼짐';if(b)b.textContent=SND.bgm?'배경음 켜짐':'배경음 꺼짐'}
 
 /* ===== 게임 3D 화면 ===== */
