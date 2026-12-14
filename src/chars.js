@@ -44,7 +44,7 @@ function kcAttach(bone,obj,size,model){ // size: 원하는 월드 크기 배율
  if(!bone)return;const ws=new THREE.Vector3();model.updateMatrixWorld(true);bone.getWorldScale(ws);obj.scale.multiplyScalar(size/(ws.x||1));bone.add(obj)}
 const KPRE={Knight:'Knight',Barbarian:'Barbarian',Rogue:'Rogue',Rogue_Hooded:'RogueHooded',Mage:'Mage',Ranger:'Ranger'};
 const KHATS=['Knight_Helmet','Knight_HelmetVisor','Mage_Hat','Barbarian_BearHat'];
-const OUTF={beanie:{hat:['Barbarian',['Barbarian_BearHat']]},wizard:{hat:['Mage',['Mage_Hat']]},helmet:{hat:['Knight',['Knight_Helmet','Knight_HelmetVisor']]},crown:{crown:1},capb:{bare:1},
+const OUTF={beanie:{hat:['Barbarian',['Barbarian_BearHat']]},wizard:{hat:['Mage',['Mage_Hat']]},helmet:{hat:['Knight',['Knight_Helmet','Knight_HelmetVisor']]},crown:{crown:1},capb:{cap:1},
  plate:{body:'Knight',cape:'Knight'},hoodie:{body:'Rogue_Hooded',cape:'Rogue_Hooded'},vest:{body:'Ranger'},cape:{cape:'Mage'},life:{tint:[['Body'],0xff8a3d]},
  spiky:{arms:'Knight'},mitten:{arms:'Barbarian'},boxing:{tint:[['ArmLeft','ArmRight'],0xff5a5a]},rubber:{tint:[['ArmLeft','ArmRight'],0xffd84a]},
  boots:{legs:'Knight'},sneaker:{legs:'Rogue'},roller:{legs:'Ranger'},wing:{legs:'Mage'}};
@@ -56,24 +56,26 @@ function kcGraft(m,srcN,names){
   if(g.isSkinnedMesh&&anchor){const bones=g.skeleton.bones.map(b=>tb[b.name]||b),bm=g.bindMatrix.clone(),inv=g.skeleton.boneInverses;if(g.parent)g.parent.remove(g);anchor.parent.add(g);g.bind(new THREE.Skeleton(bones,inv),bm)}
   else{const pb=g.parent&&tb[g.parent.name];if(pb){const p=g.position.clone(),q=g.quaternion.clone(),s=g.scale.clone();g.parent.remove(g);pb.add(g);g.position.copy(p);g.quaternion.copy(q);g.scale.copy(s)}}}
  return got}
+function kcTintM(o,hex){const c=new THREE.Color(hex);o.material.color.lerp(c,.55);o.material.emissive=c.clone().multiplyScalar(.28)}
 function kcOutfit(m,C,L,sc){
  const pre=KPRE[C.m],own=n=>{let r=null;m.traverse(x=>{if(!r&&x.isMesh&&x.name===pre+'_'+n)r=x});return r},hide=n=>{const o=own(n);if(o)o.visible=false};
  const part=(k,src,names)=>{if(!src||src===C.m)return;for(const n of names)hide(n);kcGraft(m,src,names.map(n=>KPRE[src]+'_'+n))};
- const H=L.h&&OUTF[L.h.t];if(H){if(H.hat||H.bare||H.crown){m.traverse(x=>{if(x.isMesh&&KHATS.includes(x.name))x.visible=false})}
+ const H=L.h&&OUTF[L.h.t];if(H){if(H.hat||H.bare||H.crown||H.cap){m.traverse(x=>{if(x.isMesh&&KHATS.includes(x.name))x.visible=false})}
   if(H.hat&&H.hat[0]!==C.m)kcGraft(m,H.hat[0],H.hat[1]);else if(H.hat){for(const n of H.hat[1]){let r=null;m.traverse(x=>{if(!r&&x.name===n)r=x});if(r)r.visible=true}}
+  if(H.cap){const head=kcFind(m,'head');if(head){const T=THREE,g=new T.Group(),mt=new T.MeshLambertMaterial({color:0x3d7bff});const dome=new T.Mesh(new T.SphereGeometry(.42,18,10,0,Math.PI*2,0,Math.PI/2),mt);g.add(dome);const brim=new T.Mesh(new T.CylinderGeometry(.3,.3,.04,18,1,false,-Math.PI/2,Math.PI),new T.MeshLambertMaterial({color:0x2a5ad6}));brim.position.set(0,.02,.28);brim.scale.set(1,1,1.3);g.add(brim);const bt=new T.Mesh(new T.SphereGeometry(.05,8,6),new T.MeshLambertMaterial({color:0xffffff}));bt.position.y=.42;g.add(bt);kcAttach(head,g,sc,m);g.position.y=KSZ.cy2||.72;g.scale.multiplyScalar(1.35)}}
   if(H.crown){const head=kcFind(m,'head');if(head){const T=THREE,g=new T.Group(),mt=new T.MeshLambertMaterial({color:0xffc83a,emissive:0x6a4a00});const band=new T.Mesh(new T.CylinderGeometry(.3,.33,.16,14,1,true),mt);band.material.side=T.DoubleSide;g.add(band);for(let i=0;i<6;i++){const a=i/6*Math.PI*2,c=new T.Mesh(new T.ConeGeometry(.07,.16,6),mt);c.position.set(Math.cos(a)*.3,.15,Math.sin(a)*.3);g.add(c)}kcAttach(head,g,sc,m);g.position.y=KSZ.cy||1.0;g.scale.multiplyScalar(KSZ.cs||1.3)}}}
- const A=L.a&&OUTF[L.a.t];if(A){if(A.body)part('a',A.body,['Body']);if(A.cape){hide('Cape');if(A.cape!==C.m||!own('Cape'))kcGraft(m,A.cape,[KPRE[A.cape]+'_Cape']);else{const o=own('Cape');if(o)o.visible=true}}if(A.tint)for(const n of A.tint[0]){const o=own(n);if(o)o.material.color.setHex(A.tint[1])}}
- const G2=L.g&&OUTF[L.g.t];if(G2){if(G2.arms)part('g',G2.arms,['ArmLeft','ArmRight']);if(G2.tint)for(const n of G2.tint[0]){const o=own(n);if(o)o.material.color.setHex(G2.tint[1])}}
+ const A=L.a&&OUTF[L.a.t];if(A){if(A.body)part('a',A.body,['Body']);if(A.cape){hide('Cape');if(A.cape!==C.m||!own('Cape'))kcGraft(m,A.cape,[KPRE[A.cape]+'_Cape']);else{const o=own('Cape');if(o)o.visible=true}}if(A.tint)for(const n of A.tint[0]){const o=own(n);if(o)kcTintM(o,A.tint[1])}}
+ const G2=L.g&&OUTF[L.g.t];if(G2){if(G2.arms)part('g',G2.arms,['ArmLeft','ArmRight']);if(G2.tint)for(const n of G2.tint[0]){const o=own(n);if(o)kcTintM(o,G2.tint[1])}}
  const S=L.s&&OUTF[L.s.t];if(S&&S.legs)part('s',S.legs,['LegLeft','LegRight']);
 }
-const WICON={dagger:['dagger'],pdagger:['dagger',0x7dff9a],ksword:['sword_1handed'],kshield:['shield_badge_color',0x8fc4ff],hbow:['bow_withString'],rbow:['bow_withString',0xffd36a],gaxe:['axe_2handed'],haxe:['axe_1handed'],staff:['staff'],wand:['wand',0xe0a8ff],book:['spellbook_open'],fstaff:['staff',0xa8ffd6]};
+const WICON={dagger:['dagger'],pdagger:['dagger',0x7dff9a],ksword:['sword_1handed'],kshield:['shield_badge_color',0x8fc4ff],hbow:['bow_withString'],rbow:['bow_withString',0xffd36a],gaxe:['axe_2handed'],haxe:['axe_1handed'],staff:['staff'],wand:['wand',0xe0a8ff],book:['spellbook_open'],fstaff:['staff',0xff7ad0]};
 function kcIcon(type,g){
  const T=THREE,P=ITYPES[type]&&ITYPES[type].p;if(!P)return '';
  if(!MDL.iren){MDL.iren=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});MDL.iren.setSize(128,128,false);MDL.iscene=new T.Scene();MDL.iscene.add(new T.HemisphereLight(0xffffff,0x8a78b8,.75));const d=new T.DirectionalLight(0xffffff,.6);d.position.set(2,3,4);MDL.iscene.add(d);MDL.icam=new T.PerspectiveCamera(30,1,.01,50)}
  let o,c,sz;
- if(P==='w'){const W=WICON[type]||['dagger'];o=kcClone(KC.weap[W[0]]);o.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,0);if(W[1])x.material.color.setHex(W[1])}});o.rotation.set(0,.6,-.75);const g0=new T.Group();g0.add(o);o=g0;MDL.iscene.add(o);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o);c=b.getCenter(new T.Vector3());sz=b.getSize(new T.Vector3()).length()*.62}
- else{const look=['-','-','-','-','-'];look['whags'.indexOf(P)]=type+'.'+g;const k=makeKChar(P==='a'||P==='h'?'fox':'fox',look.join('|'));o=k.root;o.rotation.y=P==='g'?.5:.25;MDL.iscene.add(o);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o),H=b.max.y-b.min.y,y0=b.min.y;
-  const F={h:[.82,.36],a:[.47,.4],g:[.47,.52],s:[.13,.32]}[P];c=new T.Vector3((b.min.x+b.max.x)/2,y0+H*F[0],(b.min.z+b.max.z)/2);sz=H*F[1]}
+ if(P==='w'){const W=WICON[type]||['dagger'];o=kcClone(KC.weap[W[0]]);o.traverse(x=>{if(x.isMesh){x.material=kcMat(x.material,0);if(W[1])x.material.color.setHex(W[1])}});if(W[0]==='bow_withString')o.rotation.set(Math.PI/2,0,-.7);else o.rotation.set(0,.6,-.75);const g0=new T.Group();g0.add(o);o=g0;MDL.iscene.add(o);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o);c=b.getCenter(new T.Vector3());sz=b.getSize(new T.Vector3()).length()*.62}
+ else{const look=['-','-','-','-','-'];look['whags'.indexOf(P)]=type+'.'+g;const k=makeKChar(P==='a'||P==='h'?'fox':'fox',look.join('|'));o=k.root;o.rotation.y=type==='cape'?2.7:P==='g'?.5:.25;if(P!=='h')o.traverse(x=>{if(x.isMesh&&/_Head$|_Mask$/.test(x.name))x.visible=false});MDL.iscene.add(o);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o),H=b.max.y-b.min.y,y0=b.min.y;
+  const F={h:[.8,.34],a:[.36,.32],g:[.38,.4],s:[.12,.24]}[P];c=new T.Vector3((b.min.x+b.max.x)/2,y0+H*(type==='cape'?.45:F[0]),(b.min.z+b.max.z)/2);sz=H*F[1]*(type==='cape'?1.6:1)}
  MDL.icam.position.set(c.x,c.y+sz*.12,c.z+sz*2.1);MDL.icam.lookAt(c);
  MDL.iren.render(MDL.iscene,MDL.icam);const url=MDL.iren.domElement.toDataURL();MDL.iscene.remove(o);return url}
 function makeKChar(ch,look){
