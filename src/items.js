@@ -18,9 +18,9 @@ const STN={evade:['회피율','%'],crit:['치명타율','%'],bossdmg:['보스 �
  inv2:['부활 직후 무적 2배',''],bank5:['보관 점수 +5%',''],lvheal:['레벨업하면 체력 전부 회복','']};
 const OPTR={atk:[2,4],spd:[2,4],hp:[3,6],cd:[2,4],atkcd:[2,4],drop:[3,6],mag:[5,10],bank:[5,10],mons:[5,10],xp:[3,6],leech:[1,2],killheal:[5,10]};/*옛 기준 (이전 장비 변환용)*/
 const OPTW={evade:.45,crit:.6,bossdmg:1.6,atk:1,spd:.5,hp:1.2,cd:.5,atkcd:.8,drop:1.2,mag:2,bank:2,mons:2,xp:1.5,leech:.4,killheal:1.2},OLDG=[1,1.25,1.5,1.8,2.2];
-function optVal(k,g,f=rnd(.35,.55)){return r1(f*MAINB[g]*OPTW[k])}
+function optVal(k,g,f=rnd(.35,.55)){return r1(f*OPTB[g]*OPTW[k])}
 function sigOf(it){const o={};if(it.g<1)return o;const S=ITYPES[it.t].sig;for(const k in S){const v=S[k];o[k]=SIGFLAG.includes(k)||v<0?v:r1(v*SIGM[it.g])}return o}
-const GMUL=[1,1.25,1.5,1.8,2.2],MAINB=[3,5,8,11,15],SPDB=[3,4,5.5,7,9],CDB=[2,3,5,7,10],NOPT=[0,0,1,2,3],SIGM=[0,1,1.15,1.3,1.5],SPECIALS=['inv2','bank5','lvheal'],SIGFLAG=['knock','loot1'];
+const GMUL=[1,1.25,1.5,1.8,2.2],MAINB=[4,8,14,22,32],OPTB=[3,5,8,11,15],SPDB=[3,5,7,9,12],CDB=[2,4,7,10,14],NOPT=[0,0,1,2,3],SIGM=[0,1,1.15,1.3,1.5],SPECIALS=['inv2','bank5','lvheal'],SIGFLAG=['knock','loot1'];
 const PROCS={w:['p5x','pks'],a:['psh','plow'],s:['pdash','pbank'],h:['pcd','phl'],g:['pslow','pjl']};
 const PRN={p5x:['연타 강타',l=>`${l>1?4:5}번째 공격마다 피해 1.5배 (대결 1.3배)`],pks:['승리의 기세',l=>`처치하면 ${l>1?3:2}초간 공격력 +20% (협동 +10%, 대결은 상대 처치만)`],psh:['젤리 방패',l=>`맞을 때 10% 확률로 보호막 (재사용 ${l>1?5:8}초)`],plow:['버티기',l=>`체력 30% 이하일 때 받는 피해 -${l>1?25:20}%`],pdash:['날쌘 발',l=>`능력을 쓰면 ${l>1?1.5:1}초간 이속 +20%`],pbank:['도망자',l=>`금고에 넣으면 ${l>1?4:3}초간 이속 +20%`],pcd:['영감',l=>`능력 사용 시 ${l>1?20:12}% 확률로 쿨타임 절반`],phl:['흡수',l=>`처치하면 체력 ${l>1?15:10} 회복`],pslow:['끈적이',l=>`때리면 ${l>1?15:10}% 확률로 상대 1초 둔화`],pjl:['털이범',l=>`상대를 때리면 젤리 ${l>1?2:1}개 더 흘림 (대결)`]};
 const PCT=['evade','crit','bossdmg','atk','spd','hp','cd','atkcd','drop','mag','bank','mons','xp','gold','ultcd','ccres','heal','dmgred','reflect','killspd','flee'];
@@ -36,10 +36,10 @@ function makeItem(type,g){
  return it;
 }
 function rollItem(tab){tab=liveTab(tab);const r=Math.random();let a=0,g=0;for(let i=0;i<5;i++){a+=tab[i];if(r<a){g=i;break}}const pk=pick(PARTS).k;return makeItem(pick(Object.keys(ITYPES).filter(t=>ITYPES[t].p===pk)),g)}
-function mainVal(it,lv=it.lv){const m=PART[ITYPES[it.t].p].main;return r1((m==='spd'?SPDB:m==='cd'?CDB:MAINB)[it.g]*(1+lv*(m==='cd'?.05:.1)))}
+function mainVal(it,lv=it.lv){const m=PART[ITYPES[it.t].p].main;return r1((m==='spd'?SPDB:m==='cd'?CDB:m==='drop'?OPTB:MAINB)[it.g]*(1+lv*(m==='cd'?.05:.1)))}
 function itemRaw(it){const o={},add=(k,v)=>o[k]=r1((o[k]||0)+v);const P=PART[ITYPES[it.t].p];add(P.main,mainVal(it));{const S=sigOf(it);for(const k in S)add(k,S[k])}for(const[k,v]of it.o)add(k,v);if(it.sp)o[it.sp]=1;if(it.pr&&it.g>=3)o['pr_'+it.pr]=Math.max(o['pr_'+it.pr]||0,it.g>=4?2:1);return o}
 function rawStats(items){const o={};for(const it of items){if(!it)continue;const r=itemRaw(it);for(const k in r)o[k]=r1((o[k]||0)+r[k])}return o}
-function modeStats(raw,em){const o={};for(const k in raw){let v=raw[k];if(k.startsWith('pr_')){o[k]=v;continue}if(em!=='unl'){if(PCT.includes(k))v=v>12?Math.min(25,12+(v-12)/2):v;else if(!['knock','inv2','bank5','lvheal'].includes(k))v=v*.7}if(k==='spd')v=Math.min(15,v);if(k==='evade')v=Math.min(30,v);if(k==='crit')v=Math.min(35,v);o[k]=r1(v)}return o}
+function modeStats(raw,em){const o={};for(const k in raw){let v=raw[k];if(k.startsWith('pr_')){o[k]=v;continue}if(em!=='unl'){if(PCT.includes(k))v=v>20?Math.min(40,20+(v-20)/2):v;else if(!['knock','inv2','bank5','lvheal'].includes(k))v=v*.7}if(k==='spd')v=Math.min(15,v);if(k==='evade')v=Math.min(30,v);if(k==='crit')v=Math.min(35,v);o[k]=r1(v)}return o}
 function emEff(){return cfg.mode==='coop'?'unl':cfg.em}
 function gearScore(items){let s=0;for(const it of items){if(it)s+=[10,20,35,55,80][it.g]*(1+it.lv*.12)}return Math.round(s)}
 function fmtStat(k,v){const n=STN[k]||[k,''];if(['knock','inv2','bank5','lvheal'].includes(k))return n[0];const sign=v<0?'':'+';return `${n[0]} ${sign}${r1(v)}${n[1]}`}
