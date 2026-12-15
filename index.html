@@ -572,7 +572,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="setdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:360px">
   <p style="font-size:24px;margin:0;text-align:center;color:var(--gold)">설정</p>
   <div class="row cen"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
-  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.15 20:54</p>
+  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.15 21:02</p>
   <button class="go blue" id="a2hs">📲 홈 화면에 추가하기</button>
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
@@ -2816,14 +2816,16 @@ function playEv(e){
   case'b':if(e[1]===-1||e[1]===mid)banner(e[2],e[3]);break;
   case'f':feed(e[1],false);break;
   case'F':if(e[1]===mid)feed(e[2],false);break;
-  case'S':if(G.me&&Math.hypot(G.me.x-e[2],G.me.y-e[3])<11*M)sfx(e[1]);break;
+  case'S':if(e[1]==='hit'&&CL.hitPA&&performance.now()-CL.hitPA<350){CL.hitPA=0;break}if(G.me&&Math.hypot(G.me.x-e[2],G.me.y-e[3])<11*M)sfx(e[1]);break;
   case'Z':if(e[1]===mid)sfx(e[2]);break;
   case'E':{const p=G.players.find(q=>q.id===e[1]);if(p){p.emo={e:e[2],until:performance.now()/1000+(e[2]>=100?3:2.2)};if(e[2]>=100&&p!==G.me)chatFeed(p,e[2])}}break;
   case'K':if(e[1]===mid)SHAKE=Math.max(SHAKE,e[2]);break;
  }
 }
 function clientTick(dt){
- const me=G.me,u=Math.min(1.25,Math.max(0,(performance.now()-(CL.snapAt||0))/(CL.iv||110)));const ip=e=>{if(e.ax===undefined||Math.hypot(e.sx-e.ax,e.sy-e.ay)>3*M){e.x=e.sx;e.y=e.sy;return}e.x=e.ax+(e.sx-e.ax)*u;e.y=e.ay+(e.sy-e.ay)*u};
+ const me=G.me,nw=performance.now(),u=Math.min(1,Math.max(0,(nw-(CL.snapAt||0))/(CL.iv||110))),el=Math.min(.12,Math.max(0,(nw-(CL.snapAt||0))/1000)),ivs=(CL.iv||110)/1000;const ip=e=>{if(e.ax===undefined||Math.hypot(e.sx-e.ax,e.sy-e.ay)>3*M){e.x=e.sx;e.y=e.sy;e.evx=e.evy=0;e.lsx=e.sx;e.lsy=e.sy;e.sid=CL.snapAt;return}
+  if(e.sid!==CL.snapAt){let vx=0,vy=0;if(e.lsx!==undefined){const dx=e.sx-e.lsx,dy=e.sy-e.lsy;if(Math.hypot(dx,dy)<2*M){vx=dx/ivs;vy=dy/ivs;const sp=Math.hypot(vx,vy);if(sp>14*M){vx*=14*M/sp;vy*=14*M/sp}}}e.evx=vx;e.evy=vy;e.lsx=e.sx;e.lsy=e.sy;e.sid=CL.snapAt}
+  const tx=e.sx+(e.evx||0)*el,ty=e.sy+(e.evy||0)*el;e.x=e.ax+(tx-e.ax)*u;e.y=e.ay+(ty-e.ay)*u};
  for(const p of G.players){
   if(p===me||p.sx===undefined)continue;
   if(p.dead)p.x=p.sx,p.y=p.sy;else ip(p);
@@ -2841,7 +2843,7 @@ function clientTick(dt){
   else if(CL.fz!==me.sfz){me.x=me.sx;me.y=me.sy;CL.fz=me.sfz}else if(d>6*M){me.x=me.sx;me.y=me.sy}
   me.moving=mv;me.swingT-=dt;CL.atkCd=(CL.atkCd||0)-dt;CL.predT=(CL.predT||0)-dt;
   if(inp.atk&&!me.dead&&!me.stunT&&!(me.bankT>0)&&!me.forced&&CL.atkCd<=0){const rng=atkRange(me);let tg=null,bd=1e9;for(const q of enemiesOf(me)){if(q.protT>0||q.invisT>0)continue;const dd=dist(me,q);if(dd<rng&&dd<bd){bd=dd;tg=q}}for(const m of G.mons){if(m.dead||m.air>0)continue;const dd=dist(me,m);if(dd<rng+(m.k==='e'?.4*M:isBoss(m)?1*M:0)&&dd<bd){bd=dd;tg=m}}
-   if(tg){CL.atkCd=atkCdOf(me);CL.predT=.7;me.swingT=.22;me.face=Math.atan2(tg.y-me.y,tg.x-me.x)}}me.hitFlash-=dt;me.abCd-=dt;me.ultCd-=dt;me.cardT-=dt;me.respT-=dt;if(me.bankT>0)me.bankT-=dt;
+   if(tg){CL.atkCd=atkCdOf(me);CL.predT=.7;me.swingT=.22;me.face=Math.atan2(tg.y-me.y,tg.x-me.x);if(!RANGED[me.ch]){if(G.mons.includes(tg))tg.hitT=.12;else tg.hitFlash=.12;sparks(tg.x,tg.y-.3*M,'#fff6c8',6);sfx('hit');CL.hitPA=performance.now()}}}me.hitFlash-=dt;me.abCd-=dt;me.ultCd-=dt;me.cardT-=dt;me.respT-=dt;if(me.bankT>0)me.bankT-=dt;
  }
  for(const f of G.fx){f.t-=dt;if(!f.ring){f.x+=f.vx*dt;f.y+=f.vy*dt}}G.fx=G.fx.filter(f=>f.t>0);
  for(const t of G.txt){t.t-=dt;t.y-=40*dt}G.txt=G.txt.filter(t=>t.t>0);
@@ -2855,7 +2857,7 @@ function sendInput(force){
  if(!NET)return;const now=performance.now(),q=v=>Math.round(v*10)/10;
  let mx=inp.x+inp.kx,my=inp.y+inp.ky;const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
  const me=G&&G.me,o={g:CL.gid,x:q(mx),y:q(my),atk:inp.atk?1:0,a:CL.acts,c:CL.card};if(me&&CL.fz!==undefined){o.px=Math.round(me.x);o.py=Math.round(me.y);o.fz=CL.fz}if(RL.ok&&!RL.host){if(!force&&now-(CL.rlAt||0)<60)return;CL.rlAt=now;o.rl=1;if(rlSend(JSON.stringify(o))){if(now-(CL.fullAt||0)>1000){CL.fullAt=now;CL.lastSend=now;CL.lastObj=null;Net.set(`rooms/${NET.code}/in/${PID}`,o)}return}}
- if(!force&&now-CL.lastSend<80)return;
+ if(!force&&now-CL.lastSend<50)return;
  const L=CL.lastObj,full=force||!L||L.g!==o.g||now-(CL.fullAt||0)>3000,df={};if(!full)for(const k in o){if(JSON.stringify(o[k])!==JSON.stringify(L[k]))df[k]=o[k]}
  if(!full&&!Object.keys(df).length)return;
  CL.lastSend=now;CL.lastObj=JSON.parse(JSON.stringify(o));const path=`rooms/${NET.code}/in/${PID}`;if(full){CL.fullAt=now;Net.set(path,o)}else Net.update(path,df);
@@ -3057,7 +3059,7 @@ $('minv').addEventListener('click',async e=>{sfx('click');const url=shareLink(''
 
 /* ===== 화면 ===== */
 const SCREENS=['start','menu','prep','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
-const BUILD='12152054';
+const BUILD='12152102';
 function verCheck(){if(running||!/^\d+$/.test(BUILD))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!running){let tried='';try{tried=sessionStorage.getItem('jt_upd')}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jt_upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}
 setTimeout(verCheck,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(verCheck,800)});
 function showScreen(id){if(id==='menu'){setTimeout(verCheck,500);setTimeout(()=>{try{attCheck()}catch(e){}},800)}$('loading').hidden=true;if(id!=='game'&&!running&&SND.unlocked&&SND.bgm)bgmStart('menu');for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}
@@ -3207,10 +3209,10 @@ const ABCO={fox:'암살',turtle:'도발',octo:'팀 버프'};
 const CHD={
  fox:{vs:['때리면 젤리를 바로 훔쳐요 · 회피율 12%','연막: 1.5초 투명 + 빨라짐'],co:['회피율 12% · 숨었다가 기습','연막 + 암살: 1.5초 투명, 투명 후 첫 공격 피해 2배']},
  turtle:{vs:['정면 피해 20% 감소','방패 돌진: 부딪힌 적에게 평타의 70% 피해 + 밀쳐냄'],co:['정면 피해 20% 감소 · 동료를 지키는 탱커','방패 돌진 + 도발: 3초간 적이 나만 공격, 받는 피해 -30%, 보스를 잠깐 멈칫']},
- rabbit:{vs:['활로 멀리서 공격 (5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -50%','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%'],co:['활로 멀리서 공격 (5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -70% · 보스에게 주는 피해 -20% · 떨어져서 때리면(2m 이상) 보스가 반격','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%']},
+ rabbit:{vs:['활로 멀리서 공격 (5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -50%','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%'],co:['활로 멀리서 공격 (5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -70% · 보스에게 주는 피해 -20%','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%']},
  pig:{vs:['공격력 +10% · 이동속도 +8%','돌격: 돌진하며 평타의 160% 피해'],co:['공격력 +10% · 이동속도 +8%','돌격: 돌진하며 평타의 160% 피해 · 보스에겐 1.5배']},
- octo:{vs:['마법 구슬로 범위 공격 (5m) · 체력 -10%','순간이동: 가까운 적 반대쪽으로 4m, 원래 자리에 2초 둔화 장판'],co:['마법 구슬로 범위 공격 (5m) · 체력 -10% · 보스에게 주는 피해 -20% · 떨어져서 때리면(2m 이상) 보스가 반격','팀 버프: 주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP']},
- duck:{vs:['빛 구슬로 멀리서 공격 (6m) · 피해는 평타의 70%','회복의 샘: 4초 동안 초당 최대 체력의 6% 회복 (나만)'],co:['빛 구슬로 멀리서 공격 (6m) · 피해는 평타의 70% · 보스에게 주는 피해 -20% · 떨어져서 때리면(2m 이상) 보스가 반격 · 동료 회복과 부활 담당','회복의 샘: 4초 동안 초당 최대 체력의 10% 회복 (동료도) · 부활 2배 빠름']}};
+ octo:{vs:['마법 구슬로 범위 공격 (5m) · 체력 -10%','순간이동: 가까운 적 반대쪽으로 4m, 원래 자리에 2초 둔화 장판'],co:['마법 구슬로 범위 공격 (5m) · 체력 -10% · 보스에게 주는 피해 -20%','팀 버프: 주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP']},
+ duck:{vs:['빛 구슬로 멀리서 공격 (6m) · 피해는 평타의 70%','회복의 샘: 4초 동안 초당 최대 체력의 6% 회복 (나만)'],co:['빛 구슬로 멀리서 공격 (6m) · 피해는 평타의 70% · 보스에게 주는 피해 -20% · 동료 회복과 부활 담당','회복의 샘: 4초 동안 초당 최대 체력의 10% 회복 (동료도) · 부활 2배 빠름']}};
 function chText(ch,mode){const C=CHARS[ch],t=(CHD[ch]||{})[mode==='coop'?'co':'vs']||[C.desc,ABD[ch]];const ab=String(t[1]||''),ci=ab.indexOf(': '),an=ci>0?ab.slice(0,ci):'',ad=ci>0?ab.slice(ci+2):ab;return [`${C.name} · ${C.role} (${mode==='coop'?'협동 보스전':'대결'})`,...String(t[0]||'').split(' · '),'',`[스킬] ${an||C.ab}`,...ad.split(/ · |, (?=[^)]*(?:\(|$))/)].join('\n')}
 const ABD={fox:'연막: 1.5초 투명 + 빨라짐 · 협동: 암살 (투명 후 첫 공격 2배)',turtle:'방패 돌진: 부딪힌 적에게 평타의 70% 피해 + 밀쳐냄 · 협동: 도발 (3초간 적이 나만 공격, 받는 피해 -30%)',rabbit:'구르기 사격: 구르며 화살 3발을 부채꼴로 (한 명에게 1발, 발당 기본 공격의 60%) · 맞은 적 2초간 받는 피해 +10%',pig:'돌격: 돌진하며 평타의 160% 피해 · 보스에겐 1.5배',octo:'순간이동: 가까운 적 반대쪽으로 4m 순간이동, 원래 자리에 2초 둔화 장판 · 협동: 팀 버프 (주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP)',duck:'회복의 샘: 4초 동안 회복 장판 · 초당 최대 체력의 6% 회복 (협동: 10%, 동료도 회복, 부활 2배 빠름)'};
 const ULTD={fox:'훔치는 젤리 2배 (5초)',turtle:'받는 피해 -50%, 밀리지 않음',rabbit:'구르기 사격 쿨타임 즉시 초기화',pig:'4m 젤리 흡입 (6초)',octo:'주변 적을 모두 끌어와 기절',duck:'근처 모두의 자리를 섞음'};
