@@ -144,6 +144,7 @@ function renderBag(){
   if(it){const c=itemCell(it);c.addEventListener('click',()=>openDet(it.id));box.append(c)}else{const e=document.createElement('div');e.className='cell empty';e.textContent=P.n;box.append(e)}}
  renderBagCh();
  const tot=modeStats(myRaw(),emEff()),sl=$('estats');sl.textContent='';
+ {const gsv=gearScore(Object.values(eqItems())),be=$('bgs');be.textContent='⚔️ 장비 점수';const bb=document.createElement('b');bb.textContent=gsv;be.append(bb);}
  {const ch=cfg.ch||'fox',g=k=>tot[k]||0,box=$('esum');box.textContent='';
   const hp=Math.round(100*(1+g('hp')/100)*(ch==='octo'||ch==='rabbit'?.9:1)),atk=Math.round(18*((ch==='duck'?.95:ch==='pig'?1.1:1)+g('atk')/100)*10)/10;
   const T=[['❤️','체력',hp,g('hp')],['⚔️','공격력',atk,g('atk')],['👟','이동속도',`+${r1(Math.min(15,g('spd'))+(ch==='pig'?8:0))}%`,0],['⏱️','스킬 쿨타임',`-${r1(Math.min(40,g('cd')))}%${g('cd')>40?' (최대)':''}`,0],['⚡','공격 속도',`+${r1(g('atkcd'))}%`,0],['🧲','젤리 자석',`+${r1(g('mag'))}%`,0],['💨','회피율',`${r1(g('evade')+(ch==='fox'?12:0))}%`,0],['💥','치명타율',`${r1(15+g('crit'))}%`,0],['👑','보스 추가 피해',`+${r1(g('bossdmg'))}%`,0]];
@@ -151,7 +152,7 @@ function renderBag(){
   const ps=Object.keys(tot).filter(k=>k.startsWith('pr_'));if(ps.length){const d=document.createElement('p');d.className='small';d.style.cssText='grid-column:1/-1;margin:0;color:#ffd166';d.textContent='발동 효과: '+ps.map(k=>PRN[k.slice(3)]?PRN[k.slice(3)][0]:'').join(' · ');box.append(d)}}
  Object.keys(tot).filter(k=>tot[k]).forEach(k=>{const s=document.createElement('span');s.textContent=fmtStat(k,tot[k]);sl.append(s)});
  if(!sl.childNodes.length)sl.textContent='장비 효과 없음';
- const em=document.createElement('small');em.textContent=`장비 점수 ${gearScore(Object.values(eqItems()))} · `+(cfg.mode==='coop'?'(협동: 장비 효과 100%)':cfg.em==='unl'?'(대결 무제한 기준)':'(대결 기본: +12%까지 그대로, 넘는 건 절반, 최대 +25%)');sl.append(em);
+ const em=document.createElement('small');em.textContent=`장비 점수 ${gearScore(Object.values(eqItems()))} · `+(cfg.mode==='coop'?'(협동: 장비 효과 100%)':cfg.em==='unl'?'(대결 무제한 기준)':'(대결 기본: +20%까지 그대로, 넘는 건 절반, 최대 +40%)');sl.append(em);
  let list=invList();if(bagFilter!=='all')list=list.filter(it=>ITYPES[it.t].p===bagFilter);
  const eqIds=new Set(allEq());
  list.sort((a,b)=>bagSort==='g'?(b.g-a.g||b.lv-a.lv):bagSort==='lv'?(b.lv-a.lv||b.g-a.g):0);
