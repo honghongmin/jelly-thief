@@ -1,7 +1,7 @@
 /* ===== 협동 보스전 (악마 군주) ===== */
 const BOSSN='악마 군주';
 function bAct(m,n,t){m.actN=(m.actN||0)+1;m.tok=n+':'+m.actN;m.actT=t||1}
-const DIFF={easy:{n:'쉬움',hp:4000,dmg:1.4,slam:5.5,warn:1,spd:2.6,enr:150,gold:1000,items:2,tab:[0,.65,.32,.025,.005],rw:'골드 1,000 · 장비 2개 (레어 이상 확정)'},normal:{n:'보통',hp:6000,dmg:1.8,slam:4.5,warn:.8,spd:3,enr:180,gold:2000,items:2,tab:[0,.42,.5,.07,.01],rw:'골드 2,000 · 장비 2개 (레어 이상, 에픽 50%)'},hard:{n:'어려움',hp:8000,dmg:2.3,slam:3.5,warn:.6,spd:3.4,enr:210,gold:4000,items:3,tab:[0,0,.9,.08,.02],rw:'골드 4,000 · 장비 3개 (에픽 이상 확정, 유니크 8%)'}};
+const DIFF={easy:{n:'쉬움',hp:4000,dmg:1.7,slam:4.5,warn:1,spd:2.6,enr:150,gold:1000,items:2,tab:[0,.65,.32,.025,.005],rw:'골드 1,000 · 장비 2개 (레어 이상 확정)'},normal:{n:'보통',hp:6000,dmg:2.2,slam:3.7,warn:.8,spd:3,enr:180,gold:2000,items:2,tab:[0,.42,.5,.07,.01],rw:'골드 2,000 · 장비 2개 (레어 이상, 에픽 50%)'},hard:{n:'어려움',hp:8000,dmg:2.8,slam:2.9,warn:.6,spd:3.4,enr:210,gold:4000,items:3,tab:[0,0,.9,.08,.02],rw:'골드 4,000 · 장비 3개 (에픽 이상 확정, 유니크 8%)'}};
 const COOP_FULL=3;
 const CO_T={elite:75,boss:120};const bossLeft=()=>DIFF[G.diff].enr-(G.t-CO_T.boss);
 let COOPRES=null;
@@ -38,6 +38,7 @@ function coopRevive(p,auto){
 }
 function slamHit(w){
  const b=G.boss;
+ if(w.k==='nova'){ring(w.x,w.y,w.r);sparks(w.x,w.y,'#ff5533',30);sfxAt('boom',w.x,w.y);shakeAll(.3);for(const p of G.players)if(!p.dead&&dist(p,w)<w.r){hurt({isMon:true,x:w.x,y:w.y},p,w.dmg);const a=Math.atan2(p.y-w.y,p.x-w.x);if(!p.dead)p.kb={vx:Math.cos(a)*9*M,vy:Math.sin(a)*9*M,t:.2}}return}
  if(w.k==='hell0'){sparks(w.x,w.y,'#ff7a2e',14);return}
  if(w.k==='hellt'){if(Math.random()<.5)sparks(w.x+rnd(-w.r,w.r)*.6,w.y+rnd(-w.r,w.r)*.6,'#ff7a2e',4);for(const p of G.players)if(!p.dead&&dist(p,w)<w.r)hurt({isMon:true,x:w.x,y:w.y},p,w.dmg,false);return}
  if(w.k==='rain'||w.k==='dash'||w.k==='stab'){sparks(w.x,w.y,w.k==='rain'?'#ff9a2e':'#ff5566',10);skfx('crit',w.x,w.y);sfxAt('hit',w.x,w.y);for(const p of G.players)if(!p.dead&&dist(p,w)<w.r&&!(w.k==='stab'&&p.stabHit===w.sid)){if(w.k==='stab')p.stabHit=w.sid;hurt({isMon:true,x:w.x,y:w.y},p,w.dmg);shake(p,.2);if(w.k==='stab'&&!p.dead&&b){const a=Math.atan2(p.y-b.y,p.x-b.x);p.kb={vx:Math.cos(a)*7*M,vy:Math.sin(a)*7*M,t:.18}}}return}
@@ -53,6 +54,8 @@ function bossUpd(m,dt){
  if(!m.rage&&m.hp<m.max*.25){m.rage=true;bannerAll(BOSSN+'이(가) 분노했다!','더 빨라지고 패턴이 잦아져요')}
  m.slowT=(m.slowT||0)-dt;m.vulnT=(m.vulnT||0)-dt;
  if(m.air>0){m.air-=dt;if(m.airT){const u=clamp(1-m.air/m.airT,0,1),e=u<.15?0:(u-.15)/.85,k=e*e*(3-2*e);m.x=m.jx+(m.tx-m.jx)*k;m.y=m.jy+(m.ty-m.jy)*k}return}
+ {m.novaCd=(m.novaCd||0)-dt;let hot=false;for(const p of G.players){if(p.dead)continue;if(dist(m,p)<2.5*M&&!(m.air>0))p.melT=(p.melT||0)+dt;else p.melT=Math.max(0,(p.melT||0)-dt*2);if(p.melT>=3)hot=true}
+  if(hot&&m.novaCd<=0&&!(m.air>0)&&!m.dash){const D=DIFF[G.diff],wt=D.warn*.65+.25;m.novaCd=6;for(const p of G.players)p.melT=0;G.warns.push({x:m.x,y:m.y,r:3*M,t:wt,T:wt,dmg:Math.round(26*D.dmg*(m.bers?2:1)),k:'nova'});m.stagT=Math.max(m.stagT||0,wt+.3);bAct(m,'Punch',1);ftxt(m.x,m.y-3.2*M,'화염 폭발!','#ff5533',true);sfxAt('dash',m.x,m.y)}}
  if(m.dash){const q=m.dash;q.t+=dt;if(q.t>=0){const k=clamp(q.t/q.T,0,1);m.x=q.x0+(q.x1-q.x0)*k;m.y=q.y0+(q.y1-q.y0)*k;if(k>=1)m.dash=null}return}
  if(m.stagT>0)return;
  let tg=tauntOf(m,1e9),bd=1e9;if(!tg)for(const p of G.players){if(p.dead||p.invisT>0)continue;const d=dist(m,p);if(d<bd){bd=d;tg=p}}
