@@ -106,14 +106,16 @@ function playEv(e){
   case'b':if(e[1]===-1||e[1]===mid)banner(e[2],e[3]);break;
   case'f':feed(e[1],false);break;
   case'F':if(e[1]===mid)feed(e[2],false);break;
-  case'S':if(G.me&&Math.hypot(G.me.x-e[2],G.me.y-e[3])<11*M)sfx(e[1]);break;
+  case'S':if(e[1]==='hit'&&CL.hitPA&&performance.now()-CL.hitPA<350){CL.hitPA=0;break}if(G.me&&Math.hypot(G.me.x-e[2],G.me.y-e[3])<11*M)sfx(e[1]);break;
   case'Z':if(e[1]===mid)sfx(e[2]);break;
   case'E':{const p=G.players.find(q=>q.id===e[1]);if(p){p.emo={e:e[2],until:performance.now()/1000+(e[2]>=100?3:2.2)};if(e[2]>=100&&p!==G.me)chatFeed(p,e[2])}}break;
   case'K':if(e[1]===mid)SHAKE=Math.max(SHAKE,e[2]);break;
  }
 }
 function clientTick(dt){
- const me=G.me,u=Math.min(1.25,Math.max(0,(performance.now()-(CL.snapAt||0))/(CL.iv||110)));const ip=e=>{if(e.ax===undefined||Math.hypot(e.sx-e.ax,e.sy-e.ay)>3*M){e.x=e.sx;e.y=e.sy;return}e.x=e.ax+(e.sx-e.ax)*u;e.y=e.ay+(e.sy-e.ay)*u};
+ const me=G.me,nw=performance.now(),u=Math.min(1,Math.max(0,(nw-(CL.snapAt||0))/(CL.iv||110))),el=Math.min(.12,Math.max(0,(nw-(CL.snapAt||0))/1000)),ivs=(CL.iv||110)/1000;const ip=e=>{if(e.ax===undefined||Math.hypot(e.sx-e.ax,e.sy-e.ay)>3*M){e.x=e.sx;e.y=e.sy;e.evx=e.evy=0;e.lsx=e.sx;e.lsy=e.sy;e.sid=CL.snapAt;return}
+  if(e.sid!==CL.snapAt){let vx=0,vy=0;if(e.lsx!==undefined){const dx=e.sx-e.lsx,dy=e.sy-e.lsy;if(Math.hypot(dx,dy)<2*M){vx=dx/ivs;vy=dy/ivs;const sp=Math.hypot(vx,vy);if(sp>14*M){vx*=14*M/sp;vy*=14*M/sp}}}e.evx=vx;e.evy=vy;e.lsx=e.sx;e.lsy=e.sy;e.sid=CL.snapAt}
+  const tx=e.sx+(e.evx||0)*el,ty=e.sy+(e.evy||0)*el;e.x=e.ax+(tx-e.ax)*u;e.y=e.ay+(ty-e.ay)*u};
  for(const p of G.players){
   if(p===me||p.sx===undefined)continue;
   if(p.dead)p.x=p.sx,p.y=p.sy;else ip(p);
@@ -131,7 +133,7 @@ function clientTick(dt){
   else if(CL.fz!==me.sfz){me.x=me.sx;me.y=me.sy;CL.fz=me.sfz}else if(d>6*M){me.x=me.sx;me.y=me.sy}
   me.moving=mv;me.swingT-=dt;CL.atkCd=(CL.atkCd||0)-dt;CL.predT=(CL.predT||0)-dt;
   if(inp.atk&&!me.dead&&!me.stunT&&!(me.bankT>0)&&!me.forced&&CL.atkCd<=0){const rng=atkRange(me);let tg=null,bd=1e9;for(const q of enemiesOf(me)){if(q.protT>0||q.invisT>0)continue;const dd=dist(me,q);if(dd<rng&&dd<bd){bd=dd;tg=q}}for(const m of G.mons){if(m.dead||m.air>0)continue;const dd=dist(me,m);if(dd<rng+(m.k==='e'?.4*M:isBoss(m)?1*M:0)&&dd<bd){bd=dd;tg=m}}
-   if(tg){CL.atkCd=atkCdOf(me);CL.predT=.7;me.swingT=.22;me.face=Math.atan2(tg.y-me.y,tg.x-me.x)}}me.hitFlash-=dt;me.abCd-=dt;me.ultCd-=dt;me.cardT-=dt;me.respT-=dt;if(me.bankT>0)me.bankT-=dt;
+   if(tg){CL.atkCd=atkCdOf(me);CL.predT=.7;me.swingT=.22;me.face=Math.atan2(tg.y-me.y,tg.x-me.x);if(!RANGED[me.ch]){if(G.mons.includes(tg))tg.hitT=.12;else tg.hitFlash=.12;sparks(tg.x,tg.y-.3*M,'#fff6c8',6);sfx('hit');CL.hitPA=performance.now()}}}me.hitFlash-=dt;me.abCd-=dt;me.ultCd-=dt;me.cardT-=dt;me.respT-=dt;if(me.bankT>0)me.bankT-=dt;
  }
  for(const f of G.fx){f.t-=dt;if(!f.ring){f.x+=f.vx*dt;f.y+=f.vy*dt}}G.fx=G.fx.filter(f=>f.t>0);
  for(const t of G.txt){t.t-=dt;t.y-=40*dt}G.txt=G.txt.filter(t=>t.t>0);
@@ -145,7 +147,7 @@ function sendInput(force){
  if(!NET)return;const now=performance.now(),q=v=>Math.round(v*10)/10;
  let mx=inp.x+inp.kx,my=inp.y+inp.ky;const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
  const me=G&&G.me,o={g:CL.gid,x:q(mx),y:q(my),atk:inp.atk?1:0,a:CL.acts,c:CL.card};if(me&&CL.fz!==undefined){o.px=Math.round(me.x);o.py=Math.round(me.y);o.fz=CL.fz}if(RL.ok&&!RL.host){if(!force&&now-(CL.rlAt||0)<60)return;CL.rlAt=now;o.rl=1;if(rlSend(JSON.stringify(o))){if(now-(CL.fullAt||0)>1000){CL.fullAt=now;CL.lastSend=now;CL.lastObj=null;Net.set(`rooms/${NET.code}/in/${PID}`,o)}return}}
- if(!force&&now-CL.lastSend<80)return;
+ if(!force&&now-CL.lastSend<50)return;
  const L=CL.lastObj,full=force||!L||L.g!==o.g||now-(CL.fullAt||0)>3000,df={};if(!full)for(const k in o){if(JSON.stringify(o[k])!==JSON.stringify(L[k]))df[k]=o[k]}
  if(!full&&!Object.keys(df).length)return;
  CL.lastSend=now;CL.lastObj=JSON.parse(JSON.stringify(o));const path=`rooms/${NET.code}/in/${PID}`;if(full){CL.fullAt=now;Net.set(path,o)}else Net.update(path,df);
