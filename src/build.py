@@ -12,7 +12,7 @@ open('index.html','w',encoding='utf-8').write(h)
 print(len(h))
 # test build
 hook="""
-window.__t={attShift(d){SRVOFF+=d*864e5},get G(){return G},get MODE(){return MODE},get NET(){return NET},get ACC(){return ACC},get cfg(){return cfg},addXp,ITYPES,makeItem,rawStats,modeStats,genCards,pickCard,act,accSave,botLoadout,get running(){return running},newGame,update,hitMon,useAbility,tr,SND,renderCards,bgmBar,SFX,sndInit,get LANG(){return LANG},CHARS,setRun(v){running=v},leader};
+window.__T_NOATT=!/^\?at/.test(location.search);window.__t={attShift(d){SRVOFF+=d*864e5},get G(){return G},get MODE(){return MODE},get NET(){return NET},get ACC(){return ACC},get cfg(){return cfg},addXp,ITYPES,makeItem,rawStats,modeStats,genCards,pickCard,act,accSave,botLoadout,get running(){return running},newGame,update,hitMon,useAbility,tr,SND,renderCards,bgmBar,SFX,sndInit,get LANG(){return LANG},CHARS,setRun(v){running=v},leader};
 """
 tj=js.replace("const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};",
  "const LS={get(k){try{return localStorage.getItem(NS+k)}catch(e){return null}},set(k,v){try{localStorage.setItem(NS+k,v)}catch(e){}},del(k){try{localStorage.removeItem(NS+k)}catch(e){}}};")

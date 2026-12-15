@@ -150,7 +150,7 @@ function attRwTxt(r){const L=[];if(r.gold)L.push(`골드 ${gnum(r.gold)}`);if(r.
 function attIco(r){return r.items?'🎁':r.ptk?'🎟️':r.prot?'🛡️':'💰'}
 function attBadge(){const b=$('mattb');if(!b||!ACC)return;const s=attState();b.hidden=s.done}
 function attBoot(){netReady().then(()=>{Net.on('.info/serverTimeOffset',v=>{SRVOFF=+v||0;SRVOK=true;attCheck()})}).catch(()=>{SRVOK=true;attCheck()});setTimeout(()=>{if(!SRVOK){SRVOK=true;attCheck()}},4000)}
-function attCheck(){if(!ACC)return;attBadge();if(!SRVOK)return;const s=attState();if(s.done||ATT_SHOWN===s.today)return;if($('menu').hidden||!ACC.tut)return;if([...document.querySelectorAll('.dlg')].some(d=>!d.hidden))return;ATT_SHOWN=s.today;setTimeout(openAtt,500)}
+function attCheck(){if(!ACC)return;attBadge();if(!SRVOK||window.__T_NOATT)return;const s=attState();if(s.done||ATT_SHOWN===s.today)return;if($('menu').hidden||!ACC.tut)return;if([...document.querySelectorAll('.dlg')].some(d=>!d.hidden))return;ATT_SHOWN=s.today;setTimeout(openAtt,500)}
 function openAtt(got){if(!ACC)return;const s=attState();const g=$('attgrid');g.textContent='';
  ATT.forEach((r,i)=>{const c=document.createElement('div');c.className='attc'+(i===6?' big':'');const stamped=s.done?i<=s.slot:i<s.slot;if(stamped)c.classList.add('ok');if(!s.done&&i===s.slot)c.classList.add('now');if(got&&i===s.slot)c.classList.add('stamp');
   const d=document.createElement('b');d.textContent=(i+1)+'일';const ic=document.createElement('i');ic.textContent=attIco(r);const t=document.createElement('small');t.textContent=attRwTxt(r);c.append(d,ic,t);if(stamped){const st=document.createElement('em');st.textContent='출석';c.append(st)}g.append(c)});
