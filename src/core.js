@@ -97,7 +97,7 @@ function procAtk(p,tg){let k=1;const a=prl(p,'p5x');if(a){p.hitN=(p.hitN||0)+1;i
   {const l=L('phl');if(l&&p.hp<maxHp(p)&&R()<(l>1?.25:.2)){p.hp=Math.min(maxHp(p),p.hp+(l>1?14:8));ftxt(p.x,p.y-2.4*M,'흡혈!','#7dffb0',true)}}
   {const l=L('pdash');if(l&&R()<(l>1?.2:.1)){p.buffs.push({v:l>1?35:25,t:l>1?3:2});ftxt(p.x,p.y-2.4*M,'질주!','#ffe066',true)}}
   {const l=L('pslow');if(l&&tg&&R()<(l>1?.25:.15))tg.slowT=Math.max(tg.slowT||0,l>1?1.5:1)}}
-function phealEat(p){if(!p.sk||!p.sk.pheal||p.dead)return;if(!(p.phW>G.t-1)){p.phW=G.t;p.phN=0}if(p.phN>=3)return;p.phN++;p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'))}
+function phealEat(p,show){if(!p.sk||!p.sk.pheal||p.dead)return 0;if(!(p.phW>G.t-1)){p.phW=G.t;p.phN=0}if(p.phN>=3)return 0;p.phN++;const h0=p.hp;p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'));const d=p.hp-h0;if(show&&d>0)ftxtFor(p,p.x,p.y-1.6*M,'+'+r1(d),'#5fe08a');return d}
 function procKill(att,isMon){if(!att||att.isMon||!isMon||!att.sk)return;const ks=sv(att,'killspd');if(ks)att.buffs.push({v:ks,t:3})}
 const RANGED={rabbit:{r:5,sp:18,vs:.95,co:.9,k:0},octo:{r:5,sp:13,vs:.95,co:.95,k:1,aoe:1.1},duck:{r:6,sp:15,vs:.7,co:.7,k:2}};
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp')+cbon(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'||p.ch==='rabbit'?.9:1)*(1+((p.lv||1)-1)*.03))}
@@ -455,9 +455,9 @@ function updJellies(dt){
    if(d<.6*M*(1+(sv(p,'mag')+st(p,'mag'))/100)+(j.type==='b'?.2*M:0)){
     if(j.fake){if(j.owner===p.id)continue;p.slowT=Math.max(p.slowT,.6);ftxtFor(p,p.x,p.y-2*M,'가짜 젤리!','#ff9db5',true);taken=true;break}
     const v=JV[j.type];p.pick=(p.pick||0)+v;if(j.owner>=0&&j.owner!==p.id)p.loot=(p.loot||0)+v;
-    if(G.coop){p.bank+=v;sfxFor(p,j.type==='n'?'pick':'gold');phealEat(p);{const mh=maxHp(p);if(p.hp<mh){const h=Math.min(mh-p.hp,j.type==='n'?1:j.type==='g'?2:3);p.hp+=h;ftxtFor(p,p.x,p.y-1.6*M,'+'+h,'#5fe08a')}}if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);phealEat(p);taken=true;break}
+    if(G.coop){p.bank+=v;sfxFor(p,j.type==='n'?'pick':'gold');{const mh=maxHp(p);let h=0;if(p.hp<mh){h=Math.min(mh-p.hp,j.type==='n'?1:j.type==='g'?2:3);p.hp+=h}h+=phealEat(p);if(h>0)ftxtFor(p,p.x,p.y-1.6*M,'+'+r1(h),'#5fe08a')}if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);taken=true;break}
     if(p.carry+v>100){if(!p.bot&&p.fullMsg<=0){ftxtFor(p,p.x,p.y-2*M,'주머니 가득! 금고로!','#ff9db5',true);p.fullMsg=2}continue}
-    p.carry+=v;sfxFor(p,j.type==='n'?'pick':'gold');if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);phealEat(p);
+    p.carry+=v;sfxFor(p,j.type==='n'?'pick':'gold');if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);phealEat(p,true);
     if(j.type!=='n')ftxt(j.x,j.y-M,`+${v}`,'#ffc83a',true);taken=true;break}}
   if(taken)G.jel.splice(i,1)}
 }
