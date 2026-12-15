@@ -39,10 +39,11 @@ function snap(){
   St:G.storm?[r(G.storm.x),r(G.storm.y),G.storm.r,G.storm.warn>0?1:0]:0,Bm:G.bombs.map(b=>[r(b.x),r(b.y),f1(b.t)]),Pw:G.players.filter(p=>p.powT>0||p.xpT>0).map(p=>[p.id,f1(p.powT),f1(p.xpT)]),L:G.leaderT>0?1:0,V:G.vaults.length,ev:G.ev});
 }
 /* ---------- 실시간 중계 서버 (Cloudflare) · 실패하면 Firebase로 ---------- */
-const RELAY='wss://hongr-relay.guguoil2.workers.dev/room/';
+// 한국 회선이 Cloudflare LA(LAX)로 연결돼 Firebase(싱가포르)보다 느려서 꺼 둠. 켜려면 주소를 넣으면 됨
+const RELAY='';//'wss://hongr-relay.guguoil2.workers.dev/room/'
 const RL={ws:null,ok:false,code:'',host:false,retry:0,tmr:null};
 function rlOpen(code,host){rlClose();RL.code=code;RL.host=host;RL.retry=0;rlConnect()}
-function rlConnect(){if(!NET||NET.code!==RL.code||typeof WebSocket==='undefined')return;let ws;try{ws=new WebSocket(RELAY+encodeURIComponent(RL.code)+'?role='+(RL.host?'host':'client')+'&pid='+encodeURIComponent(PID))}catch(e){return}RL.ws=ws;
+function rlConnect(){if(!RELAY||!NET||NET.code!==RL.code||typeof WebSocket==='undefined')return;let ws;try{ws=new WebSocket(RELAY+encodeURIComponent(RL.code)+'?role='+(RL.host?'host':'client')+'&pid='+encodeURIComponent(PID))}catch(e){return}RL.ws=ws;
  ws.onopen=()=>{if(RL.ws!==ws)return;RL.ok=true;RL.retry=0};
  ws.onmessage=e=>{if(RL.ws!==ws)return;const d=e.data;if(typeof d!=='string')return;if(RL.host){const i=d.indexOf('|');if(i<0)return;let o;try{o=JSON.parse(d.slice(i+1))}catch(x){return}rlInput(d.slice(0,i),o)}else if(MODE==='client')applySnap(d)};
  ws.onclose=()=>{if(RL.ws!==ws)return;RL.ok=false;RL.ws=null;if(NET&&NET.code===RL.code&&RL.retry<20){RL.retry++;RL.tmr=setTimeout(rlConnect,Math.min(8000,1000*RL.retry))}};
