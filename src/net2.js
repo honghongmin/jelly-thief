@@ -113,9 +113,7 @@ function playEv(e){
  }
 }
 function clientTick(dt){
- const me=G.me,nw=performance.now(),u=Math.min(1,Math.max(0,(nw-(CL.snapAt||0))/(CL.iv||110))),el=Math.min(.12,Math.max(0,(nw-(CL.snapAt||0))/1000)),ivs=(CL.iv||110)/1000;const ip=e=>{if(e.ax===undefined||Math.hypot(e.sx-e.ax,e.sy-e.ay)>3*M){e.x=e.sx;e.y=e.sy;e.evx=e.evy=0;e.lsx=e.sx;e.lsy=e.sy;e.sid=CL.snapAt;return}
-  if(e.sid!==CL.snapAt){let vx=0,vy=0;if(e.lsx!==undefined){const dx=e.sx-e.lsx,dy=e.sy-e.lsy;if(Math.hypot(dx,dy)<2*M){vx=dx/ivs;vy=dy/ivs;const sp=Math.hypot(vx,vy);if(sp>14*M){vx*=14*M/sp;vy*=14*M/sp}}}e.evx=vx;e.evy=vy;e.lsx=e.sx;e.lsy=e.sy;e.sid=CL.snapAt}
-  const tx=e.sx+(e.evx||0)*el,ty=e.sy+(e.evy||0)*el;e.x=e.ax+(tx-e.ax)*u;e.y=e.ay+(ty-e.ay)*u};
+ const me=G.me,u=Math.min(1.25,Math.max(0,(performance.now()-(CL.snapAt||0))/(CL.iv||110)));const ip=e=>{if(e.ax===undefined||Math.hypot(e.sx-e.ax,e.sy-e.ay)>3*M){e.x=e.sx;e.y=e.sy;return}e.x=e.ax+(e.sx-e.ax)*u;e.y=e.ay+(e.sy-e.ay)*u};
  for(const p of G.players){
   if(p===me||p.sx===undefined)continue;
   if(p.dead)p.x=p.sx,p.y=p.sy;else ip(p);
