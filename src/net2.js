@@ -244,7 +244,7 @@ function onMeta(m){
 }
 function startHost(){
  const hs=humans();if(!hs.length)return;MODE='host';
- newGame(hs.map(([k,p])=>({pid:k,name:p.name,ch:CHARS[p.ch]?p.ch:'fox',local:k===PID,st:modeStats(p.rst||{},emEff()),look:p.look||''})));
+ newGame(hs.map(([k,p])=>({pid:k,name:p.name,ch:CHARS[p.ch]?p.ch:'fox',local:k===PID,st:modeStats(p.rst||{},emEff()),look:p.look||''})));tkGameStart();
  G.gid=Math.random().toString(36).slice(2,8);
  const c=NET.code;Net.remove(`rooms/${c}/in`);Net.remove(`rooms/${c}/st`);
  Net.update(`lobby/${c}`,{st:'play'});
@@ -254,11 +254,11 @@ function startHost(){
 function checkDrops(){for(const p of G.players)if(p.remote){const pl=NET.players[p.pid];if(!pl||pl.on===false){p.remote=false;p.bot=true;feed(`${p.name} 연결 끊김 · 봇이 대신 해요`)}}}
 function startClient(gid){
  MODE='client';G=clientG();Object.assign(CL,{acts:{},card:{s:0,i:0},picked:0,cardSig:0,lastSend:0,lastIn:'',gid,snapAt:0,lastObj:null,fullAt:0,fz:undefined,iv:110,atkCd:0,predT:0});
- showScreen('hud');$('cards').hidden=true;G.feedDirty=true;running=true;last=performance.now();
+ tkGameStart();showScreen('hud');$('cards').hidden=true;G.feedDirty=true;running=true;last=performance.now();
  Net.get(`rooms/${NET.code}/st`).then(s=>{if(MODE==='client'&&s)applySnap(s)}).catch(()=>{});
  bgmStart();requestAnimationFrame(mkClientLoop(G));
 }
-function leaveRoom(msg){
+function leaveRoom(msg){try{tkRefund()}catch(e){}
  running=false;bgmStop();
  if(NET){const c=NET.code,host=NET.host;NET.unsubs.forEach(u=>{try{u()}catch(e){}});
   if(host){Net.r(`rooms/${c}/meta`).onDisconnect().cancel();Net.r(`lobby/${c}`).onDisconnect().cancel();Net.remove(`lobby/${c}`);Net.update(`rooms/${c}/meta`,{status:'closed'}).then(()=>Net.remove(`rooms/${c}`))}

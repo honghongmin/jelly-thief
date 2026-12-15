@@ -263,12 +263,11 @@ function showDraw(got,n){
  const box=$('sres');box.textContent='';got.sort((a,b)=>b.g-a.g).forEach((it,i)=>{const w=document.createElement('div');w.className='dr';const c=itemCell(it);c.style.animationDelay=(i*.06)+'s';c.classList.add('pop');const s=document.createElement('small');s.textContent=ITYPES[it.t].n;s.style.color=IG[it.g].c;w.append(c,s);box.append(w)});
  const best=got[0].g;$('sresmsg').textContent=best>=3?`${IG[best].n} 등장!`:`${n}개 획득`;$('sresmsg').style.color=IG[best].c;$('sresbox').hidden=false;sfx(best>=3?'win':'chest');
 }
-function renderShop(){$('sfree').hidden=!!ACC.gfree;$('sfreenote').hidden=!!ACC.gfree;$('sgold').textContent=gnum(ACC.gold);$('sprot').textContent=ACC.prot||0;$('sptk').textContent=ACC.ptk||0;$('sptk1').disabled=(ACC.ptk||0)<1;$('sptk11').disabled=(ACC.ptk||0)<10;$('sptkrow').hidden=!(ACC.ptk>0);$('sinv').textContent=`가방 ${invList().length}/${INV_MAX}`;
- document.querySelectorAll('[data-draw]').forEach(b=>{const D=DRAW[b.dataset.draw],n=+b.dataset.n,c=D.c*(n===11?10:1);b.disabled=ACC.gold<c;b.querySelector('small').textContent=`${gnum(c)}골드`});const P=ACC.pity||{u:0,l:0};$('pity').textContent=`천장: 유니크 이상 확정까지 ${PITY_U-P.u}회 · 레전드 확정까지 ${PITY_L-P.l}회`}
-document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>doDraw(b.dataset.draw,+b.dataset.n,false)));
-$('sptk1').addEventListener('click',()=>doDraw('p',1,true));$('sptk11').addEventListener('click',()=>doDraw('p',11,true));
-function doDraw(k,n,tk){
- const D=DRAW[k],c=D.c*(n===11?10:1),tc=n===11?10:1;
+function renderShop(){$('sfree').hidden=!!ACC.gfree;$('sfreenote').hidden=!!ACC.gfree;$('sgold').textContent=gnum(ACC.gold);$('sprot').textContent=ACC.prot||0;$('sptk').textContent=ACC.ptk||0;$('sptkp').hidden=!(ACC.ptk>0);$('sinv').textContent=`가방 ${invList().length}/${INV_MAX}`;
+ document.querySelectorAll('[data-draw]').forEach(b=>{const D=DRAW[b.dataset.draw],n=+b.dataset.n,c=D.c*(n===11?10:1),tc=n===11?10:1,tk=D===DRAW.p&&(ACC.ptk||0)>=tc;b.disabled=!tk&&ACC.gold<c;b.querySelector('small').textContent=tk?`🎟️ 뽑기권 ${tc}장`:`${gnum(c)}골드`});const P=ACC.pity||{u:0,l:0};$('pity').textContent=`천장: 유니크 이상 확정까지 ${PITY_U-P.u}회 · 레전드 확정까지 ${PITY_L-P.l}회`}
+document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>doDraw(b.dataset.draw,+b.dataset.n)));
+function doDraw(k,n){
+ const D=DRAW[k],c=D.c*(n===11?10:1),tc=n===11?10:1,tk=D===DRAW.p&&(ACC.ptk||0)>=tc;
  if(tk?(ACC.ptk||0)<tc:ACC.gold<c)return;if(invList().length+n>INV_MAX){$('smsg').textContent='가방이 가득 차요. 먼저 장비를 팔아 주세요';return}
  if(tk)ACC.ptk-=tc;else ACC.gold-=c;const got=[];for(let i=0;i<n;i++){let it;if(D===DRAW.p){const P=ACC.pity=ACC.pity||{u:0,l:0};P.u++;P.l++;if(P.l>=PITY_L)it=makeItem(pick(Object.keys(ITYPES)),4);else if(P.u>=PITY_U)it=makeItem(pick(Object.keys(ITYPES)),3);else it=rollItem(D.p);if(it.g>=3)P.u=0;if(it.g>=4)P.l=0}else it=rollItem(D.p);ACC.inv[it.id]=it;got.push(it);if(it.g>=3)rareAnn(it)}accSave();$('smsg').textContent='';
  showDraw(got,n);renderShop();
@@ -286,6 +285,7 @@ $('sback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
 function grantRewards(rows){
  const box=$('reward');box.hidden=true;box.textContent='';
  if(!G||G.rewarded||!G.me||!ACC)return;G.rewarded=true;
+ if(G.practice){const g=document.createElement('div');g.className='rwg';g.textContent='연습 판이라 보상이 없어요';box.append(g);const q=document.createElement('small');q.style.cssText='display:block;opacity:.8;margin-top:2px';q.textContent='입장권은 10분에 1장씩 충전되고, 메뉴에서 골드로 살 수도 있어요';box.append(q);box.hidden=false;return}
  const mp=G.me.pid,i=rows.findIndex(r=>r[6]===mp);if(i<0)return;
  const me=G.me,stt={play:1,loot:(me.loot||0)+(me.steals||0),mk:me.mk||0,kills:me.kills||0,bank:G.coop?0:me.bank,win:!G.coop&&i===0?1:0,boss:G.coop&&G.win?1:0};trackGame(stt);
  if(G.coop){const{gold,its,cut,fast,dayN}=coopRewards(rows);accSave(true);codeRemind();sfx(G.win?'win':'lose');

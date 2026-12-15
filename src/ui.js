@@ -113,7 +113,8 @@ function beginRun(){
 }
 function startSolo(){
  if(!ACC.tut){showTut(startSolo);return}
- MODE='solo';NET=null;newGame([{pid:'me',name:ACC.name,ch:cfg.ch,local:true,st:modeStats(myRaw(),emEff()),look:myLook()}]);beginRun();
+ const go=prac=>{MODE='solo';NET=null;newGame([{pid:'me',name:ACC.name,ch:cfg.ch,local:true,st:modeStats(myRaw(),emEff()),look:myLook()}]);if(prac){G.practice=true;setTimeout(()=>{try{bannerAll('연습 판','입장권이 없어서 보상이 없어요')}catch(e){}},1600)}else tkGameStart();beginRun()};
+ if(tkSync().n<1){openTk(go);return}go(false);
 }
 
 /* ===== 입력 ===== */
@@ -133,7 +134,7 @@ $('emob').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagatio
 $('emoe').querySelectorAll('button').forEach((b,i)=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('e'+i);$('emop').hidden=true}));
 let chMode='';function chRender(){const md=G&&G.coop?'coop':'vs';if(chMode===md)return;chMode=md;const l=$('chlist');l.textContent='';
  for(const s of CHATS[md]){const b=document.createElement('button');b.textContent=s;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('q'+CHATF.indexOf(s));$('emop').hidden=true});l.append(b)}}
-$('quit').addEventListener('click',()=>{if(NET)leaveRoom('');else{running=false;bgmStop();menuRefresh();showScreen('menu')}});
+$('quit').addEventListener('click',()=>{tkRefund();if(NET)leaveRoom('');else{running=false;bgmStop();menuRefresh();showScreen('menu')}});
 const keys={};
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.body.classList.add('pc');
 const keyOf=e=>{const c=e.code||'';if(c.startsWith('Key'))return c.slice(3).toLowerCase();if(c==='Space')return ' ';if(c)return c.toLowerCase();return (e.key||'').toLowerCase()};
@@ -162,7 +163,7 @@ function charImgs(){
  document.querySelectorAll('#lchars img[data-ch]').forEach(im=>{im.src=charIcon(im.dataset.ch,'')});
  $('mmeimg').src=charIcon(cfg.ch,look);
 }
-function menuRefresh(){if(!ACC)return;presence();msBadge();try{attCheck()}catch(e){}$('mgold').textContent=`골드 ${gnum(ACC.gold)}`;$('mname').textContent=ACC.name;menuChars();charImgs()}
+function menuRefresh(){if(!ACC)return;try{tkUI()}catch(e){}presence();msBadge();try{attCheck()}catch(e){}$('mgold').textContent=`골드 ${gnum(ACC.gold)}`;$('mname').textContent=ACC.name;menuChars();charImgs()}
 const opt=(boxId,vals,key,lab)=>{const box=$(boxId);vals.forEach(v=>{const b=document.createElement('button');b.className='pill';b.textContent=lab(v);b.dataset.v=v;b.addEventListener('click',()=>{cfg[key]=v;if(ACC&&['em','mode','diff'].includes(key)){ACC[key]=v;accSave()}optSync()});box.append(b)})};
 opt('modesel',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');opt('diffsel',['easy','normal','hard'],'diff',v=>DIFF[v].n);
 opt('cnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');

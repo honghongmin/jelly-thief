@@ -141,13 +141,13 @@ function renderWeek(){
 $('msback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
 
 /* ===== 출석체크 (7일 연속, 하루 빠지면 1일차부터) ===== */
-const ATT=[{gold:1000},{gold:2000},{ptk:2},{gold:3000},{prot:2},{gold:4000},{gold:6000,items:2}];
+const ATT=[{gold:1000},{gold:2000},{ptk:2},{gold:3000},{prot:2},{gold:4000},{gold:6000,ptk:5,big:1}];
 const ATT_TAB=[0,0,.95,.05,0];
 let SRVOFF=0,SRVOK=false,ATT_SHOWN='';
 function kstDay(off=0){const d=new Date(Date.now()+SRVOFF+9*36e5+off*864e5);return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate()}
 function attState(){const a=ACC.att=ACC.att||{n:0,day:'',tot:0,c:0};const today=kstDay(),yest=kstDay(-1);const done=a.day===today;const slot=done?(a.n+6)%7:(a.day===yest?a.n:0);return{a,today,done,slot,streak:done?a.st||1:(a.day===yest?(a.st||0):0)}}
 function attRwTxt(r){const L=[];if(r.gold)L.push(`골드 ${gnum(r.gold)}`);if(r.ptk)L.push(`고급 뽑기권 ${r.ptk}장`);if(r.prot)L.push(`파괴방지권 ${r.prot}장`);if(r.items)L.push(`장비 ${r.items}개 (에픽 이상)`);return L.join(' + ')}
-function attIco(r){return r.items?'🎁':r.ptk?'🎟️':r.prot?'🛡️':'💰'}
+function attIco(r){return r.big||r.items?'🎁':r.ptk?'🎟️':r.prot?'🛡️':'💰'}
 function attBadge(){const b=$('mattb');if(!b||!ACC)return;const s=attState();b.hidden=s.done}
 function attBoot(){netReady().then(()=>{Net.on('.info/serverTimeOffset',v=>{SRVOFF=+v||0;SRVOK=true;attCheck()})}).catch(()=>{SRVOK=true;attCheck()});setTimeout(()=>{if(!SRVOK){SRVOK=true;attCheck()}},4000)}
 function attCheck(){if(!ACC)return;attBadge();if(!SRVOK||window.__T_NOATT)return;const s=attState();if(s.done||ATT_SHOWN===s.today)return;if($('menu').hidden||!ACC.tut)return;if([...document.querySelectorAll('.dlg')].some(d=>!d.hidden))return;ATT_SHOWN=s.today;setTimeout(openAtt,500)}
@@ -159,8 +159,31 @@ function openAtt(got){if(!ACC)return;const s=attState();const g=$('attgrid');g.t
  $('attdlg').hidden=false}
 function attClaim(){const s=attState();if(s.done)return;const r=ATT[s.slot];if(r.items&&invList().length+r.items>INV_MAX){$('attmsg').textContent=`가방 자리가 ${r.items}칸 필요해요. 장비를 판매하고 다시 받아 주세요`;return}
  const a=s.a;if(r.gold)ACC.gold+=r.gold;if(r.ptk)ACC.ptk=(ACC.ptk||0)+r.ptk;if(r.prot)ACC.prot=(ACC.prot||0)+r.prot;const items=[];for(let i=0;i<(r.items||0);i++){const it=rollItem(ATT_TAB);ACC.inv[it.id]=it;items.push(it);if(it.g>=3)rareAnn(it)}
- a.st=(a.day===kstDay(-1)?(a.st||0):0)+1;a.n=(s.slot+1)%7;if(a.n===0)a.c=(a.c||0)+1;a.day=s.today;a.tot=(a.tot||0)+1;accSave(true);sfx(r.items?'win':'gold');
+ a.st=(a.day===kstDay(-1)?(a.st||0):0)+1;a.n=(s.slot+1)%7;if(a.n===0)a.c=(a.c||0)+1;a.day=s.today;a.tot=(a.tot||0)+1;accSave(true);sfx(r.items||r.big?'win':'gold');
  openAtt({items,txt:attRwTxt(r)+' 받았어요!'});attBadge();try{menuRefresh()}catch(e){}}
 $('attok').addEventListener('click',attClaim);
 $('attclose').addEventListener('click',()=>{$('attdlg').hidden=true;try{menuRefresh()}catch(e){}});
 $('matt').addEventListener('click',()=>openAtt());
+
+/* ===== 입장권 (최대 8장, 10분에 1장 충전, 500골드 구매) ===== */
+const TK_MAX=8,TK_REGEN=600e3,TK_COST=500,TK_CAP=99;
+function tkNow(){return Date.now()+SRVOFF}
+function tkSync(){const k=ACC.tk=ACC.tk||{n:TK_MAX,t:tkNow()};k.n=k.n|0;if(k.n>=TK_MAX){k.t=tkNow();return k}const add=Math.floor((tkNow()-k.t)/TK_REGEN);if(add>0){k.n=Math.min(TK_MAX,k.n+add);k.t+=add*TK_REGEN;if(k.n>=TK_MAX)k.t=tkNow()}return k}
+function tkLeft(){const k=tkSync();return k.n>=TK_MAX?0:Math.max(0,TK_REGEN-(tkNow()-k.t))}
+function tkFmt(ms){const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tkAdd(n){const k=tkSync();k.n=Math.min(TK_CAP,k.n+n);if(k.n>=TK_MAX)k.t=tkNow()}
+function tkUse(){if(!ACC)return false;const k=tkSync();if(k.n<1)return false;if(k.n>=TK_MAX)k.t=tkNow();k.n--;accSave(true);tkUI();return true}
+function tkUI(){if(!ACC)return;const k=tkSync(),l=tkLeft();const t=k.n>=TK_MAX?'':' · '+tkFmt(l);const e=$('mtk');if(e){$('mtkn').textContent=`${k.n}/${TK_MAX}`;$('mtkt').textContent=t;e.classList.toggle('zero',k.n<1)}
+ const p=$('ptk');if(p)p.textContent=k.n>0?`🎫 입장권 1장 사용 · 보유 ${k.n}장`:`🎫 입장권이 없어요${l?' · '+tkFmt(l)+' 뒤 1장 충전':''}`;
+ const lt=$('ltk');if(lt)lt.textContent=k.n>0?`🎫 내 입장권 ${k.n}장 · 시작하면 1장 사용`:'🎫 입장권이 없어서 이번 판은 보상 없는 연습 판이에요';
+ if(!$('tkdlg').hidden){$('tkcnt').textContent=`${k.n}장`;$('tknext').textContent=k.n>=TK_MAX?'가득 찼어요 (보상으로 받은 입장권은 8장을 넘어서 쌓여요)':`다음 1장 충전까지 ${tkFmt(l)}`;$('tkbuy').disabled=ACC.gold<TK_COST||k.n>=TK_CAP;$('tkgold').textContent=`보유 골드 ${gnum(ACC.gold)}`}}
+let TK_GO=null;
+function openTk(go){TK_GO=go||null;$('tkprac').hidden=!go;$('tkstart').hidden=true;$('tkmsg').textContent=go?'입장권이 없어요. 골드로 사거나, 보상 없는 연습 판으로 할 수 있어요':'';$('tkdlg').hidden=false;tkUI()}
+$('tkbuy').addEventListener('click',()=>{if(!ACC||ACC.gold<TK_COST)return;ACC.gold-=TK_COST;tkAdd(1);accSave(true);sfx('gold');tkUI();try{menuRefresh()}catch(e){}if(TK_GO){$('tkstart').hidden=false;$('tkprac').hidden=true;$('tkmsg').textContent='입장권을 샀어요!'}});
+$('tkstart').addEventListener('click',()=>{$('tkdlg').hidden=true;const f=TK_GO;TK_GO=null;if(f)f(false)});
+$('tkprac').addEventListener('click',()=>{$('tkdlg').hidden=true;const f=TK_GO;TK_GO=null;if(f)f(true)});
+$('tkclose').addEventListener('click',()=>{$('tkdlg').hidden=true;TK_GO=null});
+$('mtk').addEventListener('click',()=>openTk());
+function tkGameStart(){if(!G)return;G.paid=tkUse();G.practice=!G.paid;if(G.practice)setTimeout(()=>{try{bannerAll('연습 판','입장권이 없어서 보상이 없어요')}catch(e){}},1600)}
+function tkRefund(){if(G&&G.paid&&!G.rewarded&&!G.refunded&&(G.t||0)<30){G.refunded=true;tkAdd(1);accSave(true)}}
+setInterval(()=>{if(ACC&&(!$('menu').hidden||!$('prep').hidden||!$('tkdlg').hidden||!$('lobby').hidden))tkUI()},1000);

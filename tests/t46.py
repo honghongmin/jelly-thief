@@ -26,7 +26,7 @@ async def main():
     print('gold0',g0);print('\n'.join(res))
     await pg.evaluate("document.querySelectorAll('.dlg').forEach(d=>d.hidden=true)")
     await pg.evaluate("document.getElementById('mshop').click()");await pg.wait_for_timeout(400)
-    await pg.evaluate("document.getElementById('sptk1').click()");await pg.wait_for_timeout(500);print('after ticket draw',await pg.evaluate("[__t.ACC.ptk,document.getElementById('sptk').textContent]"))
+    g0=await pg.evaluate('__t.ACC.gold');await pg.evaluate("document.querySelector('[data-draw=p][data-n=\"1\"]').click()");await pg.wait_for_timeout(500);print('after ticket draw',await pg.evaluate("[__t.ACC.ptk,document.getElementById('sptk').textContent,__t.ACC.gold]"),'gold before',g0)
     await pg.evaluate("document.getElementById('sresbox').hidden=true");el=await pg.query_selector('#shop .shopbox');await el.screenshot(path='attshop.png')
     print('ERRS',errs[:3]);await b.close()
 asyncio.run(main())

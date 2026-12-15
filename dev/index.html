@@ -65,7 +65,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 #bmulti{background:var(--berry);box-shadow:0 6px 0 #a8305a}
 #mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .bdg{position:absolute;top:4px;right:6px;background:var(--berry);border-radius:999px;font-size:12px;min-width:20px;padding:0 5px}
-#attgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.attc{position:relative;background:#f4eefe;border:2px solid #e0d4f7;border-radius:12px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#4a3870;min-height:92px}.attc b{font-size:13px}.attc i{font-style:normal;font-size:26px;line-height:1.2}.attc small{font-size:11px;line-height:1.25;word-break:keep-all}.attc.big{grid-column:span 2;background:#fff3d6;border-color:#ffd166}.attc.now{border-color:#c8264f;box-shadow:0 0 0 3px rgba(200,38,79,.25);animation:attP 1s infinite alternate}.attc.ok{opacity:1}.attc.ok>*:not(em){opacity:.45}.attc em{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border:3px solid #e0244f;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;font-weight:700;color:#e0244f;transform:rotate(-14deg);opacity:.9;background:rgba(255,255,255,.35)}.attc.stamp em{animation:attS .45s ease-out}@keyframes attP{to{transform:scale(1.05)}}@keyframes attS{from{transform:rotate(-14deg) scale(2.4);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:.9}}#attgot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}#attgot p{width:100%;margin:2px 0 0;color:#c8264f;font-size:15px}#attgot .cell{width:64px;height:64px}.ptkc{margin:6px 0 4px;color:#ffd166;font-size:15px}
+#mbig #mtk{flex-direction:row;align-items:center;gap:4px;font-size:15px;padding:5px 14px;line-height:1.2;width:auto;align-self:center;min-width:0;background:rgba(30,20,55,.72);border-radius:999px;padding:4px 12px;font-size:15px;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.2);min-height:34px}#mtk small{font-size:12px;opacity:.85;margin-left:2px}#mtk.zero{border-color:#ff6b6b}#attgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.attc{position:relative;background:#f4eefe;border:2px solid #e0d4f7;border-radius:12px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#4a3870;min-height:92px}.attc b{font-size:13px}.attc i{font-style:normal;font-size:26px;line-height:1.2}.attc small{font-size:11px;line-height:1.25;word-break:keep-all}.attc.big{grid-column:span 2;background:#fff3d6;border-color:#ffd166}.attc.now{border-color:#c8264f;box-shadow:0 0 0 3px rgba(200,38,79,.25);animation:attP 1s infinite alternate}.attc.ok{opacity:1}.attc.ok>*:not(em){opacity:.45}.attc em{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border:3px solid #e0244f;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;font-weight:700;color:#e0244f;transform:rotate(-14deg);opacity:.9;background:rgba(255,255,255,.35)}.attc.stamp em{animation:attS .45s ease-out}@keyframes attP{to{transform:scale(1.05)}}@keyframes attS{from{transform:rotate(-14deg) scale(2.4);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:.9}}#attgot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}#attgot p{width:100%;margin:2px 0 0;color:#c8264f;font-size:15px}#attgot .cell{width:64px;height:64px}.ptkc{margin:4px 0 2px;color:#ffd166;font-size:12px}
 .msr{display:flex;align-items:center;gap:10px;background:var(--grape2);border-radius:16px;padding:10px 12px}
 #frweek table{width:100%;border-collapse:collapse;font-size:14px}#frweek td,#frweek th{padding:5px;text-align:center;font-weight:400}#frweek th{color:#d9c9ff;font-size:12px}#frweek tr.me td{color:var(--gold)}
 #mgrid button{position:relative}
@@ -371,7 +371,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <img class="logo" id="mlogo" src="../assets/logo.png" alt="홍알 HONG-R">
   <div id="mevent" hidden></div>
   <div id="mside"><button id="mbag"><i>🎒</i>가방</button><button id="mshop"><i>🛒</i>상점</button><button id="mrec"><i>🏆</i>기록</button><button id="mtut"><i>❓</i>방법</button><button id="minv"><i>💌</i>초대</button></div>
-  <div id="mbig"><button id="bsolo">▶ 혼자 하기<small>봇이랑 연습</small></button><button id="bmulti">친구랑 하기<small>방 목록 · 방 만들기</small></button></div>
+  <div id="mbig"><button id="mtk" class="tkp">🎫 입장권 <b id="mtkn">8/8</b><small id="mtkt"></small></button><button id="bsolo">▶ 혼자 하기<small>봇이랑 연습</small></button><button id="bmulti">친구랑 하기<small>방 목록 · 방 만들기</small></button></div>
  </div>
 </div>
 
@@ -387,7 +387,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="emw"><h3>장비 모드 (대결)</h3><div class="row" id="emsolo"></div></div>
   </div>
   <p class="small">PC: WASD 이동 · 스페이스 공격 · K 능력 · E 보관 · Z·X·C 카드</p>
-  <div id="pgo"><button id="pstart">▶ 시작하기</button></div>
+  <div id="pgo"><button id="pstart">▶ 시작하기<small id="ptk" style="display:block;font-size:13px;opacity:.85"></small></button></div>
 </div>
 
 <div id="me" class="scr" hidden>
@@ -443,7 +443,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <p>전체 인원 (빈자리는 봇)</p><div class="row cen" id="lcnt"></div>
     <div id="ldurw"><p>경기 시간</p><div class="row cen" id="ldur"></div></div>
     <div id="lemw"><p>장비 모드 (대결)</p><div class="row cen" id="lem"></div></div>
-    <button id="lstart">시작!</button>
+    <p id="ltk" class="small" style="margin:4px 0;color:#ffd166"></p><button id="lstart">시작!</button>
   </div>
   <p id="lwait">방장이 시작하기를 기다리는 중…</p>
 </div>
@@ -489,8 +489,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <div class="shopbox">
     <div class="shopc"><h3>일반 뽑기</h3><p>일반 62 · 레어 28 · 에픽 9 · 유니크 0.9 · 레전드 0.1 (%)</p>
       <div class="sbtns"><button class="go" data-draw="n" data-n="1">1번 뽑기<small></small></button><button class="go" data-draw="n" data-n="11">10+1 뽑기<small></small></button></div></div>
-    <div class="shopc"><h3>고급 뽑기</h3><p>레어 60 · 에픽 36.5 · 유니크 3 · 레전드 0.5 (%)</p><p class="small" id="pity" style="color:#ffd166"></p><p class="ptkc">🎟️ 보유 고급 뽑기권 <b id="sptk">0</b>장</p>
-      <div class="sbtns" id="sptkrow" hidden><button class="go" id="sptk1">🎟️ 뽑기권 1번<small>뽑기권 1장</small></button><button class="go" id="sptk11">🎟️ 뽑기권 10+1<small>뽑기권 10장</small></button></div>
+    <div class="shopc"><h3>고급 뽑기</h3><p>레어 60 · 에픽 36.5 · 유니크 3 · 레전드 0.5 (%)</p><p class="small" id="pity" style="color:#ffd166"></p><p class="ptkc" id="sptkp" hidden>🎟️ 뽑기권 <b id="sptk">0</b>장 · 있으면 골드 대신 먼저 써요</p>
       <div class="sbtns"><button class="go gold" data-draw="p" data-n="1">1번 뽑기<small></small></button><button class="go gold" data-draw="p" data-n="11">10+1 뽑기<small></small></button></div></div>
   </div>
   <div class="shopc wide"><h3>파괴 방지권</h3><p>강화하다 파괴될 때 장비를 지켜 줘요 · 보유 <span id="sprot">0</span>장</p><button class="go blue" id="sbuyprot">3,000골드에 사기</button></div>
@@ -572,7 +571,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="setdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:360px">
   <p style="font-size:24px;margin:0;text-align:center;color:var(--gold)">설정</p>
   <div class="row cen"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
-  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 버전 12.15 13:25</p>
+  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 버전 12.15 13:41</p>
   <button class="go blue" id="a2hs">📲 홈 화면에 추가하기</button>
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
@@ -587,6 +586,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <button class="sm" id="hsclose" style="align-self:center;min-width:120px">닫기</button></div></div>
 <div id="mbdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:400px;display:flex;flex-direction:column;gap:8px"><p style="font-size:22px;margin:0;text-align:center;color:#c8264f">📮 우편함</p><p class="small" style="margin:0;text-align:center;color:var(--ink)">받은 우편과 선물은 바로 가방·골드에 들어가요. 최근 30개 기록이에요.</p><div id="mblist" style="display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto"></div><button class="sm" id="mbclose" style="align-self:center;min-width:120px">닫기</button></div></div>
 <div id="cfdlg" class="dlg" hidden style="z-index:49"><div class="dbox" style="max-width:360px;display:flex;flex-direction:column;gap:10px;text-align:center"><p id="cft" style="font-size:21px;margin:0;color:#c8264f"></p><p id="cfm" style="margin:0;color:var(--ink);font-size:16px;white-space:pre-wrap"></p><p id="cfw" style="margin:0;color:#c8264f;font-size:14px"></p><div class="row" style="justify-content:center"><button class="sm" id="cfno">취소</button><button class="go gold" id="cfok">확인</button></div></div></div>
+<div id="tkdlg" class="dlg" hidden style="z-index:46"><div class="dbox" style="max-width:340px;display:flex;flex-direction:column;gap:10px;text-align:center"><p style="font-size:24px;margin:0;color:#c8264f">🎫 입장권</p><p style="margin:0;color:var(--ink);font-size:15px">게임 한 판에 1장 · 최대 8장 · 10분에 1장 충전</p><p style="margin:0;font-size:34px;color:#4a3870" id="tkcnt">0장</p><p id="tknext" class="small" style="margin:0;color:#6b5a8a"></p><p id="tkmsg" style="margin:0;color:#c8264f;font-size:14px"></p><button class="go gold" id="tkbuy">500골드로 1장 사기</button><small id="tkgold" style="color:#6b5a8a"></small><button class="go" id="tkstart" hidden>▶ 바로 시작하기</button><button class="sm" id="tkprac" hidden>보상 없이 연습으로 하기</button><button class="sm" id="tkclose">닫기</button></div></div>
 <div id="attdlg" class="dlg" hidden style="z-index:46"><div class="dbox" style="max-width:420px;display:flex;flex-direction:column;gap:10px;text-align:center"><p style="font-size:24px;margin:0;color:#c8264f">📅 출석체크</p><p class="small" style="margin:0;color:#6b5a8a">7일 연속 출석 보상 · 하루라도 빠지면 1일차부터 다시 시작해요</p><div id="attgrid"></div><p id="attinfo" style="margin:0;color:var(--ink);font-size:15px"></p><div id="attgot" hidden></div><p id="attmsg" style="margin:0;color:#c8264f;font-size:14px"></p><div class="row cen" style="gap:8px"><button class="go" id="attok">오늘 보상 받기</button><button class="sm" id="attclose">닫기</button></div></div></div>
 <div id="ndlg" class="dlg" hidden style="z-index:47"><div class="dbox" style="max-width:380px;display:flex;flex-direction:column;gap:10px"><p id="ntitle" style="font-size:22px;margin:0;text-align:center;color:#c8264f">공지</p><p id="ntxt" style="white-space:pre-wrap;margin:0;color:var(--ink);font-size:16px;line-height:1.5"></p><button class="go gold" id="nok">확인</button></div></div>
 <div id="mdlg" class="dlg" hidden style="z-index:47"><div class="dbox" style="max-width:360px;display:flex;flex-direction:column;gap:10px;text-align:center"><p id="mdtl" style="font-size:24px;margin:0;color:#c8264f">📮 우편 도착</p><p id="mtxt" style="margin:0;color:var(--ink);font-size:16px"></p><p id="mgot" style="margin:0;color:#7a3d00;font-size:17px"></p><button class="go gold" id="mok">받기</button></div></div>
@@ -1602,6 +1602,7 @@ function liveClaim(id,m,path){
  ACC.mailSeen[id]=Date.now();const got=[];
  if(m.gold){ACC.gold=Math.max(0,ACC.gold+Math.round(+m.gold||0));got.push(`골드 ${m.gold>0?'+':''}${gnum(+m.gold)}`)}
  if(m.prot){ACC.prot=Math.max(0,(ACC.prot||0)+(+m.prot||0));got.push(`파괴방지권 ${m.prot>0?'+':''}${m.prot}`)}
+ if(m.tk){tkAdd(+m.tk||0);got.push(`입장권 +${m.tk}`)}
  if(m.ptk){ACC.ptk=Math.max(0,(ACC.ptk||0)+(+m.ptk||0));got.push(`고급 뽑기권 ${m.ptk>0?'+':''}${m.ptk}`)}
  if(Array.isArray(m.items))for(const x of m.items){if(OLDW[x.t])x.t=OLDW[x.t];if(!ITYPES[x.t])continue;if(invList().length>=INV_MAX){ACC.gold+=200;continue}const it=makeItem(x.t,Math.max(0,Math.min(4,x.g|0)));ACC.inv[it.id]=it;got.push(`${IG[it.g].n} ${ITYPES[x.t].n}`)}
  if(m.name&&String(m.name).length>=2){ACC.name=String(m.name).slice(0,8);NICK=ACC.name;got.push(`닉네임이 '${ACC.name}'(으)로 바뀌었어요`)}
@@ -1885,12 +1886,11 @@ function showDraw(got,n){
  const box=$('sres');box.textContent='';got.sort((a,b)=>b.g-a.g).forEach((it,i)=>{const w=document.createElement('div');w.className='dr';const c=itemCell(it);c.style.animationDelay=(i*.06)+'s';c.classList.add('pop');const s=document.createElement('small');s.textContent=ITYPES[it.t].n;s.style.color=IG[it.g].c;w.append(c,s);box.append(w)});
  const best=got[0].g;$('sresmsg').textContent=best>=3?`${IG[best].n} 등장!`:`${n}개 획득`;$('sresmsg').style.color=IG[best].c;$('sresbox').hidden=false;sfx(best>=3?'win':'chest');
 }
-function renderShop(){$('sfree').hidden=!!ACC.gfree;$('sfreenote').hidden=!!ACC.gfree;$('sgold').textContent=gnum(ACC.gold);$('sprot').textContent=ACC.prot||0;$('sptk').textContent=ACC.ptk||0;$('sptk1').disabled=(ACC.ptk||0)<1;$('sptk11').disabled=(ACC.ptk||0)<10;$('sptkrow').hidden=!(ACC.ptk>0);$('sinv').textContent=`가방 ${invList().length}/${INV_MAX}`;
- document.querySelectorAll('[data-draw]').forEach(b=>{const D=DRAW[b.dataset.draw],n=+b.dataset.n,c=D.c*(n===11?10:1);b.disabled=ACC.gold<c;b.querySelector('small').textContent=`${gnum(c)}골드`});const P=ACC.pity||{u:0,l:0};$('pity').textContent=`천장: 유니크 이상 확정까지 ${PITY_U-P.u}회 · 레전드 확정까지 ${PITY_L-P.l}회`}
-document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>doDraw(b.dataset.draw,+b.dataset.n,false)));
-$('sptk1').addEventListener('click',()=>doDraw('p',1,true));$('sptk11').addEventListener('click',()=>doDraw('p',11,true));
-function doDraw(k,n,tk){
- const D=DRAW[k],c=D.c*(n===11?10:1),tc=n===11?10:1;
+function renderShop(){$('sfree').hidden=!!ACC.gfree;$('sfreenote').hidden=!!ACC.gfree;$('sgold').textContent=gnum(ACC.gold);$('sprot').textContent=ACC.prot||0;$('sptk').textContent=ACC.ptk||0;$('sptkp').hidden=!(ACC.ptk>0);$('sinv').textContent=`가방 ${invList().length}/${INV_MAX}`;
+ document.querySelectorAll('[data-draw]').forEach(b=>{const D=DRAW[b.dataset.draw],n=+b.dataset.n,c=D.c*(n===11?10:1),tc=n===11?10:1,tk=D===DRAW.p&&(ACC.ptk||0)>=tc;b.disabled=!tk&&ACC.gold<c;b.querySelector('small').textContent=tk?`🎟️ 뽑기권 ${tc}장`:`${gnum(c)}골드`});const P=ACC.pity||{u:0,l:0};$('pity').textContent=`천장: 유니크 이상 확정까지 ${PITY_U-P.u}회 · 레전드 확정까지 ${PITY_L-P.l}회`}
+document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>doDraw(b.dataset.draw,+b.dataset.n)));
+function doDraw(k,n){
+ const D=DRAW[k],c=D.c*(n===11?10:1),tc=n===11?10:1,tk=D===DRAW.p&&(ACC.ptk||0)>=tc;
  if(tk?(ACC.ptk||0)<tc:ACC.gold<c)return;if(invList().length+n>INV_MAX){$('smsg').textContent='가방이 가득 차요. 먼저 장비를 팔아 주세요';return}
  if(tk)ACC.ptk-=tc;else ACC.gold-=c;const got=[];for(let i=0;i<n;i++){let it;if(D===DRAW.p){const P=ACC.pity=ACC.pity||{u:0,l:0};P.u++;P.l++;if(P.l>=PITY_L)it=makeItem(pick(Object.keys(ITYPES)),4);else if(P.u>=PITY_U)it=makeItem(pick(Object.keys(ITYPES)),3);else it=rollItem(D.p);if(it.g>=3)P.u=0;if(it.g>=4)P.l=0}else it=rollItem(D.p);ACC.inv[it.id]=it;got.push(it);if(it.g>=3)rareAnn(it)}accSave();$('smsg').textContent='';
  showDraw(got,n);renderShop();
@@ -1908,6 +1908,7 @@ $('sback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
 function grantRewards(rows){
  const box=$('reward');box.hidden=true;box.textContent='';
  if(!G||G.rewarded||!G.me||!ACC)return;G.rewarded=true;
+ if(G.practice){const g=document.createElement('div');g.className='rwg';g.textContent='연습 판이라 보상이 없어요';box.append(g);const q=document.createElement('small');q.style.cssText='display:block;opacity:.8;margin-top:2px';q.textContent='입장권은 10분에 1장씩 충전되고, 메뉴에서 골드로 살 수도 있어요';box.append(q);box.hidden=false;return}
  const mp=G.me.pid,i=rows.findIndex(r=>r[6]===mp);if(i<0)return;
  const me=G.me,stt={play:1,loot:(me.loot||0)+(me.steals||0),mk:me.mk||0,kills:me.kills||0,bank:G.coop?0:me.bank,win:!G.coop&&i===0?1:0,boss:G.coop&&G.win?1:0};trackGame(stt);
  if(G.coop){const{gold,its,cut,fast,dayN}=coopRewards(rows);accSave(true);codeRemind();sfx(G.win?'win':'lose');
@@ -2171,13 +2172,13 @@ function renderWeek(){
 $('msback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
 
 /* ===== 출석체크 (7일 연속, 하루 빠지면 1일차부터) ===== */
-const ATT=[{gold:1000},{gold:2000},{ptk:2},{gold:3000},{prot:2},{gold:4000},{gold:6000,items:2}];
+const ATT=[{gold:1000},{gold:2000},{ptk:2},{gold:3000},{prot:2},{gold:4000},{gold:6000,ptk:5,big:1}];
 const ATT_TAB=[0,0,.95,.05,0];
 let SRVOFF=0,SRVOK=false,ATT_SHOWN='';
 function kstDay(off=0){const d=new Date(Date.now()+SRVOFF+9*36e5+off*864e5);return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate()}
 function attState(){const a=ACC.att=ACC.att||{n:0,day:'',tot:0,c:0};const today=kstDay(),yest=kstDay(-1);const done=a.day===today;const slot=done?(a.n+6)%7:(a.day===yest?a.n:0);return{a,today,done,slot,streak:done?a.st||1:(a.day===yest?(a.st||0):0)}}
 function attRwTxt(r){const L=[];if(r.gold)L.push(`골드 ${gnum(r.gold)}`);if(r.ptk)L.push(`고급 뽑기권 ${r.ptk}장`);if(r.prot)L.push(`파괴방지권 ${r.prot}장`);if(r.items)L.push(`장비 ${r.items}개 (에픽 이상)`);return L.join(' + ')}
-function attIco(r){return r.items?'🎁':r.ptk?'🎟️':r.prot?'🛡️':'💰'}
+function attIco(r){return r.big||r.items?'🎁':r.ptk?'🎟️':r.prot?'🛡️':'💰'}
 function attBadge(){const b=$('mattb');if(!b||!ACC)return;const s=attState();b.hidden=s.done}
 function attBoot(){netReady().then(()=>{Net.on('.info/serverTimeOffset',v=>{SRVOFF=+v||0;SRVOK=true;attCheck()})}).catch(()=>{SRVOK=true;attCheck()});setTimeout(()=>{if(!SRVOK){SRVOK=true;attCheck()}},4000)}
 function attCheck(){if(!ACC)return;attBadge();if(!SRVOK||window.__T_NOATT)return;const s=attState();if(s.done||ATT_SHOWN===s.today)return;if($('menu').hidden||!ACC.tut)return;if([...document.querySelectorAll('.dlg')].some(d=>!d.hidden))return;ATT_SHOWN=s.today;setTimeout(openAtt,500)}
@@ -2189,11 +2190,34 @@ function openAtt(got){if(!ACC)return;const s=attState();const g=$('attgrid');g.t
  $('attdlg').hidden=false}
 function attClaim(){const s=attState();if(s.done)return;const r=ATT[s.slot];if(r.items&&invList().length+r.items>INV_MAX){$('attmsg').textContent=`가방 자리가 ${r.items}칸 필요해요. 장비를 판매하고 다시 받아 주세요`;return}
  const a=s.a;if(r.gold)ACC.gold+=r.gold;if(r.ptk)ACC.ptk=(ACC.ptk||0)+r.ptk;if(r.prot)ACC.prot=(ACC.prot||0)+r.prot;const items=[];for(let i=0;i<(r.items||0);i++){const it=rollItem(ATT_TAB);ACC.inv[it.id]=it;items.push(it);if(it.g>=3)rareAnn(it)}
- a.st=(a.day===kstDay(-1)?(a.st||0):0)+1;a.n=(s.slot+1)%7;if(a.n===0)a.c=(a.c||0)+1;a.day=s.today;a.tot=(a.tot||0)+1;accSave(true);sfx(r.items?'win':'gold');
+ a.st=(a.day===kstDay(-1)?(a.st||0):0)+1;a.n=(s.slot+1)%7;if(a.n===0)a.c=(a.c||0)+1;a.day=s.today;a.tot=(a.tot||0)+1;accSave(true);sfx(r.items||r.big?'win':'gold');
  openAtt({items,txt:attRwTxt(r)+' 받았어요!'});attBadge();try{menuRefresh()}catch(e){}}
 $('attok').addEventListener('click',attClaim);
 $('attclose').addEventListener('click',()=>{$('attdlg').hidden=true;try{menuRefresh()}catch(e){}});
 $('matt').addEventListener('click',()=>openAtt());
+
+/* ===== 입장권 (최대 8장, 10분에 1장 충전, 500골드 구매) ===== */
+const TK_MAX=8,TK_REGEN=600e3,TK_COST=500,TK_CAP=99;
+function tkNow(){return Date.now()+SRVOFF}
+function tkSync(){const k=ACC.tk=ACC.tk||{n:TK_MAX,t:tkNow()};k.n=k.n|0;if(k.n>=TK_MAX){k.t=tkNow();return k}const add=Math.floor((tkNow()-k.t)/TK_REGEN);if(add>0){k.n=Math.min(TK_MAX,k.n+add);k.t+=add*TK_REGEN;if(k.n>=TK_MAX)k.t=tkNow()}return k}
+function tkLeft(){const k=tkSync();return k.n>=TK_MAX?0:Math.max(0,TK_REGEN-(tkNow()-k.t))}
+function tkFmt(ms){const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tkAdd(n){const k=tkSync();k.n=Math.min(TK_CAP,k.n+n);if(k.n>=TK_MAX)k.t=tkNow()}
+function tkUse(){if(!ACC)return false;const k=tkSync();if(k.n<1)return false;if(k.n>=TK_MAX)k.t=tkNow();k.n--;accSave(true);tkUI();return true}
+function tkUI(){if(!ACC)return;const k=tkSync(),l=tkLeft();const t=k.n>=TK_MAX?'':' · '+tkFmt(l);const e=$('mtk');if(e){$('mtkn').textContent=`${k.n}/${TK_MAX}`;$('mtkt').textContent=t;e.classList.toggle('zero',k.n<1)}
+ const p=$('ptk');if(p)p.textContent=k.n>0?`🎫 입장권 1장 사용 · 보유 ${k.n}장`:`🎫 입장권이 없어요${l?' · '+tkFmt(l)+' 뒤 1장 충전':''}`;
+ const lt=$('ltk');if(lt)lt.textContent=k.n>0?`🎫 내 입장권 ${k.n}장 · 시작하면 1장 사용`:'🎫 입장권이 없어서 이번 판은 보상 없는 연습 판이에요';
+ if(!$('tkdlg').hidden){$('tkcnt').textContent=`${k.n}장`;$('tknext').textContent=k.n>=TK_MAX?'가득 찼어요 (보상으로 받은 입장권은 8장을 넘어서 쌓여요)':`다음 1장 충전까지 ${tkFmt(l)}`;$('tkbuy').disabled=ACC.gold<TK_COST||k.n>=TK_CAP;$('tkgold').textContent=`보유 골드 ${gnum(ACC.gold)}`}}
+let TK_GO=null;
+function openTk(go){TK_GO=go||null;$('tkprac').hidden=!go;$('tkstart').hidden=true;$('tkmsg').textContent=go?'입장권이 없어요. 골드로 사거나, 보상 없는 연습 판으로 할 수 있어요':'';$('tkdlg').hidden=false;tkUI()}
+$('tkbuy').addEventListener('click',()=>{if(!ACC||ACC.gold<TK_COST)return;ACC.gold-=TK_COST;tkAdd(1);accSave(true);sfx('gold');tkUI();try{menuRefresh()}catch(e){}if(TK_GO){$('tkstart').hidden=false;$('tkprac').hidden=true;$('tkmsg').textContent='입장권을 샀어요!'}});
+$('tkstart').addEventListener('click',()=>{$('tkdlg').hidden=true;const f=TK_GO;TK_GO=null;if(f)f(false)});
+$('tkprac').addEventListener('click',()=>{$('tkdlg').hidden=true;const f=TK_GO;TK_GO=null;if(f)f(true)});
+$('tkclose').addEventListener('click',()=>{$('tkdlg').hidden=true;TK_GO=null});
+$('mtk').addEventListener('click',()=>openTk());
+function tkGameStart(){if(!G)return;G.paid=tkUse();G.practice=!G.paid;if(G.practice)setTimeout(()=>{try{bannerAll('연습 판','입장권이 없어서 보상이 없어요')}catch(e){}},1600)}
+function tkRefund(){if(G&&G.paid&&!G.rewarded&&!G.refunded&&(G.t||0)<30){G.refunded=true;tkAdd(1);accSave(true)}}
+setInterval(()=>{if(ACC&&(!$('menu').hidden||!$('prep').hidden||!$('tkdlg').hidden||!$('lobby').hidden))tkUI()},1000);
 
 /* ===== 협동 보스전 (킹 슬라임) ===== */
 const DIFF={easy:{n:'쉬움',hp:4000,dmg:1.4,slam:5.5,warn:1,spd:2.6,enr:150,gold:1000,items:2,tab:[0,.65,.32,.025,.005],rw:'골드 1,000 · 장비 2개 (레어 이상 확정)'},normal:{n:'보통',hp:6000,dmg:1.8,slam:4.5,warn:.8,spd:3,enr:180,gold:2000,items:2,tab:[0,.42,.5,.07,.01],rw:'골드 2,000 · 장비 2개 (레어 이상, 에픽 50%)'},hard:{n:'어려움',hp:8000,dmg:2.3,slam:3.5,warn:.6,spd:3.4,enr:210,gold:4000,items:3,tab:[0,0,.9,.08,.02],rw:'골드 4,000 · 장비 3개 (에픽 이상 확정, 유니크 8%)'}};
@@ -2872,7 +2896,7 @@ function onMeta(m){
 }
 function startHost(){
  const hs=humans();if(!hs.length)return;MODE='host';
- newGame(hs.map(([k,p])=>({pid:k,name:p.name,ch:CHARS[p.ch]?p.ch:'fox',local:k===PID,st:modeStats(p.rst||{},emEff()),look:p.look||''})));
+ newGame(hs.map(([k,p])=>({pid:k,name:p.name,ch:CHARS[p.ch]?p.ch:'fox',local:k===PID,st:modeStats(p.rst||{},emEff()),look:p.look||''})));tkGameStart();
  G.gid=Math.random().toString(36).slice(2,8);
  const c=NET.code;Net.remove(`rooms/${c}/in`);Net.remove(`rooms/${c}/st`);
  Net.update(`lobby/${c}`,{st:'play'});
@@ -2882,11 +2906,11 @@ function startHost(){
 function checkDrops(){for(const p of G.players)if(p.remote){const pl=NET.players[p.pid];if(!pl||pl.on===false){p.remote=false;p.bot=true;feed(`${p.name} 연결 끊김 · 봇이 대신 해요`)}}}
 function startClient(gid){
  MODE='client';G=clientG();Object.assign(CL,{acts:{},card:{s:0,i:0},picked:0,cardSig:0,lastSend:0,lastIn:'',gid,snapAt:0,lastObj:null,fullAt:0,fz:undefined,iv:110,atkCd:0,predT:0});
- showScreen('hud');$('cards').hidden=true;G.feedDirty=true;running=true;last=performance.now();
+ tkGameStart();showScreen('hud');$('cards').hidden=true;G.feedDirty=true;running=true;last=performance.now();
  Net.get(`rooms/${NET.code}/st`).then(s=>{if(MODE==='client'&&s)applySnap(s)}).catch(()=>{});
  bgmStart();requestAnimationFrame(mkClientLoop(G));
 }
-function leaveRoom(msg){
+function leaveRoom(msg){try{tkRefund()}catch(e){}
  running=false;bgmStop();
  if(NET){const c=NET.code,host=NET.host;NET.unsubs.forEach(u=>{try{u()}catch(e){}});
   if(host){Net.r(`rooms/${c}/meta`).onDisconnect().cancel();Net.r(`lobby/${c}`).onDisconnect().cancel();Net.remove(`lobby/${c}`);Net.update(`rooms/${c}/meta`,{status:'closed'}).then(()=>Net.remove(`rooms/${c}`))}
@@ -2957,7 +2981,7 @@ $('minv').addEventListener('click',async e=>{sfx('click');const url=shareLink(''
 
 /* ===== 화면 ===== */
 const SCREENS=['start','menu','prep','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
-const BUILD='12151325';
+const BUILD='12151341';
 function verCheck(){if(running||!/^\d+$/.test(BUILD))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!running){let tried='';try{tried=sessionStorage.getItem('jt_upd')}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jt_upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}
 setTimeout(verCheck,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(verCheck,800)});
 function showScreen(id){if(id==='menu'){setTimeout(verCheck,500);setTimeout(()=>{try{attCheck()}catch(e){}},800)}$('loading').hidden=true;if(id!=='game'&&!running&&SND.unlocked&&SND.bgm)bgmStart('menu');for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}
@@ -3070,7 +3094,8 @@ function beginRun(){
 }
 function startSolo(){
  if(!ACC.tut){showTut(startSolo);return}
- MODE='solo';NET=null;newGame([{pid:'me',name:ACC.name,ch:cfg.ch,local:true,st:modeStats(myRaw(),emEff()),look:myLook()}]);beginRun();
+ const go=prac=>{MODE='solo';NET=null;newGame([{pid:'me',name:ACC.name,ch:cfg.ch,local:true,st:modeStats(myRaw(),emEff()),look:myLook()}]);if(prac){G.practice=true;setTimeout(()=>{try{bannerAll('연습 판','입장권이 없어서 보상이 없어요')}catch(e){}},1600)}else tkGameStart();beginRun()};
+ if(tkSync().n<1){openTk(go);return}go(false);
 }
 
 /* ===== 입력 ===== */
@@ -3090,7 +3115,7 @@ $('emob').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagatio
 $('emoe').querySelectorAll('button').forEach((b,i)=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('e'+i);$('emop').hidden=true}));
 let chMode='';function chRender(){const md=G&&G.coop?'coop':'vs';if(chMode===md)return;chMode=md;const l=$('chlist');l.textContent='';
  for(const s of CHATS[md]){const b=document.createElement('button');b.textContent=s;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('q'+CHATF.indexOf(s));$('emop').hidden=true});l.append(b)}}
-$('quit').addEventListener('click',()=>{if(NET)leaveRoom('');else{running=false;bgmStop();menuRefresh();showScreen('menu')}});
+$('quit').addEventListener('click',()=>{tkRefund();if(NET)leaveRoom('');else{running=false;bgmStop();menuRefresh();showScreen('menu')}});
 const keys={};
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.body.classList.add('pc');
 const keyOf=e=>{const c=e.code||'';if(c.startsWith('Key'))return c.slice(3).toLowerCase();if(c==='Space')return ' ';if(c)return c.toLowerCase();return (e.key||'').toLowerCase()};
@@ -3119,7 +3144,7 @@ function charImgs(){
  document.querySelectorAll('#lchars img[data-ch]').forEach(im=>{im.src=charIcon(im.dataset.ch,'')});
  $('mmeimg').src=charIcon(cfg.ch,look);
 }
-function menuRefresh(){if(!ACC)return;presence();msBadge();try{attCheck()}catch(e){}$('mgold').textContent=`골드 ${gnum(ACC.gold)}`;$('mname').textContent=ACC.name;menuChars();charImgs()}
+function menuRefresh(){if(!ACC)return;try{tkUI()}catch(e){}presence();msBadge();try{attCheck()}catch(e){}$('mgold').textContent=`골드 ${gnum(ACC.gold)}`;$('mname').textContent=ACC.name;menuChars();charImgs()}
 const opt=(boxId,vals,key,lab)=>{const box=$(boxId);vals.forEach(v=>{const b=document.createElement('button');b.className='pill';b.textContent=lab(v);b.dataset.v=v;b.addEventListener('click',()=>{cfg[key]=v;if(ACC&&['em','mode','diff'].includes(key)){ACC[key]=v;accSave()}optSync()});box.append(b)})};
 opt('modesel',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');opt('diffsel',['easy','normal','hard'],'diff',v=>DIFF[v].n);
 opt('cnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');
