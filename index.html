@@ -572,7 +572,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="setdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:360px">
   <p style="font-size:24px;margin:0;text-align:center;color:var(--gold)">설정</p>
   <div class="row cen"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
-  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.15 14:50</p>
+  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.15 15:23</p>
   <button class="go blue" id="a2hs">📲 홈 화면에 추가하기</button>
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
@@ -784,9 +784,9 @@ function procAtk(p,tg){let k=1;const a=prl(p,'p5x');if(a){p.hitN=(p.hitN||0)+1;i
   {const l=L('pslow');if(l&&tg&&R()<(l>1?.25:.15))tg.slowT=Math.max(tg.slowT||0,l>1?1.5:1)}}
 function procKill(att,isMon){}
 const RANGED={rabbit:{r:6.5,sp:18,vs:.85,co:.9,k:0},octo:{r:5.5,sp:13,vs:.95,co:.95,k:1,aoe:1.1}};
-function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp')+cbon(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'||p.ch==='rabbit'?.9:1))}
+function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp')+cbon(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'||p.ch==='rabbit'?.9:1)*(1+((p.lv||1)-1)*.03))}
 function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='pig'?8:0)-(p.shootT>0?50:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot&&(G.coop||G.diff==='easy'))b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
-function atkDmg(p,mon){let m=((p.ch==='duck'?.95:p.ch==='pig'?1.1:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0)+cbon(p,'atk')/100;if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
+function atkDmg(p,mon){let m=((p.ch==='duck'?.95:p.ch==='pig'?1.1:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+((p.lv||1)-1)*.03+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0)+cbon(p,'atk')/100;if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
 function atkCdOf(p){return Math.max(.45,1.2*(p.ch==='rabbit'?.8:1)*(p.tbuff&&p.tbuff.k==='spd'?.8:1)*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){const rg=RANGED[p.ch];if(rg)return rg.r*M+st(p,'range')*M;return 1.5*M+R+st(p,'range')*M}
 function cdMul(p,ult){return 1-Math.min(40,st(p,'cd')+(ult?st(p,'ultcd'):0))/100}
@@ -1022,7 +1022,7 @@ function useItem(p,i){
 
 /* ===== 성장 ===== */
 function addXp(p,n){n=Math.round(n*(1+st(p,'xp')/100)*(p.xpT>0?2:1)*(+LIVE.xp||1));p.xp+=n;
- while(p.lv<10&&p.xp>=TH[p.lv]){p.lv++;sparks(p.x,p.y,'#5fd3a0',14);ftxt(p.x,p.y-2.4*M,'레벨 업!','#5fd3a0',true);sfxFor(p,'lvl');
+ while(p.lv<10&&p.xp>=TH[p.lv]){const mh0=maxHp(p);p.lv++;if(!p.dead)p.hp=Math.min(maxHp(p),p.hp+Math.max(0,maxHp(p)-mh0));sparks(p.x,p.y,'#5fd3a0',14);ftxt(p.x,p.y-2.4*M,'레벨 업!','#5fd3a0',true);sfxFor(p,'lvl');
   if(st(p,'lvheal'))p.hp=maxHp(p);
   if(p.lv%2===0){if(p.cards)p.cardQ++;else genCards(p)}
   ftxtFor(p,p.x,p.y-3*M,`${CHARS[p.ch].ab} 강화!`,'#6fb7ff')}}
@@ -1116,7 +1116,7 @@ function updPlayer(p,dt){
  if(!p.bot&&(p.remote?(p.rin&&+p.rin.atk):inp.atk))doAttack(p);
  for(const pd of PADS)if(dist(p,pd)<1.2*M&&!p.buffs.some(b=>b.pad)){p.buffs.push({v:30,t:2,pad:true});ftxtFor(p,p.x,p.y-2*M,'가속!','#6fb7ff')}
  if(p.portCd<=0)for(const pt of PORTALS)if(dist(p,pt)<.9*M){const o=PORTALS[pt.to];p.x=o.x+M*1.3;p.y=o.y;p.portCd=3;p.fz=(p.fz||0)+1;sparks(o.x,o.y,'#c98bff',14);break}
- for(const h of G.heals)if(!h.used&&dist(p,h)<.8*M&&p.hp<maxHp(p)){h.used=true;const v=Math.round(35*(1+st(p,'heal')/100));p.hp=Math.min(maxHp(p),p.hp+v);ftxt(p.x,p.y-2.2*M,`+${v} 회복`,'#5fe08a',true);sfxFor(p,'heal');sparks(p.x,p.y,'#ff8fb1',12)}
+ for(const h of G.heals)if(!h.used&&dist(p,h)<.8*M&&p.hp<maxHp(p)){h.used=true;const v=Math.round(maxHp(p)*.35*(1+st(p,'heal')/100));p.hp=Math.min(maxHp(p),p.hp+v);ftxt(p.x,p.y-2.2*M,`+${v} 회복`,'#5fe08a',true);sfxFor(p,'heal');sparks(p.x,p.y,'#ff8fb1',12)}
  for(const b of G.boxes)if(b.on&&dist(p,b)<1*M){b.on=false;b.t=20;
   const r=Math.random();
   if(r<.35){scatter(b.x,b.y,4,'n',-1);ftxtFor(p,b.x,b.y-1.4*M,'젤리 +4','#ff9db5',true)}
@@ -2731,20 +2731,36 @@ function snap(){
   S(p.ch),S(p.name),S(p.pid||''),S(p.kills),S(p.steals),S(Object.keys(p.sk).map(k=>[k,p.sk[k].lv,p.sk[k].g])),
   p.cards&&p.remote?[p.cardN,p.cards.map(c=>[c.id,c.g,c.b||0])]:0,S(p.cardRec||0),f1(p.cardT),p.items,f1(p.abCd),f1(p.ultCd),f1(p.bankT),f1(p.bankMax||1),f1(p.respT),r(speed(p)),f1(p.swingT),S(p.look||''),Math.round(p.dmgB||0),f1(p.revT||0),p.life||0,p.fz||0]);
  const J=G.jel.map(j=>[j.type==='n'?0:j.type==='g'?1:2,r(j.x),r(j.y)]),Js=JSON.stringify(J),jch=full||Js!==G.lastJ;G.lastJ=Js;
- return JSON.stringify({t:f1(G.t),d:G.dur,P,
+ return JSON.stringify({t:f1(G.t),n:G.snapN,d:G.dur,P,
   J:jch?J:undefined,
   Mo:G.mons.map(m=>[m.k,r(m.x),r(m.y),r(Math.max(0,m.hp)),m.max,(m.dead?1:0)|(m.hitT>0?2:0)|(m.anim>0?4:0),r(m.hx),f1(m.air||0),m.mini?1:0,m.col||0,f1(m.airT||0),m.k==='b'?(m.tok||''):0,m.k==='b'?Math.round((m.face||0)*100)/100:0,m.k==='b'?((m.rage?1:0)|(m.bers?2:0)):0]),CO:G.coop?[G.phase,f1(G.wipeT||0),G.diff]:0,Mp:full?G.mapId:undefined,Va:full?G.vaults.map(v=>[r(v.x),r(v.y)]):undefined,W:(G.warns||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t),f1(w.T)]),
   Hl:G.heals.map(h=>[r(h.x),r(h.y),f1(h.t)]),Wl:(G.wells||[]).map(w=>[r(w.x),r(w.y),r(w.r),f1(w.t)]),Sh:(G.shots||[]).map(s=>[r(s.x),r(s.y),r(s.vx),r(s.vy),s.k]),Bx:G.boxes.map(b=>b.on?1:0),
   Dc:G.decoys.map(q=>[r(q.x),r(q.y),Math.round(q.face*100)/100,q.owner.name]),
   St:G.storm?[r(G.storm.x),r(G.storm.y),G.storm.r,G.storm.warn>0?1:0]:0,Bm:G.bombs.map(b=>[r(b.x),r(b.y),f1(b.t)]),Pw:G.players.filter(p=>p.powT>0||p.xpT>0).map(p=>[p.id,f1(p.powT),f1(p.xpT)]),L:G.leaderT>0?1:0,V:G.vaults.length,ev:G.ev});
 }
-function sendSnap(){if(!NET)return;Net.set(`rooms/${NET.code}/st`,snap());G.ev=[]}
+/* ---------- 실시간 중계 서버 (Cloudflare) · 실패하면 Firebase로 ---------- */
+// 한국 회선이 Cloudflare LA(LAX)로 연결돼 Firebase(싱가포르)보다 느려서 꺼 둠. 켜려면 주소를 넣으면 됨
+const RELAY='';//'wss://hongr-relay.guguoil2.workers.dev/room/'
+const RL={ws:null,ok:false,code:'',host:false,retry:0,tmr:null};
+function rlOpen(code,host){rlClose();RL.code=code;RL.host=host;RL.retry=0;rlConnect()}
+function rlConnect(){if(!RELAY||!NET||NET.code!==RL.code||typeof WebSocket==='undefined')return;let ws;try{ws=new WebSocket(RELAY+encodeURIComponent(RL.code)+'?role='+(RL.host?'host':'client')+'&pid='+encodeURIComponent(PID))}catch(e){return}RL.ws=ws;
+ ws.onopen=()=>{if(RL.ws!==ws)return;RL.ok=true;RL.retry=0};
+ ws.onmessage=e=>{if(RL.ws!==ws)return;const d=e.data;if(typeof d!=='string')return;if(RL.host){const i=d.indexOf('|');if(i<0)return;let o;try{o=JSON.parse(d.slice(i+1))}catch(x){return}rlInput(d.slice(0,i),o)}else if(MODE==='client')applySnap(d)};
+ ws.onclose=()=>{if(RL.ws!==ws)return;RL.ok=false;RL.ws=null;if(NET&&NET.code===RL.code&&RL.retry<20){RL.retry++;RL.tmr=setTimeout(rlConnect,Math.min(8000,1000*RL.retry))}};
+ ws.onerror=()=>{try{ws.close()}catch(e){}}}
+function rlClose(){clearTimeout(RL.tmr);RL.code='';const w=RL.ws;RL.ws=null;RL.ok=false;if(w)try{w.close()}catch(e){}}
+function rlSend(s){if(RL.ok&&RL.ws&&RL.ws.readyState===1){try{RL.ws.send(s);return true}catch(e){}}return false}
+function rlInput(pid,o){if(!NET)return;NET.inputs[pid]=o;if(MODE==='host'&&G)for(const p of G.players)if(p.remote&&p.pid===pid&&o.g===G.gid){p.rin=o;p.rinRl=performance.now()}}
+function sendSnap(){if(!NET)return;const s=snap(),now=performance.now(),viaRl=rlSend(s);
+ const allRl=viaRl&&G.players.every(p=>!p.remote||p.bot||(p.rinRl&&now-p.rinRl<1500));
+ if(!allRl||now-(G.fbAt||0)>1000){G.fbAt=now;Net.set(`rooms/${NET.code}/st`,s)}G.ev=[]}
 
 /* ---------- 참가자: 상태 받기 ---------- */
 function clientG(){return{t:0,dur:270,mult:1,players:[],jel:[],mons:[],decoys:[],fx:[],txt:[],feed:[],ev:[],
  boxes:BOXPOS.map(b=>({x:b[0]*M,y:b[1]*M,on:true})),vaults:[],storm:null,bombs:[],wells:[],shots:[],heals:[],leaderT:0,hudT:0,cam:{x:WW/2,y:WH/2},me:null}}
 function applySnap(str){
  if(!str||MODE!=='client'||!G)return;let s;try{s=JSON.parse(str)}catch(e){return}
+ if(s.n&&CL.lastN&&s.n<=CL.lastN&&CL.lastN-s.n<5000)return;if(s.n)CL.lastN=s.n;
  {const n0=performance.now();if(CL.snapAt){const di=n0-CL.snapAt;CL.iv=(CL.iv||110)*.8+Math.max(50,Math.min(400,di))*.2}CL.snapAt=n0}G.t=s.t;G.dur=s.d;G.leaderT=s.L?1:0;
  if(s.V>=3&&G.vaults.length<3)G.vaults.push({x:20*M,y:4*M});
  const seen=new Set();
@@ -2828,7 +2844,8 @@ function clientTick(dt){
 function sendInput(force){
  if(!NET)return;const now=performance.now(),q=v=>Math.round(v*10)/10;
  let mx=inp.x+inp.kx,my=inp.y+inp.ky;const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
- const me=G&&G.me,o={g:CL.gid,x:q(mx),y:q(my),atk:inp.atk?1:0,a:CL.acts,c:CL.card};if(me&&CL.fz!==undefined){o.px=Math.round(me.x);o.py=Math.round(me.y);o.fz=CL.fz}if(!force&&now-CL.lastSend<80)return;
+ const me=G&&G.me,o={g:CL.gid,x:q(mx),y:q(my),atk:inp.atk?1:0,a:CL.acts,c:CL.card};if(me&&CL.fz!==undefined){o.px=Math.round(me.x);o.py=Math.round(me.y);o.fz=CL.fz}if(RL.ok&&!RL.host){if(!force&&now-(CL.rlAt||0)<60)return;CL.rlAt=now;o.rl=1;if(rlSend(JSON.stringify(o))){if(now-(CL.fullAt||0)>1000){CL.fullAt=now;CL.lastSend=now;CL.lastObj=null;Net.set(`rooms/${NET.code}/in/${PID}`,o)}return}}
+ if(!force&&now-CL.lastSend<80)return;
  const L=CL.lastObj,full=force||!L||L.g!==o.g||now-(CL.fullAt||0)>3000,df={};if(!full)for(const k in o){if(JSON.stringify(o[k])!==JSON.stringify(L[k]))df[k]=o[k]}
  if(!full&&!Object.keys(df).length)return;
  CL.lastSend=now;CL.lastObj=JSON.parse(JSON.stringify(o));const path=`rooms/${NET.code}/in/${PID}`;if(full){CL.fullAt=now;Net.set(path,o)}else Net.update(path,df);
@@ -2904,7 +2921,8 @@ function enterLobby(code,host){
  netOn(`rooms/${code}/players`,v=>{if(!NET)return;NET.players=v||{};renderLobby();if(MODE==='host'&&G&&running)checkDrops()});
  netOn(`rooms/${code}/meta`,onMeta);
  $('llog').textContent='';netOn(`rooms/${code}/chat`,v=>{const box=$('llog');box.textContent='';const ls=Object.values(v||{}).sort((a,b)=>a.at-b.at).slice(-8);for(const m of ls){if(!CHATF[m.i])continue;const d=document.createElement('div');d.textContent=`${m.n}: ${CHATF[m.i]}`;box.append(d)}box.scrollTop=1e6;if(ls.length&&ls[ls.length-1].at>Date.now()-3000&&ls[ls.length-1].p!==PID)sfx('card')});
- if(host)netOn(`rooms/${code}/in`,v=>{if(!NET)return;NET.inputs=v||{};if(MODE==='host'&&G)for(const p of G.players)if(p.remote){const r=NET.inputs[p.pid];if(r&&r.g===G.gid)p.rin=r}});
+ rlOpen(code,host);NET.unsubs.push(rlClose);
+ if(host)netOn(`rooms/${code}/in`,v=>{if(!NET)return;const now=performance.now();for(const k in (v||{}))if(!(MODE==='host'&&G&&G.players.some(p=>p.pid===k&&p.rinRl&&now-p.rinRl<1500)))NET.inputs[k]=v[k];if(MODE==='host'&&G)for(const p of G.players)if(p.remote&&!(p.rinRl&&now-p.rinRl<1500)){const r=v&&v[p.pid];if(r&&r.g===G.gid)p.rin=r}});
  else netOn(`rooms/${code}/st`,s=>{if(MODE==='client')applySnap(s)});
  showLobby();presence();
 }
@@ -2953,7 +2971,7 @@ function startHost(){
 }
 function checkDrops(){for(const p of G.players)if(p.remote){const pl=NET.players[p.pid];if(!pl||pl.on===false){p.remote=false;p.bot=true;feed(`${p.name} 연결 끊김 · 봇이 대신 해요`)}}}
 function startClient(gid){
- MODE='client';G=clientG();Object.assign(CL,{acts:{},card:{s:0,i:0},picked:0,cardSig:0,lastSend:0,lastIn:'',gid,snapAt:0,lastObj:null,fullAt:0,fz:undefined,iv:110,atkCd:0,predT:0});
+ MODE='client';G=clientG();Object.assign(CL,{acts:{},card:{s:0,i:0},picked:0,cardSig:0,lastSend:0,lastIn:'',gid,snapAt:0,lastObj:null,fullAt:0,fz:undefined,iv:110,atkCd:0,predT:0,lastN:0,rlAt:0});
  tkGameStart();showScreen('hud');$('cards').hidden=true;G.feedDirty=true;running=true;last=performance.now();
  Net.get(`rooms/${NET.code}/st`).then(s=>{if(MODE==='client'&&s)applySnap(s)}).catch(()=>{});
  bgmStart();requestAnimationFrame(mkClientLoop(G));
@@ -3029,7 +3047,7 @@ $('minv').addEventListener('click',async e=>{sfx('click');const url=shareLink(''
 
 /* ===== 화면 ===== */
 const SCREENS=['start','menu','prep','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
-const BUILD='12151450';
+const BUILD='12151523';
 function verCheck(){if(running||!/^\d+$/.test(BUILD))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!running){let tried='';try{tried=sessionStorage.getItem('jt_upd')}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jt_upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}
 setTimeout(verCheck,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(verCheck,800)});
 function showScreen(id){if(id==='menu'){setTimeout(verCheck,500);setTimeout(()=>{try{attCheck()}catch(e){}},800)}$('loading').hidden=true;if(id!=='game'&&!running&&SND.unlocked&&SND.bgm)bgmStart('menu');for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}
@@ -3184,7 +3202,7 @@ CH_IDS.forEach(id=>{const C=CHARS[id],b=document.createElement('button');b.class
  b.addEventListener('click',()=>{cfg.ch=id;if(ACC){ACC.ch=id;accSave()}sfx('click');menuChars()});chBox.append(b)});
 function menuChars(){
  chBox.querySelectorAll('.ch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===cfg.ch));
- const C=CHARS[cfg.ch];$('chinfo').textContent=`${C.name} · ${C.desc}\n능력 ${ABD[cfg.ch]}\n레벨이 오를수록 능력이 조금씩 강해져요`;$('chinfo').style.whiteSpace='pre-line';
+ const C=CHARS[cfg.ch];$('chinfo').textContent=`${C.name} · ${C.desc}\n능력 ${ABD[cfg.ch]}\n레벨업마다 공격력·체력 +3%, 스킬 위력 +5%`;$('chinfo').style.whiteSpace='pre-line';
 }
 function charImgs(){
  const look=ACC?myLook():'';
