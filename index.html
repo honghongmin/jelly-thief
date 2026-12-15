@@ -572,7 +572,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="setdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:360px">
   <p style="font-size:24px;margin:0;text-align:center;color:var(--gold)">설정</p>
   <div class="row cen"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
-  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.15 15:42</p>
+  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.15 15:59</p>
   <button class="go blue" id="a2hs">📲 홈 화면에 추가하기</button>
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
@@ -787,7 +787,7 @@ function phealEat(p){if(!p.sk||!p.sk.pheal||p.dead)return;if(!(p.phW>G.t-1)){p.p
 function procKill(att,isMon){if(!att||att.isMon||!isMon||!att.sk)return;const ks=sv(att,'killspd');if(ks)att.buffs.push({v:ks,t:3})}
 const RANGED={rabbit:{r:6.5,sp:18,vs:.85,co:.9,k:0},octo:{r:5.5,sp:13,vs:.95,co:.95,k:1,aoe:1.1}};
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp')+cbon(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'||p.ch==='rabbit'?.9:1)*(1+((p.lv||1)-1)*.03))}
-function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='pig'?8:0)-(p.shootT>0?50:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot&&(G.coop||G.diff==='easy'))b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
+function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='pig'?8:0)-(p.shootT>0?(G.coop?70:50):0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot&&(G.coop||G.diff==='easy'))b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
 function atkDmg(p,mon){let m=((p.ch==='duck'?.95:p.ch==='pig'?1.1:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+sv(p,'patk')/100+((p.lv||1)-1)*.03+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0)+cbon(p,'atk')/100;if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+st(p,'mons')/100;return 18*m}
 function atkCdOf(p){return Math.max(.45,1.2*(p.ch==='rabbit'?.8:1)*(p.tbuff&&p.tbuff.k==='spd'?.8:1)*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){const rg=RANGED[p.ch];if(rg)return rg.r*M+st(p,'range')*M;return 1.5*M+R+st(p,'range')*M}
@@ -936,7 +936,7 @@ function doAttack(p){
 function shotBlocked(x,y){if(x<0||y<0||x>WW||y>WH)return true;for(const k of ROCKS)if(!k.w2&&x>k.x&&x<k.x+k.w&&y>k.y&&y<k.y+k.h)return true;return false}
 function shotHit(o,s,tgt){
  const rg=RANGED[o.ch]||{vs:.7,co:.95},mul=(G.coop?rg.co:rg.vs)*(s.cr?1.6:1)*(s.pm||1)*(o.ch==='rabbit'?1+sv(o,'rsharp')/100:1);if(s.cr){HITC='#ff3b3b';ftxt(s.x,s.y-2.5*M,'크리티컬!','#ff3b3b',true);skfx('crit',s.x,s.y);shake(o,.1)}RNGHIT=true;
- const hitOne=t=>{if(t.k){if(Math.random()<.08){ftxt(t.x,t.y-1.9*M,'MISS','#9a9aa6');return}hitMon(o,t,atkDmg(o,true)*mul)}else hurt(o,t,atkDmg(o)*mul)};
+ const hitOne=t=>{if(t.k){if(Math.random()<.08){ftxt(t.x,t.y-1.9*M,'MISS','#9a9aa6');return}hitMon(o,t,atkDmg(o,true)*mul*(isBoss(t)?.8:1))}else hurt(o,t,atkDmg(o)*mul)};
  if(s.aoe){const R2=s.aoe*M;ring(s.x,s.y,R2);sparks(s.x,s.y,'#c98bff',12);for(const q of enemiesOf(o))if(q.protT<=0&&dist(q,s)<R2+.3*M)hitOne(q);for(const m of G.mons)if(!m.dead&&!(m.air>0)&&dist(m,s)<R2+(isBoss(m)?1.5*M:.4*M))hitOne(m)}
  else{hitOne(tgt);if(s.mk)tgt.vulnT=2;sparks(s.x,s.y,'#fff6c8',6)}
  HITC=null;RNGHIT=false;
@@ -960,6 +960,7 @@ function hitMon(p,m,dmg){if(!isBoss(m)&&p&&p.sk&&sv(p,'mhunt'))dmg*=1+sv(p,'mhun
  m.hp-=dmg;m.hitT=.12;m.anim=.15;ftxt(m.x,m.y-1.6*M,Math.round(dmg),HITC||'#ff9d3a',!!HITC);sparks(m.x,m.y-.3*M,HITC?'#ffb02e':'#fff6c8',HITC?12:6);shake(p,HITC?.3:.08);if(m.k!=='c'){const a=Math.atan2(m.y-p.y,m.x-p.x);moveEnt(m,Math.cos(a)*.25*M,Math.sin(a)*.25*M,m.k==='e'?.7*M:.45*M)}sfxAt('hit',m.x,m.y);
  const lh=sv(p,'leech')+st(p,'leech');if(lh>0)p.hp=Math.min(maxHp(p),p.hp+lh);
  if(p&&p.st&&!m.dead)procHit(p,m);
+ if(isBoss(m)&&G.coop&&p&&!p.isMon&&p.id!==undefined&&!m.dead&&typeof bossCounter==='function')bossCounter(m,p);
  if(isBoss(m)){if(m.hp<=0&&!m.dead)bossDie(m,p);return}
  if(m.hp<=0){m.dead=true;procKill(p,true);
   if(m.mini){m.gone=true;scatter(m.x,m.y,3,'n',-1);monXp(p,m,8);return}
@@ -2335,6 +2336,10 @@ function bossUpd(m,dt){
  if(bd>1.9*M)moveEnt(m,Math.cos(m.face)*sp*dt,Math.sin(m.face)*sp*dt,1.1*M);
  else if(m.cd<=0){m.cd=1.3;m.anim=.25;bAct(m,'Weapon',.7);hurt({isMon:true,x:m.x,y:m.y},tg,Math.round(14*D.dmg*(m.bers?2:1)))}
 }
+// 원거리 반격: 6m 밖에서 때린 사람에게 불꽃탄 (사람마다 2.5초에 한 번)
+function bossCounter(m,p){if(p.dead||dist(m,p)<6*M||p.rbT>G.t)return;const D=DIFF[G.diff];p.rbT=G.t+2.5;const a=Math.atan2(p.y-m.y,p.x-m.x),L=dist(m,p)+1.5*M,st=1.1*M,n=Math.ceil(L/st),wt=D.warn*.8+.25;
+ for(let i=2;i<=n;i++){const x=clamp(m.x+Math.cos(a)*st*i,M,WW-M),y=clamp(m.y+Math.sin(a)*st*i,M,WH-M);G.warns.push({x,y,r:.85*M,t:wt+i*.03,T:wt+i*.03,dmg:Math.round(14*D.dmg*(m.bers?2:1)),k:'rain'})}
+ ftxt(m.x,m.y-3.2*M,'반격!','#ff7a2e',true);if(!m.tok)bAct(m,'Wave',.6)}
 function bossDie(m,p){
  m.dead=true;m.gone=true;scatter(m.x,m.y,12,'g',-1);sparks(m.x,m.y,'#ffc83a',40);ring(m.x,m.y,4*M);sfxAt('boom',m.x,m.y);shakeAll(.5);
  bannerAll(BOSSN+' 처치!','클리어!');setTimeout(()=>{if(G&&G.coop&&!G.over)coopEnd(true)},1800);G.clearT=G.t-CO_T.boss;
@@ -2949,7 +2954,7 @@ function renderLobby(){
  $('lcnt').querySelectorAll('.pill').forEach(b=>{const v=+b.dataset.v,off=v<hs.length||(cfg.mode==='coop'?v>4:v<2);b.disabled=off;b.style.opacity=off?.35:1;b.setAttribute('aria-pressed',v===cfg.n)});
  $('ldur').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===cfg.dur));
  $('lem').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.em));
- $('lchars').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.ch));{const C=CHARS[cfg.ch],co=mmode==='coop';const ab=String(ABD[cfg.ch]||'').split(' · ').filter(x=>co?true:!x.startsWith('협동')).join('\n');$('lchinfo').textContent=`${C.name} · ${C.role}\n${C.desc}\n${ab}`}
+ $('lchars').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.ch));$('lchinfo').textContent=chText(cfg.ch,mmode);
 }
 function onMeta(m){
  if(!NET)return;NET.meta=m;
@@ -3049,7 +3054,7 @@ $('minv').addEventListener('click',async e=>{sfx('click');const url=shareLink(''
 
 /* ===== 화면 ===== */
 const SCREENS=['start','menu','prep','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
-const BUILD='12151542';
+const BUILD='12151559';
 function verCheck(){if(running||!/^\d+$/.test(BUILD))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!running){let tried='';try{tried=sessionStorage.getItem('jt_upd')}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jt_upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}
 setTimeout(verCheck,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(verCheck,800)});
 function showScreen(id){if(id==='menu'){setTimeout(verCheck,500);setTimeout(()=>{try{attCheck()}catch(e){}},800)}$('loading').hidden=true;if(id!=='game'&&!running&&SND.unlocked&&SND.bgm)bgmStart('menu');for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}
@@ -3196,6 +3201,14 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;inp.atk=false;upd
 
 /* ===== 메뉴 ===== */
 const ABCO={fox:'암살',turtle:'도발',octo:'팀 버프'};
+const CHD={
+ fox:{vs:['때리면 젤리를 바로 훔쳐요 · 회피율 12%','연막: 1.5초 투명 + 빨라짐'],co:['회피율 12% · 숨었다가 기습','연막 + 암살: 1.5초 투명, 투명 후 첫 공격 피해 2배']},
+ turtle:{vs:['정면 피해 20% 감소','방패 돌진: 부딪힌 적에게 평타의 70% 피해 + 밀쳐냄'],co:['정면 피해 20% 감소 · 동료를 지키는 탱커','방패 돌진 + 도발: 3초간 적이 나만 공격, 받는 피해 -30%, 보스를 잠깐 멈칫']},
+ rabbit:{vs:['활로 멀리서 공격 (6.5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -50%','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%'],co:['활로 멀리서 공격 (6.5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -70% · 보스에게 주는 피해 -20%','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%']},
+ pig:{vs:['공격력 +10% · 이동속도 +8%','돌격: 돌진하며 평타의 160% 피해'],co:['공격력 +10% · 이동속도 +8%','돌격: 돌진하며 평타의 160% 피해 · 보스에겐 1.5배']},
+ octo:{vs:['마법 구슬로 범위 공격 (5.5m) · 체력 -10%','순간이동: 가까운 적 반대쪽으로 4m, 원래 자리에 2초 둔화 장판'],co:['마법 구슬로 범위 공격 (5.5m) · 체력 -10% · 보스에게 주는 피해 -20%','팀 버프: 주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP']},
+ duck:{vs:['공격력 -5% · 회복의 샘으로 버팀','회복의 샘: 4초 동안 초당 최대 체력의 6% 회복 (나만)'],co:['공격력 -5% · 동료 회복과 부활 담당','회복의 샘: 4초 동안 초당 최대 체력의 10% 회복 (동료도) · 부활 2배 빠름']}};
+function chText(ch,mode){const C=CHARS[ch],t=(CHD[ch]||{})[mode==='coop'?'co':'vs']||[C.desc,ABD[ch]];return `${C.name} · ${C.role} (${mode==='coop'?'협동 보스전':'대결'})\n${t[0]}\n스킬 ${t[1]}\n레벨업마다 공격력·체력 +3%, 스킬 위력 +5%`}
 const ABD={fox:'연막: 1.5초 투명 + 빨라짐 · 협동: 암살 (투명 후 첫 공격 2배)',turtle:'방패 돌진: 부딪힌 적에게 평타의 70% 피해 + 밀쳐냄 · 협동: 도발 (3초간 적이 나만 공격, 받는 피해 -30%)',rabbit:'구르기 사격: 구르며 화살 3발을 부채꼴로 (한 명에게 1발, 발당 기본 공격의 60%) · 맞은 적 2초간 받는 피해 +10%',pig:'돌격: 돌진하며 평타의 160% 피해 · 보스에겐 1.5배',octo:'순간이동: 가까운 적 반대쪽으로 4m 순간이동, 원래 자리에 2초 둔화 장판 · 협동: 팀 버프 (주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP)',duck:'회복의 샘: 4초 동안 회복 장판 · 초당 최대 체력의 6% 회복 (협동: 10%, 동료도 회복, 부활 2배 빠름)'};
 const ULTD={fox:'훔치는 젤리 2배 (5초)',turtle:'받는 피해 -50%, 밀리지 않음',rabbit:'구르기 사격 쿨타임 즉시 초기화',pig:'4m 젤리 흡입 (6초)',octo:'주변 적을 모두 끌어와 기절',duck:'근처 모두의 자리를 섞음'};
 const chBox=$('chars');
@@ -3204,7 +3217,7 @@ CH_IDS.forEach(id=>{const C=CHARS[id],b=document.createElement('button');b.class
  b.addEventListener('click',()=>{cfg.ch=id;if(ACC){ACC.ch=id;accSave()}sfx('click');menuChars()});chBox.append(b)});
 function menuChars(){
  chBox.querySelectorAll('.ch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===cfg.ch));
- const C=CHARS[cfg.ch];$('chinfo').textContent=`${C.name} · ${C.desc}\n능력 ${ABD[cfg.ch]}\n레벨업마다 공격력·체력 +3%, 스킬 위력 +5%`;$('chinfo').style.whiteSpace='pre-line';
+ $('chinfo').textContent=chText(cfg.ch,cfg.mode);$('chinfo').style.whiteSpace='pre-line';
 }
 function charImgs(){
  const look=ACC?myLook():'';
@@ -3219,7 +3232,7 @@ opt('cnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');
 opt('dur',[270],'dur',v=>'4분 30초');
 opt('emsolo',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 한도)');
 const VSDT={easy:'봇이 약해요 (내 전투력의 70%) · 골드 50%',normal:'봇이 내 전투력과 비슷해요 · 골드 100%',hard:'봇이 더 강하고(130%) 1등을 노려요 · 골드 150% · 1등 장비 등급 UP'};
-function optSync(){if(cfg.mode==='coop'&&cfg.n>4)cfg.n=4;if(cfg.mode!=='coop'&&cfg.n<2)cfg.n=2;if(ACC){ACC.mode=cfg.mode;ACC.diff=cfg.diff}
+function optSync(){try{$('chinfo').textContent=chText(cfg.ch,cfg.mode)}catch(e){}if(cfg.mode==='coop'&&cfg.n>4)cfg.n=4;if(cfg.mode!=='coop'&&cfg.n<2)cfg.n=2;if(ACC){ACC.mode=cfg.mode;ACC.diff=cfg.diff}
  [['cnt','n'],['dur','dur'],['emsolo','em'],['modesel','mode'],['diffsel','diff']].forEach(([b,k])=>$(b).querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',String(cfg[k])===x.dataset.v)));
  $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=false;$('diffinfo').textContent=cfg.mode==='coop'?'클리어 보상: '+DIFF[cfg.diff||'normal'].rw+' · 실패해도 골드 20% · 보스 광폭화 '+fmtT(DIFF[cfg.diff||'normal'].enr)+' · 광폭화 전 처치 시 골드 +20%':VSDT[cfg.diff||'normal'];$('durinfo').textContent=+cfg.dur===150?'짧은 판: 골드 50% · 장비 40% 확률 (1등은 확정)':'긴 판: 골드 100% · 장비 확정 · 1등은 레어 이상';$('emw').hidden=cfg.mode==='coop';$('durw').hidden=cfg.mode==='coop';
  $('bsolo').querySelector('small').textContent=cfg.mode==='coop'?'봇 동료와 보스 사냥':'봇이랑 연습'}
