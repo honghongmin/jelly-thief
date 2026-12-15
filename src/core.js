@@ -15,10 +15,10 @@ addEventListener('resize',resize);resize();
 const CHARS={
  fox:{name:'도적',role:'약탈',col:'#f5893a',ab:'연막',abCd:8,ult:'대도둑',desc:'때리면 젤리를 바로 훔쳐요 · 회피율 12%'},
  turtle:{name:'기사',role:'탱커',col:'#86d46e',ab:'방패 돌진',abCd:8,ult:'요새',desc:'정면 피해 20% 감소'},
- rabbit:{name:'레인저',role:'원거리',col:'#fff3e8',ab:'구르기 사격',abCd:8,ult:'번개',desc:'활로 멀리서 공격 (6.5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -50%'},
+ rabbit:{name:'레인저',role:'원거리',col:'#fff3e8',ab:'구르기 사격',abCd:8,ult:'번개',desc:'활로 멀리서 공격 (5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -50%'},
  pig:{name:'야만전사',role:'파이터',col:'#ffa6bb',ab:'돌격',abCd:8,ult:'폭식왕',desc:'돌격하며 큰 피해 · 공격력 +10% · 이동속도 +8%'},
- octo:{name:'마법사',role:'원거리 견제',col:'#c77dff',ab:'순간이동',abCd:8,ult:'소용돌이',desc:'마법 구슬로 범위 공격 (5.5m) · 체력 -10%'},
- duck:{name:'힐러',role:'회복',col:'#7dffb0',ab:'회복의 샘',abCd:12,ult:'',desc:'공격력 -5% · 회복의 샘으로 버팀 (협동에선 동료도 회복)'}
+ octo:{name:'마법사',role:'원거리 견제',col:'#c77dff',ab:'순간이동',abCd:8,ult:'소용돌이',desc:'마법 구슬로 범위 공격 (5m) · 체력 -10%'},
+ duck:{name:'힐러',role:'회복',col:'#7dffb0',ab:'회복의 샘',abCd:12,ult:'',desc:'빛 구슬로 멀리서 공격 (6m, 평타의 70%) · 회복의 샘 (협동에선 동료도 회복)'}
 };
 const CH_IDS=Object.keys(CHARS);
 const GRADES=[{n:'일반',m:1,c:'#9a9aa8',p:.4},{n:'레어',m:1.3,c:'#3d8fe6',p:.33},{n:'에픽',m:1.7,c:'#9b55e8',p:.2},{n:'유니크',m:2.3,c:'#e8a400',p:.05},{n:'레전드',m:3,c:'#ff4d2e',p:.02}];
@@ -99,10 +99,10 @@ function procAtk(p,tg){let k=1;const a=prl(p,'p5x');if(a){p.hitN=(p.hitN||0)+1;i
   {const l=L('pslow');if(l&&tg&&R()<(l>1?.25:.15))tg.slowT=Math.max(tg.slowT||0,l>1?1.5:1)}}
 function phealEat(p){if(!p.sk||!p.sk.pheal||p.dead)return;if(!(p.phW>G.t-1)){p.phW=G.t;p.phN=0}if(p.phN>=3)return;p.phN++;p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'))}
 function procKill(att,isMon){if(!att||att.isMon||!isMon||!att.sk)return;const ks=sv(att,'killspd');if(ks)att.buffs.push({v:ks,t:3})}
-const RANGED={rabbit:{r:6.5,sp:18,vs:.85,co:.9,k:0},octo:{r:5.5,sp:13,vs:.95,co:.95,k:1,aoe:1.1}};
+const RANGED={rabbit:{r:5,sp:18,vs:.95,co:.9,k:0},octo:{r:5,sp:13,vs:.95,co:.95,k:1,aoe:1.1},duck:{r:6,sp:15,vs:.7,co:.7,k:2}};
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp')+cbon(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'||p.ch==='rabbit'?.9:1)*(1+((p.lv||1)-1)*.03))}
 function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='pig'?8:0)-(p.shootT>0?(G.coop?70:50):0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot&&(G.coop||G.diff==='easy'))b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
-function atkDmg(p,mon){let m=((p.ch==='duck'?.95:p.ch==='pig'?1.1:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+sv(p,'patk')/100+((p.lv||1)-1)*.03+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0)+cbon(p,'atk')/100;if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+st(p,'mons')/100;return 18*m}
+function atkDmg(p,mon){let m=((p.ch==='pig'?1.1:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+sv(p,'patk')/100+((p.lv||1)-1)*.03+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0)+cbon(p,'atk')/100;if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+st(p,'mons')/100;return 18*m}
 function atkCdOf(p){return Math.max(.45,1.2*(p.ch==='rabbit'?.8:1)*(p.tbuff&&p.tbuff.k==='spd'?.8:1)*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){const rg=RANGED[p.ch];if(rg)return rg.r*M+st(p,'range')*M;return 1.5*M+R+st(p,'range')*M}
 function cdMul(p,ult){return 1-Math.min(40,st(p,'cd')+(ult?st(p,'ultcd'):0))/100}
