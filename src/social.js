@@ -99,9 +99,9 @@ function guideShow(){
 $('coachskip').addEventListener('click',()=>{ACC.gs=3;accSave();coachOff()});
 
 /* ===== 일일 미션 · 주간 기록 ===== */
-const MS={play:{n:'판 3번 하기',t:3,g:300},mk:{n:'슬라임 30마리 잡기',t:30,g:300},win:{n:'대결에서 1위 하기',t:1,g:300},loot:{n:'남의 젤리 20개 챙기기',t:20,g:300},bank:{n:'금고에 젤리 100개 보관',t:100,g:300},kills:{n:'상대 3명 쓰러뜨리기',t:3,g:300},boss:{n:'킹 슬라임 잡기',t:1,g:400}};
+const MS={play:{n:'판 3번 하기',t:3,g:300},mk:{n:'슬라임 30마리 잡기',t:30,g:300},win:{n:'대결에서 1위 하기',t:1,g:300},loot:{n:'남의 젤리 20개 챙기기',t:20,g:300},bank:{n:'금고에 젤리 100개 보관',t:100,g:300},kills:{n:'상대 3명 쓰러뜨리기',t:3,g:300},boss:{n:'악마 군주 잡기',t:1,g:400}};
 const DAILY_BONUS=500;
-const WQ={wplay:{n:'판 20번 하기',t:20,k:'play',r:{gold:3000}},wwin:{n:'대결 1위 5번',t:5,k:'win',r:{gold:3000}},wboss:{n:'킹 슬라임 3번 잡기',t:3,k:'boss',r:{prot:1}},wmk:{n:'슬라임 300마리 잡기',t:300,k:'mk',r:{gold:2000}},wdaily:{n:'일일 미션 15개 완료',t:15,k:'daily',r:{gold:5000}}};
+const WQ={wplay:{n:'판 20번 하기',t:20,k:'play',r:{gold:3000}},wwin:{n:'대결 1위 5번',t:5,k:'win',r:{gold:3000}},wboss:{n:'악마 군주 3번 잡기',t:3,k:'boss',r:{prot:1}},wmk:{n:'슬라임 300마리 잡기',t:300,k:'mk',r:{gold:2000}},wdaily:{n:'일일 미션 15개 완료',t:15,k:'daily',r:{gold:5000}}};
 function dayKey(d=new Date()){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return dayKey(d)}
 function missions(){

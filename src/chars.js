@@ -124,3 +124,32 @@ function poseKChar(o,t,moving,swing,st){
  o.mix.update(dt);
  for(const f of o.anims)f(t);
 }
+
+/* ===== 보스 모델 (악마 군주 · Quaternius Ultimate Monsters, CC0) ===== */
+const BOSSM={ok:false,tried:false,g:null,SC:1.2};
+function bossLoad(){if(BOSSM.tried||!window.THREE||!THREE.GLTFLoader)return;BOSSM.tried=true;new THREE.GLTFLoader().load(KDIR.replace('kk/','boss/')+'demon.glb',g=>{BOSSM.g=g;BOSSM.ok=true},undefined,e=>{console.warn('보스 불러오기 실패',e);BOSSM.tried=false})}
+function makeDemon(){
+ const T=THREE,root=new T.Group(),m=kcClone(BOSSM.g.scene);m.scale.setScalar(BOSSM.SC);root.add(m);const mats=[];
+ m.traverse(x=>{if(x.isMesh){x.castShadow=true;x.frustumCulled=false;const om=x.material;x.material=new T.MeshLambertMaterial({map:om.map||null,color:0xffffff,side:T.DoubleSide});if(x.material.map)x.material.map.encoding=om.map.encoding;mats.push(x.material)}});
+ const aura=new T.Mesh(new T.CircleGeometry(2.6,40),new T.MeshBasicMaterial({color:0xff2a2a,transparent:true,opacity:.22,depthWrite:false}));aura.rotation.x=-Math.PI/2;aura.position.y=.03;root.add(aura);
+ const mix=new T.AnimationMixer(m),acts={};const clip=n=>BOSSM.g.animations.find(a=>a.name===n||a.name.split('|').pop()===n);
+ const o={root,b:m,mats,aura,demon:1,mix,acts,cur:null,lt:null,once:false,onceT:0,tok:'',air:false,px:null,pz:null,mv:0};
+ o.act=n=>{if(acts[n])return acts[n];const c=clip(n);if(!c)return null;return acts[n]=mix.clipAction(c)};
+ demonPlay(o,'Idle',0);mix.update(.01);return o}
+function demonPlay(o,n,fade,once,speed){const a=o.act(n);if(!a)return;if(o.cur===n&&!once)return;const p=o.cur&&o.act(o.cur);
+ a.reset();a.enabled=true;a.setEffectiveWeight(1);a.setEffectiveTimeScale(speed||1);if(once){a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true}else a.setLoop(THREE.LoopRepeat);
+ a.play();if(p&&p!==a){if(fade)p.crossFadeTo(a,fade,false);else p.stop()}o.cur=n;o.once=!!once;o.onceT=once?a.getClip().duration/(speed||1):0}
+function poseDemon(o,m,t){
+ const dt=o.lt===null?0:Math.max(0,Math.min(.1,t-o.lt));o.lt=t;
+ const x=o.root.position.x,z=o.root.position.z;if(o.px!==null){const sp=Math.hypot(x-o.px,z-o.pz)/Math.max(dt,1e-3);o.mv=o.mv*.8+(sp>.6?1:0)*.2}o.px=x;o.pz=z;
+ const air=m.air>0;
+ if(air&&!o.air)demonPlay(o,'Jump',.08,true,1.4);
+ if(!air&&o.air){demonPlay(o,'Jump_Land',.05,true,1.2)}
+ o.air=air;
+ const tk=m.tok||'';if(tk&&tk!==o.tok&&!air){const n=tk.split(':')[0];demonPlay(o,n,.08,true,n==='Weapon'?1.3:1.1)}o.tok=tk;
+ if(o.once){o.onceT-=dt;if(o.onceT<=0)o.once=false}
+ if(!o.once){if(air)demonPlay(o,'Jump_Idle',.1);else demonPlay(o,o.mv>.5?(m.rage?'Run':'Walk'):'Idle',.2)}
+ o.mix.update(dt);
+ const hot=m.bers||m.rage;for(const mt of o.mats)mt.emissive.setHex(m.hitT>0?0x664444:hot?(Math.sin(t*8)>0?0x6a1010:0x3a0808):0x2a1010);
+ o.aura.material.opacity=hot?.3+Math.sin(t*6)*.1:.18;
+}

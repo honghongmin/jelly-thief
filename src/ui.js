@@ -224,7 +224,7 @@ $('lgko').addEventListener('click',()=>setLang('ko'));$('lgen').addEventListener
 $('mlko').addEventListener('click',()=>{if(LANG!=='en')return;setLang('ko')});$('mlen').addEventListener('click',()=>{if(LANG==='en')return;setLang('en')});
 $('mlko').setAttribute('aria-pressed',LANG!=='en');$('mlen').setAttribute('aria-pressed',LANG==='en');
 /* ===== 시작 ===== */
-mdlInit();initR3();sndBtns();kcLoad();envLoad();
+mdlInit();initR3();sndBtns();kcLoad();envLoad();setTimeout(()=>{try{bossLoad()}catch(e){}},4000);
 if(location.search.includes('dbg'))window.__t={get G(){return G},addXp};
 accBoot();
 

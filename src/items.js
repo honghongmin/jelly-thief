@@ -316,7 +316,7 @@ function openRec(){
  const sum=document.createElement('div');sum.className='recsum';
  [['경기',R.g],['1위',R.w],['승률',R.g?Math.round(R.w/R.g*100)+'%':'-'],['최고 점수',R.best],['총 처치',R.kill],['총 훔침',R.steal]].forEach(([a,b])=>{const d=document.createElement('div');const s=document.createElement('small');s.textContent=a;const v=document.createElement('b');v.textContent=b;d.append(v,s);sum.append(d)});
  box.append(sum);
- {const t0=document.createElement('h3');t0.textContent='협동 보스전 (킹 슬라임)';box.append(t0);const tb=document.createElement('table');tb.innerHTML='<thead><tr><th>난이도</th><th>도전</th><th>클리어</th><th>최단</th></tr></thead>';const bd=document.createElement('tbody');
+ {const t0=document.createElement('h3');t0.textContent='협동 보스전 (악마 군주)';box.append(t0);const tb=document.createElement('table');tb.innerHTML='<thead><tr><th>난이도</th><th>도전</th><th>클리어</th><th>최단</th></tr></thead>';const bd=document.createElement('tbody');
   ['easy','normal','hard'].forEach(d=>{const c=(R.coop||{})[d]||{p:0,c:0,best:0},tr=document.createElement('tr');[DIFF[d].n,c.p,c.c,c.best?fmtT(c.best):'-'].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});bd.append(tr)});tb.append(bd);box.append(tb)}
  const t1=document.createElement('h3');t1.textContent='캐릭터별';box.append(t1);
  const tb=document.createElement('table');tb.innerHTML='<thead><tr><th>캐릭터</th><th>경기</th><th>1위</th><th>승률</th></tr></thead>';const bd=document.createElement('tbody');

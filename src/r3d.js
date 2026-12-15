@@ -123,7 +123,8 @@ function render(){
  R3.storm.visible=!!sm;if(sm){R3.storm.position.set(wx(sm.x),.02,wz(sm.y));R3.storm.scale.set(sm.r/M,sm.r/M,1);R3.storm.material.opacity=sm.warn>0?.14+Math.sin(now*10)*.06:.38}
  // 슬라임
  const mons=G.mons.filter(m=>!m.dead);const seenM=new Set();
- for(const m of mons){let o=R3.mm.get(m);const key=m.k+(m.col||0)+(m.mini?'m':'');if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=makeSlime(m.k,m.k==='b'?0:m.col);o.key=key;if(m.k==='b')o.root.scale.setScalar(2.3);if(m.mini)o.root.scale.setScalar(1.25);R3.scene.add(o.root);R3.mm.set(m,o)}seenM.add(m);
+ if(G.coop&&!BOSSM.ok)bossLoad();
+ for(const m of mons){let o=R3.mm.get(m);const dm=m.k==='b'&&BOSSM.ok;const key=m.k+(m.col||0)+(m.mini?'m':'')+(dm?'D':'');if(o&&o.key!==key){R3.scene.remove(o.root);o=null}if(!o){o=dm?makeDemon():makeSlime(m.k,m.k==='b'?0:m.col);if(dm){o.key=key;R3.scene.add(o.root);R3.mm.set(m,o)}}if(o.demon){seenM.add(m);o.root.position.set(wx(m.x),m.air>0?(m.airT?Math.max(0,Math.sin(Math.max(0,(1-m.air/m.airT-.15)/.85)*Math.PI))*5:Math.sin(Math.min(1,m.air/1.2)*Math.PI)*4.5):0,wz(m.y));if(m.face!==undefined)o.root.rotation.y=Math.PI/2-m.face;poseDemon(o,m,now);continue}if(!o.key){o.key=key;if(m.k==='b')o.root.scale.setScalar(2.3);if(m.mini)o.root.scale.setScalar(1.25);R3.scene.add(o.root);R3.mm.set(m,o)}seenM.add(m);
   o.root.position.set(wx(m.x),m.k==='b'&&m.air>0?(m.airT?Math.max(0,Math.sin(Math.max(0,(1-m.air/m.airT-.15)/.85)*Math.PI))*4.5:Math.sin(Math.min(1,m.air/1.2)*Math.PI)*4):0,wz(m.y));const sq=1+Math.sin(now*6+m.hx)*.07+(m.anim>0?.18:0);o.b.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
   if(m.face!==undefined&&m.k!=='c')o.b.rotation.y=Math.sin(Math.PI/2-m.face)*.9;
   for(const mt of o.mats)mt.emissive.setHex(m.hitT>0?0x888888:(m.k==='c'?0x5a3a00:0x111111))}
