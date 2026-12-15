@@ -572,7 +572,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="setdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:360px">
   <p style="font-size:24px;margin:0;text-align:center;color:var(--gold)">설정</p>
   <div class="row cen"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
-  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.15 16:52</p>
+  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.15 16:57</p>
   <button class="go blue" id="a2hs">📲 홈 화면에 추가하기</button>
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
@@ -2336,8 +2336,8 @@ function bossUpd(m,dt){
  if(bd>1.9*M)moveEnt(m,Math.cos(m.face)*sp*dt,Math.sin(m.face)*sp*dt,1.1*M);
  else if(m.cd<=0){m.cd=1.3;m.anim=.25;bAct(m,'Weapon',.7);hurt({isMon:true,x:m.x,y:m.y},tg,Math.round(14*D.dmg*(m.bers?2:1)))}
 }
-// 원거리 반격: 5m 밖에서 때린 사람에게 불꽃탄 (사람마다 2.5초에 한 번)
-function bossCounter(m,p){if(p.dead||dist(m,p)<5*M||p.rbT>G.t)return;const D=DIFF[G.diff];p.rbT=G.t+2.5;const a=Math.atan2(p.y-m.y,p.x-m.x),L=dist(m,p)+1.5*M,st=1.1*M,n=Math.ceil(L/st),wt=D.warn*.8+.25;
+// 원거리 반격: 2m 넘게 떨어진(원거리) 공격자에서 때린 사람에게 불꽃탄 (사람마다 2.5초에 한 번)
+function bossCounter(m,p){if(p.dead||dist(m,p)<2*M||dist(m,p)>7.5*M||p.rbT>G.t)return;const D=DIFF[G.diff];p.rbT=G.t+2.5;const a=Math.atan2(p.y-m.y,p.x-m.x),L=dist(m,p)+1.5*M,st=1.1*M,n=Math.ceil(L/st),wt=D.warn*.8+.25;
  for(let i=2;i<=n;i++){const x=clamp(m.x+Math.cos(a)*st*i,M,WW-M),y=clamp(m.y+Math.sin(a)*st*i,M,WH-M);G.warns.push({x,y,r:.85*M,t:wt+i*.03,T:wt+i*.03,dmg:Math.round(14*D.dmg*(m.bers?2:1)),k:'rain'})}
  ftxt(m.x,m.y-3.2*M,'반격!','#ff7a2e',true);if(!m.tok)bAct(m,'Wave',.6)}
 function bossDie(m,p){
@@ -3054,7 +3054,7 @@ $('minv').addEventListener('click',async e=>{sfx('click');const url=shareLink(''
 
 /* ===== 화면 ===== */
 const SCREENS=['start','menu','prep','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
-const BUILD='12151652';
+const BUILD='12151657';
 function verCheck(){if(running||!/^\d+$/.test(BUILD))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!running){let tried='';try{tried=sessionStorage.getItem('jt_upd')}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jt_upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}
 setTimeout(verCheck,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(verCheck,800)});
 function showScreen(id){if(id==='menu'){setTimeout(verCheck,500);setTimeout(()=>{try{attCheck()}catch(e){}},800)}$('loading').hidden=true;if(id!=='game'&&!running&&SND.unlocked&&SND.bgm)bgmStart('menu');for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}
@@ -3204,10 +3204,10 @@ const ABCO={fox:'암살',turtle:'도발',octo:'팀 버프'};
 const CHD={
  fox:{vs:['때리면 젤리를 바로 훔쳐요 · 회피율 12%','연막: 1.5초 투명 + 빨라짐'],co:['회피율 12% · 숨었다가 기습','연막 + 암살: 1.5초 투명, 투명 후 첫 공격 피해 2배']},
  turtle:{vs:['정면 피해 20% 감소','방패 돌진: 부딪힌 적에게 평타의 70% 피해 + 밀쳐냄'],co:['정면 피해 20% 감소 · 동료를 지키는 탱커','방패 돌진 + 도발: 3초간 적이 나만 공격, 받는 피해 -30%, 보스를 잠깐 멈칫']},
- rabbit:{vs:['활로 멀리서 공격 (5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -50%','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%'],co:['활로 멀리서 공격 (5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -70% · 보스에게 주는 피해 -20% · 5m 밖에서 때리면 보스가 반격','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%']},
+ rabbit:{vs:['활로 멀리서 공격 (5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -50%','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%'],co:['활로 멀리서 공격 (5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -70% · 보스에게 주는 피해 -20% · 떨어져서 때리면(2m 이상) 보스가 반격','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%']},
  pig:{vs:['공격력 +10% · 이동속도 +8%','돌격: 돌진하며 평타의 160% 피해'],co:['공격력 +10% · 이동속도 +8%','돌격: 돌진하며 평타의 160% 피해 · 보스에겐 1.5배']},
- octo:{vs:['마법 구슬로 범위 공격 (5m) · 체력 -10%','순간이동: 가까운 적 반대쪽으로 4m, 원래 자리에 2초 둔화 장판'],co:['마법 구슬로 범위 공격 (5m) · 체력 -10% · 보스에게 주는 피해 -20% · 5m 밖에서 때리면 보스가 반격','팀 버프: 주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP']},
- duck:{vs:['빛 구슬로 멀리서 공격 (6m) · 피해는 평타의 70%','회복의 샘: 4초 동안 초당 최대 체력의 6% 회복 (나만)'],co:['빛 구슬로 멀리서 공격 (6m) · 피해는 평타의 70% · 보스에게 주는 피해 -20% · 5m 밖에서 때리면 보스가 반격 · 동료 회복과 부활 담당','회복의 샘: 4초 동안 초당 최대 체력의 10% 회복 (동료도) · 부활 2배 빠름']}};
+ octo:{vs:['마법 구슬로 범위 공격 (5m) · 체력 -10%','순간이동: 가까운 적 반대쪽으로 4m, 원래 자리에 2초 둔화 장판'],co:['마법 구슬로 범위 공격 (5m) · 체력 -10% · 보스에게 주는 피해 -20% · 떨어져서 때리면(2m 이상) 보스가 반격','팀 버프: 주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP']},
+ duck:{vs:['빛 구슬로 멀리서 공격 (6m) · 피해는 평타의 70%','회복의 샘: 4초 동안 초당 최대 체력의 6% 회복 (나만)'],co:['빛 구슬로 멀리서 공격 (6m) · 피해는 평타의 70% · 보스에게 주는 피해 -20% · 떨어져서 때리면(2m 이상) 보스가 반격 · 동료 회복과 부활 담당','회복의 샘: 4초 동안 초당 최대 체력의 10% 회복 (동료도) · 부활 2배 빠름']}};
 function chText(ch,mode){const C=CHARS[ch],t=(CHD[ch]||{})[mode==='coop'?'co':'vs']||[C.desc,ABD[ch]];const ab=String(t[1]||''),ci=ab.indexOf(': '),an=ci>0?ab.slice(0,ci):'',ad=ci>0?ab.slice(ci+2):ab;return [`${C.name} · ${C.role} (${mode==='coop'?'협동 보스전':'대결'})`,...String(t[0]||'').split(' · '),'',`[스킬] ${an||C.ab}`,...ad.split(/ · |, (?=[^)]*(?:\(|$))/)].join('\n')}
 const ABD={fox:'연막: 1.5초 투명 + 빨라짐 · 협동: 암살 (투명 후 첫 공격 2배)',turtle:'방패 돌진: 부딪힌 적에게 평타의 70% 피해 + 밀쳐냄 · 협동: 도발 (3초간 적이 나만 공격, 받는 피해 -30%)',rabbit:'구르기 사격: 구르며 화살 3발을 부채꼴로 (한 명에게 1발, 발당 기본 공격의 60%) · 맞은 적 2초간 받는 피해 +10%',pig:'돌격: 돌진하며 평타의 160% 피해 · 보스에겐 1.5배',octo:'순간이동: 가까운 적 반대쪽으로 4m 순간이동, 원래 자리에 2초 둔화 장판 · 협동: 팀 버프 (주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP)',duck:'회복의 샘: 4초 동안 회복 장판 · 초당 최대 체력의 6% 회복 (협동: 10%, 동료도 회복, 부활 2배 빠름)'};
 const ULTD={fox:'훔치는 젤리 2배 (5초)',turtle:'받는 피해 -50%, 밀리지 않음',rabbit:'구르기 사격 쿨타임 즉시 초기화',pig:'4m 젤리 흡입 (6초)',octo:'주변 적을 모두 끌어와 기절',duck:'근처 모두의 자리를 섞음'};
