@@ -101,7 +101,7 @@ function phealEat(p){if(!p.sk||!p.sk.pheal||p.dead)return;if(!(p.phW>G.t-1)){p.p
 function procKill(att,isMon){if(!att||att.isMon||!isMon||!att.sk)return;const ks=sv(att,'killspd');if(ks)att.buffs.push({v:ks,t:3})}
 const RANGED={rabbit:{r:6.5,sp:18,vs:.85,co:.9,k:0},octo:{r:5.5,sp:13,vs:.95,co:.95,k:1,aoe:1.1}};
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp')+cbon(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'||p.ch==='rabbit'?.9:1)*(1+((p.lv||1)-1)*.03))}
-function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='pig'?8:0)-(p.shootT>0?50:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot&&(G.coop||G.diff==='easy'))b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
+function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='pig'?8:0)-(p.shootT>0?(G.coop?70:50):0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot&&(G.coop||G.diff==='easy'))b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
 function atkDmg(p,mon){let m=((p.ch==='duck'?.95:p.ch==='pig'?1.1:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+sv(p,'patk')/100+((p.lv||1)-1)*.03+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0)+cbon(p,'atk')/100;if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+st(p,'mons')/100;return 18*m}
 function atkCdOf(p){return Math.max(.45,1.2*(p.ch==='rabbit'?.8:1)*(p.tbuff&&p.tbuff.k==='spd'?.8:1)*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){const rg=RANGED[p.ch];if(rg)return rg.r*M+st(p,'range')*M;return 1.5*M+R+st(p,'range')*M}
@@ -250,7 +250,7 @@ function doAttack(p){
 function shotBlocked(x,y){if(x<0||y<0||x>WW||y>WH)return true;for(const k of ROCKS)if(!k.w2&&x>k.x&&x<k.x+k.w&&y>k.y&&y<k.y+k.h)return true;return false}
 function shotHit(o,s,tgt){
  const rg=RANGED[o.ch]||{vs:.7,co:.95},mul=(G.coop?rg.co:rg.vs)*(s.cr?1.6:1)*(s.pm||1)*(o.ch==='rabbit'?1+sv(o,'rsharp')/100:1);if(s.cr){HITC='#ff3b3b';ftxt(s.x,s.y-2.5*M,'크리티컬!','#ff3b3b',true);skfx('crit',s.x,s.y);shake(o,.1)}RNGHIT=true;
- const hitOne=t=>{if(t.k){if(Math.random()<.08){ftxt(t.x,t.y-1.9*M,'MISS','#9a9aa6');return}hitMon(o,t,atkDmg(o,true)*mul)}else hurt(o,t,atkDmg(o)*mul)};
+ const hitOne=t=>{if(t.k){if(Math.random()<.08){ftxt(t.x,t.y-1.9*M,'MISS','#9a9aa6');return}hitMon(o,t,atkDmg(o,true)*mul*(isBoss(t)?.8:1))}else hurt(o,t,atkDmg(o)*mul)};
  if(s.aoe){const R2=s.aoe*M;ring(s.x,s.y,R2);sparks(s.x,s.y,'#c98bff',12);for(const q of enemiesOf(o))if(q.protT<=0&&dist(q,s)<R2+.3*M)hitOne(q);for(const m of G.mons)if(!m.dead&&!(m.air>0)&&dist(m,s)<R2+(isBoss(m)?1.5*M:.4*M))hitOne(m)}
  else{hitOne(tgt);if(s.mk)tgt.vulnT=2;sparks(s.x,s.y,'#fff6c8',6)}
  HITC=null;RNGHIT=false;

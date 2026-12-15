@@ -247,7 +247,7 @@ function renderLobby(){
  $('lcnt').querySelectorAll('.pill').forEach(b=>{const v=+b.dataset.v,off=v<hs.length||(cfg.mode==='coop'?v>4:v<2);b.disabled=off;b.style.opacity=off?.35:1;b.setAttribute('aria-pressed',v===cfg.n)});
  $('ldur').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===cfg.dur));
  $('lem').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.em));
- $('lchars').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.ch));{const C=CHARS[cfg.ch],co=mmode==='coop';const ab=String(ABD[cfg.ch]||'').split(' · ').filter(x=>co?true:!x.startsWith('협동')).join('\n');$('lchinfo').textContent=`${C.name} · ${C.role}\n${C.desc}\n${ab}`}
+ $('lchars').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.ch));$('lchinfo').textContent=chText(cfg.ch,mmode);
 }
 function onMeta(m){
  if(!NET)return;NET.meta=m;

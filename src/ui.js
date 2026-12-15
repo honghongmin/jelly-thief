@@ -147,6 +147,14 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;inp.atk=false;upd
 
 /* ===== 메뉴 ===== */
 const ABCO={fox:'암살',turtle:'도발',octo:'팀 버프'};
+const CHD={
+ fox:{vs:['때리면 젤리를 바로 훔쳐요 · 회피율 12%','연막: 1.5초 투명 + 빨라짐'],co:['회피율 12% · 숨었다가 기습','연막 + 암살: 1.5초 투명, 투명 후 첫 공격 피해 2배']},
+ turtle:{vs:['정면 피해 20% 감소','방패 돌진: 부딪힌 적에게 평타의 70% 피해 + 밀쳐냄'],co:['정면 피해 20% 감소 · 동료를 지키는 탱커','방패 돌진 + 도발: 3초간 적이 나만 공격, 받는 피해 -30%, 보스를 잠깐 멈칫']},
+ rabbit:{vs:['활로 멀리서 공격 (6.5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -50%','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%'],co:['활로 멀리서 공격 (6.5m) · 체력 -10% · 쏠 때 0.6초간 이동속도 -70% · 보스에게 주는 피해 -20%','구르기 사격: 구르며 화살 3발을 부채꼴로 (발당 평타의 60%) · 맞은 적 2초간 받는 피해 +10%']},
+ pig:{vs:['공격력 +10% · 이동속도 +8%','돌격: 돌진하며 평타의 160% 피해'],co:['공격력 +10% · 이동속도 +8%','돌격: 돌진하며 평타의 160% 피해 · 보스에겐 1.5배']},
+ octo:{vs:['마법 구슬로 범위 공격 (5.5m) · 체력 -10%','순간이동: 가까운 적 반대쪽으로 4m, 원래 자리에 2초 둔화 장판'],co:['마법 구슬로 범위 공격 (5.5m) · 체력 -10% · 보스에게 주는 피해 -20%','팀 버프: 주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP']},
+ duck:{vs:['공격력 -5% · 회복의 샘으로 버팀','회복의 샘: 4초 동안 초당 최대 체력의 6% 회복 (나만)'],co:['공격력 -5% · 동료 회복과 부활 담당','회복의 샘: 4초 동안 초당 최대 체력의 10% 회복 (동료도) · 부활 2배 빠름']}};
+function chText(ch,mode){const C=CHARS[ch],t=(CHD[ch]||{})[mode==='coop'?'co':'vs']||[C.desc,ABD[ch]];return `${C.name} · ${C.role} (${mode==='coop'?'협동 보스전':'대결'})\n${t[0]}\n스킬 ${t[1]}\n레벨업마다 공격력·체력 +3%, 스킬 위력 +5%`}
 const ABD={fox:'연막: 1.5초 투명 + 빨라짐 · 협동: 암살 (투명 후 첫 공격 2배)',turtle:'방패 돌진: 부딪힌 적에게 평타의 70% 피해 + 밀쳐냄 · 협동: 도발 (3초간 적이 나만 공격, 받는 피해 -30%)',rabbit:'구르기 사격: 구르며 화살 3발을 부채꼴로 (한 명에게 1발, 발당 기본 공격의 60%) · 맞은 적 2초간 받는 피해 +10%',pig:'돌격: 돌진하며 평타의 160% 피해 · 보스에겐 1.5배',octo:'순간이동: 가까운 적 반대쪽으로 4m 순간이동, 원래 자리에 2초 둔화 장판 · 협동: 팀 버프 (주변 동료 5초간 공격력·방어·공격 속도 중 하나 UP)',duck:'회복의 샘: 4초 동안 회복 장판 · 초당 최대 체력의 6% 회복 (협동: 10%, 동료도 회복, 부활 2배 빠름)'};
 const ULTD={fox:'훔치는 젤리 2배 (5초)',turtle:'받는 피해 -50%, 밀리지 않음',rabbit:'구르기 사격 쿨타임 즉시 초기화',pig:'4m 젤리 흡입 (6초)',octo:'주변 적을 모두 끌어와 기절',duck:'근처 모두의 자리를 섞음'};
 const chBox=$('chars');
@@ -155,7 +163,7 @@ CH_IDS.forEach(id=>{const C=CHARS[id],b=document.createElement('button');b.class
  b.addEventListener('click',()=>{cfg.ch=id;if(ACC){ACC.ch=id;accSave()}sfx('click');menuChars()});chBox.append(b)});
 function menuChars(){
  chBox.querySelectorAll('.ch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===cfg.ch));
- const C=CHARS[cfg.ch];$('chinfo').textContent=`${C.name} · ${C.desc}\n능력 ${ABD[cfg.ch]}\n레벨업마다 공격력·체력 +3%, 스킬 위력 +5%`;$('chinfo').style.whiteSpace='pre-line';
+ $('chinfo').textContent=chText(cfg.ch,cfg.mode);$('chinfo').style.whiteSpace='pre-line';
 }
 function charImgs(){
  const look=ACC?myLook():'';
@@ -170,7 +178,7 @@ opt('cnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');
 opt('dur',[270],'dur',v=>'4분 30초');
 opt('emsolo',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 한도)');
 const VSDT={easy:'봇이 약해요 (내 전투력의 70%) · 골드 50%',normal:'봇이 내 전투력과 비슷해요 · 골드 100%',hard:'봇이 더 강하고(130%) 1등을 노려요 · 골드 150% · 1등 장비 등급 UP'};
-function optSync(){if(cfg.mode==='coop'&&cfg.n>4)cfg.n=4;if(cfg.mode!=='coop'&&cfg.n<2)cfg.n=2;if(ACC){ACC.mode=cfg.mode;ACC.diff=cfg.diff}
+function optSync(){try{$('chinfo').textContent=chText(cfg.ch,cfg.mode)}catch(e){}if(cfg.mode==='coop'&&cfg.n>4)cfg.n=4;if(cfg.mode!=='coop'&&cfg.n<2)cfg.n=2;if(ACC){ACC.mode=cfg.mode;ACC.diff=cfg.diff}
  [['cnt','n'],['dur','dur'],['emsolo','em'],['modesel','mode'],['diffsel','diff']].forEach(([b,k])=>$(b).querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',String(cfg[k])===x.dataset.v)));
  $('cnt').querySelectorAll('.pill').forEach(x=>{const v=+x.dataset.v,off=cfg.mode==='coop'?v>4:v<2;x.disabled=off;x.style.opacity=off?.35:1});$('diffw').hidden=false;$('diffinfo').textContent=cfg.mode==='coop'?'클리어 보상: '+DIFF[cfg.diff||'normal'].rw+' · 실패해도 골드 20% · 보스 광폭화 '+fmtT(DIFF[cfg.diff||'normal'].enr)+' · 광폭화 전 처치 시 골드 +20%':VSDT[cfg.diff||'normal'];$('durinfo').textContent=+cfg.dur===150?'짧은 판: 골드 50% · 장비 40% 확률 (1등은 확정)':'긴 판: 골드 100% · 장비 확정 · 1등은 레어 이상';$('emw').hidden=cfg.mode==='coop';$('durw').hidden=cfg.mode==='coop';
  $('bsolo').querySelector('small').textContent=cfg.mode==='coop'?'봇 동료와 보스 사냥':'봇이랑 연습'}
