@@ -31,7 +31,7 @@ function renderCards(){
  me.cards.forEach((c,i)=>{const gr=GRADES[c.g],s=SK[c.id],cur=me.sk[c.id];const b=document.createElement('button');b.className='card'+(i===me.cardRec?' rec':'');b.style.borderColor=gr.c;
   const g=document.createElement('span');g.className='g';g.style.background=gr.c;g.textContent=gr.n+(s.c?' · 전용':'');
   const n=document.createElement('b');n.textContent=s.n+(cur?` ${cur.lv+1}단계`:'');
-  const d=document.createElement('small');d.textContent=s.d(CB*s.b*((cur?(cur.m!=null?cur.m:GRADES[cur.g].m*cur.lv):0)+gr.m));
+  const d=document.createElement('small');d.textContent=s.d(s.gv?((cur?(cur.gs!=null?cur.gs:s.gv[cur.g]):0)+s.gv[c.g]):CB*s.b*((cur?(cur.m!=null?cur.m:GRADES[cur.g].m*cur.lv):0)+gr.m));
   b.append(g,n,d);if(c.b){const x=document.createElement('small');x.className='cbon';x.textContent='+ '+c.b.map(k=>CBON[k][1](CBON[k][0])).join(' · ');b.append(x)}{const kk=document.createElement('span');kk.className='kk';kk.textContent='IOP'[i]||'';b.append(kk)}if(cur){const u=document.createElement('span');u.className='lvup';u.textContent='겹치기 (최대 3단계)';b.append(u)}
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();act('card',i)});box.append(b)});
  const t=document.createElement('div');t.id='ctime';t.append(document.createElement('i'));box.append(t);
