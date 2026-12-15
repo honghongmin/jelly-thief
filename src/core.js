@@ -26,15 +26,16 @@ const CBON={atk:[8,v=>`공격력 +${v}%`],hp:[15,v=>`체력 +${v}`],cd:[8,v=>`�
 const SK={
  spd:{n:'날쌘 발',b:5,d:v=>`이동속도 +${r1(v)}%`},
  atkcd:{n:'연타',b:6,d:v=>`공격 쿨타임 -${r1(v)}%`},
+ patk:{n:'힘',b:4,d:v=>`공격력 +${r1(v)}%`},
  hp:{n:'튼튼한 몸',b:10,d:v=>`최대 체력 +${Math.round(v)}`},
- leech:{n:'흡혈',b:2.4,d:v=>`때릴 때마다 체력 +${r1(v)}`},
+ leech:{n:'흡혈',b:1,d:v=>`때릴 때마다 체력 +${r1(v)}`},
  mag:{n:'젤리 자석',b:30,d:v=>`젤리 줍는 범위 +${Math.round(v)}%`},
  bankt:{m:'vs',n:'빠른 보관',b:0.12,d:v=>`금고 보관 시간 -${r1(Math.min(.5,v))}초`},
  droprd:{m:'vs',n:'단단한 주머니',b:12,d:v=>`맞을 때 흘리는 젤리 -${Math.round(Math.min(60,v))}%`},
  loot:{m:'vs',n:'약탈 본능',b:1,d:v=>`때린 상대가 젤리 +${Math.round(v)}개 더 흘림`},
- killspd:{n:'승리의 질주',b:20,d:v=>`처치하면 3초간 이속 +${Math.round(v)}%`},
- mhunt:{n:'몬스터 사냥꾼',b:20,d:v=>`몬스터 피해·경험치 +${Math.round(v)}%`},
- cboss:{m:'co',n:'보스 사냥꾼',b:10,d:v=>`보스 피해 +${Math.round(v)}%`},
+ killspd:{n:'승리의 질주',b:20,d:v=>`적·몬스터를 처치하면 3초간 이속 +${Math.round(v)}%`},
+ mhunt:{n:'몬스터 사냥꾼',b:20,d:v=>`몬스터 피해·경험치 +${Math.round(v)}% (보스 제외)`},
+ cboss:{m:'co',n:'보스 사냥꾼',b:12,d:v=>`보스 피해 +${Math.round(v)}%`},
  crev:{m:'co',n:'구조 전문가',b:40,d:v=>`친구 살리는 속도 +${Math.round(v)}%`},
  caura:{m:'co',n:'응원가',b:6,d:v=>`3m 안 동료 공격력 +${Math.round(v)}%`},
  fsteal:{m:'vs',n:'도둑의 손',b:1,c:'fox',d:v=>`훔치는 젤리 +${Math.round(v)}개`},
@@ -44,10 +45,10 @@ const SK={
  treflect:{n:'반사 갑옷',b:10,c:'turtle',d:v=>`받은 피해 ${Math.round(v)}% 반사`},
  tpouch:{m:'vs',n:'철벽 주머니',b:30,c:'turtle',d:v=>`정면으로 맞으면 흘리는 젤리 -${Math.round(Math.min(90,v))}%`},
  revade:{n:'잔상',b:0.4,c:'rabbit',d:v=>`구르기 후 ${r1(v)}초 무적`},
- rkick:{n:'구르기 발차기',b:15,c:'rabbit',d:v=>`구르다 부딪히면 ${Math.round(v)} 피해`},
+ rkick:{n:'구르기 발차기',b:40,c:'rabbit',d:v=>`구르다 부딪히면 평타의 ${Math.round(v)}% 피해`},
  rsharp:{n:'명사수',b:10,c:'rabbit',d:v=>`화살 피해 +${Math.round(v)}%`},
  prage:{n:'분노',b:20,c:'pig',d:v=>`체력 40% 이하 공격력 +${Math.round(v)}%`},
- pheal:{n:'전투 식량',b:0.5,c:'pig',d:v=>`젤리 먹을 때 체력 +${r1(v)}`},
+ pheal:{n:'전투 식량',b:2,c:'pig',d:v=>`젤리 먹을 때 체력 +${r1(v)} (2초에 한 번)`},
  pram:{n:'박치기',b:20,c:'pig',d:v=>`돌격 피해 +${Math.round(v)}%`},
  oslow:{n:'끈적한 장판',b:0.8,c:'octo',d:v=>`둔화 장판 지속 +${r1(v)}초`},
  orange:{n:'먼 도약',b:1,c:'octo',d:v=>`순간이동 거리 +${r1(v)}m`},
@@ -96,11 +97,11 @@ function procAtk(p,tg){let k=1;const a=prl(p,'p5x');if(a){p.hitN=(p.hitN||0)+1;i
   {const l=L('phl');if(l&&p.hp<maxHp(p)&&R()<(l>1?.25:.2)){p.hp=Math.min(maxHp(p),p.hp+(l>1?14:8));ftxt(p.x,p.y-2.4*M,'흡혈!','#7dffb0',true)}}
   {const l=L('pdash');if(l&&R()<(l>1?.2:.1)){p.buffs.push({v:l>1?35:25,t:l>1?3:2});ftxt(p.x,p.y-2.4*M,'질주!','#ffe066',true)}}
   {const l=L('pslow');if(l&&tg&&R()<(l>1?.25:.15))tg.slowT=Math.max(tg.slowT||0,l>1?1.5:1)}}
-function procKill(att,isMon){}
+function procKill(att,isMon){if(!att||att.isMon||!isMon||!att.sk)return;const ks=sv(att,'killspd');if(ks)att.buffs.push({v:ks,t:3})}
 const RANGED={rabbit:{r:6.5,sp:18,vs:.85,co:.9,k:0},octo:{r:5.5,sp:13,vs:.95,co:.95,k:1,aoe:1.1}};
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp')+cbon(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'||p.ch==='rabbit'?.9:1)*(1+((p.lv||1)-1)*.03))}
 function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='pig'?8:0)-(p.shootT>0?50:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot&&(G.coop||G.diff==='easy'))b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
-function atkDmg(p,mon){let m=((p.ch==='duck'?.95:p.ch==='pig'?1.1:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+((p.lv||1)-1)*.03+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0)+cbon(p,'atk')/100;if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
+function atkDmg(p,mon){let m=((p.ch==='duck'?.95:p.ch==='pig'?1.1:1)*(+(LIVE.dmg&&LIVE.dmg[p.ch])||1))+st(p,'atk')/100+sv(p,'patk')/100+((p.lv||1)-1)*.03+(p.powT>0?.3:0)+(p.pkT>0?(G.coop?.1:.2):0)+(p.tbuff&&p.tbuff.k==='atk'?.2:0)+cbon(p,'atk')/100;if(G&&G.coop){if(mon)m+=.2;let au=0;for(const o of G.players)if(o!==p&&!o.dead&&dist(o,p)<3*M)au=Math.max(au,sv(o,'caura'));m+=au/100}if(p.hp<maxHp(p)*.4)m+=sv(p,'prage')/100;if(mon)m*=1+(sv(p,'mhunt')+st(p,'mons'))/100;return 18*m}
 function atkCdOf(p){return Math.max(.45,1.2*(p.ch==='rabbit'?.8:1)*(p.tbuff&&p.tbuff.k==='spd'?.8:1)*(1-(sv(p,'atkcd')+st(p,'atkcd'))/100))}
 function atkRange(p){const rg=RANGED[p.ch];if(rg)return rg.r*M+st(p,'range')*M;return 1.5*M+R+st(p,'range')*M}
 function cdMul(p,ult){return 1-Math.min(40,st(p,'cd')+(ult?st(p,'ultcd'):0))/100}
@@ -264,7 +265,7 @@ function updShots(dt){
  G.shots=G.shots.filter(s=>s.t>0);
 }
 function isBoss(m){return !!(m&&(m.boss||m.k==='b'))}
-function hitMon(p,m,dmg){if(isBoss(m)&&p&&p.st&&st(p,'bossdmg'))dmg*=1+st(p,'bossdmg')/100;
+function hitMon(p,m,dmg){if(isBoss(m)&&p&&p.sk&&sv(p,'mhunt'))dmg*=(1+st(p,'mons')/100)/(1+(sv(p,'mhunt')+st(p,'mons'))/100);if(isBoss(m)&&p&&p.st&&st(p,'bossdmg'))dmg*=1+st(p,'bossdmg')/100;
  if(isBoss(m)&&p&&p.st){const j=prl(p,'pjl');if(j)dmg*=j>1?1.1:1.06;if(st(p,'bank5'))dmg*=1.1}
  if(m.vulnT>0)dmg*=1.1;
  if(isBoss(m)){if(p.dash&&p.dash.kind==='pbutt')dmg*=1.5;dmg*=1+sv(p,'cboss')/100;p.dmgB=(p.dmgB||0)+dmg}
@@ -295,7 +296,7 @@ function useAbility(p){
  const ch=p.ch,L=p.lv-1,pw=1+L*.05;let cd=CHARS[ch].abCd*(1-L*.02);
  if(ch==='fox'){skfx('smoke',p.x,p.y);p.invisT=1.5*pw+sv(p,'fhide');p.buffs.push({v:20*pw,t:p.invisT});sparks(p.x,p.y,'#ddd',10);if(G.coop){p.assn=true;p.assnT=p.invisT+1.5;ftxt(p.x,p.y-2.4*M,'암살 준비','#d9b3ff',true)}}
  else if(ch==='turtle'){startDash(p,3*M*(1+L*.03),.22,'tcharge',atkDmg(p)*.7*pw);skfx('shield',p.x,p.y,p.face);if(G.coop){p.tauntT=3;p.supT=G.t;skfx('taunt',p.x,p.y);ring(p.x,p.y,5*M,true);ftxt(p.x,p.y-2.4*M,'도발!','#ffd166',true)}}
- else if(ch==='rabbit'){startDash(p,3*M*(1+L*.04),.18,'rabbit',sv(p,'rkick'));rollShot(p)}
+ else if(ch==='rabbit'){startDash(p,3*M*(1+L*.04),.18,'rabbit',sv(p,'rkick')?atkDmg(p)*sv(p,'rkick')/100:0);rollShot(p)}
  else if(ch==='pig'){startDash(p,2.5*M*(1+L*.03),.2,'pbutt',atkDmg(p)*1.6*pw*(1+sv(p,'pram')/100));skfx('dash',p.x,p.y,p.face)}
  else if(ch==='octo'&&G.coop){const k=pick(['atk','def','spd']),r=6*M,t=5+L*.1,TB={atk:['공격력 UP!','#ff9d3a'],def:['방어 UP!','#6fb7ff'],spd:['공격 속도 UP!','#ffe066']}[k];for(const q of G.players){if(q.dead||dist(p,q)>r)continue;q.tbuff={k,t};skfx('buff',q.x,q.y,0,['atk','def','spd'].indexOf(k));ftxt(q.x,q.y-2.4*M,TB[0],TB[1],true);sparks(q.x,q.y,TB[1],10)}ring(p.x,p.y,r,true);bannerFor(p,'팀 버프: '+TB[0])}
  else if(ch==='octo'){const q=nearestEnemy(p,8*M),a=q?Math.atan2(p.y-q.y,p.x-q.x):p.face,D=(4+L*.1+sv(p,'orange'))*M,ox=p.x,oy=p.y;let nx=ox,ny=oy;
@@ -452,9 +453,9 @@ function updJellies(dt){
    if(d<.6*M*(1+(sv(p,'mag')+st(p,'mag'))/100)+(j.type==='b'?.2*M:0)){
     if(j.fake){if(j.owner===p.id)continue;p.slowT=Math.max(p.slowT,.6);ftxtFor(p,p.x,p.y-2*M,'가짜 젤리!','#ff9db5',true);taken=true;break}
     const v=JV[j.type];p.pick=(p.pick||0)+v;if(j.owner>=0&&j.owner!==p.id)p.loot=(p.loot||0)+v;
-    if(G.coop){p.bank+=v;sfxFor(p,j.type==='n'?'pick':'gold');{const mh=maxHp(p);if(p.hp<mh){const h=Math.min(mh-p.hp,j.type==='n'?1:j.type==='g'?2:3);p.hp+=h;ftxtFor(p,p.x,p.y-1.6*M,'+'+h,'#5fe08a')}}if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);if(p.sk.pheal)p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'));taken=true;break}
+    if(G.coop){p.bank+=v;sfxFor(p,j.type==='n'?'pick':'gold');if(p.sk&&p.sk.pheal&&!(p.phT>G.t)){p.phT=G.t+2;p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'))}{const mh=maxHp(p);if(p.hp<mh){const h=Math.min(mh-p.hp,j.type==='n'?1:j.type==='g'?2:3);p.hp+=h;ftxtFor(p,p.x,p.y-1.6*M,'+'+h,'#5fe08a')}}if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);if(p.sk.pheal&&!(p.phT>G.t)){p.phT=G.t+2;p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'))}taken=true;break}
     if(p.carry+v>100){if(!p.bot&&p.fullMsg<=0){ftxtFor(p,p.x,p.y-2*M,'주머니 가득! 금고로!','#ff9db5',true);p.fullMsg=2}continue}
-    p.carry+=v;sfxFor(p,j.type==='n'?'pick':'gold');if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);if(p.sk.pheal)p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'));
+    p.carry+=v;sfxFor(p,j.type==='n'?'pick':'gold');if(!j.nx)addXp(p,j.type==='n'?1:j.type==='g'?3:5);if(p.sk.pheal&&!(p.phT>G.t)){p.phT=G.t+2;p.hp=Math.min(maxHp(p),p.hp+sv(p,'pheal'))}
     if(j.type!=='n')ftxt(j.x,j.y-M,`+${v}`,'#ffc83a',true);taken=true;break}}
   if(taken)G.jel.splice(i,1)}
 }
