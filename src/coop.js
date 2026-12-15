@@ -22,7 +22,7 @@ function coopUpdate(dt){
  // 부활
  for(const p of G.players){if(!p.dead)continue;
   let near=false;for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M&&(!q.bot||q.rescue===p))near=true;
-  let rate=1;for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M)rate=Math.max(rate,(q.ch==='duck'?2:1)*(1+sv(q,'crev')/100));
+  let rate=1;for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M)rate=Math.max(rate,(q.ch==='duck'?2:1)*(1+sv(q,'crev')/100+st(q,'revive')/100));
   if(near){p.revT=(p.revT||0)+dt*rate;if(p.revT>=3){p.revT=0;coopRevive(p,false);for(const q of G.players)if(q!==p&&!q.dead&&dist(p,q)<1.6*M)q.revs=(q.revs||0)+1}}else p.revT=Math.max(0,(p.revT||0)-dt)}
  if(G.players.every(p=>p.dead)){if(!G.players.some(p=>p.life>0)){coopEnd(false);return}if(!(G.wipeT>0)){G.wipeT=10;bannerAll('전멸 위기!','10초 안에 목숨을 쓰면 다시 싸울 수 있어요')}G.wipeT-=dt;if(G.wipeT<=0){coopEnd(false);return}}else G.wipeT=0;
 }

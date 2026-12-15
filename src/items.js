@@ -5,7 +5,7 @@ const PART=Object.fromEntries(PARTS.map(p=>[p.k,p]));
 const IG=[{n:'일반',c:'#a9a9b6'},{n:'레어',c:'#3d8fe6'},{n:'에픽',c:'#9b55e8'},{n:'유니크',c:'#ffc61a'},{n:'레전드',c:'#ff4d2e'}];
 const ITYPES={
  dagger:{p:'w',c:'fox',n:'단검',sig:{crit:4}},pdagger:{p:'w',c:'fox',n:'독 단검',sig:{leech:2}},ksword:{p:'w',c:'turtle',n:'한손검',sig:{dmgred:2}},kshield:{p:'w',c:'turtle',n:'기사 방패',sig:{evade:2}},
- hbow:{p:'w',c:'rabbit',n:'사냥꾼 활',sig:{range:.3}},rbow:{p:'w',c:'rabbit',n:'연사 활',sig:{atkcd:2.5}},gaxe:{p:'w',c:'pig',n:'양손 도끼',sig:{stun5:5}},haxe:{p:'w',c:'pig',n:'한손 도끼',sig:{atkcd:2.5}},
+ hbow:{p:'w',c:'rabbit',n:'사냥꾼 활',sig:{crit:3}},rbow:{p:'w',c:'rabbit',n:'연사 활',sig:{atkcd:2.5}},gaxe:{p:'w',c:'pig',n:'양손 도끼',sig:{stun5:5}},haxe:{p:'w',c:'pig',n:'한손 도끼',sig:{atkcd:2.5}},
  staff:{p:'w',c:'octo',n:'지팡이',sig:{bossdmg:8}},wand:{p:'w',c:'octo',n:'마법봉',sig:{cd:1.5}},book:{p:'w',c:'duck',n:'마법서',sig:{heal:30}},fstaff:{p:'w',c:'duck',n:'요정 지팡이',sig:{spd:1.5}},
  beanie:{p:'h',n:'털모자',sig:{hp:2.5}},capb:{p:'h',n:'야구모자',sig:{spd:1.5}},wizard:{p:'h',n:'마법사 모자',sig:{xp:10}},crown:{p:'h',n:'왕관',sig:{gold:20}},helmet:{p:'h',n:'헬멧',sig:{ccres:20}},
  vest:{p:'a',n:'조끼',sig:{drop:8}},hoodie:{p:'a',n:'후드티',sig:{heal:30}},plate:{p:'a',n:'판금 갑옷',sig:{dmgred:2}},cape:{p:'a',n:'망토',sig:{flee:20}},life:{p:'a',n:'구명조끼',sig:{resp:.8}},
@@ -14,22 +14,23 @@ const ITYPES={
 };
 const OLDW={hammer:'gaxe',pan:'ksword',fish:'dagger',candy:'staff',toy:'fstaff'},CLSW={fox:'dagger',turtle:'ksword',rabbit:'hbow',pig:'gaxe',octo:'staff',duck:'book'};
 const STN={evade:['회피율','%'],crit:['치명타율','%'],bossdmg:['보스 추가 피해','%'],atk:['공격력','%'],spd:['이동속도','%'],hp:['최대 체력','%'],cd:['스킬 쿨타임 감소','%'],atkcd:['공격 속도','%'],drop:['맞을 때 흘리는 젤리 감소','%'],mag:['젤리 줍는 범위','%'],bank:['보관 속도','%'],mons:['몬스터 피해','%'],xp:['경험치','%'],leech:['때릴 때 체력 회복','',''],killheal:['처치 시 체력 회복',''],
- loot1:['때리면 젤리 더 흘림','개'],stun5:['때릴 때 기절 확률','%'],range:['공격 사거리','m'],knock:['때리면 밀쳐냄',''],ultcd:['궁극 쿨타임 감소','%'],gold:['경기 보상 골드','%'],ccres:['기절·둔화 저항','%'],heal:['힐팩 회복량','%'],dmgred:['받는 피해 감소','%'],flee:['맞으면 잠깐 이속','%'],resp:['부활 시간 감소','초'],reflect:['피해 반사','%'],killspd:['처치하면 이속','%'],
+ loot1:['때리면 젤리 더 흘림','개'],stun5:['때릴 때 기절 확률','%'],range:['공격 사거리','m'],skpow:['스킬 강화','%'],hpow:['샘 회복량','%'],revive:['부활 속도','%'],knock:['때리면 밀쳐냄',''],gold:['경기 보상 골드','%'],ccres:['기절·둔화 저항','%'],heal:['힐팩 회복량','%'],dmgred:['받는 피해 감소','%'],flee:['맞으면 잠깐 이속','%'],resp:['부활 시간 감소','초'],reflect:['피해 반사','%'],killspd:['처치하면 이속','%'],
  inv2:['불굴: 한 판에 한 번 쓰러질 때 체력 1로 버팀',''],bank5:['대결 보관 점수 +8% · 협동 보스 피해 +10%',''],lvheal:['레벨업하면 체력 전부 회복','']};
 const OPTR={atk:[2,4],spd:[2,4],hp:[3,6],cd:[2,4],atkcd:[2,4],drop:[3,6],mag:[5,10],bank:[5,10],mons:[5,10],xp:[3,6],leech:[1,2],killheal:[5,10]};/*옛 기준 (이전 장비 변환용)*/
-const OPTW={evade:.45,crit:.6,bossdmg:1.6,atk:1,spd:.5,hp:1.2,cd:.5,atkcd:.8,drop:1.2,mag:2,bank:2,mons:2,xp:1.5,leech:.4,killheal:1.2},OLDG=[1,1.25,1.5,1.8,2.2];
+const OPTW={evade:.45,crit:.6,bossdmg:1.6,atk:1,spd:.5,hp:1.2,cd:.5,atkcd:.8,drop:1.2,mag:2,bank:2,mons:2,xp:1.5,leech:.4,killheal:1.2,stun5:.5,dmgred:.4,reflect:.8,ccres:2,skpow:2,hpow:2.5,revive:3},OLDG=[1,1.25,1.5,1.8,2.2];
+const AOPT=['evade','crit','bossdmg','atk','spd','hp','cd','atkcd','drop','mag','bank','mons','xp','leech','killheal'],WOPT={pig:['atk','atkcd','hp','leech','stun5'],turtle:['dmgred','hp','reflect','ccres','atk'],fox:['crit','evade','atkcd','spd','leech'],rabbit:['atkcd','crit','spd','bossdmg','atk'],octo:['cd','skpow','bossdmg','atk','atkcd'],duck:['hpow','cd','atkcd','spd','revive']};
 function optVal(k,g,f=rnd(.35,.55)){return r1(f*OPTB[g]*OPTW[k])}
 function sigOf(it){const o={};if(it.g<1)return o;const S=ITYPES[it.t].sig;for(const k in S){const v=S[k];o[k]=SIGFLAG.includes(k)||v<0?v:r1(v*SIGM[it.g])}return o}
 const GMUL=[1,1.25,1.5,1.8,2.2],MAINB=[4,8,14,22,32],OPTB=[3,5,8,11,15],SPDB=[3,5,7,9,12],CDB=[2,4,7,10,14],NOPT=[0,0,1,2,3],SIGM=[0,1,1.15,1.3,1.5],SPECIALS=['inv2','bank5','lvheal'],SIGFLAG=['knock','loot1'];
 const PROCS={w:['p5x','pks'],a:['psh','plow'],s:['pdash','pbank'],h:['pcd','phl'],g:['pslow','pjl']};
 const PRN={p5x:['연타 강타',l=>`${l>1?3:4}번째 공격마다 피해 ${l>1?1.6:1.4}배 (대결 ${l>1?1.35:1.25}배)`],pks:['추격자',l=>`체력 50% 이하인 적·보스에게 피해 +${l>1?40:20}%`],psh:['젤리 방패',l=>`맞을 때 ${l>1?25:15}% 확률로 보호막 (재사용 ${l>1?6:8}초)`],plow:['버티기',l=>`체력 ${l>1?40:30}% 이하일 때 받는 피해 -${l>1?30:20}%`],pdash:['질주 본능',l=>`공격이 맞으면 ${l>1?20:10}% 확률로 ${l>1?3:2}초간 이속 +${l>1?35:25}%`],pbank:['회피 본능',l=>`맞으면 ${l>1?3:2}초간 이속 +${l>1?35:25}% (재사용 6초)`],pcd:['영감',l=>`공격이 맞으면 ${l>1?15:10}% 확률로 스킬 쿨타임 ${l>1?1.5:1}초 감소`],phl:['흡혈',l=>`공격이 맞으면 ${l>1?25:20}% 확률로 체력 ${l>1?14:8} 회복`],pslow:['끈적이',l=>`공격이 맞으면 ${l>1?25:15}% 확률로 ${l>1?1.5:1}초 둔화 (보스 포함)`],pjl:['털이범',l=>`대결: ${l>1?50:30}% 확률로 젤리 1개 더 흘림 · 협동: 보스 피해 +${l>1?10:6}%`]};
-const PCT=['evade','crit','bossdmg','atk','spd','hp','cd','atkcd','drop','mag','bank','mons','xp','gold','ultcd','ccres','heal','dmgred','reflect','killspd','flee'];
+const PCT=['evade','crit','bossdmg','atk','spd','hp','cd','atkcd','drop','mag','bank','mons','xp','gold','skpow','hpow','revive','ccres','heal','dmgred','reflect','killspd','flee'];
 const ENH=[null,[100,0,0],[100,0,0],[100,0,0],[80,20,0],[80,20,0],[80,20,0],[60,35,5],[60,35,5],[60,35,5],[40,50,10],[40,50,10],[40,50,10],[25,60,15],[25,60,15],[25,60,15]];
 const FREE_TAB=[.6,.3,.1,0,0],RANK1_TAB=[0,.7,.27,.025,.005],PITY_U=50,PITY_L=200,GIFT_DAYS=3,GIFT_GAMES=10,INV_MAX=80,DRAW={n:{c:500,p:[.62,.28,.09,.009,.001],n:'일반 뽑기'},p:{c:2000,p:[0,.6,.365,.03,.005],n:'고급 뽑기'}},PROT_COST=3000;
 const uid6=()=>Math.random().toString(36).slice(2,8);
 function makeItem(type,g){
  const it={id:uid6()+Date.now().toString(36).slice(-3),t:type,g,lv:0,o:[]};
- const keys=Object.keys(OPTW).sort(()=>Math.random()-.5).slice(0,NOPT[g]);
+ const wc=ITYPES[type].p==='w'&&ITYPES[type].c,keys=(wc&&WOPT[wc]?WOPT[wc].slice():AOPT.slice()).sort(()=>Math.random()-.5).slice(0,NOPT[g]);
  for(const k of keys)it.o.push([k,optVal(k,g)])
  if(g===4)it.sp=pick(SPECIALS);
  if(g>=3)it.pr=pick(PROCS[ITYPES[type].p]);
