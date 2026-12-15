@@ -167,7 +167,7 @@ function menuRefresh(){if(!ACC)return;try{tkUI()}catch(e){}presence();msBadge();
 const opt=(boxId,vals,key,lab)=>{const box=$(boxId);vals.forEach(v=>{const b=document.createElement('button');b.className='pill';b.textContent=lab(v);b.dataset.v=v;b.addEventListener('click',()=>{cfg[key]=v;if(ACC&&['em','mode','diff'].includes(key)){ACC[key]=v;accSave()}optSync()});box.append(b)})};
 opt('modesel',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');opt('diffsel',['easy','normal','hard'],'diff',v=>DIFF[v].n);
 opt('cnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');
-opt('dur',[270,150],'dur',v=>v===270?'4분 30초':'2분 30초');
+opt('dur',[270],'dur',v=>'4분 30초');
 opt('emsolo',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 한도)');
 const VSDT={easy:'봇이 약해요 (내 전투력의 70%) · 골드 50%',normal:'봇이 내 전투력과 비슷해요 · 골드 100%',hard:'봇이 더 강하고(130%) 1등을 노려요 · 골드 150% · 1등 장비 등급 UP'};
 function optSync(){if(cfg.mode==='coop'&&cfg.n>4)cfg.n=4;if(cfg.mode!=='coop'&&cfg.n<2)cfg.n=2;if(ACC){ACC.mode=cfg.mode;ACC.diff=cfg.diff}

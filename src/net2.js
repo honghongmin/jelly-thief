@@ -282,7 +282,7 @@ $('again').addEventListener('click',()=>{
   b.addEventListener('click',()=>{if(!NET||!NET.host||b.disabled)return;cfg[key]=v;const up={[key]:v};
    if(key==='mode'){const hn=humans().length;if(v==='coop'&&cfg.n>4){cfg.n=Math.max(4,hn);up.n=cfg.n}if(v==='vs'&&cfg.n<2){cfg.n=2;up.n=2}Net.update(`lobby/${NET.code}`,{mode:v})}
    Net.update(`rooms/${NET.code}/meta`,up);renderLobby()});$(box).append(b)});
- mk('lcnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');mk('lmode',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');mk('ldiff',['easy','normal','hard'],'diff',v=>DIFF[v].n);mk('lem',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 한도)');mk('ldur',[270,150],'dur',v=>v===270?'4분 30초':'2분 30초');
+ mk('lcnt',[1,2,3,4,5,6,7,8],'n',v=>v+'명');mk('lmode',['vs','coop'],'mode',v=>v==='coop'?'협동 보스전':'대결');mk('ldiff',['easy','normal','hard'],'diff',v=>DIFF[v].n);mk('lem',['basic','unl'],'em',v=>v==='unl'?'무제한':'기본 (완만한 한도)');mk('ldur',[270],'dur',v=>'4분 30초');
  CH_IDS.forEach(id=>{const b=document.createElement('button');b.dataset.v=id;const c=document.createElement('img');c.alt='';c.dataset.ch=id;
   const n=document.createElement('span');n.textContent=CHARS[id].name;b.append(c,n);
   b.addEventListener('click',()=>{cfg.ch=id;if(ACC){ACC.ch=id;accSave()}if(NET)Net.update(`rooms/${NET.code}/players/${PID}`,{ch:id,rst:myRaw(),look:myLook(),gs:gearScore(Object.values(eqItems()))});renderLobby()});$('lchars').append(b)});
