@@ -183,7 +183,7 @@ $('tkbuy').addEventListener('click',()=>{if(!ACC||ACC.gold<TK_COST)return;ACC.go
 $('tkstart').addEventListener('click',()=>{$('tkdlg').hidden=true;const f=TK_GO;TK_GO=null;if(f)f(false)});
 $('tkprac').addEventListener('click',()=>{$('tkdlg').hidden=true;const f=TK_GO;TK_GO=null;if(f)f(true)});
 $('tkclose').addEventListener('click',()=>{$('tkdlg').hidden=true;TK_GO=null});
-$('mtk').addEventListener('click',()=>openTk());
+$('mtk').addEventListener('click',e=>{e.stopPropagation();e.preventDefault();openTk()});
 function tkGameStart(){if(!G)return;G.paid=tkUse();G.practice=!G.paid;if(G.practice)setTimeout(()=>{try{bannerAll('연습 판','입장권이 없어서 보상이 없어요')}catch(e){}},1600)}
 function tkRefund(){if(G&&G.paid&&!G.rewarded&&!G.refunded&&(G.t||0)<30){G.refunded=true;tkAdd(1);accSave(true)}}
 setInterval(()=>{if(ACC&&(!$('menu').hidden||!$('prep').hidden||!$('tkdlg').hidden||!$('lobby').hidden))tkUI()},1000);
