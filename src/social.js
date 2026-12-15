@@ -139,3 +139,28 @@ function renderWeek(){
  rows.forEach((r,i)=>{const tr=document.createElement('tr');if(r[2])tr.className='me';[i+1,r[0],r[1].w,r[1].l,r[1].g].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});bd.append(tr)});t.append(bd);box.append(t);
 }
 $('msback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
+
+/* ===== 출석체크 (7일 연속, 하루 빠지면 1일차부터) ===== */
+const ATT=[{gold:1000},{gold:2000},{ptk:2},{gold:3000},{prot:2},{gold:4000},{gold:6000,items:2}];
+const ATT_TAB=[0,0,.95,.05,0];
+let SRVOFF=0,SRVOK=false,ATT_SHOWN='';
+function kstDay(off=0){const d=new Date(Date.now()+SRVOFF+9*36e5+off*864e5);return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate()}
+function attState(){const a=ACC.att=ACC.att||{n:0,day:'',tot:0,c:0};const today=kstDay(),yest=kstDay(-1);const done=a.day===today;const slot=done?(a.n+6)%7:(a.day===yest?a.n:0);return{a,today,done,slot,streak:done?a.st||1:(a.day===yest?(a.st||0):0)}}
+function attRwTxt(r){const L=[];if(r.gold)L.push(`골드 ${gnum(r.gold)}`);if(r.ptk)L.push(`고급 뽑기권 ${r.ptk}장`);if(r.prot)L.push(`파괴방지권 ${r.prot}장`);if(r.items)L.push(`장비 ${r.items}개 (에픽 이상)`);return L.join(' + ')}
+function attIco(r){return r.items?'🎁':r.ptk?'🎟️':r.prot?'🛡️':'💰'}
+function attBadge(){const b=$('mattb');if(!b||!ACC)return;const s=attState();b.hidden=s.done}
+function attBoot(){netReady().then(()=>{Net.on('.info/serverTimeOffset',v=>{SRVOFF=+v||0;SRVOK=true;attCheck()})}).catch(()=>{SRVOK=true;attCheck()});setTimeout(()=>{if(!SRVOK){SRVOK=true;attCheck()}},4000)}
+function attCheck(){if(!ACC)return;attBadge();if(!SRVOK)return;const s=attState();if(s.done||ATT_SHOWN===s.today)return;if($('menu').hidden||!ACC.tut)return;if([...document.querySelectorAll('.dlg')].some(d=>!d.hidden))return;ATT_SHOWN=s.today;setTimeout(openAtt,500)}
+function openAtt(got){if(!ACC)return;const s=attState();const g=$('attgrid');g.textContent='';
+ ATT.forEach((r,i)=>{const c=document.createElement('div');c.className='attc'+(i===6?' big':'');const stamped=s.done?i<=s.slot:i<s.slot;if(stamped)c.classList.add('ok');if(!s.done&&i===s.slot)c.classList.add('now');if(got&&i===s.slot)c.classList.add('stamp');
+  const d=document.createElement('b');d.textContent=(i+1)+'일';const ic=document.createElement('i');ic.textContent=attIco(r);const t=document.createElement('small');t.textContent=attRwTxt(r);c.append(d,ic,t);if(stamped){const st=document.createElement('em');st.textContent='출석';c.append(st)}g.append(c)});
+ $('attinfo').textContent=s.done?`오늘 출석 완료! 연속 ${s.streak}일 · 총 ${s.a.tot||0}일`:(s.slot===0&&(s.a.tot||0)>0&&s.a.day!==kstDay(-1)?'하루를 빠져서 1일차부터 다시 시작해요':(s.streak?`연속 ${s.streak}일째 · `:'')+`오늘 ${s.slot+1}일차 보상`);
+ $('attok').hidden=s.done;$('attmsg').textContent='';const gb=$('attgot');gb.textContent='';if(got){for(const it of got.items){const c=itemCell(it);c.classList.add('pop');gb.append(c)}const p=document.createElement('p');p.textContent=got.txt;gb.append(p)}gb.hidden=!got;
+ $('attdlg').hidden=false}
+function attClaim(){const s=attState();if(s.done)return;const r=ATT[s.slot];if(r.items&&invList().length+r.items>INV_MAX){$('attmsg').textContent=`가방 자리가 ${r.items}칸 필요해요. 장비를 판매하고 다시 받아 주세요`;return}
+ const a=s.a;if(r.gold)ACC.gold+=r.gold;if(r.ptk)ACC.ptk=(ACC.ptk||0)+r.ptk;if(r.prot)ACC.prot=(ACC.prot||0)+r.prot;const items=[];for(let i=0;i<(r.items||0);i++){const it=rollItem(ATT_TAB);ACC.inv[it.id]=it;items.push(it);if(it.g>=3)rareAnn(it)}
+ a.st=(a.day===kstDay(-1)?(a.st||0):0)+1;a.n=(s.slot+1)%7;if(a.n===0)a.c=(a.c||0)+1;a.day=s.today;a.tot=(a.tot||0)+1;accSave(true);sfx(r.items?'win':'gold');
+ openAtt({items,txt:attRwTxt(r)+' 받았어요!'});attBadge();try{menuRefresh()}catch(e){}}
+$('attok').addEventListener('click',attClaim);
+$('attclose').addEventListener('click',()=>{$('attdlg').hidden=true;try{menuRefresh()}catch(e){}});
+$('matt').addEventListener('click',()=>openAtt());
