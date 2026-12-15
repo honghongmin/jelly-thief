@@ -155,7 +155,7 @@ CH_IDS.forEach(id=>{const C=CHARS[id],b=document.createElement('button');b.class
  b.addEventListener('click',()=>{cfg.ch=id;if(ACC){ACC.ch=id;accSave()}sfx('click');menuChars()});chBox.append(b)});
 function menuChars(){
  chBox.querySelectorAll('.ch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===cfg.ch));
- const C=CHARS[cfg.ch];$('chinfo').textContent=`${C.name} · ${C.desc}\n능력 ${ABD[cfg.ch]}\n레벨이 오를수록 능력이 조금씩 강해져요`;$('chinfo').style.whiteSpace='pre-line';
+ const C=CHARS[cfg.ch];$('chinfo').textContent=`${C.name} · ${C.desc}\n능력 ${ABD[cfg.ch]}\n레벨업마다 공격력·체력 +3%, 스킬 위력 +5%`;$('chinfo').style.whiteSpace='pre-line';
 }
 function charImgs(){
  const look=ACC?myLook():'';
