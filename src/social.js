@@ -141,7 +141,7 @@ function renderWeek(){
 $('msback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
 
 /* ===== 출석체크 (7일 연속, 하루 빠지면 1일차부터) ===== */
-const ATT=[{gold:1000},{gold:2000},{ptk:2},{gold:3000},{prot:2},{gold:4000},{gold:6000,ptk:5,big:1}];
+const ATT=[{gold:1000},{gold:2000},{ptk:2},{gold:3000},{prot:2},{gold:4000},{ptk:10,big:1}];
 const ATT_TAB=[0,0,.95,.05,0];
 let SRVOFF=0,SRVOK=false,ATT_SHOWN='';
 function kstDay(off=0){const d=new Date(Date.now()+SRVOFF+9*36e5+off*864e5);return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate()}
