@@ -572,7 +572,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="setdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:360px">
   <p style="font-size:24px;margin:0;text-align:center;color:var(--gold)">설정</p>
   <div class="row cen"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
-  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.15 15:42</p>
+  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.15 15:55</p>
   <button class="go blue" id="a2hs">📲 홈 화면에 추가하기</button>
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
@@ -960,6 +960,7 @@ function hitMon(p,m,dmg){if(!isBoss(m)&&p&&p.sk&&sv(p,'mhunt'))dmg*=1+sv(p,'mhun
  m.hp-=dmg;m.hitT=.12;m.anim=.15;ftxt(m.x,m.y-1.6*M,Math.round(dmg),HITC||'#ff9d3a',!!HITC);sparks(m.x,m.y-.3*M,HITC?'#ffb02e':'#fff6c8',HITC?12:6);shake(p,HITC?.3:.08);if(m.k!=='c'){const a=Math.atan2(m.y-p.y,m.x-p.x);moveEnt(m,Math.cos(a)*.25*M,Math.sin(a)*.25*M,m.k==='e'?.7*M:.45*M)}sfxAt('hit',m.x,m.y);
  const lh=sv(p,'leech')+st(p,'leech');if(lh>0)p.hp=Math.min(maxHp(p),p.hp+lh);
  if(p&&p.st&&!m.dead)procHit(p,m);
+ if(isBoss(m)&&G.coop&&p&&!p.isMon&&p.id!==undefined&&!m.dead&&typeof bossCounter==='function')bossCounter(m,p);
  if(isBoss(m)){if(m.hp<=0&&!m.dead)bossDie(m,p);return}
  if(m.hp<=0){m.dead=true;procKill(p,true);
   if(m.mini){m.gone=true;scatter(m.x,m.y,3,'n',-1);monXp(p,m,8);return}
@@ -2335,6 +2336,10 @@ function bossUpd(m,dt){
  if(bd>1.9*M)moveEnt(m,Math.cos(m.face)*sp*dt,Math.sin(m.face)*sp*dt,1.1*M);
  else if(m.cd<=0){m.cd=1.3;m.anim=.25;bAct(m,'Weapon',.7);hurt({isMon:true,x:m.x,y:m.y},tg,Math.round(14*D.dmg*(m.bers?2:1)))}
 }
+// 원거리 반격: 6m 밖에서 때린 사람에게 불꽃탄 (사람마다 2.5초에 한 번)
+function bossCounter(m,p){if(p.dead||dist(m,p)<6*M||p.rbT>G.t)return;const D=DIFF[G.diff];p.rbT=G.t+2.5;const a=Math.atan2(p.y-m.y,p.x-m.x),L=dist(m,p)+1.5*M,st=1.1*M,n=Math.ceil(L/st),wt=D.warn*.8+.25;
+ for(let i=2;i<=n;i++){const x=clamp(m.x+Math.cos(a)*st*i,M,WW-M),y=clamp(m.y+Math.sin(a)*st*i,M,WH-M);G.warns.push({x,y,r:.85*M,t:wt+i*.03,T:wt+i*.03,dmg:Math.round(14*D.dmg*(m.bers?2:1)),k:'rain'})}
+ ftxt(m.x,m.y-3.2*M,'반격!','#ff7a2e',true);if(!m.tok)bAct(m,'Wave',.6)}
 function bossDie(m,p){
  m.dead=true;m.gone=true;scatter(m.x,m.y,12,'g',-1);sparks(m.x,m.y,'#ffc83a',40);ring(m.x,m.y,4*M);sfxAt('boom',m.x,m.y);shakeAll(.5);
  bannerAll(BOSSN+' 처치!','클리어!');setTimeout(()=>{if(G&&G.coop&&!G.over)coopEnd(true)},1800);G.clearT=G.t-CO_T.boss;
@@ -3049,7 +3054,7 @@ $('minv').addEventListener('click',async e=>{sfx('click');const url=shareLink(''
 
 /* ===== 화면 ===== */
 const SCREENS=['start','menu','prep','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
-const BUILD='12151542';
+const BUILD='12151555';
 function verCheck(){if(running||!/^\d+$/.test(BUILD))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!running){let tried='';try{tried=sessionStorage.getItem('jt_upd')}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jt_upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}
 setTimeout(verCheck,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(verCheck,800)});
 function showScreen(id){if(id==='menu'){setTimeout(verCheck,500);setTimeout(()=>{try{attCheck()}catch(e){}},800)}$('loading').hidden=true;if(id!=='game'&&!running&&SND.unlocked&&SND.bgm)bgmStart('menu');for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}

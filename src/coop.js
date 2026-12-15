@@ -73,6 +73,10 @@ function bossUpd(m,dt){
  if(bd>1.9*M)moveEnt(m,Math.cos(m.face)*sp*dt,Math.sin(m.face)*sp*dt,1.1*M);
  else if(m.cd<=0){m.cd=1.3;m.anim=.25;bAct(m,'Weapon',.7);hurt({isMon:true,x:m.x,y:m.y},tg,Math.round(14*D.dmg*(m.bers?2:1)))}
 }
+// 원거리 반격: 6m 밖에서 때린 사람에게 불꽃탄 (사람마다 2.5초에 한 번)
+function bossCounter(m,p){if(p.dead||dist(m,p)<6*M||p.rbT>G.t)return;const D=DIFF[G.diff];p.rbT=G.t+2.5;const a=Math.atan2(p.y-m.y,p.x-m.x),L=dist(m,p)+1.5*M,st=1.1*M,n=Math.ceil(L/st),wt=D.warn*.8+.25;
+ for(let i=2;i<=n;i++){const x=clamp(m.x+Math.cos(a)*st*i,M,WW-M),y=clamp(m.y+Math.sin(a)*st*i,M,WH-M);G.warns.push({x,y,r:.85*M,t:wt+i*.03,T:wt+i*.03,dmg:Math.round(14*D.dmg*(m.bers?2:1)),k:'rain'})}
+ ftxt(m.x,m.y-3.2*M,'반격!','#ff7a2e',true);if(!m.tok)bAct(m,'Wave',.6)}
 function bossDie(m,p){
  m.dead=true;m.gone=true;scatter(m.x,m.y,12,'g',-1);sparks(m.x,m.y,'#ffc83a',40);ring(m.x,m.y,4*M);sfxAt('boom',m.x,m.y);shakeAll(.5);
  bannerAll(BOSSN+' 처치!','클리어!');setTimeout(()=>{if(G&&G.coop&&!G.over)coopEnd(true)},1800);G.clearT=G.t-CO_T.boss;
