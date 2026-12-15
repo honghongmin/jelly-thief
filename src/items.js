@@ -37,12 +37,12 @@ function makeItem(type,g){
  return it;
 }
 function rollItem(tab){tab=liveTab(tab);const r=Math.random();let a=0,g=0;for(let i=0;i<5;i++){a+=tab[i];if(r<a){g=i;break}}const pk=pick(PARTS).k;return makeItem(pick(Object.keys(ITYPES).filter(t=>ITYPES[t].p===pk)),g)}
-function mainVal(it,lv=it.lv){const m=PART[ITYPES[it.t].p].main;return r1((m==='spd'?SPDB:m==='cd'?CDB:m==='drop'?OPTB:MAINB)[it.g]*(1+lv*(m==='cd'?.05:.1)))}
+function mainVal(it,lv=it.lv){const m=PART[ITYPES[it.t].p].main;return r1((m==='spd'?SPDB:m==='cd'?CDB:m==='drop'?OPTB:MAINB)[it.g]*(1+lv*.05))}
 function itemRaw(it){const o={},add=(k,v)=>o[k]=r1((o[k]||0)+v);const P=PART[ITYPES[it.t].p];add(P.main,mainVal(it));{const S=sigOf(it);for(const k in S)add(k,S[k])}for(const[k,v]of it.o)add(k,v);if(it.sp)o[it.sp]=1;if(it.pr&&it.g>=3)o['pr_'+it.pr]=Math.max(o['pr_'+it.pr]||0,it.g>=4?2:1);return o}
 function rawStats(items){const o={};for(const it of items){if(!it)continue;const r=itemRaw(it);for(const k in r)o[k]=r1((o[k]||0)+r[k])}return o}
 function modeStats(raw,em){const o={};for(const k in raw){let v=raw[k];if(k.startsWith('pr_')){o[k]=v;continue}if(em!=='unl'){if(PCT.includes(k))v=v>20?Math.min(40,20+(v-20)/2):v;else if(!['knock','inv2','bank5','lvheal'].includes(k))v=v*.7}if(k==='spd')v=Math.min(15,v);if(k==='evade')v=Math.min(30,v);if(k==='crit')v=Math.min(35,v);o[k]=r1(v)}return o}
 function emEff(){return cfg.mode==='coop'?'unl':cfg.em}
-function gearScore(items){let s=0;for(const it of items){if(it)s+=[10,20,35,55,80][it.g]*(1+it.lv*.12)}return Math.round(s)}
+function gearScore(items){let s=0;for(const it of items){if(it)s+=[10,20,35,55,80][it.g]*(1+it.lv*.06)}return Math.round(s)}
 function fmtStat(k,v){const n=STN[k]||[k,''];if(['knock','inv2','bank5','lvheal'].includes(k))return n[0];const sign=v<0?'':'+';return `${n[0]} ${sign}${r1(v)}${n[1]}`}
 function itemName(it){return `${ITYPES[it.t].n}${it.lv?' +'+it.lv:''}`}
 function sellPrice(it){return [50,120,300,800,2000][it.g]+it.lv*it.lv*20}
@@ -202,7 +202,7 @@ $('dsell').addEventListener('click',()=>{const it=ACC.inv[detId];if(!it||allEq()
  confirmBox('판매할까요?',`${itemName(it)} → ${gnum(sellPrice(it))}골드`,sellWarn([it]),'판매',()=>{const x=ACC.inv[id];if(!x||allEq().includes(id))return;ACC.gold+=sellPrice(x);delete ACC.inv[id];accSave();sfx('gold');$('det').hidden=true;renderBag()})});
 $('dclose').addEventListener('click',()=>{$('det').hidden=true});
 function showToast(t){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';d.style.cssText='position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:rgba(30,16,56,.92);color:#fff;padding:10px 16px;border-radius:14px;font-size:15px;z-index:90;pointer-events:none;white-space:nowrap;transition:opacity .3s';document.body.append(d)}d.textContent=t;d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(()=>d.style.opacity='0',1800)}
-function itemPow(it){return [10,20,35,55,80][it.g]*(1+it.lv*.12)+(it.o?it.o.length:0)*.5+(it.pr?1:0)}
+function itemPow(it){return [10,20,35,55,80][it.g]*(1+it.lv*.06)+(it.o?it.o.length:0)*.5+(it.pr?1:0)}
 $('bauto').addEventListener('click',()=>{if(sellMode||synMode)return;let n=0;const slots=PARTS.filter(P=>P.k!=='w').map(P=>[P.k,null]).concat(Object.keys(CLSW).map(c=>['w',c]));for(const[pk,c]of slots){let best=null;for(const it of invList()){const T=ITYPES[it.t];if(T.p!==pk||(c&&T.c!==c))continue;if(!best||itemPow(it)>itemPow(best))best=it}if(best&&eqSlot(best)!==best.id){setEq(best,true);n++}}
  if(gs()===1)ACC.gs=2;if(n){accSave();presence();sfx('card')}renderBag();showToast(n?`${n}개 부위를 가장 좋은 장비로 바꿨어요`:'이미 가장 좋은 장비를 끼고 있어요')});
 $('bsell').addEventListener('click',()=>{sellMode=!sellMode;sellSel.clear();synMode=false;synSel=[];renderBag()});
