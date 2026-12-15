@@ -19,7 +19,7 @@ const STN={evade:['회피율','%'],crit:['치명타율','%'],bossdmg:['보스 �
 const OPTR={atk:[2,4],spd:[2,4],hp:[3,6],cd:[2,4],atkcd:[2,4],drop:[3,6],mag:[5,10],bank:[5,10],mons:[5,10],xp:[3,6],leech:[1,2],killheal:[5,10]};/*옛 기준 (이전 장비 변환용)*/
 const OPTW={evade:.45,crit:.6,bossdmg:1.6,atk:1,spd:.5,hp:1.2,cd:.5,atkcd:.8,drop:1.2,mag:2,bank:2,mons:2,xp:1.5,leech:.4,killheal:1.2,stun5:.75,dmgred:.4,reflect:.8,ashield:3,ccres:2,skpow:2,hpow:2.5,revive:3},OLDG=[1,1.25,1.5,1.8,2.2];
 const AOPT=['evade','crit','bossdmg','atk','spd','hp','cd','atkcd','drop','mag','bank','mons','xp','leech','killheal'],WOPT={pig:['atk','atkcd','hp','leech','stun5'],turtle:['dmgred','hp','ashield','ccres','atk'],fox:['crit','evade','atkcd','spd','leech'],rabbit:['atkcd','crit','spd','bossdmg','atk'],octo:['cd','skpow','bossdmg','atk','atkcd'],duck:['hpow','cd','atkcd','spd','revive']};
-function optVal(k,g,f=rnd(.35,.55)){return r1(f*OPTB[g]*OPTW[k])}
+function optVal(k,g,f=rnd(.45,.55)){return r1(f*OPTB[g]*OPTW[k])}
 function sigOf(it){const o={};if(it.g<1)return o;const S=ITYPES[it.t].sig;for(const k in S){const v=S[k];o[k]=SIGFLAG.includes(k)||v<0?v:r1(v*SIGM[it.g])}return o}
 const GMUL=[1,1.25,1.5,1.8,2.2],MAINB=[4,8,14,22,32],OPTB=[3,5,8,11,15],SPDB=[3,5,7,9,12],CDB=[2,4,7,10,14],NOPT=[0,0,1,2,3],SIGM=[0,1,1.15,1.3,1.5],SPECIALS=['inv2','bank5','lvheal'],SIGFLAG=['knock','loot1'];
 const PROCS={w:['p5x','pks'],a:['psh','plow'],s:['pdash','pbank'],h:['pcd','phl'],g:['pslow','pjl']};
