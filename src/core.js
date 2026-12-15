@@ -89,8 +89,14 @@ function sv(p,id){const s=p.sk[id];if(!s||!SK[id])return 0;return CB*SK[id].b*(s
 const cbon=(p,k)=>p.cbon&&p.cbon[k]||0;
 function st(p,k){return (p.st&&p.st[k])||0}
 function prl(p,id){return st(p,'pr_'+id)}
-function procAtk(p){if(!prl(p,'p5x'))return 1;p.hitN=(p.hitN||0)+1;if(p.hitN%(prl(p,'p5x')>1?4:5))return 1;ftxt(p.x,p.y-2.4*M,'강타!','#ffb347',true);return G.coop?1.5:1.3}
-function procKill(att,isMon){if(!att||att.isMon)return;if(prl(att,'pks')&&(G.coop?isMon:!isMon))att.pkT=prl(att,'pks')>1?3:2;const h=prl(att,'phl');if(h)att.hp=Math.min(maxHp(att),att.hp+(h>1?15:10))}
+function procAtk(p,tg){let k=1;const a=prl(p,'p5x');if(a){p.hitN=(p.hitN||0)+1;if(!(p.hitN%(a>1?3:4))){ftxt(p.x,p.y-2.4*M,'강타!','#ffb347',true);k*=G.coop?(a>1?1.6:1.4):(a>1?1.35:1.25)}}
+ const c=prl(p,'pks');if(c&&tg){const mx=tg.k?tg.max:maxHp(tg);if(mx&&tg.hp<mx*.5)k*=c>1?1.4:1.2}return k}
+ function procHit(p,tg){if(!p||p.isMon||!p.st)return;const L=id=>prl(p,id),R=Math.random;
+  {const l=L('pcd');if(l&&p.abCd>0&&R()<(l>1?.15:.1)){p.abCd=Math.max(0,p.abCd-(l>1?1.5:1));ftxt(p.x,p.y-2.4*M,'쿨감!','#7fd8ff',true)}}
+  {const l=L('phl');if(l&&p.hp<maxHp(p)&&R()<(l>1?.25:.2)){p.hp=Math.min(maxHp(p),p.hp+(l>1?14:8));ftxt(p.x,p.y-2.4*M,'흡혈!','#7dffb0',true)}}
+  {const l=L('pdash');if(l&&R()<(l>1?.2:.1)){p.buffs.push({v:l>1?35:25,t:l>1?3:2});ftxt(p.x,p.y-2.4*M,'질주!','#ffe066',true)}}
+  {const l=L('pslow');if(l&&tg&&R()<(l>1?.25:.15))tg.slowT=Math.max(tg.slowT||0,l>1?1.5:1)}}
+function procKill(att,isMon){}
 const RANGED={rabbit:{r:6.5,sp:18,vs:.85,co:.9,k:0},octo:{r:5.5,sp:13,vs:.95,co:.95,k:1,aoe:1.1}};
 function maxHp(p){if(p.mh)return p.mh;return Math.round((100+sv(p,'hp')+cbon(p,'hp'))*(1+st(p,'hp')/100)*(p.ch==='octo'||p.ch==='rabbit'?.9:1))}
 function speed(p){let b=sv(p,'spd')+st(p,'spd')+(p.ch==='pig'?8:0)-(p.shootT>0?50:0);for(const f of p.buffs)b+=f.v;if(p.slowT>0)b-=30;if(p.bot&&(G.coop||G.diff==='easy'))b-=8;return 5*M*clamp(1+b/100,.5,1.5)}
@@ -163,7 +169,7 @@ function enemiesOf(p){if(G.coop)return [];return G.players.filter(q=>q!==p&&!q.d
 function nearVault(p){let b=null,bd=1e9;for(const v of G.vaults){const d=dist(p,v);if(d<bd){bd=d;b=v}}return b}
 function canBank(p){const v=nearVault(p);return p.carry>0&&!p.dead&&v&&dist(p,v)<1.6*M}
 function startBank(p){if(!canBank(p)||p.bankT>0||p.stunT>0||p.dash)return;p.bankT=Math.max(.2,.8*(1-Math.min(60,st(p,'bank'))/100)-Math.min(.5,sv(p,'bankt')));p.bankMax=p.bankT}
-function finishBank(p){let n=p.carry;if(n<=0)return;if(st(p,'bank5'))n=Math.round(n*1.05);p.bank+=n;p.carry=0;ftxt(p.x,p.y-1.5*M,`+${n} 보관!`,'#ffc83a',true);if(prl(p,'pbank'))p.buffs.push({v:20,t:prl(p,'pbank')>1?4:3});sparks(p.x,p.y,'#ffc83a',14);sfxFor(p,'bank');bannerFor(p,`+${n}점 보관!`)}
+function finishBank(p){let n=p.carry;if(n<=0)return;if(st(p,'bank5'))n=Math.round(n*1.08);p.bank+=n;p.carry=0;ftxt(p.x,p.y-1.5*M,`+${n} 보관!`,'#ffc83a',true);sparks(p.x,p.y,'#ffc83a',14);sfxFor(p,'bank');bannerFor(p,`+${n}점 보관!`)}
 
 /* ===== 전투 ===== */
 function applyCC(e,kind,dur,vx=0,vy=0){if(e.dead||e.isDecoy||e.ccImm>0||e.protT>0||e.evadeT>0)return false;dur=Math.min(1,dur*ccMul(e)*(G.coop?1:.75));
@@ -174,14 +180,16 @@ function hurt(att,v,dmg,loot=true){if(G.coop&&att&&att.isMon&&v.ch==='turtle')v.
  if(v.isDecoy){v.dead=true;sparks(v.x,v.y,'#ccc',10);return true}
  if(v.shield){v.shield=false;ftxt(v.x,v.y-1.6*M,'막음!','#6fb7ff');return true}
  {const ev=Math.min(30,st(v,'evade'))+(v.ch==='fox'?12:0);if(ev>0&&Math.random()*100<ev){ftxt(v.x,v.y-1.6*M,'회피!','#9a9aa6');sparks(v.x,v.y,'#ffffff',5);return false}}
- if(prl(v,'psh')&&!(v.pshCd>0)&&Math.random()<.1){v.pshCd=prl(v,'psh')>1?5:8;ftxt(v.x,v.y-1.6*M,'젤리 방패!','#6fb7ff');sparks(v.x,v.y,'#6fb7ff',10);return true}
+ if(prl(v,'psh')&&!(v.pshCd>0)&&Math.random()<(prl(v,'psh')>1?.25:.15)){v.pshCd=prl(v,'psh')>1?6:8;ftxt(v.x,v.y-1.6*M,'젤리 방패!','#6fb7ff');sparks(v.x,v.y,'#6fb7ff',10);return true}
  if(v.vulnT>0)dmg*=1.1;
- let red=Math.min(30,st(v,'dmgred')+(prl(v,'plow')&&v.hp<maxHp(v)*.3?(prl(v,'plow')>1?25:20):0))+(v.inWell?20:0)+(G.coop&&v.tauntT>0?30:0)+(v.tbuff&&v.tbuff.k==='def'?20:0),front=false;
+ let red=Math.min(30,st(v,'dmgred')+(prl(v,'plow')&&v.hp<maxHp(v)*(prl(v,'plow')>1?.4:.3)?(prl(v,'plow')>1?30:20):0))+(v.inWell?20:0)+(G.coop&&v.tauntT>0?30:0)+(v.tbuff&&v.tbuff.k==='def'?20:0),front=false;
  if(v.uT>0&&v.ch==='turtle')red+=50;
  if(att&&v.ch==='turtle'){let a=Math.atan2(att.y-v.y,att.x-v.x)-v.face;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<1.1){front=true;red+=20+sv(v,'tfront')}}
  dmg*=1-Math.min(60,red)/100;
  v.hp-=dmg;v.dmgT=(v.dmgT||0)+dmg;if(att&&!att.isMon&&att.id!==undefined)att.dmgD=(att.dmgD||0)+dmg;v.hitFlash=.12;v.bankT=0;v.lastHit=G.t;sfxAt('hit',v.x,v.y);
  if(st(v,'flee'))v.buffs.push({v:st(v,'flee'),t:.6});
+ {const l=prl(v,'pbank');if(l&&!(v.pbkCd>0)&&v.hp>0){v.pbkCd=6;v.buffs.push({v:l>1?35:25,t:l>1?3:2});ftxt(v.x,v.y-2.4*M,'회피 본능!','#ffe066',true)}}
+ if(v.hp<=0&&st(v,'inv2')&&!v.undUsed&&v.id!==undefined){v.undUsed=true;v.hp=1;v.protT=2;ftxt(v.x,v.y-2.4*M,'불굴!','#ffd84a',true);sparks(v.x,v.y,'#ffd84a',18)}
  ftxt(v.x+rnd(-8,8),v.y-1.9*M,Math.round(dmg),HITC||(front?'#ffc27a':'#ff9d3a'),!!HITC);
  sparks(v.x,v.y-.4*M,HITC?'#ffb02e':'#fff6c8',HITC?12:7);shake(v,HITC?.35:.22);if(att&&!att.isMon)shake(att,HITC?.3:.1);
  if(att&&!v.kb&&!v.dash){const a=Math.atan2(v.y-att.y,v.x-att.x);v.kb={vx:Math.cos(a)*3*M,vy:Math.sin(a)*3*M,t:.07}}
@@ -189,10 +197,10 @@ function hurt(att,v,dmg,loot=true){if(G.coop&&att&&att.isMon&&v.ch==='turtle')v.
  if(isP){const lh=sv(att,'leech')+st(att,'leech');if(lh>0)att.hp=Math.min(maxHp(att),att.hp+lh);
   const rf=sv(v,'treflect')+st(v,'reflect');if(rf>0){att.hp-=dmg*rf/100;att.hitFlash=.1;if(att.hp<=0)kill(v,att)}
   if(st(att,'stun5')&&Math.random()*100<st(att,'stun5'))applyCC(v,'stun',.3);
-  if(prl(att,'pslow')&&Math.random()<(prl(att,'pslow')>1?.15:.1))v.slowT=Math.max(v.slowT||0,1);
+  procHit(att,v);
   if(st(att,'knock')&&!v.kb){const a=Math.atan2(v.y-att.y,v.x-att.x);v.kb={vx:Math.cos(a)*4*M,vy:Math.sin(a)*4*M,t:.15}}}
  if(v.carry>0&&loot){
-  let n=clamp(Math.round(v.carry*.1),1,5)+(isP?Math.round(sv(att,'loot')+st(att,'loot1')+(G.coop?0:prl(att,'pjl'))):0);
+  let n=clamp(Math.round(v.carry*.1),1,5)+(isP?Math.round(sv(att,'loot')+st(att,'loot1')+(G.coop?0:(prl(att,'pjl')&&Math.random()<(prl(att,'pjl')>1?.5:.3)?1:0))):0);
   let rd=sv(v,'droprd')+st(v,'drop');if(front)rd+=sv(v,'tpouch');n=Math.max(0,Math.round(n*(1-Math.min(90,rd)/100)));
   if(isP&&att.ch==='fox'&&!(att.stealCd[v.id]>0)){
    let s=1+Math.round(sv(att,'fsteal'));if(att.uT>0)s*=2;s=Math.min(s,6,Math.max(1,Math.floor(v.carry*.25)),v.carry,100-att.carry);
@@ -217,7 +225,7 @@ function kill(att,v){
 function respawn(p){
  const pts=[[2,2],[38,2],[2,28],[38,28],[20,1.5],[20,28.5],[1.5,15],[38.5,15]].map(a=>({x:a[0]*M,y:a[1]*M}));
  let best=pts[0],bs=-1;for(const pt of pts){let m=1e9;for(const q of G.players)if(q!==p&&!q.dead)m=Math.min(m,dist(q,pt));m+=rnd(0,4*M);if(m>bs&&freeAt(pt.x,pt.y,R)){bs=m;best=pt}}
- p.x=best.x;p.y=best.y;p.dead=false;p.hp=maxHp(p);p.protT=st(p,'inv2')?4:2;p.invisT=0;
+ p.x=best.x;p.y=best.y;p.dead=false;p.hp=maxHp(p);p.protT=2;p.invisT=0;
 }
 function critP(p){return .15+Math.min(35,st(p,'crit')||0)/100}
 function doAttack(p){
@@ -228,13 +236,13 @@ function doAttack(p){
  for(const q of G.decoys){if(q.dead||q.owner===p)continue;const d=dist(p,q);if(d<rng&&d<bd){bd=d;tg=q}}
  for(const m of G.mons){if(m.dead||m.air>0)continue;const d=dist(p,m);if(d<rng+(m.k==='e'?.4*M:isBoss(m)?1*M:0)&&d<bd){bd=d;tg=m}}
  const rg=RANGED[p.ch];
- if(tg&&rg){if(p.ch==='rabbit')p.shootT=.6;p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const cr=Math.random()<critP(p);const sp=rg.sp*M;let ax=tg.x,ay=tg.y;if(tg.moving&&!tg.k){const tt=dist(p,tg)/sp*.8,vs=speed(tg);ax+=Math.cos(tg.face)*vs*tt;ay+=Math.sin(tg.face)*vs*tt}const a=Math.atan2(ay-p.y,ax-p.x);p.face=a;G.shots.push({x:p.x+Math.cos(a)*.6*M,y:p.y+Math.sin(a)*.6*M,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rng/sp+.25,o:p.id,cr,k:rg.k,aoe:rg.aoe||0,pm:procAtk(p)});sfxAt('dash',p.x,p.y);tg=null}
+ if(tg&&rg){if(p.ch==='rabbit')p.shootT=.6;p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const cr=Math.random()<critP(p);const sp=rg.sp*M;let ax=tg.x,ay=tg.y;if(tg.moving&&!tg.k){const tt=dist(p,tg)/sp*.8,vs=speed(tg);ax+=Math.cos(tg.face)*vs*tt;ay+=Math.sin(tg.face)*vs*tt}const a=Math.atan2(ay-p.y,ax-p.x);p.face=a;G.shots.push({x:p.x+Math.cos(a)*.6*M,y:p.y+Math.sin(a)*.6*M,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:rng/sp+.25,o:p.id,cr,k:rg.k,aoe:rg.aoe||0,pm:procAtk(p,tg)});sfxAt('dash',p.x,p.y);tg=null}
  if(tg){p.face=Math.atan2(tg.y-p.y,tg.x-p.x);const r=Math.random();
   if(tg.k&&r<.08){ftxt(tg.x,tg.y-1.9*M,'MISS','#9a9aa6');sfxAt('dash',tg.x,tg.y)}
   else{const cr=r>1-critP(p);let k=1;if(cr){k=1.6;HITC='#ff3b3b';ftxt(tg.x,tg.y-2.7*M,'크리티컬!','#ff3b3b',true);skfx('crit',tg.x,tg.y);shake(p,.12)}
    if(p.assn&&p.assnT>0){p.assn=false;k*=2;skfx('assn',tg.x,tg.y);HITC='#ff3b3b';ftxt(tg.x,tg.y-2.7*M,'암살!','#ff3b3b',true)}
    if(p.invisT>0&&sv(p,'fambush'))k*=1+sv(p,'fambush')/100;
-   k*=procAtk(p);if(tg.k)hitMon(p,tg,atkDmg(p,true)*k);else hurt(p,tg,atkDmg(p)*k);HITC=null}}
+   k*=procAtk(p,tg);if(tg.k)hitMon(p,tg,atkDmg(p,true)*k);else hurt(p,tg,atkDmg(p)*k);HITC=null}}
  if(p.invisT>0)p.invisT=Math.min(p.invisT,.05);
 }
 function shotBlocked(x,y){if(x<0||y<0||x>WW||y>WH)return true;for(const k of ROCKS)if(!k.w2&&x>k.x&&x<k.x+k.w&&y>k.y&&y<k.y+k.h)return true;return false}
@@ -257,11 +265,13 @@ function updShots(dt){
 }
 function isBoss(m){return !!(m&&(m.boss||m.k==='b'))}
 function hitMon(p,m,dmg){if(isBoss(m)&&p&&p.st&&st(p,'bossdmg'))dmg*=1+st(p,'bossdmg')/100;
+ if(isBoss(m)&&p&&p.st){const j=prl(p,'pjl');if(j)dmg*=j>1?1.1:1.06;if(st(p,'bank5'))dmg*=1.1}
  if(m.vulnT>0)dmg*=1.1;
  if(isBoss(m)){if(p.dash&&p.dash.kind==='pbutt')dmg*=1.5;dmg*=1+sv(p,'cboss')/100;p.dmgB=(p.dmgB||0)+dmg}
  if(G.coop&&m.k!=='b'&&m.k!=='c'){m.dmgBy=m.dmgBy||{};m.dmgBy[p.id]=(m.dmgBy[p.id]||0)+Math.max(0,Math.min(dmg,m.hp))}
  m.hp-=dmg;m.hitT=.12;m.anim=.15;ftxt(m.x,m.y-1.6*M,Math.round(dmg),HITC||'#ff9d3a',!!HITC);sparks(m.x,m.y-.3*M,HITC?'#ffb02e':'#fff6c8',HITC?12:6);shake(p,HITC?.3:.08);if(m.k!=='c'){const a=Math.atan2(m.y-p.y,m.x-p.x);moveEnt(m,Math.cos(a)*.25*M,Math.sin(a)*.25*M,m.k==='e'?.7*M:.45*M)}sfxAt('hit',m.x,m.y);
  const lh=sv(p,'leech')+st(p,'leech');if(lh>0)p.hp=Math.min(maxHp(p),p.hp+lh);
+ if(p&&p.st&&!m.dead)procHit(p,m);
  if(isBoss(m)){if(m.hp<=0&&!m.dead)bossDie(m,p);return}
  if(m.hp<=0){m.dead=true;procKill(p,true);
   if(m.mini){m.gone=true;scatter(m.x,m.y,3,'n',-1);monXp(p,m,8);return}
@@ -294,8 +304,6 @@ function useAbility(p){
   skfx('blink',ox,oy,a,Math.hypot(nx-ox,ny-oy)/M);skfx('slowz',ox,oy,0,zt);sparks(nx,ny,'#c77dff',14);sparks(ox,oy,'#c77dff',10)}
  else if(ch==='duck'){const r=(2.5+L*.08)*M*(1+sv(p,'hwide')/100);G.wells.push({x:p.x,y:p.y,r,t:4+L*.1,o:p.id});skfx('heal',p.x,p.y,0,r/M);ring(p.x,p.y,r,true);sparks(p.x,p.y,'#7dffb0',16);sfxAt('heal',p.x,p.y)}
  p.abCd=Math.max(CHARS[ch].abCd*.5,cd*cdMul(p)*(1-cbon(p,'cd')/100));sfxAt('dash',p.x,p.y);
- if(prl(p,'pdash'))p.buffs.push({v:20,t:prl(p,'pdash')>1?1.5:1});
- if(prl(p,'pcd')&&Math.random()<(prl(p,'pcd')>1?.2:.12)){p.abCd*=.5;ftxt(p.x,p.y-2.4*M,'재충전!','#7fd8ff',true)}
 }
 function useUlt(p){
  if(p.lv<6||p.ultCd>0||p.dead||p.stunT>0||p.bankT>0||p.dash||p.kb)return;
@@ -402,7 +410,7 @@ function botMove(p,dt){
 /* ===== 업데이트 ===== */
 function updPlayer(p,dt){
  for(const k in p.stealCd)p.stealCd[k]-=dt;
- p.powT-=dt;p.xpT-=dt;if(p.shootT>0)p.shootT-=dt;p.pkT=(p.pkT||0)-dt;p.tauntT=(p.tauntT||0)-dt;if(p.tbuff){p.tbuff.t-=dt;if(p.tbuff.t<=0)p.tbuff=null}p.assnT=(p.assnT||0)-dt;p.vulnT=(p.vulnT||0)-dt;p.pshCd=(p.pshCd||0)-dt;p.atkCd-=dt;p.abCd-=dt;p.ultCd-=dt;p.protT-=dt;p.evadeT-=dt;p.invisT-=dt;p.ccImm-=dt;p.swingT-=dt;p.hitFlash-=dt;p.portCd-=dt;p.magT-=dt;p.uT-=dt;p.fullMsg-=dt;p.slowT-=dt;p.confT-=dt;
+ p.powT-=dt;p.xpT-=dt;if(p.shootT>0)p.shootT-=dt;p.pkT=(p.pkT||0)-dt;p.tauntT=(p.tauntT||0)-dt;if(p.tbuff){p.tbuff.t-=dt;if(p.tbuff.t<=0)p.tbuff=null}p.assnT=(p.assnT||0)-dt;p.vulnT=(p.vulnT||0)-dt;p.pshCd=(p.pshCd||0)-dt;p.pbkCd=(p.pbkCd||0)-dt;p.atkCd-=dt;p.abCd-=dt;p.ultCd-=dt;p.protT-=dt;p.evadeT-=dt;p.invisT-=dt;p.ccImm-=dt;p.swingT-=dt;p.hitFlash-=dt;p.portCd-=dt;p.magT-=dt;p.uT-=dt;p.fullMsg-=dt;p.slowT-=dt;p.confT-=dt;
  if(p.cards)p.cardT-=dt;
  if(p.cards&&!p.bot&&p.cardT<=0)pickCard(p,Math.floor(Math.random()*p.cards.length));
  p.buffs=p.buffs.filter(b=>(b.t-=dt)>0);
