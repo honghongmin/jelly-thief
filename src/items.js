@@ -328,7 +328,7 @@ function grantRewards(rows){
   else if(miss){const n=document.createElement('b');n.textContent='이번엔 꽝!';const s=document.createElement('small');s.textContent='짧은 판은 40% 확률 (1등은 확정) · 긴 판은 장비 확정';card.append(n,s)}
   else{const n=document.createElement('b');n.textContent=`골드 +${ref}`;const s=document.createElement('small');s.textContent='가방이 가득 차서 골드로 받았어요';card.append(n,s)}
   box.append(card)}
- box.append(b);box.hidden=false;
+ box.hidden=false;
 }
 function openRec(){
  const R=ACC.rec,box=$('recbody');box.textContent='';
