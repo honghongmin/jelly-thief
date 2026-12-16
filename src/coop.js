@@ -101,12 +101,12 @@ function coopBotThink(p){
 }
 function coopRewards(rows){
  const D=DIFF[G.diff],team=G.players.reduce((a,p)=>a+p.bank,0);let gold,it=null;
- const its=[];if(G.win){gold=D.gold;for(let k=0;k<D.items;k++){if(invList().length<INV_MAX){const x=rollItem(D.tab);ACC.inv[x.id]=x;its.push(x);if(x.g>=3)rareAnn(x)}else gold+=200}it=its[0]||null}
+ let bx=0,ref=0;if(G.win){gold=D.gold;for(let k=0;k<D.items;k++){if(giveBox('co_'+G.diff))bx++;else{gold+=200;ref+=200}}}
  else gold=Math.round(D.gold*.2);
  const fast=!!(G.win&&G.clearT<D.enr);if(fast)gold=Math.round(gold*1.2);
  let cut=false;if(G.win){const dk=dayKey();if(!ACC.coopDay||ACC.coopDay.d!==dk)ACC.coopDay={d:dk,n:0};ACC.coopDay.n++;if(ACC.coopDay.n>COOP_FULL){gold=Math.round(gold*.5);cut=true}}
  gold=Math.round(gold*(1+(st(G.me,'gold')||0)/100)*(+LIVE.gold||1));ACC.gold+=gold;
  const R=ACC.rec;R.coop=R.coop||{};const c=R.coop[G.diff]=R.coop[G.diff]||{p:0,c:0,best:0};c.p++;if(G.win){c.c++;const t=Math.round(G.clearT||0);if(!c.best||t<c.best)c.best=t}
- return{gold,it,its,cut,fast,dayN:ACC.coopDay?ACC.coopDay.n:0};
+ return{gold,bx,ref,cut,fast,dayN:ACC.coopDay?ACC.coopDay.n:0};
 }
 const fmtT=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;

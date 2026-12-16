@@ -29,7 +29,7 @@ function snap(){
  const P=G.players.map(p=>[p.id,r(p.x),r(p.y),Math.round(p.face*100)/100,Math.max(0,r(p.hp)),r(maxHp(p)),p.carry,p.bank,p.lv,p.xp,
   (p.dead?1:0)|(p.invisT>0?2:0)|(p.protT>0?4:0)|(p.stunT>0?8:0)|(p.shield?16:0)|(p.hitFlash>0?64:0)|((p.moving||p.dash)?128:0)|(p.slowT>0?256:0)|(p.confT>0?512:0)|(p.uT>0?1024:0)|(p.evadeT>0?2048:0)|((p.dash||p.stunT>0||p.bankT>0)?4096:0),
   S(p.ch),S(p.name),S(p.pid||''),S(p.kills),S(p.steals),S(Object.keys(p.sk).map(k=>[k,p.sk[k].lv,p.sk[k].g])),
-  p.cards&&p.remote?[p.cardN,p.cards.map(c=>[c.id,c.g,c.b||0])]:0,S(p.cardRec||0),f1(p.cardT),p.items,f1(p.abCd),f1(p.ultCd),f1(p.bankT),f1(p.bankMax||1),f1(p.respT),r(speed(p)),f1(p.swingT),S(p.look||''),Math.round(p.dmgB||0),f1(p.revT||0),p.life||0,p.fz||0]);
+  p.cards&&p.remote?[p.cardN,p.cards.map(c=>[c.id,c.g,c.b||0])]:0,S(p.cardRec||0),f1(p.cardT),p.items,f1(p.abCd),f1(p.ultCd),f1(p.bankT),f1(p.bankMax||1),f1(p.respT),r(speed(p)),f1(p.swingT),S(p.look||''),Math.round(p.dmgB||0),f1(p.revT||0),p.life||0,p.fz||0,[Math.round(atkDmg(p,!!G.coop)),Math.round(defPct(p))]]);
  const J=G.jel.map(j=>[j.type==='n'?0:j.type==='g'?1:2,r(j.x),r(j.y)]),Js=JSON.stringify(J),jch=full||Js!==G.lastJ;G.lastJ=Js;
  return JSON.stringify({t:f1(G.t),n:G.snapN,d:G.dur,P,
   J:jch?J:undefined,
@@ -71,7 +71,7 @@ function applySnap(str){
   p.ax=p.x;p.ay=p.y;p.sx=a[1];p.sy=a[2];p.sface=a[3];p.hp=a[4];p.mh=a[5];p.carry=a[6];p.bank=a[7];p.lv=a[8];p.xp=a[9];
   p.dead=!!(f&1);p.invisT=f&2?1:0;p.protT=f&4?1:0;p.stunT=f&8?1:0;p.shield=!!(f&16);p.hitFlash=f&64?.1:0;p.smove=!!(f&128);p.slowT=f&256?1:0;p.confT=f&512?1:0;p.uT=f&1024?1:0;p.evadeT=f&2048?1:0;p.forced=!!(f&4096);p.sfz=a[32]||0;
   if(a[11]!=null){p.ch=a[11];p.name=a[12];p.pid=a[13];p.kills=a[14];p.steals=a[15];p.sk={};for(const k of a[16]||[])p.sk[k[0]]={lv:k[1],g:k[2]};p.cardRec=a[18];p.look=a[28]||''}
-  p.cardsRaw=a[17];p.cardT=a[19];p.items=a[20]||[];p.abCd=a[21];p.ultCd=a[22];p.bankT=a[23];p.bankMax=a[24];p.respT=a[25];p.spd=a[26];if(!(p===G.me&&CL.predT>0))p.swingT=a[27];p.dmgB=a[29]||0;p.revT=a[30]||0;p.life=a[31]||0;
+  p.cardsRaw=a[17];p.cardT=a[19];p.items=a[20]||[];p.abCd=a[21];p.ultCd=a[22];p.bankT=a[23];p.bankMax=a[24];p.respT=a[25];p.spd=a[26];if(!(p===G.me&&CL.predT>0))p.swingT=a[27];p.dmgB=a[29]||0;p.revT=a[30]||0;p.life=a[31]||0;if(a[33]){p.atkV=a[33][0];p.defV=a[33][1]}
  }
  G.players=G.players.filter(p=>seen.has(p));
  if(!G.me){G.me=G.players.find(p=>p.pid===PID)||null;if(G.me){G.me.x=G.me.sx;G.me.y=G.me.sy;G.cam.x=G.me.x;G.cam.y=G.me.y;G.feedDirty=true}}

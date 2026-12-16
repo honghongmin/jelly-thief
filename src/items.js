@@ -66,7 +66,7 @@ function newAcc(name){
  for(const c in CLSW){const it=makeItem(CLSW[c],0);it.b=1;a.inv[it.id]=it;a.eqw[c]=it.id}a.wfix=1;
  return a;
 }
-function accFix(a){a.inv=a.inv||{};a.eq=a.eq||{};a.ptk=a.ptk|0;
+function accFix(a){a.inv=a.inv||{};a.eq=a.eq||{};a.box=a.box||{};a.mbox=a.mbox||[];a.ptk=a.ptk|0;
  if(!a.wfix){a.eqw=a.eqw||{};for(const id in a.inv){const it=a.inv[id];if(it&&OLDW[it.t])it.t=OLDW[it.t]}const ow=a.eq.w&&a.inv[a.eq.w];if(ow&&ITYPES[ow.t]&&ITYPES[ow.t].c)a.eqw[ITYPES[ow.t].c]=ow.id;delete a.eq.w;
   for(const c in CLSW){const it=makeItem(CLSW[c],0);it.b=1;a.inv[it.id]=it;let best=null;for(const id in a.inv){const x=a.inv[id];if(x&&ITYPES[x.t]&&ITYPES[x.t].c===c&&(!best||itemPow(x)>itemPow(best)))best=x}a.eqw[c]=best?best.id:it.id}a.wfix=1}
  for(const id in a.inv){const it=a.inv[id];if(!it||!ITYPES[it.t])delete a.inv[id]}if(!a.optfix){for(const id in a.inv){const it=a.inv[id];if(!it||!it.o||!(it.g>=0))continue;it.o=it.o.filter(o=>OPTW[o[0]]).slice(0,NOPT[it.g]);for(const o of it.o){const R=o[0]==='cd'&&a.cdfix?[1,2]:OPTR[o[0]],old=(R[0]+R[1])/2*OLDG[it.g];o[1]=optVal(o[0],it.g,.45*o[1]/old)}}a.optfix=1;a.cdfix=1}for(const id in a.inv){const it=a.inv[id];if(it&&it.g>=3&&!it.pr&&ITYPES[it.t])it.pr=pick(PROCS[ITYPES[it.t].p])}a.eq=a.eq||{};a.rec=a.rec||{g:0,w:0,best:0,steal:0,kill:0,ch:{},fr:{}};a.rec.ch=a.rec.ch||{};a.rec.fr=a.rec.fr||{};for(const id in a.inv){const it=a.inv[id];it.o=it.o||[];it.id=id}for(const k in a.eq)if(!a.inv[a.eq[k]])delete a.eq[k];return a}
@@ -78,6 +78,23 @@ function accSave(now){
  if(now)push();else accTimer=setTimeout(push,700);
 }
 function invList(){return Object.values(ACC.inv)}
+/* ----- 장비 상자 ----- */
+const BOXMAX=20,BOXT={co_easy:{n:'쉬움 보스 상자',c:'#3d8fe6',tab:()=>DIFF.easy.tab},co_normal:{n:'보통 보스 상자',c:'#9b55e8',tab:()=>DIFF.normal.tab},co_hard:{n:'어려움 보스 상자',c:'#ff4d2e',tab:()=>DIFF.hard.tab},vs1:{n:'대결 1등 상자',c:'#ffc61a',tab:()=>RANK1_TAB},vs1h:{n:'대결 1등 상자 (어려움)',c:'#ff8a1a',tab:()=>[0,.55,.38,.06,.01]},vs:{n:'대결 상자',c:'#a9a9b6',tab:()=>DRAW.n.p}};
+function boxN(t){return (ACC.box&&ACC.box[t])|0}
+function boxSlots(b){b=b||ACC.box||{};let s=0;for(const t in b)if(b[t]>0)s+=Math.ceil(b[t]/BOXMAX);return s}
+function invUsed(){return invList().length+boxSlots()}
+function canBox(t){const n=boxN(t);return (n>0&&n%BOXMAX!==0)||invUsed()<INV_MAX}
+function giveBox(t){if(!BOXT[t]||!canBox(t))return false;ACC.box=ACC.box||{};ACC.box[t]=boxN(t)+1;return true}
+function boxMaxOpen(t){const n=boxN(t);let best=0;for(let k=1;k<=n;k++){const b=Object.assign({},ACC.box);b[t]=n-k;if(invList().length+k+boxSlots(b)<=INV_MAX)best=k;else break}return best}
+function openBox(t,k){k=Math.min(k,boxMaxOpen(t));if(k<1)return null;const got=[],tab=BOXT[t].tab();for(let i=0;i<k;i++){const x=rollItem(tab);ACC.inv[x.id]=x;got.push(x);if(x.g>=3)rareAnn(x)}ACC.box[t]=boxN(t)-k;if(ACC.box[t]<=0)delete ACC.box[t];accSave(true);return got}
+function boxCell(t,n){const b=document.createElement('button');b.className='cell boxc';b.style.setProperty('--gc',BOXT[t].c);const e=document.createElement('span');e.className='bxe';e.textContent='📦';const nm=document.createElement('small');nm.className='bxn';nm.textContent=BOXT[t].n.replace(' 상자','').replace(' (어려움)','·어');const c=document.createElement('i');c.className='bxc';c.textContent='×'+n;b.append(e,nm,c);b.addEventListener('click',()=>{if(sellMode||synMode)return;boxDlg(t)});return b}
+let boxCur=null,boxK=1;
+function boxDlg(t){boxCur=t;boxK=Math.max(1,Math.min(boxK,boxN(t)));boxUpd();$('boxdlg').hidden=false;sfx('click')}
+function boxUpd(){const t=boxCur,n=boxN(t),mx=boxMaxOpen(t);if(!n){$('boxdlg').hidden=true;return}boxK=Math.max(1,Math.min(boxK,n));$('boxt').textContent='📦 '+BOXT[t].n;const tb=BOXT[t].tab(),pc=tb.map((p,i)=>p>0?`${IG[i].n} ${r1(p*100)}%`:'').filter(Boolean).join(' · ');$('boxinfo').textContent=`가진 개수 ${n}개 · 한 개 열면 장비 1개\n${pc}`;$('boxn').textContent=boxK;$('boxmsg').textContent=mx<1?'가방에 빈칸이 없어요. 장비를 먼저 팔아 주세요':boxK>mx?`가방 빈칸이 부족해요 (지금 최대 ${mx}개)`:'';$('boxgo').disabled=mx<1||boxK>mx}
+$('boxm').addEventListener('click',()=>{boxK--;boxUpd()});$('boxp').addEventListener('click',()=>{boxK++;boxUpd()});
+$('boxmax').addEventListener('click',()=>{boxK=Math.max(1,boxMaxOpen(boxCur)||boxN(boxCur));boxUpd()});
+$('boxx').addEventListener('click',()=>{$('boxdlg').hidden=true});
+$('boxgo').addEventListener('click',()=>{const got=openBox(boxCur,boxK);if(!got)return boxUpd();$('boxdlg').hidden=true;renderBag();showDraw(got,got.length)});
 function eqItems(ch=cfg.ch){const o={};for(const P of PARTS){const id=P.k==='w'?(ACC.eqw||{})[ch]:ACC.eq[P.k];if(id&&ACC.inv[id])o[P.k]=ACC.inv[id]}return o}
 function allEq(){return Object.values(ACC.eq).concat(Object.values(ACC.eqw||{}))}
 function eqSlot(it){const T=ITYPES[it.t];return T.p==='w'?(ACC.eqw||{})[T.c]:ACC.eq[T.p]}
@@ -154,14 +171,15 @@ function renderBag(){
  Object.keys(tot).filter(k=>tot[k]).forEach(k=>{const s=document.createElement('span');s.textContent=fmtStat(k,tot[k]);sl.append(s)});
  if(!sl.childNodes.length)sl.textContent='장비 효과 없음';
  const em=document.createElement('small');em.textContent=`장비 점수 ${gearScore(Object.values(eqItems()))} · `+(cfg.mode==='coop'?'(협동: 장비 효과 100%)':cfg.em==='unl'?'(대결 무제한 기준)':'(대결 기본: +20%까지 그대로, 넘는 건 절반, 최대 +40%)');sl.append(em);
- let list=invList();if(bagFilter!=='all')list=list.filter(it=>ITYPES[it.t].p===bagFilter);
+ let list=invList();if(bagFilter==='box')list=[];else if(bagFilter!=='all')list=list.filter(it=>ITYPES[it.t].p===bagFilter);
  const eqIds=new Set(allEq());
  list.sort((a,b)=>bagSort==='g'?(b.g-a.g||b.lv-a.lv):bagSort==='lv'?(b.lv-a.lv||b.g-a.g):0);
  if(bagSort==='new')list.reverse();
- $('bcount').textContent=`${invList().length} / ${INV_MAX}`;
- const grid=$('grid');grid.textContent='';
+ $('bcount').textContent=`${invUsed()} / ${INV_MAX}`;
+ const grid=$('grid');grid.textContent='';let bxs=0;
+ if(bagFilter==='all'||bagFilter==='box')for(const t of Object.keys(BOXT)){let n=boxN(t);while(n>0){const k=Math.min(BOXMAX,n);grid.append(boxCell(t,k));n-=k;bxs++}}
  list.forEach(it=>{const c=itemCell(it,{eq:eqIds.has(it.id),sel:sellSel.has(it.id)});if(synMode&&synSel.includes(it.id)){const t=document.createElement('i');t.className='base';t.textContent=synSel[0]===it.id?'기준':'재료';c.append(t);c.classList.add('sel')}c.addEventListener('click',()=>{if(sellMode||synMode)showBrief(it);if(sellMode){if(eqIds.has(it.id))return;sellSel.has(it.id)?sellSel.delete(it.id):sellSel.add(it.id);renderBag()}else if(synMode){synPick(it.id)}else openDet(it.id)});grid.append(c)});
- for(let i=list.length;i<(bagFilter==='all'?INV_MAX:Math.max(10,list.length));i++){const e=document.createElement('div');e.className='cell empty';grid.append(e)}
+ for(let i=list.length+bxs;i<(bagFilter==='all'?INV_MAX:Math.max(10,list.length+bxs));i++){const e=document.createElement('div');e.className='cell empty';grid.append(e)}
  $('sellbar').hidden=!sellMode;$('bsell').textContent=sellMode?'판매 취소':'판매하기';$('synbar').hidden=!synMode;if(!sellMode&&!synMode)$('brief').hidden=true;$('bsyn').textContent=synMode?'합성 취소':'합성';if(synMode)synInfo();
  if(sellMode){let g=0;sellSel.forEach(id=>g+=sellPrice(ACC.inv[id]));$('sellinfo').textContent=`${sellSel.size}개 선택 · ${gnum(g)}골드`;$('sellgo').disabled=!sellSel.size}
  document.querySelectorAll('#bfilt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===bagFilter));
@@ -270,13 +288,13 @@ function renderShop(){$('sfree').hidden=!!ACC.gfree;$('sfreenote').hidden=!!ACC.
 document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>doDraw(b.dataset.draw,+b.dataset.n)));
 function doDraw(k,n){
  const D=DRAW[k],c=D.c*(n===11?10:1),tc=n===11?10:1,tk=D===DRAW.p&&(ACC.ptk||0)>=tc;
- if(tk?(ACC.ptk||0)<tc:ACC.gold<c)return;if(invList().length+n>INV_MAX){$('smsg').textContent='가방이 가득 차요. 먼저 장비를 팔아 주세요';return}
+ if(tk?(ACC.ptk||0)<tc:ACC.gold<c)return;if(invUsed()+n>INV_MAX){$('smsg').textContent='가방이 가득 차요. 먼저 장비를 팔아 주세요';return}
  if(tk)ACC.ptk-=tc;else ACC.gold-=c;const got=[];for(let i=0;i<n;i++){let it;if(D===DRAW.p){const P=ACC.pity=ACC.pity||{u:0,l:0};P.u++;P.l++;if(P.l>=PITY_L)it=makeItem(pick(Object.keys(ITYPES)),4);else if(P.u>=PITY_U)it=makeItem(pick(Object.keys(ITYPES)),3);else it=rollItem(D.p);if(it.g>=3)P.u=0;if(it.g>=4)P.l=0}else it=rollItem(D.p);ACC.inv[it.id]=it;got.push(it);if(it.g>=3)rareAnn(it)}accSave();$('smsg').textContent='';
  showDraw(got,n);renderShop();
 }
 $('sresok').addEventListener('click',()=>{$('sresbox').hidden=true;guideShow()});
 $('sfree').addEventListener('click',()=>{
- if(ACC.gfree)return;if(invList().length+10>INV_MAX){$('smsg').textContent='가방 자리가 10칸 필요해요';return}
+ if(ACC.gfree)return;if(invUsed()+10>INV_MAX){$('smsg').textContent='가방 자리가 10칸 필요해요';return}
  ACC.gfree=1;if(gs()===0)ACC.gs=1;const got=[];for(let i=0;i<10;i++){const it=i===9&&!got.some(x=>x.g>=2)?makeItem(pick(Object.keys(ITYPES)),2):rollItem(FREE_TAB);it.b=1;ACC.inv[it.id]=it;got.push(it)}accSave(true);
  showDraw(got,10);renderShop();coachOff();
 });
@@ -284,32 +302,32 @@ $('sbuyprot').addEventListener('click',()=>{if(ACC.gold<PROT_COST)return;ACC.gol
 $('sback').addEventListener('click',()=>{menuRefresh();showScreen('menu')});
 
 /* ===== 경기 보상·기록 ===== */
+function rwBox(t,n){const w=document.createElement('div');w.style.cssText='display:flex;align-items:center;gap:8px;justify-content:center';const c=boxCell(t,n);c.style.width='56px';c.onclick=null;const tx=document.createElement('div');tx.style.textAlign='left';const b=document.createElement('b');b.textContent=`${BOXT[t].n} ×${n}`;const sm=document.createElement('small');sm.style.display='block';sm.textContent='가방에 들어갔어요 · 가방에서 언제든 열 수 있어요';tx.append(b,sm);w.append(c,tx);sfx('chest');return w}
 function grantRewards(rows){
  const box=$('reward');box.hidden=true;box.textContent='';
  if(!G||G.rewarded||!G.me||!ACC)return;G.rewarded=true;
  if(G.practice){const g=document.createElement('div');g.className='rwg';g.textContent='연습 판이라 보상이 없어요';box.append(g);const q=document.createElement('small');q.style.cssText='display:block;opacity:.8;margin-top:2px';q.textContent='입장권은 10분에 1장씩 충전되고, 메뉴에서 골드로 살 수도 있어요';box.append(q);box.hidden=false;return}
  const mp=G.me.pid,i=rows.findIndex(r=>r[6]===mp);if(i<0)return;
  const me=G.me,stt={play:1,loot:(me.loot||0)+(me.steals||0),mk:me.mk||0,kills:me.kills||0,bank:G.coop?0:me.bank,win:!G.coop&&i===0?1:0,boss:G.coop&&G.win?1:0};trackGame(stt);
- if(G.coop){const{gold,its,cut,fast,dayN}=coopRewards(rows);accSave(true);codeRemind();sfx(G.win?'win':'lose');
+ if(G.coop){const{gold,bx,ref,cut,fast,dayN}=coopRewards(rows);accSave(true);codeRemind();sfx(G.win?'win':'lose');
   const g=document.createElement('div');g.className='rwg';g.textContent=`골드 +${gnum(gold)}`;box.append(g);
   if(fast){const q=document.createElement('small');q.style.cssText='display:block;color:#ffd84a;margin-top:2px';q.textContent='⚡ 광폭화 전에 처치! 골드 +20%';box.append(q)}
   if(G.win){const q=document.createElement('small');q.style.cssText='display:block;opacity:.8;margin-top:2px';q.textContent=cut?`오늘 ${COOP_FULL}판을 넘겨서 골드가 절반이에요 (장비는 그대로)`:`오늘 골드 전부 받는 판 ${Math.min(dayN,COOP_FULL)}/${COOP_FULL}`;box.append(q)}
-  for(const it of its||[]){const b=document.createElement('button');b.className='chestb';b.textContent='보상 상자 열기';
-   b.addEventListener('click',()=>{const card=document.createElement('div');card.className='rwc';card.style.borderColor=IG[it.g].c;card.append(itemCell(it));const n=document.createElement('b');n.textContent=ITYPES[it.t].n;const s=document.createElement('small');s.textContent=`${IG[it.g].n} · 가방에 들어갔어요`;card.append(n,s);b.replaceWith(card);sfx('chest')},{once:true});box.append(b)}
+  if(bx>0){const card=document.createElement('div');card.className='rwc';card.append(rwBox('co_'+G.diff,bx));box.append(card)}
+  if(G.win&&ref>0){const q=document.createElement('small');q.style.cssText='display:block;opacity:.8;margin-top:2px';q.textContent=`가방이 가득 차서 상자 대신 골드 +${ref}`;box.append(q)}
   box.hidden=false;return}
  const rank=i+1,row=rows[i],short=G.dur<200;let gold=200+(rank===1?300:rank<=3?150:0);gold=Math.round(gold*(short?.5:1)*((VSD[G.diff]||VSD.normal).gold)*(1+(st(G.me,'gold')||0)/100)*(+LIVE.gold||1));ACC.gold+=gold;
- let it=null,ref=0,miss=false;if(short&&rank>1&&Math.random()>.4)miss=true;else if(invList().length<INV_MAX){it=rollItem(!short&&rank===1?(G.diff==='hard'?[0,.55,.38,.06,.01]:RANK1_TAB):DRAW.n.p);ACC.inv[it.id]=it;if(it.g>=3)rareAnn(it)}else{ref=200;ACC.gold+=ref}
+ let bt=null,ref=0,miss=false;if(short&&rank>1&&Math.random()>.4)miss=true;else{const t=!short&&rank===1?(G.diff==='hard'?'vs1h':'vs1'):'vs';if(giveBox(t))bt=t;else{ref=200;ACC.gold+=ref}}
  const R=ACC.rec;R.g++;if(rank===1)R.w++;R.best=Math.max(R.best,row[2]);R.steal+=row[4];R.kill+=row[3];
  const c=G.me.ch;R.ch[c]=R.ch[c]||[0,0];R.ch[c][0]++;if(rank===1)R.ch[c][1]++;
  rows.forEach((r,k)=>{if(k===i||!r[7])return;const f=R.fr[r[8]]=R.fr[r[8]]||[0,0];f[0]++;if(i<k)f[1]++});
  accSave(true);sfx(rank===1?'win':'lose');codeRemind();
  const g=document.createElement('div');g.className='rwg';g.textContent=`골드 +${gnum(gold)}`;box.append(g);
- const b=document.createElement('button');b.className='chestb';b.textContent='보상 상자 열기';
- b.addEventListener('click',()=>{const card=document.createElement('div');card.className='rwc';
-  if(it){card.style.borderColor=IG[it.g].c;card.append(itemCell(it));const n=document.createElement('b');n.textContent=ITYPES[it.t].n;const s=document.createElement('small');s.textContent=`${IG[it.g].n} · 가방에 들어갔어요`;card.append(n,s)}
+ {const card=document.createElement('div');card.className='rwc';
+  if(bt){card.append(rwBox(bt,1))}
   else if(miss){const n=document.createElement('b');n.textContent='이번엔 꽝!';const s=document.createElement('small');s.textContent='짧은 판은 40% 확률 (1등은 확정) · 긴 판은 장비 확정';card.append(n,s)}
   else{const n=document.createElement('b');n.textContent=`골드 +${ref}`;const s=document.createElement('small');s.textContent='가방이 가득 차서 골드로 받았어요';card.append(n,s)}
-  b.replaceWith(card);sfx('chest')},{once:true});
+  box.append(card)}
  box.append(b);box.hidden=false;
 }
 function openRec(){
@@ -368,10 +386,9 @@ function giftAsk(id,pub,fname){const it=ACC.inv[id];if(!it)return;const fee=gift
 let giftOn=false;
 function giftBoot(){if(giftOn||!ACC)return;giftOn=true;netReady().then(()=>{const r=Net.r(`gift/${myPub()}`);r.on('value',s=>{const v=s.val();if(!v)return;
  for(const id in v){const m=v[id];if(!m||!m.it||!ITYPES[m.it.t])continue;ACC.giftSeen=ACC.giftSeen||{};if(ACC.giftSeen[id]){Net.r(`gift/${myPub()}/${id}`).remove().catch(()=>{});continue}
-  if(invList().length>=INV_MAX){MAILQ.push({msg:`${m.from}님이 선물을 보냈어요. 가방을 비우면 받을 수 있어요`,got:[]});liveMailShow();continue}
-  const it=makeItem(m.it.t,Math.max(0,Math.min(4,m.it.g|0)));it.lv=Math.max(0,Math.min(15,m.it.lv|0));if(Array.isArray(m.it.o))it.o=m.it.o.slice(0,3);if(m.it.sp)it.sp=m.it.sp;
-  ACC.inv[it.id]=it;ACC.giftSeen[id]=Date.now();accSave(true);Net.r(`gift/${myPub()}/${id}`).remove().catch(()=>{});
-  MAILQ.push({msg:`🎁 ${m.from}님이 선물을 보냈어요`,got:[`${IG[it.g].n} ${itemName(it)}`]});mailLog(`🎁 ${m.from}님의 선물`,[`${IG[it.g].n} ${itemName(it)}`]);liveMailShow()}},()=>{})}).catch(()=>{})}
+  const gi={t:m.it.t,g:Math.max(0,Math.min(4,m.it.g|0)),lv:Math.max(0,Math.min(15,m.it.lv|0))};if(Array.isArray(m.it.o))gi.o=m.it.o.slice(0,3);if(m.it.sp)gi.sp=m.it.sp;
+  const e={id:'g'+id,msg:`🎁 ${m.from}님의 선물`,at:Date.now(),gift:gi};mbAdd(e);ACC.giftSeen[id]=Date.now();accSave(true);Net.r(`gift/${myPub()}/${id}`).remove().catch(()=>{});
+  MAILQ.push({msg:`🎁 ${m.from}님이 선물을 보냈어요`,got:mbSum(e),box:true});liveMailShow()}},()=>{})}).catch(()=>{})}
 
 /* ----- 희귀 장비 획득 알림 ----- */
 function rareAnn(it){netReady().then(()=>Net.r(`ann/${Date.now().toString(36)+Math.random().toString(36).slice(2,5)}`).set({n:ACC.name,t:it.t,g:it.g,at:Date.now()}).catch(()=>{})).catch(()=>{})}

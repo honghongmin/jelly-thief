@@ -157,7 +157,7 @@ function openAtt(got){if(!ACC)return;const s=attState();const g=$('attgrid');g.t
  $('attinfo').textContent=s.done?`오늘 출석 완료! 연속 ${s.streak}일 · 총 ${s.a.tot||0}일`:(s.slot===0&&(s.a.tot||0)>0&&s.a.day!==kstDay(-1)?'하루를 빠져서 1일차부터 다시 시작해요':(s.streak?`연속 ${s.streak}일째 · `:'')+`오늘 ${s.slot+1}일차 보상`);
  $('attok').hidden=s.done;$('attmsg').textContent='';const gb=$('attgot');gb.textContent='';if(got){for(const it of got.items){const c=itemCell(it);c.classList.add('pop');gb.append(c)}const p=document.createElement('p');p.textContent=got.txt;gb.append(p)}gb.hidden=!got;
  $('attdlg').hidden=false}
-function attClaim(){const s=attState();if(s.done)return;const r=ATT[s.slot];if(r.items&&invList().length+r.items>INV_MAX){$('attmsg').textContent=`가방 자리가 ${r.items}칸 필요해요. 장비를 판매하고 다시 받아 주세요`;return}
+function attClaim(){const s=attState();if(s.done)return;const r=ATT[s.slot];if(r.items&&invUsed()+r.items>INV_MAX){$('attmsg').textContent=`가방 자리가 ${r.items}칸 필요해요. 장비를 판매하고 다시 받아 주세요`;return}
  const a=s.a;if(r.gold)ACC.gold+=r.gold;if(r.ptk)ACC.ptk=(ACC.ptk||0)+r.ptk;if(r.prot)ACC.prot=(ACC.prot||0)+r.prot;const items=[];for(let i=0;i<(r.items||0);i++){const it=rollItem(ATT_TAB);ACC.inv[it.id]=it;items.push(it);if(it.g>=3)rareAnn(it)}
  a.st=(a.day===kstDay(-1)?(a.st||0):0)+1;a.n=(s.slot+1)%7;if(a.n===0)a.c=(a.c||0)+1;a.day=s.today;a.tot=(a.tot||0)+1;accSave(true);sfx(r.items||r.big?'win':'gold');
  openAtt({items,txt:attRwTxt(r)+' 받았어요!'});attBadge();try{menuRefresh()}catch(e){}}
