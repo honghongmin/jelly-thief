@@ -469,7 +469,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
   <div id="grid"></div>
   <p id="brief" hidden></p>
   <div id="synbar" hidden><span id="syninfo"></span><div class="row"><button class="sm" id="synauto">재료 자동 채우기</button><button class="sm" id="synnone">선택 해제</button><button class="go gold" id="syngo">합성</button></div></div>
-  <div id="sellbar" hidden><span id="sellinfo"></span><div class="row"><button class="sm" id="sellall0">일반 전부</button><button class="sm" id="sellall1">레어 전부</button><button class="sm" id="sellnone">선택 해제</button><button class="go gold" id="sellgo">판매</button></div></div>
+  <div id="sellbar" hidden><span id="sellinfo"></span><div class="row"><button class="sm" id="sellall0">일반 전부</button><button class="sm" id="sellall1">레어 전부</button><button class="sm" id="sellall2">에픽 전부</button><button class="sm" id="sellnone">선택 해제</button><button class="go gold" id="sellgo">판매</button></div></div>
 </div>
 
 <div id="enh" class="scr" hidden>
@@ -577,7 +577,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 <div id="setdlg" class="dlg" hidden style="z-index:48"><div class="dbox" style="max-width:360px">
   <p style="font-size:24px;margin:0;text-align:center;color:var(--gold)">설정</p>
   <div class="row cen"><button class="pill" id="sfxb">효과음</button><button class="pill" id="bgmb">배경음</button><button class="pill" id="gfxb">그래픽</button></div>
-  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.24 11:16</p>
+  <p class="small" style="margin:0;text-align:center;opacity:.7">배경음악: TAD · OpenGameArt (CC0) · 보스 모델: Quaternius (CC0) · 버전 12.24 11:27</p>
   <button class="go blue" id="a2hs">📲 홈 화면에 추가하기</button>
   <button class="go berry" id="gexit" hidden>경기 나가기</button>
   <button class="sm" id="setclose" style="align-self:center;min-width:120px">닫기</button>
@@ -1705,7 +1705,7 @@ const PROCS={w:['p5x','pks'],a:['psh','plow'],s:['pdash','pbank'],h:['pcd','phl'
 const PRN={p5x:['연타 강타',l=>`${l>1?3:4}번째 공격마다 피해 ${l>1?1.6:1.4}배 (대결 ${l>1?1.35:1.25}배)`],pks:['추격자',l=>`체력 50% 이하인 적·보스에게 피해 +${l>1?40:20}%`],psh:['젤리 방패',l=>`맞을 때 ${l>1?25:15}% 확률로 보호막 (재사용 ${l>1?6:8}초)`],plow:['버티기',l=>`체력 ${l>1?40:30}% 이하일 때 받는 피해 -${l>1?30:20}%`],pdash:['질주 본능',l=>`공격이 맞으면 ${l>1?20:10}% 확률로 ${l>1?3:2}초간 이속 +${l>1?35:25}%`],pbank:['회피 본능',l=>`맞으면 ${l>1?3:2}초간 이속 +${l>1?35:25}% (재사용 6초)`],pcd:['영감',l=>`공격이 맞으면 ${l>1?15:10}% 확률로 스킬 쿨타임 ${l>1?1.5:1}초 감소`],phl:['흡혈',l=>`공격이 맞으면 ${l>1?25:20}% 확률로 체력 ${l>1?14:8} 회복`],pslow:['끈적이',l=>`공격이 맞으면 ${l>1?25:15}% 확률로 ${l>1?1.5:1}초 둔화 (보스 포함)`],pjl:['털이범',l=>`대결: ${l>1?50:30}% 확률로 젤리 1개 더 흘림 · 협동: 보스 피해 +${l>1?10:6}%`]};
 const PCT=['evade','crit','bossdmg','atk','spd','hp','cd','atkcd','drop','mag','bank','mons','xp','gold','skpow','hpow','revive','ashield','critdmg','ccres','heal','dmgred','reflect','killspd','flee'];
 const ENH=[null,[100,0,0],[100,0,0],[100,0,0],[80,20,0],[80,20,0],[80,20,0],[60,35,5],[60,35,5],[60,35,5],[40,50,10],[40,50,10],[40,50,10],[25,60,15],[25,60,15],[25,60,15]];
-const FREE_TAB=[.6,.3,.1,0,0],RANK1_TAB=[0,.7,.27,.025,.005],PITY_U=50,PITY_L=200,GIFT_DAYS=3,GIFT_GAMES=10,INV_MAX=80,DRAW={n:{c:500,p:[.62,.28,.09,.009,.001],n:'일반 뽑기'},p:{c:2000,p:[0,.6,.365,.03,.005],n:'고급 뽑기'}},PROT_COST=3000;
+const FREE_TAB=[.6,.3,.1,0,0],RANK1_TAB=[0,.7,.27,.025,.005],PITY_U=50,PITY_L=200,GIFT_DAYS=3,GIFT_GAMES=10,INV_MAX=150,DRAW={n:{c:500,p:[.62,.28,.09,.009,.001],n:'일반 뽑기'},p:{c:2000,p:[0,.6,.365,.03,.005],n:'고급 뽑기'}},PROT_COST=3000;
 const uid6=()=>Math.random().toString(36).slice(2,8);
 function makeItem(type,g){
  const it={id:uid6()+Date.now().toString(36).slice(-3),t:type,g,lv:0,o:[]};
@@ -1906,7 +1906,7 @@ $('bsell').addEventListener('click',()=>{sellMode=!sellMode;sellSel.clear();synM
 $('sellgo').addEventListener('click',()=>{const its=[...sellSel].map(id=>ACC.inv[id]).filter(Boolean);if(!its.length)return;const tot=its.reduce((a,it)=>a+sellPrice(it),0);confirmBox('판매할까요?',`${its.length}개 → ${gnum(tot)}골드`,sellWarn(its),'판매',sellDo)});
 function sellDo(){let g=0;sellSel.forEach(id=>{const it=ACC.inv[id];if(it&&!allEq().includes(id)){g+=sellPrice(it);delete ACC.inv[id]}});ACC.gold+=g;sellSel.clear();sellMode=false;accSave();sfx('gold');renderBag()}
 function selG(g){const eqIds=new Set(allEq());invList().forEach(it=>{if(it.g===g&&!it.lv&&!eqIds.has(it.id))sellSel.add(it.id)});renderBag()}
-$('sellall0').addEventListener('click',()=>selG(0));$('sellall1').addEventListener('click',()=>selG(1));$('sellnone').addEventListener('click',()=>{sellSel.clear();renderBag()});
+$('sellall0').addEventListener('click',()=>selG(0));$('sellall1').addEventListener('click',()=>selG(1));$('sellall2').addEventListener('click',()=>selG(2));$('sellnone').addEventListener('click',()=>{sellSel.clear();renderBag()});
 document.querySelectorAll('#bfilt button').forEach(b=>b.addEventListener('click',()=>{bagFilter=b.dataset.f;renderBag()}));
 $('bsort').addEventListener('change',e=>{bagSort=e.target.value;renderBag()});
 $('bback').addEventListener('click',()=>{stopEqPrev();menuRefresh();showScreen('menu')});
@@ -3090,7 +3090,7 @@ $('minv').addEventListener('click',async e=>{sfx('click');const url=shareLink(''
 
 /* ===== 화면 ===== */
 const SCREENS=['start','menu','prep','me','rooms','lobby','bag','enh','shop','rec','hud','end','friends','langsel','missions'];
-const BUILD='12241116';
+const BUILD='12241127';
 function verCheck(){if(running||!/^\d+$/.test(BUILD))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!running){let tried='';try{tried=sessionStorage.getItem('jt_upd')}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('jt_upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}
 setTimeout(verCheck,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(verCheck,800)});
 function showScreen(id){if(id==='menu'){setTimeout(verCheck,500);setTimeout(()=>{try{attCheck()}catch(e){}},800)}$('loading').hidden=true;if(id!=='game'&&!running&&SND.unlocked&&SND.bgm)bgmStart('menu');for(const k of SCREENS)$(k).hidden=k!==id;if(typeof guideShow==='function'&&ACC){if(['menu','shop','bag','enh'].includes(id))guideShow();else coachOff()}if(id!=='bag'&&typeof stopEqPrev==='function')stopEqPrev()}

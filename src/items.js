@@ -26,7 +26,7 @@ const PROCS={w:['p5x','pks'],a:['psh','plow'],s:['pdash','pbank'],h:['pcd','phl'
 const PRN={p5x:['연타 강타',l=>`${l>1?3:4}번째 공격마다 피해 ${l>1?1.6:1.4}배 (대결 ${l>1?1.35:1.25}배)`],pks:['추격자',l=>`체력 50% 이하인 적·보스에게 피해 +${l>1?40:20}%`],psh:['젤리 방패',l=>`맞을 때 ${l>1?25:15}% 확률로 보호막 (재사용 ${l>1?6:8}초)`],plow:['버티기',l=>`체력 ${l>1?40:30}% 이하일 때 받는 피해 -${l>1?30:20}%`],pdash:['질주 본능',l=>`공격이 맞으면 ${l>1?20:10}% 확률로 ${l>1?3:2}초간 이속 +${l>1?35:25}%`],pbank:['회피 본능',l=>`맞으면 ${l>1?3:2}초간 이속 +${l>1?35:25}% (재사용 6초)`],pcd:['영감',l=>`공격이 맞으면 ${l>1?15:10}% 확률로 스킬 쿨타임 ${l>1?1.5:1}초 감소`],phl:['흡혈',l=>`공격이 맞으면 ${l>1?25:20}% 확률로 체력 ${l>1?14:8} 회복`],pslow:['끈적이',l=>`공격이 맞으면 ${l>1?25:15}% 확률로 ${l>1?1.5:1}초 둔화 (보스 포함)`],pjl:['털이범',l=>`대결: ${l>1?50:30}% 확률로 젤리 1개 더 흘림 · 협동: 보스 피해 +${l>1?10:6}%`]};
 const PCT=['evade','crit','bossdmg','atk','spd','hp','cd','atkcd','drop','mag','bank','mons','xp','gold','skpow','hpow','revive','ashield','critdmg','ccres','heal','dmgred','reflect','killspd','flee'];
 const ENH=[null,[100,0,0],[100,0,0],[100,0,0],[80,20,0],[80,20,0],[80,20,0],[60,35,5],[60,35,5],[60,35,5],[40,50,10],[40,50,10],[40,50,10],[25,60,15],[25,60,15],[25,60,15]];
-const FREE_TAB=[.6,.3,.1,0,0],RANK1_TAB=[0,.7,.27,.025,.005],PITY_U=50,PITY_L=200,GIFT_DAYS=3,GIFT_GAMES=10,INV_MAX=80,DRAW={n:{c:500,p:[.62,.28,.09,.009,.001],n:'일반 뽑기'},p:{c:2000,p:[0,.6,.365,.03,.005],n:'고급 뽑기'}},PROT_COST=3000;
+const FREE_TAB=[.6,.3,.1,0,0],RANK1_TAB=[0,.7,.27,.025,.005],PITY_U=50,PITY_L=200,GIFT_DAYS=3,GIFT_GAMES=10,INV_MAX=150,DRAW={n:{c:500,p:[.62,.28,.09,.009,.001],n:'일반 뽑기'},p:{c:2000,p:[0,.6,.365,.03,.005],n:'고급 뽑기'}},PROT_COST=3000;
 const uid6=()=>Math.random().toString(36).slice(2,8);
 function makeItem(type,g){
  const it={id:uid6()+Date.now().toString(36).slice(-3),t:type,g,lv:0,o:[]};
@@ -227,7 +227,7 @@ $('bsell').addEventListener('click',()=>{sellMode=!sellMode;sellSel.clear();synM
 $('sellgo').addEventListener('click',()=>{const its=[...sellSel].map(id=>ACC.inv[id]).filter(Boolean);if(!its.length)return;const tot=its.reduce((a,it)=>a+sellPrice(it),0);confirmBox('판매할까요?',`${its.length}개 → ${gnum(tot)}골드`,sellWarn(its),'판매',sellDo)});
 function sellDo(){let g=0;sellSel.forEach(id=>{const it=ACC.inv[id];if(it&&!allEq().includes(id)){g+=sellPrice(it);delete ACC.inv[id]}});ACC.gold+=g;sellSel.clear();sellMode=false;accSave();sfx('gold');renderBag()}
 function selG(g){const eqIds=new Set(allEq());invList().forEach(it=>{if(it.g===g&&!it.lv&&!eqIds.has(it.id))sellSel.add(it.id)});renderBag()}
-$('sellall0').addEventListener('click',()=>selG(0));$('sellall1').addEventListener('click',()=>selG(1));$('sellnone').addEventListener('click',()=>{sellSel.clear();renderBag()});
+$('sellall0').addEventListener('click',()=>selG(0));$('sellall1').addEventListener('click',()=>selG(1));$('sellall2').addEventListener('click',()=>selG(2));$('sellnone').addEventListener('click',()=>{sellSel.clear();renderBag()});
 document.querySelectorAll('#bfilt button').forEach(b=>b.addEventListener('click',()=>{bagFilter=b.dataset.f;renderBag()}));
 $('bsort').addEventListener('change',e=>{bagSort=e.target.value;renderBag()});
 $('bback').addEventListener('click',()=>{stopEqPrev();menuRefresh();showScreen('menu')});
