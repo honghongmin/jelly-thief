@@ -178,7 +178,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 .bar{flex:1;height:9px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--mint);border-radius:9px}
 #tl b{font-weight:400;font-size:18px}
-#mystat{display:flex;gap:8px;font-size:12px;opacity:.95;white-space:nowrap}#mystat b{font-size:13px!important;margin-left:1px}
+#mystat{display:flex;flex-wrap:wrap;gap:2px 8px;max-width:230px;font-size:12px;opacity:.95;white-space:nowrap}#mystat b{font-size:13px!important;margin-left:1px}
 #carryv{color:#ffd9e6}#bankv{color:var(--gold)}
 #timer{position:absolute;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);font-size:24px;padding:4px 16px;border-radius:14px;background:rgba(45,27,78,.85)}
 #timer.hot{background:#c8264f;animation:bersP .5s infinite alternate}#timer.bers{background:#c8264f;animation:bersP .6s infinite alternate}@keyframes bersP{to{transform:translateX(-50%) scale(1.08)}}#timer.co{font-size:16px;padding:6px 12px}
@@ -535,7 +535,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
     <div id="lvrow"><span id="lv">Lv.1</span><div class="bar"><i id="xpb"></i></div></div>
     <div id="tlc">들고 있는 젤리 <b id="carryv">0</b><span>/100</span></div>
     <div><span id="bankl2">금고 점수</span> <b id="bankv">0</b></div>
-    <div id="mystat"><span>⚔️<b id="msa">0</b></span><span>🛡️<b id="msd">0%</b></span><span>❤️<b id="msh">0</b></span></div>
+    <div id="mystat"><span>⚔️<b id="msa">0</b></span><span>🛡️<b id="msd">0%</b></span><span>❤️<b id="msh">0</b></span><span>⚡<b id="msp">0%</b></span></div>
     <div id="lives" hidden></div>
     <div id="buffs" hidden style="color:#ffd166;font-size:13px"></div>
   </div>

@@ -39,7 +39,7 @@ function renderCards(){
 function updHud(){
  if(!G.me)return;const me=G.me,rem=Math.max(0,G.dur-G.t);
  setTxt(hudEls.lv,me.lv<10?`Lv.${me.lv}`:'Lv.10 MAX');hudEls.xpb.style.width=(me.lv<10?clamp((me.xp-(TH[me.lv-1]||0))/(TH[me.lv]-(TH[me.lv-1]||0)),0,1)*100:100)+'%';
- {const cl=MODE==='client',av=cl?me.atkV:Math.round(atkDmg(me,!!G.coop)),dv=cl?me.defV:Math.round(defPct(me));setTxt($('msa'),String(av==null?'-':av));setTxt($('msd'),(dv==null?0:dv)+'%');setTxt($('msh'),`${Math.max(0,Math.ceil(me.hp))}/${Math.round(maxHp(me))}`)}
+ {const cl=MODE==='client',av=cl?me.atkV:Math.round(atkDmg(me,!!G.coop)),dv=cl?me.defV:Math.round(defPct(me));setTxt($('msa'),String(av==null?'-':av));setTxt($('msd'),(dv==null?0:dv)+'%');setTxt($('msh'),`${Math.max(0,Math.ceil(me.hp))}/${Math.round(maxHp(me))}`);{const cd=cl?me.acdV:atkCdOf(me),b0=ACD[me.ch]||1.2;if(cd>0)setTxt($('msp'),`공속 +${Math.max(0,Math.round((b0/cd-1)*100))}% · 초당 ${(1/cd).toFixed(1)}회`)}}
  const co=!!G.coop;$('tlc').hidden=co;$('lives').hidden=!co;partyHud(co);drawMini();
  $('bankl2').parentElement.hidden=co;if(co){setTxt($('lives'),'내 목숨 '+((me.life||0)>0?'❤️'.repeat(me.life):'없음'));rvPanel(me);
   const b=G.mons.find(m=>isBoss(m));$('bossbar').hidden=!b;if(b){$('bossf').style.width=Math.max(0,b.hp/b.max*100)+'%';setTxt($('bossp'),`${Math.max(0,Math.ceil(b.hp)).toLocaleString()} / ${b.max.toLocaleString()} (${Math.max(0,Math.ceil(b.hp/b.max*100))}%)`)}
