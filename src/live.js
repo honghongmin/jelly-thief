@@ -23,7 +23,7 @@ function liveClaim(id,m,path){
  ACC.mailSeen[id]=Date.now();
  if(m.name&&String(m.name).length>=2){ACC.name=String(m.name).slice(0,8);NICK=ACC.name}
  const e={id,msg:m.msg||'운영자 선물',at:Date.now()};for(const k of ['gold','prot','tk','ptk'])if(m[k])e[k]=+m[k]||0;
- if(Array.isArray(m.items))e.items=m.items.filter(x=>x&&(ITYPES[x.t]||OLDW[x.t])).map(x=>({t:OLDW[x.t]||x.t,g:Math.max(0,Math.min(4,x.g|0))}));
+ if(Array.isArray(m.items))e.items=m.items.filter(x=>x&&(ITYPES[x.t]||OLDW[x.t])).map(x=>{const y={t:OLDW[x.t]||x.t,g:Math.max(0,Math.min(4,x.g|0))};if(x.lv)y.lv=Math.max(0,Math.min(15,x.lv|0));if(Array.isArray(x.o))y.o=x.o.filter(o=>Array.isArray(o)&&OPTW[o[0]]&&isFinite(+o[1])).slice(0,NOPT[y.g]).map(o=>[o[0],Math.max(0,Math.min(40,+o[1]))]);return y});
  const ks=Object.keys(ACC.mailSeen);if(ks.length>200){ks.sort((a,b)=>ACC.mailSeen[a]-ACC.mailSeen[b]).slice(0,ks.length-200).forEach(k=>delete ACC.mailSeen[k])}
  const sm=mbSum(e);
  if(sm.length){mbAdd(e);MAILQ.push({msg:e.msg,got:sm,box:true})}
@@ -35,7 +35,7 @@ function mbSum(e){const g=[];if(e.gold)g.push(`골드 ${e.gold>0?'+':''}${gnum(e
 function mbNeed(e){return (e.items||[]).length+(e.gift?1:0)}
 function mbClaim(id){const L=ACC.mbox||[],i=L.findIndex(x=>x.id===id);if(i<0)return 'gone';const e=L[i],need=mbNeed(e);if(need&&invUsed()+need>INV_MAX)return need;
  if(e.gold)ACC.gold=Math.max(0,ACC.gold+Math.round(e.gold));if(e.prot)ACC.prot=Math.max(0,(ACC.prot||0)+e.prot);if(e.tk)tkAdd(e.tk);if(e.ptk)ACC.ptk=Math.max(0,(ACC.ptk||0)+e.ptk);
- for(const x of e.items||[]){if(!ITYPES[x.t])continue;const it=makeItem(x.t,x.g);ACC.inv[it.id]=it}
+ for(const x of e.items||[]){if(!ITYPES[x.t])continue;const it=makeItem(x.t,x.g);if(x.o)it.o=x.o.map(o=>o.slice());if(x.lv)it.lv=x.lv;ACC.inv[it.id]=it}
  if(e.gift&&ITYPES[e.gift.t]){const g=e.gift,it=makeItem(g.t,Math.max(0,Math.min(4,g.g|0)));it.lv=Math.max(0,Math.min(15,g.lv|0));if(Array.isArray(g.o))it.o=g.o.slice(0,3);if(g.sp)it.sp=g.sp;ACC.inv[it.id]=it}
  L.splice(i,1);mailLog(e.msg,mbSum(e));ACC.mailNew=Math.max(0,(ACC.mailNew||0)-1);accSave(true);mailBadge();try{menuRefresh()}catch(_){}return 0}
 function liveMailShow(){if(!$('mdlg').hidden||!MAILQ.length)return;const q=MAILQ.shift();$('mtxt').textContent=q.msg;$('mgot').textContent=q.got.join(' · ')+(q.box?'\n📮 우편함에서 받을 수 있어요':'');$('mgot').hidden=!q.got.length;$('mok').textContent='확인';$('mdtl').textContent=q.only?'💌 운영자 메시지':'📮 우편 도착';$('mdlg').hidden=false;sfx('card');
